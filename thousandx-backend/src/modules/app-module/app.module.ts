@@ -22,8 +22,6 @@ import * as path from 'path';
 @Module({
   imports: [
     MongooseModule.forRoot(CommonConfig.dbUrl, { dbName: CommonConfig.dbName }),
-    //MongooseModule.forRoot('mongodb://localhost:27017/1000x'),
-    
     I18nModule.forRoot({
       fallbackLanguage: 'en',
       viewEngine: 'none' as any,
