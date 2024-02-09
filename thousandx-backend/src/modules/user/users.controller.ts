@@ -1,7 +1,7 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBadRequestResponse, ApiCreatedResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { User } from './schemas/user.schema';
 
@@ -25,8 +25,8 @@ export class UsersController {
     
     @Post()
     @ApiOperation({summary: 'Create a new user'})
-    //@ApiCreatedResponse({description: 'Created user object as response'})
-    //@ApiBadRequestResponse({description: 'User cannot register. Try again!'})
+    @ApiCreatedResponse({description: 'Created user object as response'})
+    @ApiBadRequestResponse({description: 'User cannot register. Try again!'})
     async create(@Body() createUserDto: CreateUserDto){
         return this.usersService.create(createUserDto);
     }
