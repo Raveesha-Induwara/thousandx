@@ -14,8 +14,8 @@ export const SampleScreen: Screen<'Sample'> = ({route}) => {
         className="bg-white h-screen">
         <View className="p-8 pb-0 pt-0 flex items-center bg-white h-full">
           <Text>Sample Screen</Text>
-          <Text>{route.params.username}</Text>
-          <Text>{route.params.password}</Text>
+          {/* <Text>{route.params.username}</Text> */}
+          {/* <Text>{route.params.password}</Text> */}
         </View>
       </ScrollView>
     </KeyboardAvoidingView>

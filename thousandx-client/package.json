@@ -10,6 +10,7 @@
     "test": "jest"
   },
   "dependencies": {
+    "@ant-design/react-native": "^5.0.5",
     "@react-native-async-storage/async-storage": "^1.21.0",
     "@react-navigation/bottom-tabs": "^6.5.11",
     "@react-navigation/native": "^6.1.9",
@@ -65,5 +66,6 @@
   "volta": {
     "node": "20.10.0",
     "yarn": "4.0.2"
-  }
+  },
+  "packageManager": "yarn@4.0.2"
 }
