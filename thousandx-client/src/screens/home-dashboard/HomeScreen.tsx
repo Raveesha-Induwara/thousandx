@@ -38,7 +38,7 @@ export const HomeScreen = ({}) => {
     <SafeAreaView className="flex-1">
       <StatusBar backgroundColor={Colors.PrimaryBlue} />
       <ScrollView
-        className="pb-32 flex-grow bg-white"
+        className="mb-20 flex-grow"
         showsVerticalScrollIndicator={false}>
         {/* Header bar */}
         <View className="bg-primaryBlue flex-1 flex-row px-8 pt-10 pb-5 items-center justify-items-end">

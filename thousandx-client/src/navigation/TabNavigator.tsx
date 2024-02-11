@@ -6,9 +6,9 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {Colors} from '../utils/Colors';
 import {HomeScreen} from '../screens/home-dashboard/HomeScreen';
-import {BookingScreen} from '../screens/home-dashboard/BookingScreen';
-import {ChatScreen} from '../screens/home-dashboard/ChatScreen';
-import {ProfileScreen} from '../screens/home-dashboard/ProfileScreen';
+import {BookingScreen} from '../screens/booking/BookingScreen';
+import {ChatScreen} from '../screens/chat/ChatScreen';
+import {ProfileScreen} from '../screens/user-profile/ProfileScreen';
 
 const Tab = createBottomTabNavigator();
 
