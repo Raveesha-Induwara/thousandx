@@ -4,6 +4,8 @@ import {RouteProp, useNavigation} from '@react-navigation/native';
 export type RootStackParamList = {
   Login: undefined;
   Sample: {username: string; password: string};
+  Home: undefined;
+  Tab: undefined;
 };
 
 export type NavigationHookType = NativeStackNavigationProp<RootStackParamList>;

@@ -5,24 +5,31 @@ import {RootStackParamList} from './RootNavigation';
 import {LoginScreen} from '../screens/login/LoginScreen.tsx';
 import {SampleScreen} from '../screens/Sample/SampleScreen.tsx';
 import {Colors} from '../utils/Colors.ts';
+import {TabNavigator} from './TabNavigator.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Login"
+        initialRouteName="Tab"
         screenOptions={{
+          headerShown: false,
           headerStyle: {
-            backgroundColor: Colors.Primary,
+            backgroundColor: Colors.PrimaryBlue,
           },
           headerShadowVisible: false,
           headerTintColor: '#fff',
           headerTitleStyle: {
             fontWeight: 'bold',
           },
-          statusBarColor: Colors.Primary,
+          //statusBarColor: Colors.PrimaryBlue,
         }}>
+        <Stack.Screen
+          name="Tab"
+          component={TabNavigator}
+          options={{animation: 'slide_from_bottom'}}
+        />
         <Stack.Screen
           name="Login"
           component={LoginScreen}
