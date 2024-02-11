@@ -1,0 +1,45 @@
+import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/common';
+import { UsersService } from './client.service';
+import { CreateClientDto } from '../client/dto/create-client.dto';
+import { ApiBadRequestResponse, ApiCreatedResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { UpdateClientDto } from '../client/dto/update-client.dto';
+import { Client } from '../client/schemas/client.schema';
+
+@ApiTags('User')
+@Controller('user')
+export class UsersController {
+
+    constructor(private readonly usersService: UsersService){}
+
+    @Get()
+    @ApiOperation({summary: 'Get all users'})
+    async findAll(): Promise<Client[]> {
+        return this.usersService.findAll();
+    }
+
+    @Get(':mobileNo')
+    @ApiOperation({summary: 'Get one user'})
+    async findOne(@Param('mobileNo') mobileNo: string): Promise<Client> {
+        return this.usersService.findOne(mobileNo);
+    }
+    
+    @Post()
+    @ApiOperation({summary: 'Create a new user'})
+    @ApiCreatedResponse({description: 'Created user object as response'})
+    @ApiBadRequestResponse({description: 'User cannot register. Try again!'})
+    async create(@Body() createClientDto: CreateClientDto){
+        return this.usersService.create(createClientDto);
+    }
+
+    @Patch(':id')
+    @ApiOperation({summary: 'Update a user'})
+    async update(@Param('id') id: string, @Body() updateClientDto: UpdateClientDto) {
+        return this.usersService.update(id, updateClientDto);
+    }
+
+    @Delete(':id')
+    @ApiOperation({summary: 'Delete a user'})
+    async delete(@Param('id') id: string) {
+        return this.usersService.delete(id);
+    }
+}
