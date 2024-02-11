@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/common';
-import { UsersService } from './client.service';
+import { ClientService } from './client.service';
 import { CreateClientDto } from '../client/dto/create-client.dto';
 import { ApiBadRequestResponse, ApiCreatedResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { UpdateClientDto } from '../client/dto/update-client.dto';
@@ -7,9 +7,9 @@ import { Client } from '../client/schemas/client.schema';
 
 @ApiTags('User')
 @Controller('user')
-export class UsersController {
+export class ClientController {
 
-    constructor(private readonly usersService: UsersService){}
+    constructor(private readonly usersService: ClientService){}
 
     @Get()
     @ApiOperation({summary: 'Get all users'})

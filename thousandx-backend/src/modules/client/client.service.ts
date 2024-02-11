@@ -6,7 +6,7 @@ import { CreateClientDto } from '../client/dto/create-client.dto';
 import { UpdateClientDto } from '../client/dto/update-client.dto';
 
 @Injectable()
-export class UsersService {
+export class ClientService {
 
     constructor(
         @InjectModel('client') 
