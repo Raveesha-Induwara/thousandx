@@ -5,11 +5,11 @@ const OfferCardImages = [
   },
   {
     id: 2,
-    imageLink: require('../assets/app-images/offerCard-1.png'),
+    imageLink: require('../assets/app-images/offerCard-2.webp'),
   },
   {
     id: 3,
-    imageLink: require('../assets/app-images/offerCard-1.png'),
+    imageLink: require('../assets/app-images/offerCard-3.webp'),
   },
 ];
 
