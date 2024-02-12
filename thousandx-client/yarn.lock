@@ -8538,7 +8538,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss@npm:^8.4.12, postcss@npm:^8.4.18":
+"postcss@npm:^8.4.12":
   version: 8.4.32
   resolution: "postcss@npm:8.4.32"
   dependencies:
@@ -8546,6 +8546,17 @@ __metadata:
     picocolors: "npm:^1.0.0"
     source-map-js: "npm:^1.0.2"
   checksum: 39308a9195fa34d4dbdd7b58a896cff0c7809f84f7a4ac1b95b68ca86c9138a395addff33075668ed3983d41b90aac05754c445237a9365eb1c3a5602ebd03ad
+  languageName: node
+  linkType: hard
+
+"postcss@npm:^8.4.18":
+  version: 8.4.35
+  resolution: "postcss@npm:8.4.35"
+  dependencies:
+    nanoid: "npm:^3.3.7"
+    picocolors: "npm:^1.0.0"
+    source-map-js: "npm:^1.0.2"
+  checksum: e8dd04e48001eb5857abc9475365bf08f4e508ddf9bc0b8525449a95d190f10d025acebc5b56ac2e94b3c7146790e4ae78989bb9633cb7ee20d1cc9b7dc909b2
   languageName: node
   linkType: hard
 
@@ -8823,6 +8834,18 @@ __metadata:
   peerDependencies:
     react-native: ">=0.40.0"
   checksum: 17da8da8dcda3fae7254c196e92a55bb82fdbb5f52810346e986a4840173dddda6ecf87e047fd37490b76328e1bf5730396ad5bd820bcb6e186d96dc891598d0
+  languageName: node
+  linkType: hard
+
+"react-native-modal-datetime-picker@npm:^17.1.0":
+  version: 17.1.0
+  resolution: "react-native-modal-datetime-picker@npm:17.1.0"
+  dependencies:
+    prop-types: "npm:^15.7.2"
+  peerDependencies:
+    "@react-native-community/datetimepicker": ">=6.7.0"
+    react-native: ">=0.65.0"
+  checksum: 831ebb04f1f5de92f1bcf220063c92fce7fe745713524e889bca045e7256dde39934c10b67570394d1499da966af575355f466f66e6012247fcc0e8a6846a2a6
   languageName: node
   linkType: hard
 
@@ -10056,6 +10079,7 @@ __metadata:
     react-native: "npm:0.73.1"
     react-native-dotenv: "npm:^3.4.9"
     react-native-image-crop-picker: "npm:^0.40.2"
+    react-native-modal-datetime-picker: "npm:^17.1.0"
     react-native-safe-area-context: "npm:^4.8.2"
     react-native-screens: "npm:^3.29.0"
     react-native-svg: "npm:^14.1.0"
