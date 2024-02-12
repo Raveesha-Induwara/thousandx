@@ -1,40 +1,25 @@
+// RootNavigator.js
 import {NavigationContainer} from '@react-navigation/native';
 import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {RootStackParamList} from './RootNavigation';
-import {LoginScreen} from '../screens/login/LoginScreen.tsx';
-import {SampleScreen} from '../screens/Sample/SampleScreen.tsx';
-import {Colors} from '../utils/Colors.ts';
+import EditProfile from '../screens/MyProfile/EditProfile.tsx'; // Import the Edit Profile Screen
+import Profile from '../screens/MyProfile/Profile.tsx'; // Import the My Profile Screen
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
+
 export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
-      <Stack.Navigator
-        initialRouteName="Login"
-        screenOptions={{
-          headerStyle: {
-            backgroundColor: Colors.Primary,
-          },
-          headerShadowVisible: false,
-          headerTintColor: '#fff',
-          headerTitleStyle: {
-            fontWeight: 'bold',
-          },
-          statusBarColor: Colors.Primary,
-        }}>
+      <Stack.Navigator screenOptions={{headerShown: false}}>
+        {/*Screen Added */}
         <Stack.Screen
-          name="Login"
-          component={LoginScreen}
-          options={{
-            title: 'Login',
-          }}
+          name="EditProfileScreeen"
+          component={EditProfile}
+          headerShown="false"
         />
-        <Stack.Screen
-          name="Sample"
-          component={SampleScreen}
-          options={{title: 'Sample'}}
-        />
+        <Stack.Screen name="profile" component={Profile} headerShown="false" />
+        {/* Add more screens if needed */}
       </Stack.Navigator>
     </NavigationContainer>
   );
