@@ -1,19 +1,24 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
-import { Client, UserDocument } from 'src/modules/client/schemas/client.schema';
+import { Client, ClientDocument } from 'src/modules/client/schemas/client.schema';
 import { CreateClientDto } from '../client/dto/create-client.dto';
 import { UpdateClientDto } from '../client/dto/update-client.dto';
+import { MobilePhoneLocale } from 'validator';
 
 @Injectable()
 export class ClientService {
 
     constructor(
         @InjectModel('client') 
-        private readonly userModel: Model<UserDocument>
+        private readonly userModel: Model<ClientDocument>
     ) {}
 
     async create(createClientDto: CreateClientDto): Promise<Client> {
+        const user = await this.findOne(createClientDto.mobileNo);
+        if (user) {
+            throw new BadRequestException('This mobile number is already registered.');
+        }
         var verifyCode = (Math.floor(1000 + Math.random() * 9000)).toString();
         createClientDto.verificationCode = verifyCode;
         const createdUser = await this.userModel.create(createClientDto);

@@ -1,7 +1,8 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { Length } from 'class-validator';
 import { HydratedDocument } from 'mongoose';
 
-export type UserDocument = HydratedDocument<Client>;
+export type ClientDocument = HydratedDocument<Client>;
 
 @Schema()
 export class Client{
@@ -10,6 +11,7 @@ export class Client{
   name: string;
 
   @Prop()
+  @Length(10,10)
   mobileNo: string;
 
   @Prop()

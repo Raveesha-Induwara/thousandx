@@ -20,7 +20,7 @@ export class ClientController {
 
     @Get(':mobileNo')
     @ApiOperation({summary: 'Get one client'})
-    async findOne(@Param('mobileNo') mobileNo: MobilePhoneLocale): Promise<Client> {
+    async findOne(@Param('mobileNo') mobileNo: string): Promise<Client> {
         return this.usersService.findOne(mobileNo);
     }
     

@@ -1,7 +1,6 @@
 import { Optional } from "@nestjs/common";
 import { ApiProperty } from "@nestjs/swagger";
 import { IsMobilePhone, IsString, Length } from "class-validator";
-import { MobilePhoneLocale } from "validator";
 
 export class CreateClientDto {
 
@@ -10,9 +9,9 @@ export class CreateClientDto {
     name: string;
 
     @ApiProperty()
-    @Length(10)
+    @Length(10,10)
     @IsMobilePhone()
-    mobileNo: MobilePhoneLocale;
+    mobileNo: string;
 
     @Optional()
     @IsString()
@@ -30,3 +29,4 @@ export class CreateClientDto {
     @IsString()
     verificationCode: string = '';
 }
+
