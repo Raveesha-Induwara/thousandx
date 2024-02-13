@@ -8837,18 +8837,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-modal-datetime-picker@npm:^17.1.0":
-  version: 17.1.0
-  resolution: "react-native-modal-datetime-picker@npm:17.1.0"
-  dependencies:
-    prop-types: "npm:^15.7.2"
-  peerDependencies:
-    "@react-native-community/datetimepicker": ">=6.7.0"
-    react-native: ">=0.65.0"
-  checksum: 831ebb04f1f5de92f1bcf220063c92fce7fe745713524e889bca045e7256dde39934c10b67570394d1499da966af575355f466f66e6012247fcc0e8a6846a2a6
-  languageName: node
-  linkType: hard
-
 "react-native-ratings@npm:^8.1.0":
   version: 8.1.0
   resolution: "react-native-ratings@npm:8.1.0"
@@ -10079,7 +10067,6 @@ __metadata:
     react-native: "npm:0.73.1"
     react-native-dotenv: "npm:^3.4.9"
     react-native-image-crop-picker: "npm:^0.40.2"
-    react-native-modal-datetime-picker: "npm:^17.1.0"
     react-native-safe-area-context: "npm:^4.8.2"
     react-native-screens: "npm:^3.29.0"
     react-native-svg: "npm:^14.1.0"
