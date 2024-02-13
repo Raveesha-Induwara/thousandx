@@ -19,7 +19,7 @@ const EditProfile = () => {
   const [phoneNumber, setPhoneNumber] = useState(''); // Add state for phone number
   const [email, setEmail] = useState(''); // Add state for email
   const [dateOfBirth, setDateOfBirth] = useState(''); // Add state for date of birth
-  const [selectedImage, setSelectedImage] = useState(null); // Add state to store the selected image URI
+  const [selectedImage, setSelectedImage] = useState(''); // Add state to store the selected image URI
 
   const [isProfileEnlarged, setProfileEnlarged] = useState(false);
   const navigation = useNavigation();
@@ -37,7 +37,7 @@ const EditProfile = () => {
         height: 400,
         cropping: true,
       });
-      setSelectedImage(image.path);
+      setSelectedImage(image.path); //In the use state add state  to store the selected images
       // Check if an image is selected
       if (!selectedImage) {
         return;
@@ -245,14 +245,19 @@ const EditProfile = () => {
   };
   //------------------Set the button click function------------------------------------------
   function handleSaveChanges(): void {
-    // Call handleSetFullName when the button is pressed
-    handleSetFullName();
-    // Call the handleSetPhoneNumber when the button is pressed
-    handleSetPhoneNumber();
-    // Call the handleSetEmail when the button is pressed
-    handleSetEmail();
-    // Call the handleSetDateOfBirth when the button is pressed
-    handleSetDateOfBirth();
+    try {
+      // Call handleSetFullName when the button is pressed
+      handleSetFullName();
+      // Call the handleSetPhoneNumber when the button is pressed
+      handleSetPhoneNumber();
+      // Call the handleSetEmail when the button is pressed
+      handleSetEmail();
+      // Call the handleSetDateOfBirth when the button is pressed
+      handleSetDateOfBirth();
+    } catch (error) {
+      // Handle error...
+      Alert.alert('Error saving changes. Please try again.');
+    }
   }
 
   return (
@@ -304,14 +309,14 @@ const EditProfile = () => {
       {/* User input fields */}
       <View className="flex-0.5 bg-white content-center px-7">
         <TextInput
-          className="h-10 bg-ThirdGrey border-black border rounded-2xl mb-2.5 pl-5"
+          className="h-10 flex-1.1 bg-ThirdGrey border-black border rounded-2xl mb-2.5 pl-5"
           placeholder="Full Name"
           onChangeText={text => setFullNameValue(text)}
         />
 
         <View className="flex-row items-center justify-between px-2.5 h-10 border-black bg-ThirdGrey border mb-2.5 rounded-2xl">
           <TextInput
-            className="flex-0.3"
+            className="flex-1"
             placeholder="Date of Birth"
             onChangeText={text => setDateOfBirth(text)}
           />
