@@ -7,11 +7,10 @@ import {
   FlatList,
   Image,
 } from 'react-native';
-import React, {useState} from 'react';
+import React from 'react';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import {ScrollView} from '../../components/rneui';
-import {SearchBar} from '@rneui/themed';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import {Colors} from '../../utils/Colors';
@@ -20,26 +19,20 @@ import OfferCardImages from '../../data/offerCardData';
 import CategoryData from '../../data/categoryData';
 import {ServiceCard} from '../../components/ServiceCard';
 import ServiceCardDate from '../../data/serviceData';
+import {SearchBarComponent} from '../../components/Searchbar';
 
 export const HomeScreen = ({}) => {
   const navigation = useNav();
   const {t} = useTranslation();
 
-  const [search, setSearch] = useState('');
-  const updateSearch = (text: string) => {
-    setSearch(text);
+  const goToNotificationScreen = () => {
+    navigation.navigate('Notification');
   };
-
-  const searchIcon = (
-    <FontAwesome name="search" size={20} color={Colors.PrimaryBlack} />
-  );
 
   return (
     <SafeAreaView className="flex-1">
       <StatusBar backgroundColor={Colors.PrimaryBlue} />
-      <ScrollView
-        className="mb-20 flex-grow"
-        showsVerticalScrollIndicator={false}>
+      <ScrollView className="flex-grow" showsVerticalScrollIndicator={false}>
         {/* Header bar */}
         <View className="bg-primaryBlue flex-1 flex-row px-8 pt-10 pb-5 items-center justify-items-end">
           <View className="flex-grow">
@@ -72,7 +65,7 @@ export const HomeScreen = ({}) => {
           </View>
 
           <View className="flex-row">
-            <TouchableOpacity className="mx-4">
+            <TouchableOpacity className="mx-4" onPress={goToNotificationScreen}>
               <FontAwesome name="bell" size={25} color={Colors.PrimaryYellow} />
             </TouchableOpacity>
           </View>
@@ -84,20 +77,17 @@ export const HomeScreen = ({}) => {
         </Text>
 
         {/* Search bar */}
-        <View className="mx-7 mt-4">
-          <SearchBar
-            placeholder="Search"
-            placeholderTextColor={Colors.SecondaryGrey}
-            value={search}
-            onChangeText={updateSearch}
-            inputMode="text"
-            round={true}
-            lightTheme={true}
-            searchIcon={searchIcon}
-            containerStyle={styles.SearchBarContainerStyle}
-            inputStyle={styles.SearchInputText}
-            leftIconContainerStyle={styles.SearchIcon}
-          />
+        <View className="mx-7 mt-4 flex-grow">
+          <SearchBarComponent />
+          <View className="items-end mr-5 -mt-10">
+            <TouchableOpacity>
+              <FontAwesome6
+                name="sliders"
+                size={25}
+                color={Colors.PrimaryBlack}
+              />
+            </TouchableOpacity>
+          </View>
         </View>
 
         {/* Offers Scroller */}
@@ -110,6 +100,7 @@ export const HomeScreen = ({}) => {
           horizontal
           showsHorizontalScrollIndicator={false}
           data={OfferCardImages}
+          keyExtractor={item => item.id.toString()}
           renderItem={({item}) => {
             return (
               <Image source={item.imageLink} style={styles.OfferCardImage} />
@@ -127,6 +118,7 @@ export const HomeScreen = ({}) => {
           horizontal
           showsHorizontalScrollIndicator={false}
           data={CategoryData}
+          keyExtractor={item => item.id.toString()}
           renderItem={({item}) => {
             return (
               <View className="mr-4">
@@ -138,7 +130,7 @@ export const HomeScreen = ({}) => {
                       color={Colors.PrimaryBlue}
                     />
                   </View>
-                  <Text className="mt-1 text-sm text-black">
+                  <Text className="mt-1 text-sm text-primaryBlack">
                     {item.category}
                   </Text>
                 </TouchableOpacity>
@@ -176,19 +168,6 @@ export const HomeScreen = ({}) => {
 };
 
 const styles = StyleSheet.create({
-  SearchBarContainerStyle: {
-    backgroundColor: Colors.PrimaryWhite,
-    height: 60,
-    borderBottomColor: 'transparent',
-    borderTopColor: 'transparent',
-  },
-  SearchInputText: {
-    color: '#000',
-    fontSize: 18,
-  },
-  SearchIcon: {
-    marginLeft: 15,
-  },
   OfferCardImage: {
     marginHorizontal: 5,
     width: 300,
