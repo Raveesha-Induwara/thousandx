@@ -5,6 +5,8 @@ export type RootStackParamList = {
   Login: undefined;
   Sample: {username: string; password: string};
   TaskerProfile: undefined;
+  Scheduling: undefined;
+  Tab: undefined;
 };
 
 export type NavigationHookType = NativeStackNavigationProp<RootStackParamList>;

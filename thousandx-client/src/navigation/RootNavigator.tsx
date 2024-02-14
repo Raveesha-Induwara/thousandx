@@ -6,13 +6,15 @@ import {LoginScreen} from '../screens/login/LoginScreen.tsx';
 import {SampleScreen} from '../screens/Sample/SampleScreen.tsx';
 import {Colors} from '../utils/Colors.ts';
 import { TaskerProfileScreen } from '../screens/TaskerProfile/TaskerProfileScreen.tsx';
+import {SchedulingScreen} from '../screens/TaskerProfile/SchedulingScreen.tsx'
+import { TabNavigator } from './TabNavigator.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="TaskerProfile"
+        initialRouteName="Scheduling"
         screenOptions={{
           headerStyle: {
             //backgroundColor: Colors.Primary,
@@ -25,6 +27,14 @@ export const RootNavigator: React.FC = () => {
           },
           //statusBarColor: Colors.Primary,
         }}>
+        <Stack.Screen
+          name="Tab"
+          component={TabNavigator}
+          options={{
+            title: 'Login',
+            animation: 'slide_from_bottom'
+          }}
+        />
         <Stack.Screen
           name="Login"
           component={LoginScreen}
@@ -42,6 +52,13 @@ export const RootNavigator: React.FC = () => {
           component={TaskerProfileScreen}
           options={{
             title: 'TaskerProfile',
+          }}
+        />
+        <Stack.Screen
+          name="Scheduling"
+          component={SchedulingScreen}
+          options={{
+            title: 'Scheduling',
           }}
         />
       </Stack.Navigator>

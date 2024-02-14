@@ -11,12 +11,14 @@ import {Colors} from '../../utils/Colors';
 import classNames from 'classnames';
 
 import Header from './HeaderNav';
+import TaskerDetails from './Data/TaskerDetails';
 //import {LeftOutlined } from '@ant-design/react-native'
 // import { Icon } from '@rneui/themed';
 
 export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
   const navigation = useNav();
   const {t} = useTranslation();
+  const taskerDetails = new TaskerDetails();
   //const profileHeader = "bg-red-800 h-5 w-screen"
   return (
     <KeyboardAvoidingView>
@@ -39,11 +41,11 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
 
             {/* <Text className="font-extrabold">Tasker</Text> */}
             <View className="flex flex-col justify-center align-middle">
-              <Text className="font-semibold">K. Amath Wijesuriya</Text>
-              <Text>Home Repair</Text>
+              <Text className="font-semibold">{taskerDetails.taskerInfo[0].name}</Text>
+              <Text>{taskerDetails.taskerInfo[0].task}</Text>
               <View className="flex flex-row justify-start align-middle pt-3 gap-2">
                 <Icon name="location-dot" className="gap-2" color={Colors.PrimaryYellow} />
-                <Text className="text-primaryBlue font-semibold">Kottawa</Text>
+                <Text className="text-primaryBlue font-semibold">{taskerDetails.taskerInfo[0].location}</Text>
               </View>
             </View>
           </View>
@@ -51,15 +53,10 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
             <View className="flex flex-row justify-center mt-10 pb-4">
               <View className="w-80 h-96 bg-SecondaryBlue rounded-2xl shadow-2xl">
                 <View className="pl-5 pt-5">
-                  <Text className="font-bold">Plumbing work and locks</Text>
-                  <Text className="mt-4">
-                    I'm Amath, your friendly and reliable plumbing expert with a
-                    passion for delivering top-notch service. With 10 years of
-                    hands-on experience in the plumbing industry, I bring a
-                    wealth of knowledge and expertise to every job.
-                  </Text>
+                  <Text className="font-bold">{taskerDetails.taskerInfo[0].taskTitle}</Text>
+                  <Text className="mt-4">{taskerDetails.taskerInfo[0].taskDescription}</Text>
                   <Text className="font-bold mt-4 text-primaryBlue">
-                    RS.2000 <Text>Onwards</Text>
+                    {taskerDetails.taskerInfo[0].price}<Text>Onwards</Text>
                   </Text>
                   <View className="flex flex-row justify-center   p-8 gap-1">
                     <Button
@@ -95,7 +92,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
               {/* {Rating in number} */}
               <View className="flex flex-col justify-center">
                 <View>
-                    <Text className="text-4xl mt-3 text-primaryYellow font-bold">4.6</Text>
+                    <Text className="text-4xl mt-3 text-primaryYellow font-bold">{taskerDetails.taskerInfo[0].rating}</Text>
                     
                 </View>
                 <View>
@@ -140,7 +137,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                 </View>
                 <View className="flex flex-row justify-end ">
                   <View className="flex flex-row">
-                    <Text className="text-primaryBlue font-semibold">137</Text>
+                    <Text className="text-primaryBlue font-semibold">{taskerDetails.taskerInfo[0].completedJobCount}</Text>
                     <Text> completed jobs</Text>
                   </View>
                 </View>
@@ -152,7 +149,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
               <Text className="font-semibold">Ratings & Reviews</Text>
               </View>
               <View className="flex flex-row justify-end">
-              <Text>83 Ratings</Text>
+              <Text>{taskerDetails.taskerInfo[0].reviewCount} <Text> Ratings</Text></Text>
               </View>
             </View>
           </View>
@@ -168,7 +165,8 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                           marginRight: 50,
                           backgroundColor: Colors.PrimaryBlue,
                         },
-                      ]}>
+                      ]}
+                      onPress={navigation.navigate("Scheduling")}>
                       BOOKING
                     </Button>
 
