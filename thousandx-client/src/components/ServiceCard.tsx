@@ -5,18 +5,31 @@ import {
   Image,
   ImageProps,
   StyleSheet,
+  Dimensions,
 } from 'react-native';
 import React from 'react';
 import {Colors} from '../utils/Colors';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 
 interface ServiceCardProps {
-  id: number;
+  id: string;
   category: string;
   image_link: ImageProps;
   average_rating: string;
   no_of_reviews: string;
 }
+
+// Get screen dimension
+const screenHeight = Dimensions.get('window').height;
+const screenWidth = Dimensions.get('window').width;
+
+// RPH ans RPW are functions to set responsive width and height
+const RPH = (percentage: number) => {
+  return (percentage / 100) * screenHeight;
+};
+const RPW = (percentage: number) => {
+  return (percentage / 100) * screenWidth;
+};
 
 export const ServiceCard: React.FC<ServiceCardProps> = ({
   category,
@@ -64,8 +77,8 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
 
 const styles = StyleSheet.create({
   Image: {
-    width: 170,
-    height: 120,
+    width: RPW(40),
+    height: RPH(15),
     borderRadius: 10,
     resizeMode: 'cover',
   },

@@ -15,7 +15,7 @@ export const Notification: React.FC<NotificationProps> = ({
 }) => {
   return (
     <View
-      className="mx-7 mb-5 p-5 bg-primaryLightGrey  rounded-xl drop-shadow-lg"
+      className="mb-5 p-5 bg-primaryLightGrey  rounded-xl drop-shadow-lg"
       style={(styles.boxShadow, styles.androidShadow)}>
       <View className="flex-row justify-between">
         <Text className="text-primaryBlack text-lg font-bold">{title}</Text>
@@ -42,5 +42,3 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
 });
-
-// border- border-primaryYellow

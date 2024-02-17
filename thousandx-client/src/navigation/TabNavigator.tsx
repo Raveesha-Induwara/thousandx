@@ -1,5 +1,5 @@
 import React from 'react';
-import {StyleSheet} from 'react-native';
+import {Dimensions, StyleSheet} from 'react-native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import Entypo from 'react-native-vector-icons/Entypo';
@@ -9,6 +9,14 @@ import {HomeScreen} from '../screens/home-dashboard/HomeScreen';
 import {BookingScreen} from '../screens/booking/BookingScreen';
 import {ChatScreen} from '../screens/chat/ChatScreen';
 import {ProfileScreen} from '../screens/user-profile/ProfileScreen';
+
+// Get screen dimension
+const screenHeight = Dimensions.get('window').height;
+
+// RPH is a function to set responsive height
+const RPH = (percentage: number) => {
+  return (percentage / 100) * screenHeight;
+};
 
 const Tab = createBottomTabNavigator();
 
@@ -82,7 +90,7 @@ export const TabNavigator = () => {
 
 const styles = StyleSheet.create({
   tabBarStyle: {
-    height: 60,
+    height: RPH(8),
     position: 'absolute',
     backgroundColor: Colors.PrimaryLightGrey,
     borderTopWidth: 0,

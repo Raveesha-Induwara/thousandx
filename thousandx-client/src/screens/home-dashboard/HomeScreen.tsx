@@ -6,6 +6,7 @@ import {
   StyleSheet,
   FlatList,
   Image,
+  Dimensions,
 } from 'react-native';
 import React from 'react';
 import {useNav} from '../../navigation/RootNavigation';
@@ -20,13 +21,31 @@ import CategoryData from '../../data/categoryData';
 import {ServiceCard} from '../../components/ServiceCard';
 import ServiceCardDate from '../../data/serviceData';
 import {SearchBarComponent} from '../../components/Searchbar';
+import {useBottomTabBarHeight} from '@react-navigation/bottom-tabs';
+
+// Get screen dimension
+const screenHeight = Dimensions.get('window').height;
+const screenWidth = Dimensions.get('window').width;
+
+// RPH ans RPW are functions to set responsive width and height
+const RPH = (percentage: number) => {
+  return (percentage / 100) * screenHeight;
+};
+const RPW = (percentage: number) => {
+  return (percentage / 100) * screenWidth;
+};
 
 export const HomeScreen = ({}) => {
   const navigation = useNav();
   const {t} = useTranslation();
+  const tabBarHeight = useBottomTabBarHeight();
 
   const goToNotificationScreen = () => {
     navigation.navigate('Notification');
+  };
+
+  const goToSearchScreen = () => {
+    navigation.navigate('Explore');
   };
 
   return (
@@ -34,7 +53,9 @@ export const HomeScreen = ({}) => {
       <StatusBar backgroundColor={Colors.PrimaryBlue} />
       <ScrollView className="flex-grow" showsVerticalScrollIndicator={false}>
         {/* Header bar */}
-        <View className="bg-primaryBlue flex-1 flex-row px-8 pt-10 pb-5 items-center justify-items-end">
+        <View
+          className="bg-primaryBlue flex-1 flex-row px-8 pt-10 pb-5 items-center justify-items-end"
+          style={{paddingHorizontal: RPW(6)}}>
           <View className="flex-grow">
             <TouchableOpacity>
               <View className="flex-1 flex-row items-center">
@@ -64,43 +85,46 @@ export const HomeScreen = ({}) => {
             </TouchableOpacity>
           </View>
 
-          <View className="flex-row">
-            <TouchableOpacity className="mx-4" onPress={goToNotificationScreen}>
+          <View className="flex-row" style={{marginHorizontal: RPW(6)}}>
+            <TouchableOpacity onPress={goToNotificationScreen}>
               <FontAwesome name="bell" size={25} color={Colors.PrimaryYellow} />
             </TouchableOpacity>
           </View>
         </View>
 
         {/* Screen Title */}
-        <Text className="mt-7 mx-7 text-lg font-bold text-primaryBlack">
+        <Text
+          className="mt-7 text-lg font-bold text-primaryBlack"
+          style={{marginHorizontal: RPW(6)}}>
           Hello, What needs you?
         </Text>
 
         {/* Search bar */}
-        <View className="mx-7 mt-4 flex-grow">
-          <SearchBarComponent />
-          <View className="items-end mr-5 -mt-10">
-            <TouchableOpacity>
-              <FontAwesome6
-                name="sliders"
-                size={25}
-                color={Colors.PrimaryBlack}
-              />
-            </TouchableOpacity>
-          </View>
+        <View className="mt-4 flex-grow" style={{marginHorizontal: RPW(6)}}>
+          {/* When click the search bar go to new search screen */}
+          <TouchableOpacity onPress={goToSearchScreen}>
+            {/* Call the search bar component */}
+            <SearchBarComponent />
+          </TouchableOpacity>
         </View>
 
         {/* Offers Scroller */}
-        <Text className="mt-7 mx-7 text-lg font-bold text-primaryBlack">
+        <Text
+          className="mt-7 text-lg font-bold text-primaryBlack"
+          style={{marginHorizontal: RPW(6)}}>
           Special offers
         </Text>
 
         <FlatList
           className="mt-4 py-4 bg-primaryLightGrey"
-          horizontal
+          horizontal={true}
           showsHorizontalScrollIndicator={false}
+          pagingEnabled={true}
+          snapToInterval={screenWidth}
+          snapToAlignment="center"
+          decelerationRate="normal"
           data={OfferCardImages}
-          keyExtractor={item => item.id.toString()}
+          keyExtractor={item => item.id}
           renderItem={({item}) => {
             return (
               <Image source={item.imageLink} style={styles.OfferCardImage} />
@@ -109,13 +133,16 @@ export const HomeScreen = ({}) => {
         />
 
         {/* Categories Scroller */}
-        <Text className="mt-7 mx-7 text-lg font-bold text-primaryBlack">
+        <Text
+          className="mt-7 text-lg font-bold text-primaryBlack"
+          style={{marginHorizontal: RPW(6)}}>
           Categories
         </Text>
 
         <FlatList
-          className="mx-7 mt-4"
-          horizontal
+          className="mt-4"
+          style={{marginHorizontal: RPW(6)}}
+          horizontal={true}
           showsHorizontalScrollIndicator={false}
           data={CategoryData}
           keyExtractor={item => item.id.toString()}
@@ -140,17 +167,21 @@ export const HomeScreen = ({}) => {
         />
 
         {/* Service Card */}
-        <Text className="mt-8 mx-7 text-lg font-bold text-primaryBlack">
+        <Text
+          className="mt-8 text-lg font-bold text-primaryBlack"
+          style={{marginHorizontal: RPW(6)}}>
           Services
         </Text>
 
         <FlatList
+          horizontal={false}
           showsVerticalScrollIndicator={false}
           data={ServiceCardDate}
-          // keyExtractor={item => item.id.toString}
+          style={{marginBottom: tabBarHeight + 20, marginHorizontal: RPW(6)}}
+          keyExtractor={item => item.id}
           renderItem={({item}) => {
             return (
-              <View className="mx-7 mt-4">
+              <View className="mt-4">
                 <ServiceCard
                   id={item.id}
                   category={item.category}
@@ -169,10 +200,10 @@ export const HomeScreen = ({}) => {
 
 const styles = StyleSheet.create({
   OfferCardImage: {
-    marginHorizontal: 5,
-    width: 300,
-    height: 200,
-    borderRadius: 10,
+    marginHorizontal: RPW(5),
+    width: RPW(90),
+    height: RPH(28),
+    borderRadius: 12,
     resizeMode: 'cover',
   },
 });
