@@ -4,25 +4,37 @@ import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {RootStackParamList} from './RootNavigation';
 import {LoginScreen} from '../screens/login/LoginScreen.tsx';
 import {SampleScreen} from '../screens/Sample/SampleScreen.tsx';
+import {BookingDetailsScreen} from '../screens/bookingDetails/BookingDetailsScreen.tsx';
+import {TabNavigator} from '../navigation/TabNavigator.tsx';
 import {Colors} from '../utils/Colors.ts';
+import {FONT_FAMILY} from '../../App.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Login"
+        // initialRouteName="TabNavigator"
         screenOptions={{
-          headerStyle: {
-            backgroundColor: Colors.Primary,
-          },
-          headerShadowVisible: false,
-          headerTintColor: '#fff',
-          headerTitleStyle: {
-            fontWeight: 'bold',
-          },
-          statusBarColor: Colors.Primary,
+          headerShown: false,
+          // headerStyle: {
+          //   backgroundColor: Colors.PrimaryBlue,
+          // },
+
+          // headerShadowVisible: false,
+          // headerTintColor: '#fff',
+          // headerTitleStyle: {
+          //   fontWeight: 'bold',
+          // },
+          // statusBarColor: Colors.PrimaryBlue,
         }}>
+        <Stack.Screen
+          name="Tab"
+          component={TabNavigator}
+          options={{
+            title: 'tab',
+          }}
+        />
         <Stack.Screen
           name="Login"
           component={LoginScreen}
@@ -34,6 +46,11 @@ export const RootNavigator: React.FC = () => {
           name="Sample"
           component={SampleScreen}
           options={{title: 'Sample'}}
+        />
+        <Stack.Screen
+          name="BookingDetails"
+          component={BookingDetailsScreen}
+          options={{title: 'BookingDetails'}}
         />
       </Stack.Navigator>
     </NavigationContainer>

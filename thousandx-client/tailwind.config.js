@@ -4,10 +4,14 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: {
-          DEFAULT: '#38A188',
-          50: '#B4DBD4',
-          25: '#EFFAF8',
+        colors: {
+          PrimaryBlue: {DEFAULT: '#001899'},
+          PrimaryYellow: {DEFAULT: '#FDD400'},
+          PrimaryWhite: {DEFAULT: '#FAFAFA'}, //tailwind css -Zinc 50
+          PrimaryLightGrey: {DEFAULT: '#EFEFFA'},
+          PrimaryGrey: {DEFAULT: '#A7A7A7'},
+          PrimaryBlack: {DEFAULT: '#050505'},
+          SecondaryGrey: {DEFAULT: '#575959'},
         },
       },
     },

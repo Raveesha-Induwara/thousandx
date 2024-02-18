@@ -1,6 +1,13 @@
 {
   "extends": "@react-native/typescript-config/tsconfig.json",
   "compilerOptions": {
-    "typeRoots": ["./src/types"]
+    "jsx": "preserve",
+    "typeRoots": ["./src/types"],
+    "moduleResolution": "Node",
+    "target": "esnext",
+    //"types": ["jest"],
+    "module": "commonjs",
+    "lib": ["ESNext"],
   }
 }
+
