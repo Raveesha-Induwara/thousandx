@@ -8,13 +8,18 @@ import {Colors} from '../utils/Colors.ts';
 import {TabNavigator} from './TabNavigator.tsx';
 import {NotificationScreen} from '../screens/notification/NotificationScreen.tsx';
 import {ExploreScreen} from '../screens/explore/ExploreScreen.tsx';
+import {SignUpScreen} from '../screens/signup/SignUpScreen.tsx';
+import {SelectAreaScreen} from '../screens/area/SelectAreaScreen.tsx';
+import {WelcomeScreen} from '../screens/welcome/WelcomeScreen.tsx';
+import {VerificationScreen} from '../screens/verification/VerificationScreen.tsx';
+import {SignInScreen} from '../screens/signin/SignInScreen.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Tab"
+        initialRouteName="Welcome"
         screenOptions={{
           headerShown: false,
           headerStyle: {
@@ -41,6 +46,41 @@ export const RootNavigator: React.FC = () => {
           name="Explore"
           component={ExploreScreen}
           options={{animation: 'fade_from_bottom'}}
+        />
+        <Stack.Screen
+          name="SignIn"
+          component={SignInScreen}
+          options={{
+            title: 'SignIn',
+          }}
+        />
+        <Stack.Screen
+          name="SignUp"
+          component={SignUpScreen}
+          options={{
+            title: 'SignUp',
+          }}
+        />
+        <Stack.Screen
+          name="SelectArea"
+          component={SelectAreaScreen}
+          options={{
+            title: 'Select Area',
+          }}
+        />
+        <Stack.Screen
+          name="Welcome"
+          component={WelcomeScreen}
+          options={{
+            title: 'Welcome',
+          }}
+        />
+        <Stack.Screen
+          name="Verification"
+          component={VerificationScreen}
+          options={{
+            title: 'Verification Screen',
+          }}
         />
         <Stack.Screen
           name="Login"

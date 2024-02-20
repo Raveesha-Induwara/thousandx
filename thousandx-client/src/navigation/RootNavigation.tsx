@@ -7,6 +7,11 @@ export type RootStackParamList = {
   Tab: undefined;
   Notification: undefined;
   Explore: undefined;
+  SignUp: undefined;
+  SignIn: undefined;
+  SelectArea: undefined;
+  Welcome: undefined;
+  Verification: undefined;
 };
 
 export type NavigationHookType = NativeStackNavigationProp<RootStackParamList>;

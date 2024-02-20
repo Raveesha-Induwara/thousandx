@@ -50,7 +50,10 @@ export const HomeScreen = ({}) => {
 
   return (
     <SafeAreaView className="flex-1">
-      <StatusBar backgroundColor={Colors.PrimaryBlue} />
+      <StatusBar
+        backgroundColor={Colors.PrimaryBlue}
+        barStyle={'light-content'}
+      />
       <ScrollView className="flex-grow" showsVerticalScrollIndicator={false}>
         {/* Header bar */}
         <View
@@ -85,7 +88,7 @@ export const HomeScreen = ({}) => {
             </TouchableOpacity>
           </View>
 
-          <View className="flex-row" style={{marginHorizontal: RPW(6)}}>
+          <View className="flex-row">
             <TouchableOpacity onPress={goToNotificationScreen}>
               <FontAwesome name="bell" size={25} color={Colors.PrimaryYellow} />
             </TouchableOpacity>

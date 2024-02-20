@@ -1,17 +1,9 @@
 import React, {useState} from 'react';
 import {SearchBar} from '@rneui/themed';
-import {Dimensions, StyleSheet, TouchableOpacity, View} from 'react-native';
+import {StyleSheet, TouchableOpacity, View} from 'react-native';
 import {Colors} from '../utils/Colors';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
-
-// Get screen dimension
-const screenHeight = Dimensions.get('window').height;
-
-// RPH is a function to set responsive height
-const RPH = (percentage: number) => {
-  return (percentage / 100) * screenHeight;
-};
 
 export const SearchBarComponent = () => {
   // update input text
@@ -25,7 +17,7 @@ export const SearchBarComponent = () => {
   );
 
   return (
-    <View className="">
+    <View>
       <SearchBar
         placeholder="Search"
         placeholderTextColor={Colors.SecondaryGrey}
@@ -51,7 +43,6 @@ export const SearchBarComponent = () => {
 const styles = StyleSheet.create({
   SearchBarContainerStyle: {
     backgroundColor: Colors.PrimaryWhite,
-    height: RPH(8),
     borderBottomColor: 'transparent',
     borderTopColor: 'transparent',
   },
