@@ -8817,6 +8817,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-native-element-dropdown@npm:^2.10.1":
+  version: 2.10.1
+  resolution: "react-native-element-dropdown@npm:2.10.1"
+  dependencies:
+    lodash: "npm:^4.17.21"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: 7095d133696fe8d34435ee0bab03a62b2d9e3ee8e29406b7dc0ec9f5fd32a3b79055a108608fe8433b68c48dc679672e0ae746fe4afab86b2e107f17c9fcd0bc
+  languageName: node
+  linkType: hard
+
 "react-native-image-crop-picker@npm:^0.40.2":
   version: 0.40.2
   resolution: "react-native-image-crop-picker@npm:0.40.2"
@@ -10055,6 +10067,7 @@ __metadata:
     react-i18next: "npm:^14.0.0"
     react-native: "npm:0.73.1"
     react-native-dotenv: "npm:^3.4.9"
+    react-native-element-dropdown: "npm:^2.10.1"
     react-native-image-crop-picker: "npm:^0.40.2"
     react-native-safe-area-context: "npm:^4.8.2"
     react-native-screens: "npm:^3.29.0"
