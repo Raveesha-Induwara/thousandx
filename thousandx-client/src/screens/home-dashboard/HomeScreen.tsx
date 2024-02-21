@@ -5,7 +5,6 @@ import {
   StatusBar,
   StyleSheet,
   FlatList,
-  Image,
   Dimensions,
 } from 'react-native';
 import React from 'react';
@@ -16,12 +15,12 @@ import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import {Colors} from '../../utils/Colors';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import OfferCardImages from '../../data/offerCardData';
 import CategoryData from '../../data/categoryData';
 import {ServiceCard} from '../../components/ServiceCard';
 import ServiceCardDate from '../../data/serviceData';
 import {SearchBarComponent} from '../../components/Searchbar';
 import {useBottomTabBarHeight} from '@react-navigation/bottom-tabs';
+import {CardSlider} from '../../components/CardSlider';
 
 // Get screen dimension
 const screenHeight = Dimensions.get('window').height;
@@ -113,31 +112,17 @@ export const HomeScreen = ({}) => {
 
         {/* Offers Scroller */}
         <Text
-          className="mt-7 text-lg font-bold text-primaryBlack"
+          className="mt-10 text-lg font-bold text-primaryBlack"
           style={{marginHorizontal: RPW(6)}}>
           Special offers
         </Text>
 
-        <FlatList
-          className="mt-4 py-4 bg-primaryLightGrey"
-          horizontal={true}
-          showsHorizontalScrollIndicator={false}
-          pagingEnabled={true}
-          snapToInterval={screenWidth}
-          snapToAlignment="center"
-          decelerationRate="normal"
-          data={OfferCardImages}
-          keyExtractor={item => item.id}
-          renderItem={({item}) => {
-            return (
-              <Image source={item.imageLink} style={styles.OfferCardImage} />
-            );
-          }}
-        />
+        {/* Call the Offer card FlatList custom component */}
+        <CardSlider />
 
         {/* Categories Scroller */}
         <Text
-          className="mt-7 text-lg font-bold text-primaryBlack"
+          className="text-lg font-bold text-primaryBlack"
           style={{marginHorizontal: RPW(6)}}>
           Categories
         </Text>
@@ -200,13 +185,3 @@ export const HomeScreen = ({}) => {
     </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({
-  OfferCardImage: {
-    marginHorizontal: RPW(5),
-    width: RPW(90),
-    height: RPH(28),
-    borderRadius: 12,
-    resizeMode: 'cover',
-  },
-});
