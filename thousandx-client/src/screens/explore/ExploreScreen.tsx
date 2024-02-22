@@ -32,8 +32,8 @@ const RPW = (percentage: number) => {
 export const ExploreScreen = () => {
   const navigation = useNav();
 
-  const goToHomeScreen = () => {
-    navigation.navigate('Tab');
+  const goToBackScreen = () => {
+    navigation.goBack();
   };
 
   return (
@@ -42,7 +42,7 @@ export const ExploreScreen = () => {
       <ScrollView className="flex-grow" showsVerticalScrollIndicator={false}>
         <View className="my-5" style={{marginHorizontal: RPW(6)}}>
           <View className="flex-row pt-10 items-center justify-between">
-            <TouchableOpacity onPress={goToHomeScreen}>
+            <TouchableOpacity onPress={goToBackScreen}>
               <FontAwesome6
                 name="angle-left"
                 size={35}

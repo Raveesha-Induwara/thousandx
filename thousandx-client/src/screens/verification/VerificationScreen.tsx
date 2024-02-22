@@ -12,7 +12,7 @@ import {ScrollView, TouchableOpacity} from '../../components/rneui';
 import {Colors} from '../../utils/Colors';
 import {useTranslation} from 'react-i18next';
 import {useNav} from '../../navigation/RootNavigation';
-import {PrimaryButton} from '../../components/Button';
+import {PrimaryButton} from '../../components/PrimaryButton';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 
 // Get screen dimension
@@ -31,13 +31,20 @@ export const VerificationScreen: React.FC = () => {
   const navigation = useNav();
   const {t} = useTranslation();
 
-  // Navigate to the OTP screen
-  const goToSelectAreaScreen = () => {
-    navigation.navigate('SelectArea');
+  // Navigate to the Next screen according to previous state
+  const goToNextScreen = () => {
+    const routes = navigation.getState()?.routes; // Get the previous route name
+    const prevRoute = routes[routes.length - 2]; // -2 because -1 is the current route
+    if (prevRoute.name === 'SignUp') {
+      navigation.navigate('SelectArea');
+    } else {
+      navigation.navigate('Tab');
+    }
   };
+
   // Navigate to the Welcome screen
   const goToBackScreen = () => {
-    navigation.navigate('SignIn');
+    navigation.goBack();
   };
 
   const handleInputChange = (text: string, index: number) => {
@@ -95,11 +102,9 @@ export const VerificationScreen: React.FC = () => {
             </TouchableOpacity>
           </View>
 
-          <PrimaryButton
-            text="Verify"
-            action={goToSelectAreaScreen}
-            primaryButton={true}
-          />
+          <View className="my-10">
+            <PrimaryButton text="Verify" action={goToNextScreen} flag={true} />
+          </View>
 
           <TouchableOpacity className="-mt-3 flex-row justify-end">
             <Text className="text-xl font-bold text-primaryYellow">

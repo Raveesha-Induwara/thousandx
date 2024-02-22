@@ -13,13 +13,16 @@ import {SelectAreaScreen} from '../screens/area/SelectAreaScreen.tsx';
 import {WelcomeScreen} from '../screens/welcome/WelcomeScreen.tsx';
 import {VerificationScreen} from '../screens/verification/VerificationScreen.tsx';
 import {SignInScreen} from '../screens/signin/SignInScreen.tsx';
+import {SplashScreen1} from '../screens/splash/SplashScreen1.tsx';
+import {SplashScreen2} from '../screens/splash/SplashScreen2.tsx';
+import {SplashScreen3} from '../screens/splash/SplashScreen3.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Welcome"
+        initialRouteName="Tab"
         screenOptions={{
           headerShown: false,
           headerStyle: {
@@ -46,6 +49,29 @@ export const RootNavigator: React.FC = () => {
           name="Explore"
           component={ExploreScreen}
           options={{animation: 'fade_from_bottom'}}
+        />
+        <Stack.Screen
+          name="SplashScreen1"
+          component={SplashScreen1}
+          options={{
+            title: 'SplashScreen1',
+          }}
+        />
+        <Stack.Screen
+          name="SplashScreen2"
+          component={SplashScreen2}
+          options={{
+            title: 'SplashScreen2',
+            animation: 'slide_from_right',
+          }}
+        />
+        <Stack.Screen
+          name="SplashScreen3"
+          component={SplashScreen3}
+          options={{
+            title: 'SplashScreen3',
+            animation: 'slide_from_right',
+          }}
         />
         <Stack.Screen
           name="SignIn"

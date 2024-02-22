@@ -15,7 +15,7 @@ export const PrimaryButton: React.FC<ButtonProps> = ({text, action, flag}) => {
   return (
     <TouchableOpacity onPress={action}>
       <View
-        className="my-10 rounded-xl items-center"
+        className="my-2 rounded-xl items-center"
         // Select style according to the button is primary or secondary
         style={flag ? styles.primaryBtn : styles.btnStyle}>
         <Text className="py-3 text-xl font-bold" style={{color: textColor}}>

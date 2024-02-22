@@ -10,7 +10,7 @@ import {Colors} from '../../utils/Colors';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
-import {PrimaryButton} from '../../components/Button';
+import {PrimaryButton} from '../../components/PrimaryButton';
 import Form from '../../components/form';
 
 // Get screen dimension
@@ -139,14 +139,15 @@ export const SignUpScreen: React.FC = () => {
                 ]}
               />
             </Form> */}
-
           </View>
           {/* Call button component */}
-          <PrimaryButton
-            text="Request OTP"
-            action={goToRequestOTPScreen}
-            primaryButton={true}
-          />
+          <View className="mt-5">
+            <PrimaryButton
+              text="Request OTP"
+              action={goToRequestOTPScreen}
+              flag={true}
+            />
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>

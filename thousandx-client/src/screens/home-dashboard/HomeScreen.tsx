@@ -3,7 +3,6 @@ import {
   Text,
   TouchableOpacity,
   StatusBar,
-  StyleSheet,
   FlatList,
   Dimensions,
 } from 'react-native';

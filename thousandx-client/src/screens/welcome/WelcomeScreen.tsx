@@ -9,7 +9,7 @@ import {
   StyleSheet,
 } from 'react-native';
 import {Colors} from '../../utils/Colors';
-import {PrimaryButton} from '../../components/Button';
+import {PrimaryButton} from '../../components/PrimaryButton';
 import {useTranslation} from 'react-i18next';
 import {useNav} from '../../navigation/RootNavigation';
 import {TouchableOpacity} from '../../components/rneui';
@@ -52,28 +52,21 @@ export const WelcomeScreen: React.FC = () => {
         <View className="my-5 items-center">
           <Image
             source={require('../../assets/app-images/signup.png')}
-            width={RPW(30)}
-            height={RPH(30)}
+            style={styles.imageStyle}
           />
         </View>
 
         {/* Call button component */}
-        <View>
+        <View className="mt-5">
           <PrimaryButton
-            text="Explore More"
+            text="Explore Now"
             action={goToSelectAreaScreen}
-            primaryButton={false}
+            flag={false}
           />
-          <View className="-mt-10">
-            <PrimaryButton
-              text="Sign Up"
-              action={goToSignUpScreen}
-              primaryButton={true}
-            />
-          </View>
+          <PrimaryButton text="Sign Up" action={goToSignUpScreen} flag={true} />
         </View>
 
-        <View className="flex-row mx-1 justify-between">
+        <View className="flex-row mx-1 my-3 justify-between">
           <TouchableOpacity>
             <Text className="text-xl font-medium text-primaryBlack">
               Sinhala
@@ -91,7 +84,7 @@ export const WelcomeScreen: React.FC = () => {
             Already have an account?
           </Text>
           <TouchableOpacity onPress={goToLoginScreen}>
-            <Text className="text-xl font-bold text-primaryYellow">
+            <Text className="text-xl font-bold text-primaryBlue">
               {'   '}
               Login
             </Text>
@@ -103,6 +96,11 @@ export const WelcomeScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
+  imageStyle: {
+    width: RPW(60),
+    height: RPH(45),
+    resizeMode: 'contain',
+  },
   bottomText: {
     position: 'absolute',
     marginTop: RPH(80),

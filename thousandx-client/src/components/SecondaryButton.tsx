@@ -24,7 +24,7 @@ export const SecondaryButton: React.FC<ButtonProps> = ({
     <View>
       <TouchableOpacity onPress={action}>
         <View
-          className="my-10 rounded-xl items-center"
+          className="my-2 rounded-xl items-center"
           style={{width: RPW(30), backgroundColor: bgColor}}>
           <Text className="py-3 text-xl font-bold text-primaryWhite">
             {text}

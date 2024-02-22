@@ -20,6 +20,7 @@ export const LoginScreen: Screen<'Login'> = ({route}) => {
               navigation.navigate('Sample', value);
             }}>
             <Form.Items
+              className="bg-primaryYellow"
               schema={[
                 {
                   id: 'username',

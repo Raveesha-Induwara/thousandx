@@ -14,9 +14,10 @@ import {Colors} from '../../utils/Colors';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
-import {PrimaryButton} from '../../components/Button';
+import {PrimaryButton} from '../../components/PrimaryButton';
 import {DropdownComponent} from '../../components/DropDown';
 import {DistrictData, TownData} from '../../data/locationData';
+import {useNavigationState} from '@react-navigation/native';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -34,10 +35,17 @@ export const SelectAreaScreen = () => {
   const navigation = useNav();
   const {t} = useTranslation();
 
-  // Navigate to the OTP screen
-  const goToHomeScreen = () => {
-    navigation.navigate('Tab');
+  // Navigate to the Next screen according to previous state
+  const goToNextScreen = () => {
+    const routes = navigation.getState()?.routes; // Get the previous route name
+    const prevRoute = routes[routes.length - 2]; // -2 because -1 is the current route
+    if (prevRoute.name === 'Verification') {
+      navigation.navigate('Tab');
+    } else {
+      navigation.navigate('Explore');
+    }
   };
+
   // Navigate to the Welcome screen
   const goToBackScreen = () => {
     navigation.goBack();
@@ -61,7 +69,7 @@ export const SelectAreaScreen = () => {
           </View>
 
           <View className="my-8 items-center">
-            <Text className="text-xl font-extrabold text-primaryBlack">
+            <Text className="text-2xl font-extrabold text-primaryBlack">
               Select your area
             </Text>
           </View>
@@ -104,8 +112,8 @@ export const SelectAreaScreen = () => {
           <View>
             <PrimaryButton
               text="Continue"
-              action={goToHomeScreen}
-              primaryButton={true}
+              action={goToNextScreen}
+              flag={true}
             />
           </View>
         </View>
