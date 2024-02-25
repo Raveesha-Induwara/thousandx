@@ -10,8 +10,9 @@ import {
 import React, {useState} from 'react';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Header from '../../components/Header/HeaderNav';
-import {useNavigation, useRoute} from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 import ImagePicker from 'react-native-image-crop-picker';
+import {Colors} from '../../utils/Colors';
 
 //Edit Profile Function
 const EditProfile = () => {
@@ -23,7 +24,6 @@ const EditProfile = () => {
 
   const [isProfileEnlarged, setProfileEnlarged] = useState(false);
   const navigation = useNavigation();
-  const route = useRoute();
 
   //-------------------Profile Picture Click Handle-----------------------------------
   const handleProfileClick = () => {
@@ -135,6 +135,10 @@ const EditProfile = () => {
         Alert.alert('Phone number is too long. Maximum limit is 10 digits.');
         return;
       }
+      if (phoneNumber.length < 10) {
+        Alert.alert('Entered phone number is wrong!');
+        return;
+      }
 
       // Commented out the backend code for demonstration
       // const response = await fetch('http://localhost:3000/setPhoneNumber', {
@@ -162,7 +166,7 @@ const EditProfile = () => {
     }
   };
   //-------------------Set the Email function-------------------------------------------------
-  const handleSetEmail = async () => {
+  const handleSetEmail = async text => {
     try {
       // Validate if input is not empty
       if (!email) {
@@ -264,10 +268,10 @@ const EditProfile = () => {
     <>
       {/*Edit page Header added */}
       <Header
-        title={route.params?.headerTitle || 'Edit Profile'}
+        title={'Edit Profile'}
         onPress={() => {
           // Navigating to EditProfileScreen
-          navigation.navigate('profile');
+          navigation.goBack();
         }}
       />
       <View className="bg-white items-center justify-center flex-0.5">
@@ -294,7 +298,7 @@ const EditProfile = () => {
                 style={{
                   width: 18,
                   height: 18,
-                  color: 'white',
+                  color: Colors.PrimaryWhite,
                   alignContent: 'center',
                 }}
               />
@@ -329,7 +333,7 @@ const EditProfile = () => {
               style={{
                 width: 20,
                 height: 20,
-                color: 'black',
+                color: Colors.PrimaryBlack,
                 alignContent: 'center',
               }}
             />
@@ -353,7 +357,7 @@ const EditProfile = () => {
               style={{
                 width: 20,
                 height: 20,
-                color: 'black',
+                color: Colors.PrimaryBlack,
                 alignContent: 'center',
               }}
             />
