@@ -5,7 +5,10 @@ import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {RootStackParamList} from './RootNavigation';
 import EditProfile from '../screens/MyProfile/EditProfile.tsx'; // Import the Edit Profile Screen
 import Profile from '../screens/MyProfile/Profile.tsx'; // Import the My Profile Screen
-import BottomNav from '../components/BottomNavigator/BottomNav.tsx';
+import BottomNav from './BottomNav.tsx';
+import AddressManage from '../screens/MyProfile/AddressManage.tsx';
+import HomeScreen from '../screens/BottomNavigation/HomeScreen.tsx';
+import LanguageSelectionScreen from '../screens/MyProfile/LanguageSelectionScreen.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -23,6 +26,16 @@ export const RootNavigator: React.FC = () => {
         <Stack.Screen
           name="EditProfileScreeen"
           component={EditProfile}
+          headerShown="false"
+        />
+        <Stack.Screen
+          name="ManageScreen"
+          component={AddressManage}
+          headerShown="false"
+        />
+        <Stack.Screen
+          name="LanguageSelectionScreen"
+          component={LanguageSelectionScreen}
           headerShown="false"
         />
 
