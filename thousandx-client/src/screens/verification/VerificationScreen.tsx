@@ -1,19 +1,12 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  Dimensions,
-  SafeAreaView,
-  StatusBar,
-  StyleSheet,
-} from 'react-native';
+import {View, Text, Dimensions, SafeAreaView, StatusBar} from 'react-native';
 import {ScrollView, TouchableOpacity} from '../../components/rneui';
 import {Colors} from '../../utils/Colors';
 import {useTranslation} from 'react-i18next';
 import {useNav} from '../../navigation/RootNavigation';
 import {PrimaryButton} from '../../components/PrimaryButton';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
+import Form from '../../components/form';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -30,6 +23,7 @@ const RPH = (percentage: number) => {
 export const VerificationScreen: React.FC = () => {
   const navigation = useNav();
   const {t} = useTranslation();
+  const [form] = Form.useForm();
 
   // Navigate to the Next screen according to previous state
   const goToNextScreen = () => {
@@ -45,11 +39,6 @@ export const VerificationScreen: React.FC = () => {
   // Navigate to the Welcome screen
   const goToBackScreen = () => {
     navigation.goBack();
-  };
-
-  const handleInputChange = (text: string, index: number) => {
-    // You can add validation or other logic here if needed
-    console.log(`Digit ${index + 1}: ${text}`);
   };
 
   return (
@@ -72,25 +61,44 @@ export const VerificationScreen: React.FC = () => {
             <Text className="text-2xl font-extrabold text-primaryBlack">
               Verification
             </Text>
-            <Text className="mt-3 text-base font-bold text-SecondaryGrey">
+            <Text className="mt-3 text-lg font-bold text-SecondaryGrey">
               Please enter OTP that we send to the mobile number
             </Text>
           </View>
 
-          <View className="mb-7 flex-row justify-around">
-            {[...Array(4)].map((_, index) => (
-              <TextInput
-                className="text-3xl font-semibold text-primaryBlack text-center"
-                key={index}
-                style={styles.input}
-                keyboardType="numeric"
-                maxLength={1}
-                onChangeText={text => handleInputChange(text, index)}
+          {/* Form */}
+          <View className="-mt-5 justify-around">
+            <Form
+              form={form}
+              onFinish={value => {
+                console.log('Values', JSON.stringify(value));
+                goToNextScreen();
+              }}>
+              <Form.Items
+                schema={[
+                  {
+                    id: 'verificationCode',
+                    type: 'number',
+                    options: {
+                      rules: [
+                        {
+                          required: true,
+                          message: 'Verification code is required',
+                        },
+                        {
+                          len: 4,
+                          message: 'Verification code is only 4 digit number',
+                        },
+                      ],
+                    },
+                  },
+                ]}
               />
-            ))}
+            </Form>
           </View>
 
-          <View className="flex-row">
+          {/* Resend verification code */}
+          <View className="-mt-1 flex-row">
             <Text className="text-xl font-bold text-primaryBlack">
               Didn't you get sms?
             </Text>
@@ -102,13 +110,15 @@ export const VerificationScreen: React.FC = () => {
             </TouchableOpacity>
           </View>
 
-          <View className="my-10">
-            <PrimaryButton text="Verify" action={goToNextScreen} flag={true} />
+          {/* Call the custom button component */}
+          <View className="my-8">
+            <PrimaryButton text="Verify" action={form.submit} flag={true} />
           </View>
 
+          {/* Reset account */}
           <TouchableOpacity className="-mt-3 flex-row justify-end">
             <Text className="text-xl font-bold text-primaryYellow">
-              Reset my Account
+              Recover Account
             </Text>
           </TouchableOpacity>
         </View>
@@ -116,13 +126,3 @@ export const VerificationScreen: React.FC = () => {
     </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({
-  input: {
-    width: RPW(13),
-    height: RPW(13),
-    borderColor: Colors.SecondaryGrey,
-    borderWidth: 2,
-    borderRadius: 8,
-  },
-});

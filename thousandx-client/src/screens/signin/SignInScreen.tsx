@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React from 'react';
 import {
   Dimensions,
   Image,
@@ -7,7 +7,6 @@ import {
   StatusBar,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from 'react-native';
 import {Colors} from '../../utils/Colors';
@@ -16,6 +15,7 @@ import {PrimaryButton} from '../../components/PrimaryButton';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
+import Form from '../../components/form';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -32,14 +32,7 @@ const RPH = (percentage: number) => {
 export const SignInScreen = () => {
   const navigation = useNav();
   const {t} = useTranslation();
-
-  const [number, setNumber] = useState<string>('+94');
-
-  // Allow only numeric input and limit to 10 characters
-  const handleInputChange = (text: string) => {
-    const sanitizedText = text.replace(/[^0-9]/g, '').slice(0, 10);
-    setNumber(sanitizedText);
-  };
+  const [form] = Form.useForm();
 
   // Navigate to the OTP screen
   const goToRequestOTPScreen = () => {
@@ -86,51 +79,46 @@ export const SignInScreen = () => {
             </View>
 
             {/* Form */}
-            <View className="my-5">
-              {/* Mobile number field */}
-              <Text className="mb-5 text-lg font-semibold text-primaryBlack">
-                Enter your mobile number
-              </Text>
-              <TextInput
-                className="px-5 py-3 text-xl text-primaryBlack font-semibold border-2 rounded-md border-SecondaryGrey"
-                keyboardType="numeric"
-                placeholder="Enter mobile number"
-                value={number}
-                maxLength={10}
-                onChangeText={handleInputChange}
-              />
-            </View>
-
-            {/* <Form
-              form={form}
-              onFinish={value => {
-                navigation.navigate('Sample', value);
-              }}>
-              <Form.Items
-                schema={[
-                  {
-                    id: 'mobile_no',
-                    type: 'mobile_no',
-                    name: 'Enter your mobile number',
-                    props: {placeholder: 'Mobile number'},
-                    options: {
-                      rules: [
-                        {required: true, message: 'Username is required'},
-                        {
-                          type: 'email',
-                          message: 'Username should be a valid email',
-                        },
-                      ],
+            <View className="mt-5">
+              {/* Form */}
+              <Form
+                form={form}
+                onFinish={value => {
+                  console.log('Values', JSON.stringify(value));
+                  goToRequestOTPScreen();
+                }}>
+                <Form.Items
+                  schema={[
+                    {
+                      id: 'mobile',
+                      type: 'phone',
+                      name: 'Mobile number',
+                      props: {
+                        placeholder: 'Mobile number',
+                        defaultCountry: 'LK',
+                      },
+                      options: {
+                        rules: [
+                          {
+                            required: true,
+                            message: 'Mobile number is required',
+                          },
+                          {
+                            validator: 'phone',
+                            message: 'Invalid phone number',
+                          },
+                        ],
+                      },
                     },
-                  },
-                ]}
-              />
-            </Form> */}
+                  ]}
+                />
+              </Form>
+            </View>
 
             {/* Call button component */}
             <PrimaryButton
               text="Request OTP"
-              action={goToRequestOTPScreen}
+              action={form.submit}
               flag={true}
             />
           </View>
@@ -143,7 +131,7 @@ export const SignInScreen = () => {
 const styles = StyleSheet.create({
   imageStyle: {
     width: RPW(70),
-    height: RPH(30),
+    height: RPH(25),
     resizeMode: 'contain',
   },
 });

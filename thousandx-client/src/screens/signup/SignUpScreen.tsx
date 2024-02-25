@@ -1,5 +1,5 @@
-import React, {useState} from 'react';
-import {View, TextInput, StatusBar, Dimensions} from 'react-native';
+import React from 'react';
+import {View, StatusBar, Dimensions} from 'react-native';
 import {
   SafeAreaView,
   ScrollView,
@@ -29,14 +29,6 @@ export const SignUpScreen: React.FC = () => {
   const navigation = useNav();
   const {t} = useTranslation();
   const [form] = Form.useForm();
-
-  const [number, setNumber] = useState<string>('+94');
-
-  // Allow only numeric input and limit to 10 characters
-  const handleInputChange = (text: string) => {
-    const sanitizedText = text.replace(/[^0-9]/g, '').slice(0, 10);
-    setNumber(sanitizedText);
-  };
 
   // Navigate to the OTP screen
   const goToRequestOTPScreen = () => {
@@ -74,77 +66,49 @@ export const SignUpScreen: React.FC = () => {
           </View>
 
           {/* Form */}
-          <View>
-            <View className="mb-5">
-              {/* Mobile number field */}
-              <Text className="mb-5 text-lg font-semibold text-primaryBlack">
-                Enter your mobile number
-              </Text>
-              <TextInput
-                className="px-5 py-3 text-xl text-primaryBlack font-semibold border-2 rounded-md border-SecondaryGrey"
-                keyboardType="numeric"
-                placeholder="Enter mobile number"
-                value={number}
-                maxLength={10}
-                onChangeText={handleInputChange}
-              />
-            </View>
-
-            {/* User name field */}
-            <View className="mb-5">
-              <Text className="mb-5 text-lg font-semibold text-primaryBlack">
-                Username
-              </Text>
-              <TextInput
-                className="px-5 py-3 text-xl text-primaryBlack font-semibold border-2 rounded-md border-SecondaryGrey"
-                placeholder="Enter user name"
-                keyboardType="default"
-              />
-            </View>
-
-            {/* <Form
-              form={form}
-              onFinish={value => {
-                navigation.navigate('Sample', value);
-              }}>
-              <Form.Items
-                schema={[
-                  {
-                    id: 'mobile_no',
-                    type: 'mobile_no',
-                    name: 'Enter your mobile number',
-                    props: {placeholder: 'Mobile number'},
-                    options: {
-                      rules: [
-                        {required: true, message: 'Username is required'},
-                        {
-                          type: 'email',
-                          message: 'Username should be a valid email',
-                        },
-                      ],
-                    },
+          <Form
+            form={form}
+            onFinish={value => {
+              console.log('Values', JSON.stringify(value));
+              goToRequestOTPScreen();
+            }}>
+            <Form.Items
+              schema={[
+                {
+                  id: 'mobile',
+                  type: 'phone',
+                  name: 'Mobile number',
+                  props: {
+                    placeholder: 'Mobile number',
+                    defaultCountry: 'LK',
                   },
-                  {
-                    id: 'username',
-                    type: 'username',
-                    name: 'User name',
-                    //style: {styles.InputField},
-                    props: {placeholder: 'User name'},
-                    options: {
-                      rules: [
-                        {required: true, message: 'User name is required'},
-                      ],
-                    },
+                  options: {
+                    rules: [
+                      {required: true, message: 'Mobile number is required'},
+                      {
+                        validator: 'phone',
+                        message: 'Invalid phone number',
+                      },
+                    ],
                   },
-                ]}
-              />
-            </Form> */}
-          </View>
+                },
+                {
+                  id: 'username',
+                  type: 'email',
+                  name: 'User name',
+                  props: {placeholder: 'User name'},
+                  options: {
+                    rules: [{required: true, message: 'User name is required'}],
+                  },
+                },
+              ]}
+            />
+          </Form>
           {/* Call button component */}
           <View className="mt-5">
             <PrimaryButton
               text="Request OTP"
-              action={goToRequestOTPScreen}
+              action={form.submit}
               flag={true}
             />
           </View>
@@ -153,9 +117,3 @@ export const SignUpScreen: React.FC = () => {
     </SafeAreaView>
   );
 };
-
-// const styles = StyleSheet.create({
-//   InputField: {
-
-//   },
-// });
