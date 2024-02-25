@@ -2,8 +2,11 @@ import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {FC, PropsWithChildren} from 'react';
 import {RouteProp, useNavigation} from '@react-navigation/native';
 export type RootStackParamList = {
-  Login: undefined;
-  Sample: {username: string; password: string};
+  // Login: undefined;
+  // Sample: {username: string; password: string};
+  // BottomNav: undefined;
+  // profile: undefined;
+  // EditProfileScreeen: undefined;
 };
 
 export type NavigationHookType = NativeStackNavigationProp<RootStackParamList>;
