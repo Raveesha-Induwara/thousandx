@@ -4,8 +4,8 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 
 const Header = ({title, onPress}) => {
   return (
-    <View className="bg-white flex-row pt-12 flex-initial">
-      <TouchableOpacity onPress={onPress} className="ml-3 mr-2">
+    <View className="bg-white flex-row pt-12 flex-initial justify-center">
+      <TouchableOpacity onPress={onPress} className="ml-3 mr-2 flex-0.2">
         <AntDesign
           name="arrowleft"
           size={25}
@@ -14,13 +14,15 @@ const Header = ({title, onPress}) => {
           style={{
             width: 30,
             height: 30,
-            left: 20,
+            right: 50,
             color: 'black',
             alignContent: 'center',
           }}
         />
       </TouchableOpacity>
-      <Text className="left-28 text-xl font-bold text-black ">{title}</Text>
+      <Text className="right-3 text-xl font-bold text-black flex-0.5 ">
+        {title}
+      </Text>
     </View>
   );
 };
