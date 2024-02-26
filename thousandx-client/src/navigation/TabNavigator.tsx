@@ -1,8 +1,8 @@
 import React from 'react';
 import {Dimensions, StyleSheet} from 'react-native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
-import Entypo from 'react-native-vector-icons/Entypo';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {Colors} from '../utils/Colors';
 import {HomeScreen} from '../screens/home-dashboard/HomeScreen';
@@ -24,64 +24,62 @@ export const TabNavigator = () => {
   return (
     <Tab.Navigator
       initialRouteName="Home"
-      screenOptions={{
-        tabBarShowLabel: false,
+      screenOptions={({route}) => ({
+        tabBarShowLabel: true,
+        tabBarLabelStyle: styles.tabBarLabelStyle,
         tabBarHideOnKeyboard: true,
-        tabBarActiveTintColor: Colors.PrimaryYellow,
+        tabBarActiveTintColor: Colors.PrimaryBlack,
+        tabBarInactiveTintColor: Colors.SecondaryGrey,
         headerShown: false,
         tabBarStyle: styles.tabBarStyle,
-      }}>
+
+        // eslint-disable-next-line react/no-unstable-nested-components
+        tabBarIcon: ({focused, color}) => {
+          let iconName;
+
+          if (route.name === 'Home') {
+            iconName = focused ? 'home-sharp' : 'home-outline';
+          } else if (route.name === 'Booking') {
+            iconName = focused ? 'library-books' : 'library-books';
+            return <MaterialIcons name={iconName} size={30} color={color} />;
+          } else if (route.name === 'Chat') {
+            iconName = focused ? 'chatbubbles' : 'chatbubbles-outline';
+          } else if (route.name === 'Profile') {
+            iconName = focused ? 'account-circle' : 'account-circle-outline';
+            return (
+              <MaterialCommunityIcons name={iconName} size={32} color={color} />
+            );
+          }
+          // You can return any component that you like here!
+          return <Ionicons name={iconName} size={30} color={color} />;
+        },
+      })}>
       <Tab.Screen
         name="Home"
         component={HomeScreen}
         options={{
-          tabBarIcon: ({focused}) => (
-            <FontAwesome6
-              name="house"
-              size={25}
-              color={focused ? Colors.PrimaryYellow : Colors.PrimaryBlue}
-            />
-          ),
+          tabBarLabel: 'Home',
         }}
       />
       <Tab.Screen
         name="Booking"
         component={BookingScreen}
         options={{
-          tabBarIcon: ({focused}) => (
-            <MaterialIcons
-              name="library-books"
-              size={30}
-              color={focused ? Colors.PrimaryYellow : Colors.PrimaryBlue}
-            />
-          ),
+          tabBarLabel: 'Booking',
         }}
       />
       <Tab.Screen
         name="Chat"
         component={ChatScreen}
         options={{
-          //tabBarStyle: {display: 'none'},
-          tabBarIcon: ({focused}) => (
-            <Entypo
-              name="chat"
-              size={25}
-              color={focused ? Colors.PrimaryYellow : Colors.PrimaryBlue}
-            />
-          ),
+          tabBarLabel: 'Chat',
         }}
       />
       <Tab.Screen
         name="Profile"
         component={ProfileScreen}
         options={{
-          tabBarIcon: ({focused}) => (
-            <FontAwesome6
-              name="user-large"
-              size={25}
-              color={focused ? Colors.PrimaryYellow : Colors.PrimaryBlue}
-            />
-          ),
+          tabBarLabel: 'Profile',
         }}
       />
     </Tab.Navigator>
@@ -90,11 +88,16 @@ export const TabNavigator = () => {
 
 const styles = StyleSheet.create({
   tabBarStyle: {
-    height: RPH(8),
+    height: RPH(9),
     position: 'absolute',
-    backgroundColor: Colors.PrimaryLightGrey,
-    borderTopWidth: 0,
-    elevation: 0,
-    borderTopColor: 'transparent',
+    backgroundColor: Colors.PrimaryWhite,
+    elevation: 2,
+  },
+  tabBarLabelStyle: {
+    marginTop: -6,
+    marginBottom: 6,
+    fontWeight: 'bold',
+    fontSize: 14,
+    textAlign: 'center',
   },
 });
