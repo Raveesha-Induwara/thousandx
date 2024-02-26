@@ -9,15 +9,14 @@ import {
   SafeAreaView,
   StyleSheet,
 } from 'react-native';
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {Colors} from '../../utils/Colors';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import {PrimaryButton} from '../../components/PrimaryButton';
-import {DropdownComponent} from '../../components/DropDown';
 import {DistrictData, TownData} from '../../data/locationData';
-import {useNavigationState} from '@react-navigation/native';
+import {Dropdown} from 'react-native-element-dropdown';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -31,24 +30,51 @@ const RPH = (percentage: number) => {
   return (percentage / 100) * screenHeight;
 };
 
+//--------------------------------------
+// use conditional rendering for display error
+interface ErrorMsgProps {
+  flag: boolean;
+  message: string;
+}
+
+const ErrorMsg: React.FC<ErrorMsgProps> = ({flag, message}) => (
+  <View>
+    {!flag ? (
+      <Text className="text-red-500">{message} is required</Text>
+    ) : (
+      <View>
+        <Text className="text-red-500">{}</Text>
+      </View>
+    )}
+  </View>
+);
+//--------------------------------------
+
 export const SelectAreaScreen = () => {
   const navigation = useNav();
   const {t} = useTranslation();
+  const [town, setTown] = useState('');
+  const [district, setDistrict] = useState('');
+  const [isFocus, setIsFocus] = useState(false);
+  const [flag1, setFlag1] = useState(false);
+  const [flag2, setFlag2] = useState(false);
+  const [flag, setFlag] = useState(false);
 
-  // Navigate to the Next screen according to previous state
-  const goToNextScreen = () => {
-    const routes = navigation.getState()?.routes; // Get the previous route name
-    const prevRoute = routes[routes.length - 2]; // -2 because -1 is the current route
-    if (prevRoute.name === 'Verification') {
+  useEffect(() => {
+    //ErrorMsg(flag, 'text');
+  }, [town, district, flag, flag1, flag2]);
+
+  const handleSubmit = () => {
+    if (flag1 && flag2) {
+      console.log('Submitted', town, district);
       navigation.navigate('Tab');
+      setTown('');
+      setDistrict('');
+      setFlag1(false);
+      setFlag2(false);
     } else {
-      navigation.navigate('Explore');
+      setFlag(true);
     }
-  };
-
-  // Navigate to the Welcome screen
-  const goToBackScreen = () => {
-    navigation.goBack();
   };
 
   return (
@@ -59,7 +85,10 @@ export const SelectAreaScreen = () => {
         style={{backgroundColor: Colors.PrimaryWhite}}>
         <View style={{marginHorizontal: RPW(8), marginVertical: RPH(10)}}>
           <View>
-            <TouchableOpacity onPress={goToBackScreen}>
+            <TouchableOpacity
+              onPress={() => {
+                navigation.goBack();
+              }}>
               <FontAwesome6
                 name="angle-left"
                 size={35}
@@ -88,43 +117,120 @@ export const SelectAreaScreen = () => {
               <Text className="mb-2 text-lg font-semibold text-primaryBlack">
                 Enter your district
               </Text>
-              <DropdownComponent
-                height={250}
-                placeHolderText="Select district"
-                dataSet={DistrictData}
+              <Dropdown
+                style={[
+                  styles.dropdown,
+                  isFocus && {borderColor: Colors.PrimaryBlue},
+                ]}
+                containerStyle={styles.containerStyle}
+                placeholderStyle={styles.placeholderStyle}
+                selectedTextStyle={styles.selectedTextStyle}
+                activeColor={Colors.PrimaryGrey}
+                itemTextStyle={styles.itemTextStyle}
+                iconStyle={styles.iconStyle}
+                data={DistrictData}
+                mode="modal"
+                //maxHeight={250}
+                labelField="label"
+                valueField="value"
+                placeholder={!isFocus ? 'Select district' : '...'}
+                value={district}
+                onFocus={() => setIsFocus(true)}
+                onBlur={() => setIsFocus(false)}
+                dropdownPosition="auto"
+                onChange={item => {
+                  setDistrict(item.value);
+                  setFlag1(true);
+                  setIsFocus(false);
+                }}
               />
+              {/* Display error message */}
+              {flag && !flag1 ? (
+                <ErrorMsg flag={flag1} message="Select town" />
+              ) : null}
             </View>
 
             {/* Drop down field for select town */}
-            <View className="my-3">
+            <View className="">
               <Text className="mb-2 text-lg font-semibold text-primaryBlack">
                 Enter your home town
               </Text>
-              <DropdownComponent
-                height={250}
-                placeHolderText="Select home town"
-                dataSet={TownData}
+              <Dropdown
+                style={[
+                  styles.dropdown,
+                  isFocus && {borderColor: Colors.PrimaryBlue},
+                ]}
+                containerStyle={styles.containerStyle}
+                placeholderStyle={styles.placeholderStyle}
+                selectedTextStyle={styles.selectedTextStyle}
+                activeColor={Colors.PrimaryGrey}
+                itemTextStyle={styles.itemTextStyle}
+                iconStyle={styles.iconStyle}
+                data={TownData}
+                mode="modal"
+                //maxHeight={250}
+                labelField="label"
+                valueField="value"
+                placeholder={!isFocus ? 'Select town' : '...'}
+                value={town}
+                onFocus={() => setIsFocus(true)}
+                onBlur={() => setIsFocus(false)}
+                dropdownPosition="auto"
+                onChange={item => {
+                  setTown(item.value);
+                  setFlag2(true);
+                  setIsFocus(false);
+                }}
               />
+              {/* Display error message */}
+              {flag && !flag2 ? (
+                <ErrorMsg flag={flag2} message="Select town" />
+              ) : null}
             </View>
           </View>
 
           {/* Call button component */}
-          <View>
-            <PrimaryButton
-              text="Continue"
-              action={goToNextScreen}
-              flag={true}
-            />
+          <View className="mt-5">
+            <PrimaryButton text="Continue" action={handleSubmit} flag={true} />
           </View>
         </View>
       </ScrollView>
     </SafeAreaView>
   );
 };
-
 const styles = StyleSheet.create({
   Image: {
-    width: RPW(70),
+    width: RPW(60),
     resizeMode: 'contain',
+  },
+  dropdown: {
+    height: 50,
+    borderColor: Colors.SecondaryGrey,
+    borderWidth: 2,
+    borderRadius: 8,
+    paddingHorizontal: 8,
+  },
+  containerStyle: {
+    backgroundColor: Colors.PrimaryLightGrey,
+  },
+  placeholderStyle: {
+    marginLeft: 5,
+    fontSize: 18,
+    color: Colors.PrimaryBlack,
+  },
+  selectedTextStyle: {
+    marginLeft: 5,
+    fontSize: 16,
+    fontWeight: '700',
+    color: Colors.PrimaryBlack,
+  },
+  itemTextStyle: {
+    fontSize: 16,
+    color: Colors.PrimaryBlack,
+  },
+  iconStyle: {
+    width: 30,
+    height: 30,
+    tintColor: Colors.PrimaryBlack,
   },
 });

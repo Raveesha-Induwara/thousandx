@@ -30,19 +30,6 @@ export const WelcomeScreen: React.FC = () => {
   const navigation = useNav();
   const {t} = useTranslation();
 
-  // Navigate to the login screen
-  const goToLoginScreen = () => {
-    navigation.navigate('SignIn');
-  };
-  // Navigate to the sign up screen
-  const goToSignUpScreen = () => {
-    navigation.navigate('SignUp');
-  };
-  // Navigate to the explore screen
-  const goToSelectAreaScreen = () => {
-    navigation.navigate('SelectArea');
-  };
-
   return (
     <SafeAreaView className="flex-1">
       <StatusBar backgroundColor={Colors.PrimaryWhite} />
@@ -60,10 +47,18 @@ export const WelcomeScreen: React.FC = () => {
         <View className="mt-5">
           <PrimaryButton
             text="Explore Now"
-            action={goToSelectAreaScreen}
+            action={() => {
+              navigation.navigate('Explore');
+            }}
             flag={false}
           />
-          <PrimaryButton text="Sign Up" action={goToSignUpScreen} flag={true} />
+          <PrimaryButton
+            text="Sign Up"
+            action={() => {
+              navigation.navigate('SignUp');
+            }}
+            flag={true}
+          />
         </View>
 
         <View className="flex-row mx-1 my-3 justify-between">
@@ -83,7 +78,10 @@ export const WelcomeScreen: React.FC = () => {
           <Text className="text-lg font-semibold text-primaryBlack">
             Already have an account?
           </Text>
-          <TouchableOpacity onPress={goToLoginScreen}>
+          <TouchableOpacity
+            onPress={() => {
+              navigation.navigate('SignIn');
+            }}>
             <Text className="text-xl font-bold text-primaryBlue">
               {'   '}
               Login
