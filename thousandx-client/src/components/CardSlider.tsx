@@ -67,12 +67,12 @@ export const CardSlider = () => {
       />
 
       {/* pagination dots */}
-      <View style={styles.dotView}>
+      <View className="flex-row justify-center my-5">
         {OfferCardImages.map(({}, index: number) => (
           <TouchableOpacity
+            className="w-2 h-2 mx-1 bg-primaryBlue rounded-full"
             key={index.toString()}
             style={[
-              styles.circle,
               {
                 backgroundColor:
                   index === currentIndex
@@ -95,17 +95,5 @@ const styles = StyleSheet.create({
     height: RPH(25),
     borderRadius: 12,
     resizeMode: 'cover',
-  },
-  dotView: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    marginVertical: 20,
-  },
-  circle: {
-    width: 10,
-    height: 10,
-    backgroundColor: Colors.PrimaryBlue,
-    borderRadius: 50,
-    marginHorizontal: 5,
   },
 });

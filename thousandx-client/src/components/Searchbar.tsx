@@ -4,16 +4,23 @@ import {StyleSheet, TouchableOpacity, View} from 'react-native';
 import {Colors} from '../utils/Colors';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
+import {useNav} from '../navigation/RootNavigation';
 
 export const SearchBarComponent = () => {
+  const navigation = useNav();
+
   // update input text
-  const [search, setSearch] = useState('');
+  const [searchText, setSearchText] = useState('');
   const updateSearch = (text: string) => {
-    setSearch(text);
+    setSearchText(text);
   };
 
   const searchIcon = (
-    <FontAwesome name="search" size={20} color={Colors.PrimaryBlack} />
+    <FontAwesome
+      name="search"
+      size={20}
+      color={searchText.length > 0 ? Colors.PrimaryBlue : Colors.PrimaryBlack}
+    />
   );
 
   return (
@@ -21,7 +28,7 @@ export const SearchBarComponent = () => {
       <SearchBar
         placeholder="Search"
         placeholderTextColor={Colors.SecondaryGrey}
-        value={search}
+        value={searchText}
         onChangeText={updateSearch}
         inputMode="text"
         round={true}
@@ -32,7 +39,10 @@ export const SearchBarComponent = () => {
         leftIconContainerStyle={styles.SearchIcon}
       />
       <View className="items-end mr-6 -mt-11">
-        <TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => {
+            navigation.navigate('Service_Filter');
+          }}>
           <FontAwesome6 name="sliders" size={25} color={Colors.PrimaryBlack} />
         </TouchableOpacity>
       </View>

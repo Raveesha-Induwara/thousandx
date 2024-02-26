@@ -16,6 +16,7 @@ import {SignInScreen} from '../screens/signin/SignInScreen.tsx';
 import {SplashScreen1} from '../screens/splash/SplashScreen1.tsx';
 import {SplashScreen2} from '../screens/splash/SplashScreen2.tsx';
 import {SplashScreen3} from '../screens/splash/SplashScreen3.tsx';
+import {ServiceFilterScreen} from '../screens/filter/ServiceFilterScreen.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 export const RootNavigator: React.FC = () => {
@@ -49,6 +50,11 @@ export const RootNavigator: React.FC = () => {
           name="Explore"
           component={ExploreScreen}
           options={{animation: 'fade_from_bottom'}}
+        />
+        <Stack.Screen
+          name="Service_Filter"
+          component={ServiceFilterScreen}
+          options={{animation: 'slide_from_right'}}
         />
         <Stack.Screen
           name="SplashScreen1"

@@ -6,7 +6,7 @@ import {
   FlatList,
   Dimensions,
 } from 'react-native';
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import {ScrollView} from '../../components/rneui';
@@ -16,7 +16,7 @@ import {Colors} from '../../utils/Colors';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import CategoryData from '../../data/categoryData';
 import {ServiceCard} from '../../components/ServiceCard';
-import ServiceCardDate from '../../data/serviceData';
+import ServiceCardData from '../../data/serviceData';
 import {SearchBarComponent} from '../../components/Searchbar';
 import {useBottomTabBarHeight} from '@react-navigation/bottom-tabs';
 import {CardSlider} from '../../components/CardSlider';
@@ -33,17 +33,65 @@ const RPW = (percentage: number) => {
   return (percentage / 100) * screenWidth;
 };
 
+// Change the service card data set according to category state
+const getServicesList = (category: string, data: any) => {
+  if (category === '') {
+    return data;
+  } else {
+    let serviceList: Array<object> = data.filter(
+      (item: any) => item.category === category,
+    );
+    return serviceList;
+  }
+};
+
 export const HomeScreen = ({}) => {
   const navigation = useNav();
   const {t} = useTranslation();
   const tabBarHeight = useBottomTabBarHeight();
 
-  const goToNotificationScreen = () => {
-    navigation.navigate('Notification');
-  };
+  const [category, setCategory] = useState('');
+  const [servicesCardList, setServicesCardList] = useState();
+  const [selectedCategory, setSelectedCategory] = useState(null);
 
-  const goToSearchScreen = () => {
-    navigation.navigate('Explore');
+  // Rerender the services according to the selected category
+  useEffect(() => {
+    setServicesCardList(getServicesList(category, ServiceCardData));
+  }, [category]);
+
+  // Category items render method
+  const _renderCategories = ({item}: any) => {
+    return (
+      <View className="mr-4">
+        <TouchableOpacity
+          className="items-center"
+          onPress={() => {
+            setCategory(item.category);
+            setSelectedCategory(item);
+          }}>
+          <View
+            className="w-20 py-4 px-4 items-center justify-items-center rounded-xl"
+            style={
+              item === selectedCategory
+                ? {backgroundColor: Colors.PrimaryGrey}
+                : {backgroundColor: Colors.PrimaryLightGrey}
+            }>
+            <FontAwesome6
+              name={item.iconName}
+              size={35}
+              color={
+                item === selectedCategory
+                  ? Colors.PrimaryBlack
+                  : Colors.PrimaryBlue
+              }
+            />
+          </View>
+          <Text className="mt-1 text-sm font-semibold text-primaryBlack">
+            {item.category}
+          </Text>
+        </TouchableOpacity>
+      </View>
+    );
   };
 
   return (
@@ -87,7 +135,10 @@ export const HomeScreen = ({}) => {
           </View>
 
           <View className="flex-row">
-            <TouchableOpacity onPress={goToNotificationScreen}>
+            <TouchableOpacity
+              onPress={() => {
+                navigation.navigate('Notification');
+              }}>
               <FontAwesome name="bell" size={25} color={Colors.PrimaryYellow} />
             </TouchableOpacity>
           </View>
@@ -103,7 +154,10 @@ export const HomeScreen = ({}) => {
         {/* Search bar */}
         <View className="mt-4 flex-grow" style={{marginHorizontal: RPW(6)}}>
           {/* When click the search bar go to new search screen */}
-          <TouchableOpacity onPress={goToSearchScreen}>
+          <TouchableOpacity
+            onPress={() => {
+              navigation.navigate('Explore');
+            }}>
             {/* Call the search bar component */}
             <SearchBarComponent />
           </TouchableOpacity>
@@ -133,24 +187,7 @@ export const HomeScreen = ({}) => {
           showsHorizontalScrollIndicator={false}
           data={CategoryData}
           keyExtractor={item => item.id.toString()}
-          renderItem={({item}) => {
-            return (
-              <View className="mr-4">
-                <TouchableOpacity className="items-center">
-                  <View className="w-20 py-4 px-4 bg-primaryLightGrey items-center justify-items-center rounded-xl">
-                    <FontAwesome6
-                      name={item.iconName}
-                      size={35}
-                      color={Colors.PrimaryBlue}
-                    />
-                  </View>
-                  <Text className="mt-1 text-sm text-primaryBlack">
-                    {item.category}
-                  </Text>
-                </TouchableOpacity>
-              </View>
-            );
-          }}
+          renderItem={_renderCategories}
         />
 
         {/* Service Card */}
@@ -163,9 +200,8 @@ export const HomeScreen = ({}) => {
         <FlatList
           horizontal={false}
           showsVerticalScrollIndicator={false}
-          data={ServiceCardDate}
+          data={servicesCardList}
           style={{marginBottom: tabBarHeight + 20, marginHorizontal: RPW(6)}}
-          keyExtractor={item => item.id}
           renderItem={({item}) => {
             return (
               <View className="mt-4">
@@ -179,6 +215,8 @@ export const HomeScreen = ({}) => {
               </View>
             );
           }}
+          keyExtractor={item => item.id}
+          extraData={servicesCardList}
         />
       </ScrollView>
     </SafeAreaView>

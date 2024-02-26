@@ -32,17 +32,16 @@ const RPW = (percentage: number) => {
 export const ExploreScreen = () => {
   const navigation = useNav();
 
-  const goToBackScreen = () => {
-    navigation.goBack();
-  };
-
   return (
     <SafeAreaView className="flex-1">
       <StatusBar backgroundColor={Colors.PrimaryWhite} />
       <ScrollView className="flex-grow" showsVerticalScrollIndicator={false}>
         <View className="my-5" style={{marginHorizontal: RPW(6)}}>
           <View className="flex-row pt-10 items-center justify-between">
-            <TouchableOpacity onPress={goToBackScreen}>
+            <TouchableOpacity
+              onPress={() => {
+                navigation.goBack();
+              }}>
               <FontAwesome6
                 name="angle-left"
                 size={35}

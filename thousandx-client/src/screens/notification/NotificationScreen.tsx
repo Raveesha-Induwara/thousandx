@@ -48,10 +48,13 @@ export const NotificationScreen = () => {
 
   return (
     <SafeAreaView className="flex-1">
-      <StatusBar backgroundColor={Colors.PrimaryWhite} />
+      <StatusBar
+        backgroundColor={Colors.PrimaryWhite}
+        barStyle={'dark-content'}
+      />
       <ScrollView className="flex-grow" showsVerticalScrollIndicator={false}>
         {/* Call the Header component */}
-        <Header title="Notifications" screen="Tab" />
+        <Header title="Notifications" />
 
         <FlatList
           style={{marginHorizontal: RPW(6)}}

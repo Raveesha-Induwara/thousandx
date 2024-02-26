@@ -14,21 +14,17 @@ const RPW = (percentage: number) => {
 
 interface HeaderProps {
   title: string;
-  screen: string;
 }
 
-export const Header: React.FC<HeaderProps> = ({title, screen}) => {
+export const Header: React.FC<HeaderProps> = ({title}) => {
   const navigation = useNav();
-  const goToBackScreen = () => {
-    navigation.navigate(screen);
-  };
 
   return (
     <View className="mb-8 py-10 rounded-b-3xl shadow-sm">
       <View
         className="flex-row justify-between"
         style={{marginHorizontal: RPW(6)}}>
-        <TouchableOpacity onPress={goToBackScreen}>
+        <TouchableOpacity onPress={() => navigation.goBack()}>
           <FontAwesome6
             name="angle-left"
             size={35}
