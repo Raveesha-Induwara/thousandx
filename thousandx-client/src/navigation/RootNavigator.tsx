@@ -50,7 +50,9 @@ export const RootNavigator: React.FC = () => {
         <Stack.Screen
           name="BookingDetails"
           component={BookingDetailsScreen}
-          options={{title: 'BookingDetails'}}
+          options={{
+            title: 'BookingDetails',
+          }}
         />
       </Stack.Navigator>
     </NavigationContainer>

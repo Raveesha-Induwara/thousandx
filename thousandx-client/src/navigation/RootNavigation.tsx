@@ -5,7 +5,7 @@ export type RootStackParamList = {
   Login: undefined;
   Sample: {username: string; password: string};
   Tab: undefined;
-  BookingDetails: {name: string};
+  BookingDetails: {id: number};
 };
 
 export type NavigationHookType = NativeStackNavigationProp<RootStackParamList>;
