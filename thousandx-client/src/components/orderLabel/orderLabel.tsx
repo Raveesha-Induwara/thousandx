@@ -34,7 +34,7 @@ const orderLabel: React.FC<{item: Order}> = ({item}) => {
   }
 
   const goToNotificationScreen = () => {
-    navigation.navigate('BookingDetails', {name: item.businessName});
+    navigation.navigate('BookingDetails', {id: item.id});
   };
   //console.log(item.businessProfilePhoto);
   return (
