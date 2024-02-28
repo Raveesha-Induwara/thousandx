@@ -12,4 +12,4 @@ import { ClientSchema } from "./schemas/client.schema";
   providers: [ClientService],
   exports: [ClientService],
 })
-export class ClientModule {}
+export class UserModule {}

@@ -4,7 +4,7 @@ import { InjectModel } from "@nestjs/mongoose";
 import {
   Client,
   ClientDocument,
-} from "src/modules/client/schemas/client.schema";
+} from "src/modules/user/schemas/client.schema";
 import { CreateClientDto } from "./dto/create-user.dto";
 import { UpdateClientDto } from "./dto/update-user.dto";
 import { MobilePhoneLocale } from "validator";
