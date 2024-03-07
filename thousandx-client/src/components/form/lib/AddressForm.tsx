@@ -1,28 +1,31 @@
 import React, {useState, useEffect} from 'react';
 import {View, Text, TextInput, TouchableOpacity, Modal} from 'react-native';
-interface Address {
+// Define an interface for the Address object
+export interface Address {
   houseNumber: string;
   laneName: string;
   town: string;
   province: string;
 }
-
+// Define an interface for the AddressFormProps
 interface AddressFormProps {
-  onSubmit: (address: Address) => void;
-  onClose: () => void;
-  initialValues?: Address;
+  onSubmit: (address: Address) => void; // A function to handle form submission
+  onClose: () => void; // A function to handle modal closure
+  initialValues?: Address | null; // Optional initial values for the form fields
 }
 
+// Define an AddressForm component as a functional component
 const AddressForm: React.FC<AddressFormProps> = ({
   onSubmit,
   onClose,
   initialValues,
 }) => {
+  // Initialize state variables for address fields
   const [houseNumber, setHouseNumber] = useState('');
   const [laneName, setLaneName] = useState('');
   const [town, setTown] = useState('');
   const [province, setProvince] = useState('');
-
+  // Initialize state for validation errors
   const [validationErrors, setValidationErrors] = useState<Address>({
     houseNumber: '',
     laneName: '',
@@ -38,9 +41,9 @@ const AddressForm: React.FC<AddressFormProps> = ({
       setProvince(initialValues.province || '');
     }
   }, [initialValues]);
-
+  // Handle form submission
   const handleSubmit = () => {
-    // Validation
+    // Validation: Check if required fields are filled
     const errors: Partial<Address> = {};
     if (!houseNumber.trim()) {
       errors.houseNumber = 'House number is required';
@@ -60,19 +63,20 @@ const AddressForm: React.FC<AddressFormProps> = ({
       setValidationErrors(errors as Address);
       return;
     }
-
+    // Construct the updated address object
     const updatedAddress = {
       houseNumber,
       laneName,
       town,
       province,
     };
-
+    // Call the onSubmit function with the updated address
     onSubmit(updatedAddress);
   };
 
   return (
     <Modal transparent={true} animationType="slide">
+      {/* The Modal component provides a modal overlay */}
       <View className="flex-1 justify-center items-center bg-transparent ">
         <View className="w-3/4 bg-white p-5 rounded-lg items-center">
           <Text className="mb-1 self-start text-base">House Number:</Text>
@@ -80,7 +84,9 @@ const AddressForm: React.FC<AddressFormProps> = ({
             className="h-10 w-full border-2 mb-2 p-2 rounded-md border-gray-300"
             value={houseNumber}
             onChangeText={text => {
+              // Update the houseNumber state with the entered text
               setHouseNumber(text);
+              // Clear any previous validation error for houseNumber
               setValidationErrors({
                 ...validationErrors,
                 houseNumber: '',
@@ -99,7 +105,9 @@ const AddressForm: React.FC<AddressFormProps> = ({
             className="h-10 w-full border-2 mb-2 p-2 rounded-md border-gray-300"
             value={laneName}
             onChangeText={text => {
+              // Update the LaneName state with the entered text
               setLaneName(text);
+              // Clear any previous validation error for LaneName
               setValidationErrors({
                 ...validationErrors,
                 laneName: '',
@@ -118,7 +126,9 @@ const AddressForm: React.FC<AddressFormProps> = ({
             className="h-10 w-full border-2 mb-2 p-2 rounded-md border-gray-300"
             value={town}
             onChangeText={text => {
+              // Update the setTown state with the entered text
               setTown(text);
+              // Clear any previous validation error for setTown
               setValidationErrors({
                 ...validationErrors,
                 town: '',
@@ -137,7 +147,9 @@ const AddressForm: React.FC<AddressFormProps> = ({
             className="h-10 w-full border-2 mb-2 p-2 rounded-md border-gray-300"
             value={province}
             onChangeText={text => {
+              // Update the setProvince state with the entered text
               setProvince(text);
+              // Clear any previous validation error for setProvince
               setValidationErrors({
                 ...validationErrors,
                 province: '',

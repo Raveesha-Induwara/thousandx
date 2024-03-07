@@ -13,19 +13,24 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Colors} from '../../utils/Colors';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import AddressForm from '../../components/form/lib/AddressForm';
+import {Address} from '../../components/form/lib/AddressForm';
 
 const AddressManage = () => {
+  // Initialize state variables
   const navigation = useNavigation();
-  const [selectedAddressIndex, setSelectedAddressIndex] = useState(null);
+  const [selectedAddressIndex, setSelectedAddressIndex] = useState<
+    number | null
+  >(null);
   const [isAddingAddress, setAddingAddress] = useState(false);
-  const [addresses, setAddresses] = useState([]);
-
+  const [addresses, setAddresses] = useState<Address[]>([]);
+  // Load addresses from AsyncStorage on component mount
   useEffect(() => {
     const loadAddresses = async () => {
       try {
         const storedAddresses = await AsyncStorage.getItem('addresses');
         if (storedAddresses) {
-          setAddresses(JSON.parse(storedAddresses));
+          const parsedAddresses: Address[] = JSON.parse(storedAddresses);
+          setAddresses(parsedAddresses);
         }
       } catch (error) {
         console.error('Error loading addresses:', error);
@@ -34,35 +39,42 @@ const AddressManage = () => {
 
     loadAddresses();
   }, []);
-
-  const saveAddressesToLocal = async (newAddresses: String) => {
+  // Save updated addresses to local storage
+  const saveAddressesToLocal = async (newAddresses: Address[]) => {
     try {
-      await AsyncStorage.setItem('addresses', JSON.stringify(newAddresses));
+      const addressesString = JSON.stringify(newAddresses);
+      await AsyncStorage.setItem('addresses', addressesString);
     } catch (error) {
       console.error('Error saving addresses to local storage:', error);
     }
   };
-
+  // Handle adding a new address
   const handleAddAddress = () => {
     setAddingAddress(true);
   };
-
+  // Handle editing an existing address
   const handleEditAddress = (index: number) => {
     setSelectedAddressIndex(index);
     setAddingAddress(true);
   };
-
-  const handleAddressSubmit = (newAddress: String) => {
+  // Define a function to handle address submission
+  const handleAddressSubmit = (newAddress: Address) => {
+    // Create a copy of the existing addresses array
     let updatedAddresses = [...addresses];
-
+    // Check if an address is being edited (selectedAddressIndex is not null)
     if (selectedAddressIndex !== null) {
+      // Update the existing address at the selected index
       updatedAddresses[selectedAddressIndex] = newAddress;
     } else {
+      // Add the new address to the end of the array
       updatedAddresses = [...addresses, newAddress];
     }
 
+    // Update the state with the modified addresses
     setAddresses(updatedAddresses);
+    // Save the updated addresses to local storage
     saveAddressesToLocal(updatedAddresses);
+    // Reset the selected address index and stop adding/editing addresses
     setSelectedAddressIndex(null);
     setAddingAddress(false);
   };
@@ -80,7 +92,9 @@ const AddressManage = () => {
       setSelectedAddressIndex(null);
     }
   };
+  // Define a function to handle address deletion
   const handleDeleteAddress = (index: number) => {
+    // Show an alert dialog to confirm address deletion
     Alert.alert(
       'Confirm Delete',
       'Are you sure you want to delete this address?',
@@ -92,13 +106,12 @@ const AddressManage = () => {
         {
           text: 'Delete',
           onPress: () => {
-            const updatedAddresses = [...addresses];
-            updatedAddresses.splice(index, 1);
-            setAddresses(updatedAddresses);
-            saveAddressesToLocal(updatedAddresses);
-            setSelectedAddressIndex(null);
+            const updatedAddresses = [...addresses]; // Create a copy of the existing addresses array
+            updatedAddresses.splice(index, 1); // Remove the address at the specified index
+            setAddresses(updatedAddresses); // Update the state with the modified addresses
+            setSelectedAddressIndex(null); // Reset the selected address index
           },
-          style: 'destructive',
+          style: 'destructive', // Style the button as a destructive action
         },
       ],
     );
@@ -139,9 +152,6 @@ const AddressManage = () => {
                 )}
               </TouchableOpacity>
               <View className="flex-row flex-1">
-                <Text className="text-lg font-bold mb-1 text-black">
-                  {address.title}
-                </Text>
                 <Text className="items-center text-base text-black">
                   {address.houseNumber}, {address.laneName}, {address.town},{' '}
                   {address.province}
@@ -154,7 +164,7 @@ const AddressManage = () => {
                   <Text className="text-white font-bold">Edit</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                  className='bg-red-700 p-2 rounded-md m-1'
+                  className="bg-red-700 p-2 rounded-md m-1"
                   onPress={() => handleDeleteAddress(index)}>
                   <Text className="text-white font-bold">Delete</Text>
                 </TouchableOpacity>
@@ -164,7 +174,7 @@ const AddressManage = () => {
         </ScrollView>
         {isAddingAddress && (
           <AddressForm
-            onSubmit={handleAddressSubmit}
+            onSubmit={(newAddress: Address) => handleAddressSubmit(newAddress)}
             onClose={handleAddressClose}
             initialValues={
               selectedAddressIndex !== null
