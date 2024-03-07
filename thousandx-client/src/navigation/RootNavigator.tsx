@@ -15,27 +15,14 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator screenOptions={{headerShown: false}}>
-        <Stack.Screen
-          name="TabNavigator"
-          component={TabNavigator}
-          headerShown="false"
-        />
-        <Stack.Screen name="profile" component={Profile} headerShown="false" />
+        <Stack.Screen name="TabNavigator" component={TabNavigator} />
+        <Stack.Screen name="profile" component={Profile} />
         {/*Screen Added */}
-        <Stack.Screen
-          name="EditProfileScreeen"
-          component={EditProfile}
-          headerShown="false"
-        />
-        <Stack.Screen
-          name="ManageScreen"
-          component={AddressManage}
-          headerShown="false"
-        />
+        <Stack.Screen name="EditProfileScreen" component={EditProfile} />
+        <Stack.Screen name="ManageScreen" component={AddressManage} />
         <Stack.Screen
           name="LanguageSelectionScreen"
           component={LanguageSelectionScreen}
-          headerShown="false"
         />
 
         {/* Add more screens if needed */}
