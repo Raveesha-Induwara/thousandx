@@ -35,5 +35,7 @@ const styles = StyleSheet.create({
   primaryBtn: {
     backgroundColor: Colors.PrimaryBlue,
     color: Colors.PrimaryWhite,
+    borderWidth: 1,
+    borderBlockColor: Colors.PrimaryBlue,
   },
 });

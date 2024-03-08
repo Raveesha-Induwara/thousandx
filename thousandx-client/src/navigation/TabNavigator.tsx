@@ -1,15 +1,23 @@
 import React from 'react';
-import {StyleSheet} from 'react-native';
+import {Dimensions, StyleSheet} from 'react-native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
-import Entypo from 'react-native-vector-icons/Entypo';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {Colors} from '../utils/Colors';
 import {HomeScreen} from '../screens/home-dashboard/HomeScreen';
-import {BookingsScreen} from '../screens/myBookings/BookingsScreen';
+import {BookingScreen} from '../screens/myBookings/BookingScreen';
 import ChatScreen from '../screens/chat/ChatScreen';
 import {ProfileScreen} from '../screens/user-profile/ProfileScreen';
 import {FONT_FAMILY} from '../../App';
+
+// Get screen dimension
+const screenHeight = Dimensions.get('window').height;
+
+// RPH is a function to set responsive height
+const RPH = (percentage: number) => {
+  return (percentage / 100) * screenHeight;
+};
 
 const Tab = createBottomTabNavigator();
 
@@ -17,29 +25,52 @@ export const TabNavigator = () => {
   return (
     <Tab.Navigator
       initialRouteName="Home"
-      screenOptions={{
-        tabBarShowLabel: false,
+      screenOptions={({route}) => ({
+        tabBarShowLabel: true,
+        tabBarLabelStyle: styles.tabBarLabelStyle,
         tabBarHideOnKeyboard: true,
-        tabBarActiveTintColor: Colors.PrimaryYellow,
+        tabBarActiveTintColor: Colors.PrimaryBlack,
+        tabBarInactiveTintColor: Colors.SecondaryGrey,
         headerShown: false,
         tabBarStyle: styles.tabBarStyle,
-      }}>
+
+        // eslint-disable-next-line react/no-unstable-nested-components
+        tabBarIcon: ({focused, color}) => {
+          let iconName;
+
+          if (route.name === 'Home') {
+            iconName = focused ? 'home-sharp' : 'home-outline';
+          } else if (route.name === 'Booking') {
+            iconName = focused ? 'library-books' : 'library-books';
+            return <MaterialIcons name={iconName} size={30} color={color} />;
+          } else if (route.name === 'Chat') {
+            iconName = focused ? 'chatbubbles' : 'chatbubbles-outline';
+          } else if (route.name === 'Profile') {
+            iconName = focused ? 'account-circle' : 'account-circle-outline';
+            return (
+              <MaterialCommunityIcons name={iconName} size={32} color={color} />
+            );
+          }
+          // You can return any component that you like here!
+          return (
+            <Ionicons
+              name={iconName ?? 'defaultIcon'}
+              size={30}
+              color={color}
+            />
+          );
+        },
+      })}>
       <Tab.Screen
         name="Home"
         component={HomeScreen}
         options={{
-          tabBarIcon: ({focused}) => (
-            <FontAwesome6
-              name="house"
-              size={25}
-              color={focused ? Colors.PrimaryBlue : Colors.PrimaryBlack}
-            />
-          ),
+          tabBarLabel: 'Home',
         }}
       />
       <Tab.Screen
         name="Booking"
-        component={BookingsScreen}
+        component={BookingScreen}
         options={{
           title: 'My Booking',
           headerShown: true,
@@ -54,41 +85,20 @@ export const TabNavigator = () => {
           headerStyle: {
             backgroundColor: Colors.PrimaryWhite,
           },
-
-          tabBarIcon: ({focused}) => (
-            <MaterialIcons
-              name="library-books"
-              size={30}
-              color={focused ? Colors.PrimaryBlue : Colors.PrimaryBlack}
-            />
-          ),
         }}
       />
       <Tab.Screen
         name="Chat"
         component={ChatScreen}
         options={{
-          //tabBarStyle: {display: 'none'},
-          tabBarIcon: ({focused}) => (
-            <Entypo
-              name="chat"
-              size={25}
-              color={focused ? Colors.PrimaryBlue : Colors.PrimaryBlack}
-            />
-          ),
+          tabBarLabel: 'Chat',
         }}
       />
       <Tab.Screen
         name="Profile"
         component={ProfileScreen}
         options={{
-          tabBarIcon: ({focused}) => (
-            <FontAwesome6
-              name="user-large"
-              size={25}
-              color={focused ? Colors.PrimaryBlue : Colors.PrimaryBlack}
-            />
-          ),
+          tabBarLabel: 'Profile',
         }}
       />
     </Tab.Navigator>
@@ -97,11 +107,16 @@ export const TabNavigator = () => {
 
 const styles = StyleSheet.create({
   tabBarStyle: {
-    height: 60,
+    height: RPH(9),
     position: 'absolute',
     backgroundColor: Colors.PrimaryWhite,
-    borderTopWidth: 0,
-    elevation: 0,
-    borderTopColor: 'transparent',
+    elevation: 2,
+  },
+  tabBarLabelStyle: {
+    marginTop: 0,
+    marginBottom: 6,
+    fontWeight: 'bold',
+    fontSize: 14,
+    textAlign: 'center',
   },
 });

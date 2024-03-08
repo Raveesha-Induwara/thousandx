@@ -5,6 +5,8 @@ import {RootStackParamList} from './RootNavigation';
 import {LoginScreen} from '../screens/login/LoginScreen.tsx';
 import {SampleScreen} from '../screens/Sample/SampleScreen.tsx';
 import {BookingDetailsScreen} from '../screens/bookingDetails/BookingDetailsScreen.tsx';
+import OrderInvoiceScreen from '../screens/orderInvoice/OrderInvoiceScreen.tsx';
+import TrackServiceScreen from '../screens/trackServiceStatus/TrackServiceScreen.tsx';
 import {TabNavigator} from '../navigation/TabNavigator.tsx';
 import {Colors} from '../utils/Colors.ts';
 import {FONT_FAMILY} from '../../App.tsx';
@@ -52,6 +54,21 @@ export const RootNavigator: React.FC = () => {
           component={BookingDetailsScreen}
           options={{
             title: 'BookingDetails',
+          }}
+        />
+
+        <Stack.Screen
+          name="OrderInvoice"
+          component={OrderInvoiceScreen}
+          options={{
+            title: 'OrderInvoice',
+          }}
+        />
+        <Stack.Screen
+          name="TrackService"
+          component={TrackServiceScreen}
+          options={{
+            title: 'TrackService',
           }}
         />
       </Stack.Navigator>

@@ -21,7 +21,7 @@ const Tab = createMaterialTopTabNavigator();
 
 //-------------------------------------------top navigation bar
 
-export const BookingsScreen: React.FC = () => {
+export const BookingScreen: React.FC = () => {
   return (
     <Tab.Navigator
       initialRouteName="Ongoing"
