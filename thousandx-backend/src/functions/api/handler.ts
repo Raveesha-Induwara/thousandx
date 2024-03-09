@@ -40,7 +40,7 @@ export const main = async (event, context) => {
       .setTitle('ThousandX')
       .setDescription('ThousandX API')
       .setVersion('1.0')
-      .addServer('http://localhost:4000/dev', 'Development')
+      .addServer('http://localhost:3000/dev', 'Development')
       // .addServer(CommonConfig.apiBaseUrl, CommonConfig.apiEnvironmentName)
       .addBearerAuth()
       .build();
