@@ -22,6 +22,7 @@
     "classnames": "^2.5.1",
     "dayjs": "^1.11.10",
     "events": "^3.3.0",
+    "firebase": "^10.8.1",
     "i18next": "^23.7.13",
     "jwt-decode": "^4.0.0",
     "libphonenumber-js": "^1.10.53",
@@ -69,4 +70,5 @@
     "node": "20.10.0",
     "yarn": "4.0.2"
   }
+  
 }
