@@ -5,9 +5,9 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {Colors} from '../utils/Colors';
-import HomeScreen from '../screens/BottomNavigation/HomeScreen';
-import BookingScreen from '../screens/BottomNavigation/BookingScreen';
-import ChatScreen from '../screens/BottomNavigation/ChatScreen';
+import HomeScreen from '../screens/home-dashboard/HomeScreen';
+import BookingScreen from '../screens/booking/BookingScreen';
+import ChatScreen from '../screens/chat/ChatScreen';
 import Profile from '../screens/MyProfile/Profile';
 
 // Get screen dimension
@@ -51,7 +51,13 @@ export const TabNavigator = () => {
             );
           }
           // You can return any component that you like here!
-          return <Ionicons name={iconName} size={30} color={color} />;
+          return (
+            <Ionicons
+              name={iconName ?? 'defaultIcon'}
+              size={30}
+              color={color}
+            />
+          );
         },
       })}>
       <Tab.Screen

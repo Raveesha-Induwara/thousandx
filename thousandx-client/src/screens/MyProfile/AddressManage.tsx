@@ -7,7 +7,7 @@ import {
   ScrollView,
   Alert,
 } from 'react-native';
-import Header from '../../components/Header/HeaderNav';
+import Header from '../../components/header/HeaderNav';
 import {useNavigation} from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Colors} from '../../utils/Colors';

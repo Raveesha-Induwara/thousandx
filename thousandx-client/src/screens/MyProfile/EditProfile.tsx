@@ -7,11 +7,12 @@ import {
   TextInput,
   Alert,
 } from 'react-native';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import Header from '../../components/Header/HeaderNav';
+import Header from '../../components/header/HeaderNav';
 import {useNavigation} from '@react-navigation/native';
 import ImagePicker from 'react-native-image-crop-picker';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {Colors} from '../../utils/Colors';
 
 //Edit Profile Function
@@ -24,6 +25,21 @@ const EditProfile = () => {
 
   const [isProfileEnlarged, setProfileEnlarged] = useState(false);
   const navigation = useNavigation();
+  useEffect(() => {
+    // Load the previously selected image from local storage when the component mounts
+    loadSelectedImage();
+  }, []);
+
+  const loadSelectedImage = async () => {
+    try {
+      const storedImage = await AsyncStorage.getItem('selectedImage');
+      if (storedImage) {
+        setSelectedImage(storedImage);
+      }
+    } catch (error) {
+      console.error('Error loading selected image:', error);
+    }
+  };
 
   //-------------------Profile Picture Click Handle-----------------------------------
   const handleProfileClick = () => {
@@ -37,40 +53,17 @@ const EditProfile = () => {
         height: 400,
         cropping: true,
       });
-      setSelectedImage(image.path); //In the use state add state  to store the selected images
-      // Check if an image is selected
-      if (!selectedImage) {
-        return;
-      }
-      // Commented out the backend code for demonstration
-      // const formData = new FormData();
-      // formData.append('profilePhoto', {
-      //   uri: selectedImage,
-      //   type: 'image/jpeg',
-      //   name: 'profilePhoto.jpg',
-      // });
 
-      // const response = await fetch('http://localhost:3000/updateProfilePhoto', {
-      //   method: 'POST',
-      //   body: formData,
-      // });
+      // Save the selected image URI in local storage
+      await AsyncStorage.setItem('selectedImage', image.path);
 
-      // Commented out the backend response handling for demonstration
-      // const data = await response.json();
-      // console.log('Success:', data);
-
-      // Simulate success response (for demonstration)
-      console.log('Success: Simulated response');
-      Alert.alert('Profile photo updated successfully!');
       // Set the selected image URI
-    } catch (error) {
-      // Commented out the backend error handling for demonstration
-      // console.error('Error:', error);
+      setSelectedImage(image.path);
 
-      // Simulate error response (for demonstration)
-      console.error('Error: Simulated error');
+      Alert.alert('Profile photo updated successfully!');
+    } catch (error) {
+      console.error('Error selecting image:', error);
       Alert.alert('Error updating profile photo. Please try again.');
-      // Handle error if needed
     }
   };
 
@@ -166,7 +159,7 @@ const EditProfile = () => {
     }
   };
   //-------------------Set the Email function-------------------------------------------------
-  const handleSetEmail = async text => {
+  const handleSetEmail = async () => {
     try {
       // Validate if input is not empty
       if (!email) {
@@ -280,7 +273,9 @@ const EditProfile = () => {
           onPress={handleProfileClick}
           className="items-center justify-center">
           <Image
-            source={require('../MyProfile/Profile-pic.jpg')} // Replace with the profile image source
+            source={{
+              uri: selectedImage || '../../assets/Images/Profile-pic.jpg', //need to set default pic this not work
+            }} // Replace with the profile image source
             style={[
               styles.profilePicture,
               isProfileEnlarged && styles.enlargedProfile,
