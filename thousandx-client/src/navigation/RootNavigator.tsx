@@ -5,24 +5,115 @@ import {RootStackParamList} from './RootNavigation';
 import {LoginScreen} from '../screens/login/LoginScreen.tsx';
 import {SampleScreen} from '../screens/Sample/SampleScreen.tsx';
 import {Colors} from '../utils/Colors.ts';
+import {TabNavigator} from './TabNavigator.tsx';
+import {NotificationScreen} from '../screens/notification/NotificationScreen.tsx';
+import {ExploreScreen} from '../screens/explore/ExploreScreen.tsx';
+import {SignUpScreen} from '../screens/signup/SignUpScreen.tsx';
+import {SelectAreaScreen} from '../screens/area/SelectAreaScreen.tsx';
+import {WelcomeScreen} from '../screens/welcome/WelcomeScreen.tsx';
+import {VerificationScreen} from '../screens/verification/VerificationScreen.tsx';
+import {SignInScreen} from '../screens/signin/SignInScreen.tsx';
+import {SplashScreen1} from '../screens/splash/SplashScreen1.tsx';
+import {SplashScreen2} from '../screens/splash/SplashScreen2.tsx';
+import {SplashScreen3} from '../screens/splash/SplashScreen3.tsx';
+import {ServiceFilterScreen} from '../screens/filter/ServiceFilterScreen.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Login"
+        initialRouteName="Tab"
         screenOptions={{
+          headerShown: false,
           headerStyle: {
-            backgroundColor: Colors.Primary,
+            backgroundColor: Colors.PrimaryBlue,
           },
           headerShadowVisible: false,
-          headerTintColor: '#fff',
+          headerTintColor: Colors.PrimaryWhite,
           headerTitleStyle: {
             fontWeight: 'bold',
           },
-          statusBarColor: Colors.Primary,
+          //statusBarColor: Colors.PrimaryBlue,
         }}>
+        <Stack.Screen
+          name="Tab"
+          component={TabNavigator}
+          options={{animation: 'slide_from_bottom'}}
+        />
+        <Stack.Screen
+          name="Notification"
+          component={NotificationScreen}
+          options={{animation: 'fade_from_bottom'}}
+        />
+        <Stack.Screen
+          name="Explore"
+          component={ExploreScreen}
+          options={{animation: 'fade_from_bottom'}}
+        />
+        <Stack.Screen
+          name="Service_Filter"
+          component={ServiceFilterScreen}
+          options={{animation: 'slide_from_right'}}
+        />
+        <Stack.Screen
+          name="SplashScreen1"
+          component={SplashScreen1}
+          options={{
+            title: 'SplashScreen1',
+          }}
+        />
+        <Stack.Screen
+          name="SplashScreen2"
+          component={SplashScreen2}
+          options={{
+            title: 'SplashScreen2',
+            animation: 'slide_from_right',
+          }}
+        />
+        <Stack.Screen
+          name="SplashScreen3"
+          component={SplashScreen3}
+          options={{
+            title: 'SplashScreen3',
+            animation: 'slide_from_right',
+          }}
+        />
+        <Stack.Screen
+          name="SignIn"
+          component={SignInScreen}
+          options={{
+            title: 'SignIn',
+          }}
+        />
+        <Stack.Screen
+          name="SignUp"
+          component={SignUpScreen}
+          options={{
+            title: 'SignUp',
+          }}
+        />
+        <Stack.Screen
+          name="SelectArea"
+          component={SelectAreaScreen}
+          options={{
+            title: 'Select Area',
+          }}
+        />
+        <Stack.Screen
+          name="Welcome"
+          component={WelcomeScreen}
+          options={{
+            title: 'Welcome',
+          }}
+        />
+        <Stack.Screen
+          name="Verification"
+          component={VerificationScreen}
+          options={{
+            title: 'Verification Screen',
+          }}
+        />
         <Stack.Screen
           name="Login"
           component={LoginScreen}

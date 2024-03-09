@@ -79,7 +79,9 @@ export const ButtonGroup: FC<ButtonGroupProps> = ({...props}) => {
 export const Image = styled(RenuiImage);
 
 // @ts-ignore
-export const Input = styled(RneuiInput, 'text-black dark:text-white');
+export const Input = styled(RneuiInput, 'text-black dark:text-white', {
+  props: {containerStyle: true, inputContainerStyle: true},
+});
 // @ts-ignore
 export const ListItem = styled(RenuiListItem, 'text-black dark:text-white');
 // @ts-ignore
@@ -119,8 +121,7 @@ export const KeyboardAvoidingView: FC<
     <StyledComponent
       component={RnSafeAreaView}
       className="bg-white dark:bg-red-300"
-      style={safeAreaPaddingTop}
-    >
+      style={safeAreaPaddingTop}>
       <StyledComponent
         component={RnKeyboardAvoidingView}
         className="white dark:black"
