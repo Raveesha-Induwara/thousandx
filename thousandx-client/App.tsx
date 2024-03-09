@@ -8,7 +8,7 @@ import {ConnectionProvider} from '@sezenta/react-native-connection';
 import {Platform, StatusBar} from 'react-native';
 
 import {FormConfigProvider} from './src/components/form-components/FormConfigProvider';
-import { EventContextProvider } from './src/components/form/lib/EventContext';
+import {EventContextProvider} from './src/components/form/lib/EventContext';
 import './src/assets/i18n/i18n'; //Import this for language change
 import {API_BASE} from '@env';
 

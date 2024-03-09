@@ -1,60 +1,46 @@
+// LanguageSelectionScreen.js
 import React from 'react';
-import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
+import {View, Text, TouchableOpacity} from 'react-native';
 import {useTranslation} from 'react-i18next';
 import Header from '../../components/Header/HeaderNav';
 import {useNavigation} from '@react-navigation/native';
+import i18next from 'i18next';
 
 const LanguageSelectionScreen = () => {
+  const {t} = useTranslation();
   const navigation = useNavigation();
-  const {t, i18n} = useTranslation();
 
-  const changeLanguage = (language: string | undefined) => {
-    i18n.changeLanguage(language);
+  const changeLanguage = (language: string) => {
+    i18next.changeLanguage(language);
   };
 
   return (
     <>
       <Header
-        title={'Language'}
+        title={t('Language')}
         onPress={() => {
-          // Navigating to EditProfileScreen
           navigation.goBack();
         }}
       />
-      <View style={styles.container}>
+      <View className="flex-1 justify-center items-center bg-white">
         <TouchableOpacity
           onPress={() => changeLanguage('en')}
-          style={styles.card}>
-          <Text>{t('English')}</Text>
+          className="bg-blue-500 w-4/5 p-5 rounded-xl my-3">
+          <Text className="text-white text-center">{t('English')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => changeLanguage('si')}
-          style={styles.card}>
-          <Text>{t('Sinhala')}</Text>
+          className="bg-blue-500 w-4/5 p-5 rounded-xl my-3">
+          <Text className="text-white text-center">{t('Sinhala')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => changeLanguage('ta')}
-          style={styles.card}>
-          <Text>{t('Tamil')}</Text>
+          className="bg-blue-500 w-4/5 p-5 rounded-xl my-3">
+          <Text className="text-white text-center">{t('Tamil')}</Text>
         </TouchableOpacity>
       </View>
     </>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  card: {
-    padding: 20,
-    marginVertical: 10,
-    borderWidth: 1,
-    borderColor: 'gray',
-    borderRadius: 10,
-  },
-});
 
 export default LanguageSelectionScreen;
