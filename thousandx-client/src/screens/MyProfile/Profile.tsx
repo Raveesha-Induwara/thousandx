@@ -1,14 +1,41 @@
 import {Image, StatusBar, Text, TouchableOpacity, View} from 'react-native';
-import React from 'react';
-import HeaderMyProfile from '../../components/Header/HeaderMyProfile';
-import {useNavigation} from '@react-navigation/native';
+import React, {useState} from 'react';
+import HeaderMyProfile from '../../components/header/HeaderMyProfile';
+import {
+  NavigationProp,
+  useFocusEffect,
+  useNavigation,
+} from '@react-navigation/native';
 import {Colors} from '../../utils/Colors';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {ScrollView} from '../../components/rneui';
-
+import {useTranslation} from 'react-i18next';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {RootStackParamList} from '../../navigation/RootNavigation';
 const Profile = () => {
   StatusBar.setBackgroundColor(Colors.PrimaryBlue);
-  const navigation = useNavigation();
+  const navigation = useNavigation<NavigationProp<RootStackParamList>>();
+  const {t} = useTranslation();
+
+  const [selectedImage, setSelectedImage] = useState<null | string>(null); // State to store selected image
+
+  const loadSelectedImage = async () => {
+    try {
+      const storedImage = await AsyncStorage.getItem('selectedImage');
+      if (storedImage) {
+        setSelectedImage(storedImage);
+      }
+    } catch (error) {
+      console.error('Error loading selected image:', error);
+    }
+  };
+  // Use useFocusEffect to run the effect when the screen comes into focus
+  useFocusEffect(
+    React.useCallback(() => {
+      loadSelectedImage();
+    }, []),
+  );
+
   return (
     <>
       <ScrollView className="bg-primaryWhite">
@@ -18,7 +45,9 @@ const Profile = () => {
         <View className="flex-1 bg-primaryBlue">
           <View className="items-center mb-3 pt-5">
             <Image
-              source={require('../MyProfile/Profile-pic.jpg')} // Replace with your profile image source
+              source={{
+                uri: selectedImage || '../../assets/Images/Profile-pic.jpg', //add a default image for the start
+              }} // Replace with your profile image source
               className="w-32 h-32 rounded-full"
             />
           </View>
@@ -26,12 +55,12 @@ const Profile = () => {
           <View className="items-center">
             {/* Name */}
             <Text className="text-base font-bold mb-2 text-white">
-              Akalanka
+              raveesha
             </Text>
 
             {/* Email */}
             <Text className="text-base font-bold mb-2 text-purple-300">
-              WPAAKALANKA@GMAIL.COM
+              RAVEESHA@GMAIL.COM
             </Text>
           </View>
         </View>
@@ -41,13 +70,15 @@ const Profile = () => {
             className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
             onPress={() => {
               // Navigating to EditProfileScreen
-              navigation.navigate('EditProfileScreeen');
+              navigation.navigate('EditProfileScreen');
             }}>
             <View className="w-9 items-center">
               <AntDesign name="user" size={20} color={Colors.PrimaryBlack} />
             </View>
             <View className="flex-1 justify-center ">
-              <Text className="font-bold text-black text-lg">Edit Profile</Text>
+              <Text className="font-bold text-black text-lg">
+                {t('Edit Profile')}
+              </Text>
             </View>
             <View className="w-9 items-center">
               <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
@@ -69,7 +100,7 @@ const Profile = () => {
               />
             </View>
             <View className="flex-1 justify-center ">
-              <Text className="font-bold text-black text-lg">
+              <Text className="font-semibold text-black text-lg">
                 Manage Address
               </Text>
             </View>
@@ -101,7 +132,7 @@ const Profile = () => {
             onPress={() => {
               // Navigating to Settings screen
               //add the screen name
-              navigation.navigate('');
+              navigation.navigate('LanguageSelectionScreen');
             }}>
             <View className="w-9 items-center">
               <AntDesign name="setting" size={24} color={Colors.PrimaryBlack} />
@@ -119,7 +150,7 @@ const Profile = () => {
             onPress={() => {
               // Navigating to Help & FAQ screen
               //add the screen name
-              navigation.navigate('');
+              navigation.navigate('LanguageSelectionScreen');
             }}>
             <View className="w-9 items-center">
               <AntDesign
@@ -141,7 +172,7 @@ const Profile = () => {
             onPress={() => {
               // Navigating to  Privacy and Policy screen
               //add the screen name
-              navigation.navigate('');
+              navigation.navigate('LanguageSelectionScreen');
             }}>
             <View className="w-9 items-center">
               <AntDesign
@@ -165,7 +196,7 @@ const Profile = () => {
             onPress={() => {
               // Navigating to  Privacy and Policy screen
               //add the screen name
-              navigation.navigate('');
+              navigation.navigate('LanguageSelectionScreen');
             }}>
             <View className="w-9 items-center">
               <AntDesign
