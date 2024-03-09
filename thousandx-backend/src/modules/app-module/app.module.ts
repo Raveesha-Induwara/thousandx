@@ -6,9 +6,9 @@ import { AppService } from './app.service';
 // import { DateInterceptor } from '../common/DateInterceptor';
 // import { FileUrlInterceptor } from '../common/FileUrlInterceptor';
 // import { AuthModule } from '../auth/auth.module';
-// import { MongooseModule } from '@nestjs/mongoose';
-// import CommonConfig from '../common/CommonConfig';
-// import { UserModule } from '../user/user.module';
+import { MongooseModule } from '@nestjs/mongoose';
+import CommonConfig from '../common/CommonConfig';
+import { UserModule } from '../user/users.module';
 // import { FoodModule } from '../food/food.module';
 // import { MealModule } from '../meal/meal.module';
 // import { AdminModule } from '../admin/admin.module';
@@ -21,7 +21,7 @@ import * as path from 'path';
 
 @Module({
   imports: [
-    // MongooseModule.forRoot(CommonConfig.dbUrl, { dbName: CommonConfig.dbName }),
+    MongooseModule.forRoot(CommonConfig.dbUrl, { dbName: CommonConfig.dbName }),
     I18nModule.forRoot({
       fallbackLanguage: 'en',
       viewEngine: 'none' as any,
@@ -32,7 +32,7 @@ import * as path from 'path';
       resolvers: [{ use: QueryResolver, options: ['lang'] }, AcceptLanguageResolver],
     }),
     // AuthModule,
-    // UserModule,
+    UserModule,
     // FoodModule,
     // MealModule,
     // AdminModule,
