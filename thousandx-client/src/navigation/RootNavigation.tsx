@@ -8,6 +8,9 @@ export type RootStackParamList = {
   profile: undefined;
   EditProfileScreen: undefined;
   ManageScreen: undefined;
+  BookingDetails: {id: number};
+  TrackService: {orderId: number};
+  OrderInvoice: {invoiceId: number};
   LanguageSelectionScreen: undefined;
   Tab: undefined;
   Notification: undefined;

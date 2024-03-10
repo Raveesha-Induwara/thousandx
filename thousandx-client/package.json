@@ -1,5 +1,5 @@
 {
-  "name": "1000X",
+  "name": "thousandx-client",
   "version": "0.0.1",
   "private": true,
   "scripts": {
@@ -12,7 +12,8 @@
   "dependencies": {
     "@react-native-async-storage/async-storage": "^1.21.0",
     "@react-native-community/masked-view": "^0.1.11",
-    "@react-navigation/bottom-tabs": "^6.5.12",
+    "@react-navigation/bottom-tabs": "^6.5.11",
+    "@react-navigation/material-top-tabs": "^6.6.6",
     "@react-navigation/native": "^6.1.10",
     "@react-navigation/native-stack": "^6.9.17",
     "@rneui/base": "^4.0.0-rc.8",
@@ -30,15 +31,20 @@
     "radash": "^11.0.0",
     "rc-field-form": "^1.41.0",
     "react": "18.2.0",
+    "react-dom": "^18.2.0",
     "react-i18next": "^14.0.0",
     "react-native": "0.73.1",
     "react-native-element-dropdown": "^2.10.1",
     "react-native-gesture-handler": "^2.15.0",
     "react-native-image-crop-picker": "^0.40.2",
+    "react-native-maps": "^1.10.3",
+    "react-native-pager-view": "^6.2.3",
     "react-native-reanimated": "^3.7.0",
     "react-native-safe-area-context": "^4.9.0",
     "react-native-screens": "^3.29.0",
-    "react-native-svg": "^14.1.0",
+    "react-native-step-indicator": "^1.0.3",
+    "react-native-tab-view": "^3.5.2",
+    "react-native-timeline-flatlist": "^0.8.0",
     "react-native-vector-icons": "^10.0.3",
     "uuid": "^9.0.1"
   },
@@ -51,13 +57,14 @@
     "@react-native/metro-config": "^0.73.2",
     "@react-native/typescript-config": "^0.73.1",
     "@types/events": "^3",
+    "@types/jest": "^29.5.12",
     "@types/react": "^18.2.6",
+    "@types/react-dom": "^18",
     "@types/react-test-renderer": "^18.0.0",
     "@types/uuid": "^9",
     "babel-jest": "^29.6.3",
     "babel-loader": "^8.3.0",
     "eslint": "^8.19.0",
-    "jest": "^29.6.3",
     "prettier": "2.8.8",
     "react-native-dotenv": "^3.4.9",
     "react-test-renderer": "18.2.0",
@@ -70,5 +77,6 @@
   "volta": {
     "node": "20.10.0",
     "yarn": "4.0.2"
-  }
+  },
+  "packageManager": "yarn@4.0.2"
 }

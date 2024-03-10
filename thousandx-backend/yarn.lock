@@ -1687,16 +1687,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@nestjs/mongoose@npm:^10.0.2":
-  version: 10.0.2
-  resolution: "@nestjs/mongoose@npm:10.0.2"
+"@nestjs/mongoose@npm:^10.0.4":
+  version: 10.0.4
+  resolution: "@nestjs/mongoose@npm:10.0.4"
   peerDependencies:
     "@nestjs/common": ^8.0.0 || ^9.0.0 || ^10.0.0
     "@nestjs/core": ^8.0.0 || ^9.0.0 || ^10.0.0
     mongoose: ^6.0.2 || ^7.0.0 || ^8.0.0
-    reflect-metadata: ^0.1.12
     rxjs: ^7.0.0
-  checksum: 1359081e34d2977d6c7627164e3bb50c1eb2cb6feed57df52fce14e424ac8ff8858ebca001b3bc28f6f79a82092dbf34a56916faaa8f37c28e3c2460d5374753
+  checksum: cd6f64e57008f1797e1864492d3ca2e52309448c81cd08729adad304041b8025058530374279a2ae55bbaf3c8a2dfd1674ded81efda11c9fb84e78e51fad27fc
   languageName: node
   linkType: hard
 
@@ -1768,9 +1767,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@nestjs/testing@npm:^10.3.1":
-  version: 10.3.1
-  resolution: "@nestjs/testing@npm:10.3.1"
+"@nestjs/testing@npm:^10.3.3":
+  version: 10.3.3
+  resolution: "@nestjs/testing@npm:10.3.3"
   dependencies:
     tslib: "npm:2.6.2"
   peerDependencies:
@@ -1783,7 +1782,7 @@ __metadata:
       optional: true
     "@nestjs/platform-express":
       optional: true
-  checksum: 04ce037e6f0db99408463d6353560ed8d46f6871a3b5931b3b3cbedc29fff083a4d5889c7906ff5270e45653308f9ee78c233ebe772ccebb33b026abd10b5678
+  checksum: 3e63abb62d3fe36d6a0f4c9bf24a3f7d719779d04430e1632c50a5af993e776e7606dbfa793e5965041ecf04f71cee237b272755bece692fd5cd9b9d47cbff1f
   languageName: node
   linkType: hard
 
@@ -7867,9 +7866,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mongoose@npm:^8.1.1":
-  version: 8.1.1
-  resolution: "mongoose@npm:8.1.1"
+"mongoose@npm:^8.2.0":
+  version: 8.2.0
+  resolution: "mongoose@npm:8.2.0"
   dependencies:
     bson: "npm:^6.2.0"
     kareem: "npm:2.5.1"
@@ -7878,7 +7877,7 @@ __metadata:
     mquery: "npm:5.0.0"
     ms: "npm:2.1.3"
     sift: "npm:16.0.1"
-  checksum: 4fb367e4a04e2e827fa9deba32ae7d323636edbd19eb4084f7300e064b40a15bfa4228fcf650c8e69e0e03333ed3826740e973b8b4956095b7fa942fa65d67aa
+  checksum: ce73b344118a45fc784944342ef1f4ebf54b8150a8ffcb0f5f78d891fed67d2ff0ea1dfce61fccf63fd5a65ea224d5d6980b65fba002190e8b57bd53e37f72c7
   languageName: node
   linkType: hard
 
@@ -9931,12 +9930,12 @@ __metadata:
     "@nestjs/common": "npm:^10.3.1"
     "@nestjs/core": "npm:^10.3.1"
     "@nestjs/jwt": "npm:^10.2.0"
-    "@nestjs/mongoose": "npm:^10.0.2"
+    "@nestjs/mongoose": "npm:^10.0.4"
     "@nestjs/passport": "npm:^10.0.3"
     "@nestjs/platform-express": "npm:^10.3.1"
     "@nestjs/schematics": "npm:^10.1.0"
     "@nestjs/swagger": "npm:^7.2.0"
-    "@nestjs/testing": "npm:^10.3.1"
+    "@nestjs/testing": "npm:^10.3.3"
     "@serverless/typescript": "npm:^3.0.0"
     "@types/aws-lambda": "npm:^8.10.71"
     "@types/bcryptjs": "npm:^2.4.6"
@@ -9969,7 +9968,7 @@ __metadata:
     json-schema-to-ts: "npm:^1.5.0"
     jsonwebtoken: "npm:^9.0.2"
     mongodb: "npm:^6.3.0"
-    mongoose: "npm:^8.1.1"
+    mongoose: "npm:^8.2.0"
     nestjs-i18n: "npm:^10.4.0"
     passport: "npm:^0.7.0"
     passport-jwt: "npm:^4.0.1"

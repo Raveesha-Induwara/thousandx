@@ -7,7 +7,10 @@ import EditProfile from '../screens/MyProfile/EditProfile.tsx'; // Import the Ed
 import Profile from '../screens/MyProfile/Profile.tsx'; // Import the My Profile Screen
 import AddressManage from '../screens/MyProfile/AddressManage.tsx';
 import LanguageSelectionScreen from '../screens/MyProfile/LanguageSelectionScreen.tsx';
-import {TabNavigator} from './TabNavigator.tsx';
+import {BookingDetailsScreen} from '../screens/bookingDetails/BookingDetailsScreen.tsx';
+import OrderInvoiceScreen from '../screens/orderInvoice/OrderInvoiceScreen.tsx';
+import TrackServiceScreen from '../screens/trackServiceStatus/TrackServiceScreen.tsx';
+import {TabNavigator} from '../navigation/TabNavigator.tsx';
 import {NotificationScreen} from '../screens/notification/NotificationScreen.tsx';
 import {ExploreScreen} from '../screens/explore/ExploreScreen.tsx';
 import {SignUpScreen} from '../screens/signup/SignUpScreen.tsx';
@@ -21,6 +24,7 @@ import {SplashScreen3} from '../screens/splash/SplashScreen3.tsx';
 import {ServiceFilterScreen} from '../screens/filter/ServiceFilterScreen.tsx';
 import {LoginScreen} from '../screens/login/LoginScreen.tsx';
 import {Colors} from '../utils/Colors.ts';
+import {FONT_FAMILY} from '../../App.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -134,7 +138,28 @@ export const RootNavigator: React.FC = () => {
             title: 'Login',
           }}
         />
-        {/* Add more screens if needed */}
+        <Stack.Screen
+          name="BookingDetails"
+          component={BookingDetailsScreen}
+          options={{
+            title: 'BookingDetails',
+          }}
+        />
+
+        <Stack.Screen
+          name="OrderInvoice"
+          component={OrderInvoiceScreen}
+          options={{
+            title: 'OrderInvoice',
+          }}
+        />
+        <Stack.Screen
+          name="TrackService"
+          component={TrackServiceScreen}
+          options={{
+            title: 'TrackService',
+          }}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );
