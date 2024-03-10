@@ -24,7 +24,9 @@ import {SplashScreen3} from '../screens/splash/SplashScreen3.tsx';
 import {ServiceFilterScreen} from '../screens/filter/ServiceFilterScreen.tsx';
 import {LoginScreen} from '../screens/login/LoginScreen.tsx';
 import {Colors} from '../utils/Colors.ts';
-import {FONT_FAMILY} from '../../App.tsx';
+import {TaskerProfileScreen} from '../screens/TaskerProfile/TaskerProfileScreen.tsx';
+import {SchedulingScreen} from '../screens/TaskerProfile/SchedulingScreen.tsx';
+// import {FONT_FAMILY} from '../../App.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -143,6 +145,20 @@ export const RootNavigator: React.FC = () => {
           component={BookingDetailsScreen}
           options={{
             title: 'BookingDetails',
+          }}
+        />
+        <Stack.Screen
+          name="TaskerProfile"
+          component={TaskerProfileScreen}
+          options={{
+            title: 'TaskerProfile',
+          }}
+        />
+        <Stack.Screen
+          name="Scheduling"
+          component={SchedulingScreen}
+          options={{
+            title: 'Scheduling',
           }}
         />
 

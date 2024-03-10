@@ -7,6 +7,8 @@ export type RootStackParamList = {
   TabNavigator: undefined;
   profile: undefined;
   EditProfileScreen: undefined;
+  TaskerProfile: undefined;
+  Scheduling: undefined;
   ManageScreen: undefined;
   BookingDetails: {id: number};
   TrackService: {orderId: number};

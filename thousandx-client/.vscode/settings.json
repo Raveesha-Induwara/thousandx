@@ -1,8 +1,5 @@
 {
-    "java.compile.nullAnalysis.mode": "automatic",
-    "java.configuration.updateBuildConfiguration": "automatic",
-    "cSpell.words": [
-        "nativewind",
-        "tailwindcss"
-    ]
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.configuration.updateBuildConfiguration": "interactive",
+  "cSpell.words": ["nativewind", "tailwindcss"]
 }
