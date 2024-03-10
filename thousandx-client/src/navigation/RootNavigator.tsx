@@ -2,8 +2,6 @@ import {NavigationContainer} from '@react-navigation/native';
 import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {RootStackParamList} from './RootNavigation';
-import {LoginScreen} from '../screens/login/LoginScreen.tsx';
-import {SampleScreen} from '../screens/Sample/SampleScreen.tsx';
 import {BookingDetailsScreen} from '../screens/bookingDetails/BookingDetailsScreen.tsx';
 import OrderInvoiceScreen from '../screens/orderInvoice/OrderInvoiceScreen.tsx';
 import TrackServiceScreen from '../screens/trackServiceStatus/TrackServiceScreen.tsx';
@@ -36,18 +34,6 @@ export const RootNavigator: React.FC = () => {
           options={{
             title: 'tab',
           }}
-        />
-        <Stack.Screen
-          name="Login"
-          component={LoginScreen}
-          options={{
-            title: 'Login',
-          }}
-        />
-        <Stack.Screen
-          name="Sample"
-          component={SampleScreen}
-          options={{title: 'Sample'}}
         />
         <Stack.Screen
           name="BookingDetails"

@@ -6,7 +6,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {Colors} from '../utils/Colors';
 import {HomeScreen} from '../screens/home-dashboard/HomeScreen';
-import {BookingScreen} from '../screens/myBookings/BookingScreen';
+import {BookingScreen} from '../screens/Booking/BookingScreen';
 import ChatScreen from '../screens/chat/ChatScreen';
 import {ProfileScreen} from '../screens/user-profile/ProfileScreen';
 import {FONT_FAMILY} from '../../App';
