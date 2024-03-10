@@ -7,8 +7,8 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {Colors} from '../utils/Colors';
 import {HomeScreen} from '../screens/home-dashboard/HomeScreen';
 import {BookingScreen} from '../screens/booking/BookingScreen';
-import {ChatScreen} from '../screens/chat/ChatScreen';
-import {ProfileScreen} from '../screens/user-profile/ProfileScreen';
+import ChatScreen from '../screens/chat/ChatScreen';
+import Profile from '../screens/MyProfile/Profile';
 
 // Get screen dimension
 const screenHeight = Dimensions.get('window').height;
@@ -51,7 +51,13 @@ export const TabNavigator = () => {
             );
           }
           // You can return any component that you like here!
-          return <Ionicons name={iconName} size={30} color={color} />;
+          return (
+            <Ionicons
+              name={iconName ?? 'defaultIcon'}
+              size={30}
+              color={color}
+            />
+          );
         },
       })}>
       <Tab.Screen
@@ -77,7 +83,7 @@ export const TabNavigator = () => {
       />
       <Tab.Screen
         name="Profile"
-        component={ProfileScreen}
+        component={Profile}
         options={{
           tabBarLabel: 'Profile',
         }}

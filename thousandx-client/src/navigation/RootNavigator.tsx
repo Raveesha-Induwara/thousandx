@@ -1,10 +1,12 @@
+// RootNavigator.js
 import {NavigationContainer} from '@react-navigation/native';
 import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {RootStackParamList} from './RootNavigation';
-import {LoginScreen} from '../screens/login/LoginScreen.tsx';
-import {SampleScreen} from '../screens/Sample/SampleScreen.tsx';
-import {Colors} from '../utils/Colors.ts';
+import EditProfile from '../screens/MyProfile/EditProfile.tsx'; // Import the Edit Profile Screen
+import Profile from '../screens/MyProfile/Profile.tsx'; // Import the My Profile Screen
+import AddressManage from '../screens/MyProfile/AddressManage.tsx';
+import LanguageSelectionScreen from '../screens/MyProfile/LanguageSelectionScreen.tsx';
 import {TabNavigator} from './TabNavigator.tsx';
 import {NotificationScreen} from '../screens/notification/NotificationScreen.tsx';
 import {ExploreScreen} from '../screens/explore/ExploreScreen.tsx';
@@ -17,8 +19,11 @@ import {SplashScreen1} from '../screens/splash/SplashScreen1.tsx';
 import {SplashScreen2} from '../screens/splash/SplashScreen2.tsx';
 import {SplashScreen3} from '../screens/splash/SplashScreen3.tsx';
 import {ServiceFilterScreen} from '../screens/filter/ServiceFilterScreen.tsx';
+import {LoginScreen} from '../screens/login/LoginScreen.tsx';
+import {Colors} from '../utils/Colors.ts';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
+
 export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
@@ -40,6 +45,14 @@ export const RootNavigator: React.FC = () => {
           name="Tab"
           component={TabNavigator}
           options={{animation: 'slide_from_bottom'}}
+        />
+        <Stack.Screen name="profile" component={Profile} />
+        {/*Screen Added */}
+        <Stack.Screen name="EditProfileScreen" component={EditProfile} />
+        <Stack.Screen name="ManageScreen" component={AddressManage} />
+        <Stack.Screen
+          name="LanguageSelectionScreen"
+          component={LanguageSelectionScreen}
         />
         <Stack.Screen
           name="Notification"
@@ -121,11 +134,7 @@ export const RootNavigator: React.FC = () => {
             title: 'Login',
           }}
         />
-        <Stack.Screen
-          name="Sample"
-          component={SampleScreen}
-          options={{title: 'Sample'}}
-        />
+        {/* Add more screens if needed */}
       </Stack.Navigator>
     </NavigationContainer>
   );

@@ -25,6 +25,16 @@ module.exports = {
         SecondaryGrey: {
           DEFAULT: '#575959',
         },
+        ThirdGrey: {
+          DEFAULT: '#EEEEEE',
+        },
+      },
+      flex: {
+        0.2: '0.2',
+        0.3: '0.3',
+        0.5: '0.5',
+        0.7: '0.7',
+        0.9: '0.9',
       },
     },
   },

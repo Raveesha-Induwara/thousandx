@@ -4,6 +4,11 @@ import {RouteProp, useNavigation} from '@react-navigation/native';
 export type RootStackParamList = {
   Login: undefined;
   Sample: {username: string; password: string};
+  TabNavigator: undefined;
+  profile: undefined;
+  EditProfileScreen: undefined;
+  ManageScreen: undefined;
+  LanguageSelectionScreen: undefined;
   Tab: undefined;
   Notification: undefined;
   Explore: undefined;
