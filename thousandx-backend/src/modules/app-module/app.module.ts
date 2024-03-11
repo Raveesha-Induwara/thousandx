@@ -20,6 +20,7 @@ import { AcceptLanguageResolver, I18nModule, QueryResolver } from "nestjs-i18n";
 import * as path from "path";
 import { ConfigModule } from "@nestjs/config";
 import { ServiceCategoryModule } from "../service-category/service-category.module";
+import { LocationModule } from "../location/location.module";
 
 @Module({
   imports: [
@@ -52,7 +53,8 @@ import { ServiceCategoryModule } from "../service-category/service-category.modu
     // MdModule,
     // FileModule,
     // SyncModule,
-    ServiceCategoryModule
+    ServiceCategoryModule,
+    LocationModule,
   ],
   controllers: [AppController],
   providers: [

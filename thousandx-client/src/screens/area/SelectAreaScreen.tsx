@@ -15,8 +15,8 @@ import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import {PrimaryButton} from '../../components/PrimaryButton';
-import {DistrictData, TownData} from '../../data/locationData';
 import {Dropdown} from 'react-native-element-dropdown';
+import axios from 'axios';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -30,7 +30,7 @@ const RPH = (percentage: number) => {
   return (percentage / 100) * screenHeight;
 };
 
-//--------------------------------------
+// ===================================================
 // use conditional rendering for display error
 interface ErrorMsgProps {
   flag: boolean;
@@ -48,28 +48,52 @@ const ErrorMsg: React.FC<ErrorMsgProps> = ({flag, message}) => (
     )}
   </View>
 );
-//--------------------------------------
+// ===================================================
 
 export const SelectAreaScreen = () => {
   const navigation = useNav();
   const {t} = useTranslation();
-  const [town, setTown] = useState('');
-  const [district, setDistrict] = useState('');
+
+  // Below useState used for input fields validation
   const [isFocus, setIsFocus] = useState(false);
   const [flag1, setFlag1] = useState(false);
   const [flag2, setFlag2] = useState(false);
   const [flag, setFlag] = useState(false);
 
+  // ===================================================
+  // Below useState used for api calls
+  const [district, setDistrict] = useState('All');
+  const [town, setTown] = useState('');
+  const [districtData, setDistrictData] = useState([]);
+  const [cityData, setCityData] = useState([]);
+
+  // Get main categories from DB through api call
   useEffect(() => {
-    //ErrorMsg(flag, 'text');
-  }, [town, district, flag, flag1, flag2]);
+    axios
+      .get('http://10.0.2.2:3000/dev/api/v1/location')
+      .then(response => {
+        setDistrictData(response.data);
+      })
+      .catch(err => console.error(err));
+  }, []);
+
+  //Get sub categories from DB through api call
+  useEffect(() => {
+    axios
+      .get(`http://10.0.2.2:3000/dev/api/v1/location/${district}`)
+      .then(response => {
+        setCityData(response.data);
+      })
+      .catch(err => console.error(err));
+  }, [district]);
+  // ===================================================
 
   const handleSubmit = () => {
     if (flag1 && flag2) {
-      console.log('Submitted', town, district);
+      //console.log(town, district);
       navigation.navigate('Tab');
-      setTown('');
-      setDistrict('');
+      // setTown('');
+      // setDistrict('');
       setFlag1(false);
       setFlag2(false);
     } else {
@@ -128,18 +152,18 @@ export const SelectAreaScreen = () => {
                 activeColor={Colors.PrimaryGrey}
                 itemTextStyle={styles.itemTextStyle}
                 iconStyle={styles.iconStyle}
-                data={DistrictData}
+                data={districtData}
                 mode="modal"
                 //maxHeight={250}
-                labelField="label"
-                valueField="value"
-                placeholder={!isFocus ? 'Select district' : '...'}
+                labelField="districtName"
+                valueField="districtName"
                 value={district}
+                placeholder={!isFocus ? 'Select district' : '...'}
                 onFocus={() => setIsFocus(true)}
                 onBlur={() => setIsFocus(false)}
                 dropdownPosition="auto"
                 onChange={item => {
-                  setDistrict(item.value);
+                  setDistrict(item.districtName);
                   setFlag1(true);
                   setIsFocus(false);
                 }}
@@ -166,18 +190,18 @@ export const SelectAreaScreen = () => {
                 activeColor={Colors.PrimaryGrey}
                 itemTextStyle={styles.itemTextStyle}
                 iconStyle={styles.iconStyle}
-                data={TownData}
+                data={cityData}
                 mode="modal"
                 //maxHeight={250}
-                labelField="label"
-                valueField="value"
-                placeholder={!isFocus ? 'Select town' : '...'}
+                labelField="townName"
+                valueField="townName"
                 value={town}
+                placeholder={!isFocus ? 'Select town' : '...'}
                 onFocus={() => setIsFocus(true)}
                 onBlur={() => setIsFocus(false)}
                 dropdownPosition="auto"
                 onChange={item => {
-                  setTown(item.value);
+                  setTown(item.townName);
                   setFlag2(true);
                   setIsFocus(false);
                 }}
@@ -198,6 +222,7 @@ export const SelectAreaScreen = () => {
     </SafeAreaView>
   );
 };
+
 const styles = StyleSheet.create({
   Image: {
     width: RPW(60),
