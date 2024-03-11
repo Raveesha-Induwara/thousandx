@@ -51,7 +51,13 @@ export const TabNavigator = () => {
             );
           }
           // You can return any component that you like here!
-          return <Ionicons name={iconName} size={30} color={color} />;
+          return (
+            <Ionicons
+              name={iconName ?? 'defaultIcon'}
+              size={30}
+              color={color}
+            />
+          );
         },
       })}>
       <Tab.Screen

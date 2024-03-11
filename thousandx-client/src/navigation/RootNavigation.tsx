@@ -2,11 +2,9 @@ import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {FC, PropsWithChildren} from 'react';
 import {RouteProp, useNavigation} from '@react-navigation/native';
 export type RootStackParamList = {
-  Login: undefined;
-  Sample: {username: string; password: string};
   Tab: undefined;
   Notification: undefined;
-  Explore: undefined;
+  Explore: {mainCategory: string; subCategory: string};
   SignUp: undefined;
   SignIn: undefined;
   SelectArea: undefined;
