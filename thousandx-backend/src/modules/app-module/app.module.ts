@@ -19,6 +19,7 @@ import { UserModule } from "../user/user.module";
 import { AcceptLanguageResolver, I18nModule, QueryResolver } from "nestjs-i18n";
 import * as path from "path";
 import { ConfigModule } from "@nestjs/config";
+import { ServiceCategoryModule } from "../service-category/service-category.module";
 
 @Module({
   imports: [
@@ -51,6 +52,7 @@ import { ConfigModule } from "@nestjs/config";
     // MdModule,
     // FileModule,
     // SyncModule,
+    ServiceCategoryModule
   ],
   controllers: [AppController],
   providers: [
