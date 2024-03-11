@@ -5,6 +5,7 @@ import {
   Client,
   ClientDocument,
 } from "src/modules/user/schemas/client.schema";
+import { v4 as uuid } from "uuid";
 import { CreateClientDto } from "./dto/create-user.dto";
 import { UpdateClientDto } from "./dto/update-user.dto";
 import { MobilePhoneLocale } from "validator";
@@ -12,7 +13,7 @@ import { MobilePhoneLocale } from "validator";
 @Injectable()
 export class ClientService {
   constructor(
-    @InjectModel("client")
+    @InjectModel(Client.name)
     private readonly userModel: Model<ClientDocument>,
   ) {}
 
@@ -39,6 +40,7 @@ export class ClientService {
     }
     let verifyCode: string = Math.floor(1000 + Math.random() * 9000).toString();
     createClientDto.verificationCode = verifyCode;
+    createClientDto.clientID = uuid();
     const createdUser = await this.userModel.create(createClientDto);
     return createdUser.save();
   }

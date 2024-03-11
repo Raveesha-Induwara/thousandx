@@ -27,7 +27,7 @@ export class Client {
   homeTown?: string;
 
   @Prop({ required: false })
-  avatarUrl?: string;
+  picture?: string;
 
   @Prop({ required: false })
   email?: string;

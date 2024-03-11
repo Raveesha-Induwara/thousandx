@@ -7,7 +7,7 @@ import {
   Patch,
   Post,
 } from "@nestjs/common";
-import { ClientService } from "./user.service";
+import { ClientService } from "./client.service";
 import { CreateClientDto } from "./dto/create-user.dto";
 import {
   ApiBadRequestResponse,
@@ -32,7 +32,9 @@ export class ClientController {
 
   @Get(":mobileNo")
   @ApiOperation({ summary: "Get one client using mobile number" })
-  async findOneUser(@Param("mobileNo") mobileNo: MobilePhoneLocale): Promise<Client> {
+  async findOneUser(
+    @Param("mobileNo") mobileNo: MobilePhoneLocale,
+  ): Promise<Client> {
     return this.usersService.findOneUser(mobileNo);
   }
 

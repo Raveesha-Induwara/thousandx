@@ -11,6 +11,7 @@ import {
 
 export class CreateClientDto {
   @IsNumber()
+  @IsOptional()
   clientID: number = 1;
 
   @ApiProperty()
@@ -18,7 +19,7 @@ export class CreateClientDto {
   name: string;
 
   @ApiProperty()
-  @Length(10, 10)
+  @Length(10, 12)
   @IsMobilePhone()
   mobileNo: string;
 

@@ -1,14 +1,14 @@
 import { Module } from "@nestjs/common";
 import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
-// import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
-// import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 // import { DateInterceptor } from '../common/DateInterceptor';
 // import { FileUrlInterceptor } from '../common/FileUrlInterceptor';
 import { AuthModule } from "../auth/auth.module";
 import { MongooseModule } from "@nestjs/mongoose";
-import CommonConfig from "../common/CommonConfig";
-import { ClientModule } from "../client/user.module";
+import CommonConfig from "../../../common/CommonConfig";
+import { UserModule } from "../user/user.module";
 // import { FoodModule } from '../food/food.module';
 // import { MealModule } from '../meal/meal.module';
 // import { AdminModule } from '../admin/admin.module';
@@ -18,10 +18,17 @@ import { ClientModule } from "../client/user.module";
 // import { SyncModule } from '../sync/sync.module';
 import { AcceptLanguageResolver, I18nModule, QueryResolver } from "nestjs-i18n";
 import * as path from "path";
+import { ConfigModule } from "@nestjs/config";
 
 @Module({
   imports: [
-    MongooseModule.forRoot(CommonConfig.dbUrl, { dbName: CommonConfig.dbName }),
+    ConfigModule.forRoot({
+      isGlobal: true,
+      cache: true,
+      envFilePath: [".env.template"],
+      load: [CommonConfig],
+    }),
+    MongooseModule.forRoot(process.env.DB_URL, { dbName: process.env.DB_NAME }),
 
     I18nModule.forRoot({
       fallbackLanguage: "en",
@@ -36,7 +43,7 @@ import * as path from "path";
       ],
     }),
     //AuthModule,
-    ClientModule,
+    UserModule,
     // FoodModule,
     // MealModule,
     // AdminModule,

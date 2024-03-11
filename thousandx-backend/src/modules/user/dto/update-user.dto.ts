@@ -15,7 +15,7 @@ export class UpdateClientDto {
 
   @IsOptional()
   @IsString()
-  avatarUrl?: string;
+  picture?: string;
 
   @IsOptional()
   @IsString()

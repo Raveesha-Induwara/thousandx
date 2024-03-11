@@ -1,12 +1,12 @@
 import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 import { ClientController } from "./user.client.controller";
-import { ClientService } from "./user.service";
-import { ClientSchema } from "./schemas/client.schema";
+import { ClientService } from "./client.service";
+import { Client, ClientSchema } from "./schemas/client.schema";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: "client", schema: ClientSchema }]),
+    MongooseModule.forFeature([{ name: Client.name, schema: ClientSchema }]),
   ],
   controllers: [ClientController],
   providers: [ClientService],
