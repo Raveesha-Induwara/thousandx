@@ -15,8 +15,8 @@ import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import {PrimaryButton} from '../../components/PrimaryButton';
-import CategoryData from '../../data/categoryData';
 import {Header} from '../../components/HeaderNav';
+import axios from 'axios';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -30,42 +30,34 @@ const RPH = (percentage: number) => {
   return (percentage / 100) * screenHeight;
 };
 
-// define custom data type
-type categoryData = {
-  id: number;
-  iconName: string;
-  category: string;
-  sub_category: Array<object>;
-};
-
-// Change the sub service category data set according to category state
-const getSubCategoryList = (category: string, data: any) => {
-  let mainCategoryData: Array<categoryData>;
-  // return the main category array which includes sub category data and other information
-  // if (category === 'Technicians') {
-  //   mainCategoryData = data.filter(
-  //     (item: any) => item.category === 'Technicians',
-  //   );
-  // } else {
-  mainCategoryData = data.filter((item: any) => item.category === category);
-  //}
-  // get sub category data set
-  return mainCategoryData[0].sub_category;
-};
-
 export const ServiceFilterScreen = () => {
   const navigation = useNav();
   const {t} = useTranslation();
 
-  const [category, setCategory] = useState('Technicians');
-  const [subCategoryList, setSubCategoryList] = useState(Array<Object>);
-  const [selectedCategory, setSelectedCategory] = useState(null);
-  const [selectedSubCategory, setSelectedSubCategory] = useState(null);
+  const [mainCategory, setMainCategory] = useState('Technicians');
+  const [subCategory, setSubCategory] = useState('All');
+  const [categoryData, setCategoryData] = useState(null);
+  const [subCategoryData, setSubCategoryData] = useState(null);
 
-  // Rerender the sub services according to the selected category
+  // Get main categories from DB through api call
   useEffect(() => {
-    setSubCategoryList(getSubCategoryList(category, CategoryData));
-  }, [category]);
+    axios
+      .get('http://10.0.2.2:3000/dev/api/v1/service-category')
+      .then(response => {
+        setCategoryData(response.data);
+      })
+      .catch(err => console.error(err));
+  }, []);
+
+  // Get sub categories from DB through api call
+  useEffect(() => {
+    axios
+      .get(`http://10.0.2.2:3000/dev/api/v1/service-category/${mainCategory}`)
+      .then(response => {
+        setSubCategoryData(response.data);
+      })
+      .catch(err => console.error(err));
+  }, [mainCategory]);
 
   // Main category items render method
   const _renderMainCategories = ({item}: any) => {
@@ -74,13 +66,12 @@ export const ServiceFilterScreen = () => {
         <TouchableOpacity
           className="items-center"
           onPress={() => {
-            setCategory(item.category);
-            setSelectedCategory(item);
+            setMainCategory(item.category);
           }}>
           <View
             className="w-15 py-4 px-4 items-center justify-items-center rounded-full"
             style={
-              item === selectedCategory
+              item.category === mainCategory
                 ? {backgroundColor: Colors.PrimaryBlue}
                 : {backgroundColor: Colors.PrimaryWhite}
             }>
@@ -88,7 +79,7 @@ export const ServiceFilterScreen = () => {
               name={item.iconName}
               size={25}
               color={
-                item === selectedCategory
+                item.category === mainCategory
                   ? Colors.PrimaryLightGrey
                   : Colors.PrimaryBlack
               }
@@ -106,12 +97,12 @@ export const ServiceFilterScreen = () => {
         <TouchableOpacity
           className="items-center"
           onPress={() => {
-            setSelectedSubCategory(item);
+            setSubCategory(item.name);
           }}>
           <View
             className="w-11/12 py-2 items-center justify-items-center border-SecondaryGrey rounded-lg border-2"
             style={
-              item === selectedSubCategory
+              item.name === subCategory
                 ? {backgroundColor: Colors.PrimaryBlue}
                 : {backgroundColor: Colors.PrimaryLightGrey}
             }>
@@ -119,7 +110,7 @@ export const ServiceFilterScreen = () => {
             <Text
               className="text-lg font-semibold"
               style={
-                item === selectedSubCategory
+                item.name === subCategory
                   ? {color: Colors.PrimaryWhite}
                   : {color: Colors.PrimaryBlack}
               }>
@@ -153,8 +144,8 @@ export const ServiceFilterScreen = () => {
                   style={{marginHorizontal: RPW(6)}}
                   showsVerticalScrollIndicator={false}
                   horizontal={false}
-                  data={CategoryData}
-                  keyExtractor={item => item.id.toString()}
+                  data={categoryData} // use data set from DB
+                  keyExtractor={item => item.category_id.toString()}
                   renderItem={_renderMainCategories}
                 />
               </View>
@@ -168,7 +159,7 @@ export const ServiceFilterScreen = () => {
             {/* Category Heading */}
             <View className="py-2 bg-primaryGrey items-center">
               <Text className="mt-1 text-lg font-bold text-primaryBlack">
-                {category} Category
+                {mainCategory} Category
               </Text>
             </View>
             {/* Sub service category list */}
@@ -179,8 +170,8 @@ export const ServiceFilterScreen = () => {
                   style={{marginHorizontal: RPW(6)}}
                   showsVerticalScrollIndicator={false}
                   horizontal={false}
-                  data={subCategoryList}
-                  //keyExtractor={}
+                  data={subCategoryData} // use data set from DB
+                  keyExtractor={item => item.sub_category_id.toString()}
                   renderItem={_renderSubCategories}
                 />
               </View>
@@ -194,8 +185,11 @@ export const ServiceFilterScreen = () => {
           <PrimaryButton
             text="Search"
             action={() => {
-              console.log(selectedCategory, '\n', selectedSubCategory);
-              navigation.goBack();
+              //console.log(mainCategory, ' & ', subCategory);
+              navigation.navigate('Explore', {
+                mainCategory: mainCategory,
+                subCategory: subCategory,
+              });
             }}
             flag={true}
           />
