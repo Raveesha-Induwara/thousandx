@@ -1,5 +1,9 @@
 {
   "translation": {
-    "login":"Login"
+    "English": "English",
+    "Sinhala": "සිංහල",
+    "Tamil": "தமிழ்",
+    "Language": "භාෂාව",
+    "Edit Profile": "පැතිකඩ සංස්කරණය"
   }
 }
