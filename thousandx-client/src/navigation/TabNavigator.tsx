@@ -73,18 +73,18 @@ export const TabNavigator = () => {
         component={BookingScreen}
         options={{
           title: 'My Booking',
-          headerShown: true,
-          headerTitleAlign: 'center',
-          headerShadowVisible: false,
+          // headerShown: true,
+          // headerTitleAlign: 'center',
+          // headerShadowVisible: false,
 
-          headerTitleStyle: {
-            fontFamily: FONT_FAMILY,
-            fontWeight: '700',
-            color: Colors.PrimaryBlack,
-          },
-          headerStyle: {
-            backgroundColor: Colors.PrimaryWhite,
-          },
+          // headerTitleStyle: {
+          //   fontFamily: FONT_FAMILY,
+          //   fontWeight: '700',
+          //   color: Colors.PrimaryBlack,
+          // },
+          // headerStyle: {
+          //   backgroundColor: Colors.PrimaryWhite,
+          // },
         }}
       />
       <Tab.Screen

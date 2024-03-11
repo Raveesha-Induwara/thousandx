@@ -5,6 +5,8 @@ import {
   ScrollView,
   TouchableOpacity,
   Alert,
+  Dimensions,
+  StatusBar,
 } from 'react-native';
 import React, {useState} from 'react';
 import {Screen, useNav} from '../../navigation/RootNavigation';
@@ -14,6 +16,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Colors, FontFamily} from '../../utils/Colors';
 import {CustomButton} from '../../components/CustomButton';
 import {title} from 'radash';
+import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 
 export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
   const navigation = useNav();
@@ -27,11 +30,19 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
     navigation.navigate('OrderInvoice', {invoiceId: order.invoiceId});
   };
 
+  // Get screen dimension
+  const screenWidth = Dimensions.get('window').width;
+
+  // RPW is a function to set responsive width
+  const RPW = (percentage: number) => {
+    return (percentage / 100) * screenWidth;
+  };
+
   {
     /* Alert function */
   }
   const alertBeforeCancel = () => {
-    Alert.alert('Cancel ?', 'Whole service process will be canceled', [
+    Alert.alert('Cancel?', 'Do you want to cancell this service', [
       {
         text: 'No',
         onPress: () => {
@@ -48,57 +59,80 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
   };
 
   return (
-    <SafeAreaView className="flex-1">
-      <View className="relative flex-1 p-0">
-        {/* profile linked text */}
-        <View className="absolute top-0 left-0 right-0 z-10 p-5 mt-5 bg-white">
-          <TouchableOpacity>
-            <Text className="text-2xl font-bold text-center text-colors-PrimaryBlack">
-              {order.businessName}
-            </Text>
-          </TouchableOpacity>
+    <SafeAreaView className="flex-1 ">
+      <StatusBar
+        backgroundColor={Colors.PrimaryWhite}
+        barStyle={'dark-content'}
+      />
+      <View className="flex-1">
+        {/* profile linked headerNav */}
+
+        <View className="py-10 shadow-sm rounded-b-3xl">
+          <View
+            className="flex-row justify-between"
+            style={{marginHorizontal: RPW(6)}}>
+            <TouchableOpacity onPress={() => navigation.goBack()}>
+              <FontAwesome6
+                name="angle-left"
+                size={35}
+                color={Colors.PrimaryBlack}
+              />
+            </TouchableOpacity>
+            <View className="">
+              <TouchableOpacity>
+                <Text className="text-2xl font-extrabold text-primaryBlack">
+                  {order.businessName}
+                </Text>
+              </TouchableOpacity>
+            </View>
+            <View />
+          </View>
         </View>
 
-        {/* details view */}
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          showsHorizontalScrollIndicator={false}>
+          {/* details view */}
 
-        <View className="flex-1 w-screen p-4 mt-20">
-          <ScrollView>
+          <View className="flex-grow w-screen p-6 mb-10">
             {/* Initial details label */}
-            <View className="flex flex-row rounded-lg shadow-sm bg-colors-PrimaryLightGrey h-fit">
+            <View className="flex flex-row bg-white rounded-lg shadow-sm h-fit">
               <View className="p-4 basis-1/2">
-                <Text className="mb-0 text-sm font-semibold text-colors-SecondaryGrey">
+                <Text className="mb-0 text-sm font-bold text-primaryGrey">
                   Service
                 </Text>
-                <Text className="text-base text-colors-PrimaryBlack opacity-80">
+                <Text className="text-base font-semibold text-primaryBlack">
                   {order.serviceType}
                 </Text>
               </View>
 
               <View className="p-4 basis-1/2">
-                <Text className="mb-0 text-sm font-semibold text-colors-SecondaryGrey">
+                <Text className="mb-0 text-sm font-bold text-primaryGrey">
                   Date
                 </Text>
-                <Text className="text-base text-colors-PrimaryBlack opacity-80">
+                <Text className="text-base font-semibold text-primaryBlack">
                   {order.date}
                 </Text>
-                <Text className="mt-3 mb-0 text-sm font-semibold text-colors-SecondaryGrey">
+                <Text className="mt-3 mb-0 text-sm font-bold text-primaryGrey">
                   Time
                 </Text>
-                <Text className="text-base text-colors-PrimaryBlack opacity-80">
+                <Text className="text-base font-semibold text-primaryBlack">
                   {order.time}
                 </Text>
                 <TouchableOpacity>
-                  <Text className="mt-5 font-bold text-colors-PrimaryBlue">
-                    Reschedule
-                  </Text>
+                  <View className="justify-center p-1 mt-5 border-[1px] rounded-md border-primaryBlue">
+                    <Text className="self-center text-base font-bold text-primaryBlue">
+                      Reschedule
+                    </Text>
+                  </View>
                 </TouchableOpacity>
               </View>
             </View>
             {/* Location */}
             {/* My location */}
-            <View className="flex w-full p-4 mt-4 rounded-lg shadow-sm bg-colors-PrimaryLightGrey h-fit">
+            <View className="flex w-full p-4 mt-4 bg-white rounded-lg shadow-sm h-fit">
               <View className="flex flex-row justify-between pr-3">
-                <Text className="text-base font-semibold text-colors-SecondaryGrey ">
+                <Text className="text-sm font-bold text-primaryGrey">
                   Address
                 </Text>
 
@@ -116,25 +150,24 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                   />
                 </TouchableOpacity>
               </View>
-              <Text className="mt-2 mb-0 text-base text-colors-PrimaryBlack opacity-80">
+              <Text className="mt-2 mb-0 text-base font-semibold text-colors-PrimaryBlack ">
                 {order.MyLocation}
               </Text>
             </View>
-
             {/* Service provider location */}
-            <View className="flex w-full p-4 mt-4 rounded-lg shadow-sm bg-colors-PrimaryLightGrey h-fit">
+            <View className="flex w-full p-4 mt-4 bg-white rounded-lg drop-shadow-lg h-fit">
               <View className="flex-row items-baseline mb-3">
-                <Text className="mr-3 text-base font-semibold text-colors-SecondaryGrey">
+                <Text className="mr-3 text-sm font-bold text-colors-PrimaryGrey">
                   Location
                 </Text>
-                <Text className="text-sm text-colors-PrimaryBlack">
+                <Text className="text-base font-semibold text-colors-PrimaryBlack">
                   {order.Taskerlocation}
                 </Text>
               </View>
 
               {/* Map */}
               <TouchableOpacity>
-                <View className="h-28 bg-slate-400">
+                <View className="h-40 bg-green-200">
                   {/* <MapView
                     className="w-full h-full"
                     initialRegion={{
@@ -150,7 +183,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
               {/* Buttons to track service and get help */}
               <View className="flex-row justify-between mt-4">
                 {/* Need Help? button */}
-                <View className="flex-1 opacity-80">
+                <View className="flex-1 bg-white ">
                   <CustomButton
                     text="Need Help?"
                     action={console.log('help')}
@@ -158,7 +191,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                   />
                 </View>
                 {/* Track service button */}
-                <View className="flex-1 mx-2 opacity-80">
+                <View className="flex-1 mx-2 bg-white ">
                   <CustomButton
                     text="Track service"
                     action={goToTrackSericeScreen}
@@ -167,13 +200,14 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                 </View>
               </View>
             </View>
-          </ScrollView>
-        </View>
+          </View>
+        </ScrollView>
+
         {/* Bottom fixed Buttons */}
 
-        <View className="fixed bottom-0 flex-row justify-between m-0 mx-1 bg-transparent">
+        <View className="absolute bottom-0 flex-row justify-between m-0 mx-1">
           {/*Cancell Booking button */}
-          <View className="flex-1 m-1 bg-transparent opacity-70">
+          <View className="flex-1 m-1 bg-transparent">
             <CustomButton
               text="Cancell Booking"
               action={alertBeforeCancel}

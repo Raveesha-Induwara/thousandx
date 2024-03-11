@@ -33,12 +33,12 @@ const orderLabel: React.FC<{item: Order}> = ({item}) => {
       break;
   }
 
-  const goToNotificationScreen = () => {
+  const goToBookingDetailsScreen = () => {
     navigation.navigate('BookingDetails', {id: item.id});
   };
   //console.log(item.businessProfilePhoto);
   return (
-    <TouchableOpacity onPress={goToNotificationScreen}>
+    <TouchableOpacity onPress={goToBookingDetailsScreen}>
       <View className="flex-row p-5 my-3 mx-5 rounded-[5px] bg-colors-PrimaryLightGrey shadow-sm">
         <View className="bg-center bg-contain basis-1/3">
           {item.businessProfilePhoto ? (
@@ -68,14 +68,16 @@ const orderLabel: React.FC<{item: Order}> = ({item}) => {
                 alignContent: 'center',
               }}
             />
-            <Text className="font-bold text-colors-PrimaryBlue">
+            <Text className="text-base font-bold text-colors-PrimaryBlue">
               {' '}
               {item.businessName}
             </Text>
           </Text>
-          <Text className="mb-[2px]">Service Type: {item.serviceType}</Text>
-          <Text className="mb-[2px]">Status: {item.status}</Text>
-          <Text className="mb-[2px]">
+          <Text className="mb-[2px] text-sm">
+            Service Type: {item.serviceType}
+          </Text>
+          <Text className="mb-[2px] text-sm">Status: {item.status}</Text>
+          <Text className="mb-[2px] text-sm">
             <AntDesign
               name="calendar"
               size={18}

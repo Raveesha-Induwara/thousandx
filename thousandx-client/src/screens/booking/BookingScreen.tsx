@@ -11,6 +11,7 @@ import OrdersList from '../../data/OrdersList';
 import {ImageProps} from '@rneui/base';
 import {useNav} from '../../navigation/RootNavigation';
 import OrderLabel from '../../components/orderLabel/orderLabel';
+import {Header} from '../../components/HeaderNav';
 
 // import {KeyboardAvoidingView, Text} from '../../components/rneui';
 // import {useTranslation} from 'react-i18next';
@@ -23,38 +24,44 @@ const Tab = createMaterialTopTabNavigator();
 
 export const BookingScreen: React.FC = () => {
   return (
-    <Tab.Navigator
-      initialRouteName="Ongoing"
-      screenOptions={{
-        tabBarActiveTintColor: Colors.PrimaryBlue,
-        //tabBarContentContainerStyle: {flexBasis: 1},
-        // tabBarShowLabel: false,
-        tabBarLabelStyle: {
-          //color: Colors.PrimaryBlack,
-          //fontFamily: FontFamily,
-          fontSize: 14,
-          letterSpacing: 0.5,
-          textTransform: 'none',
-        },
-        tabBarInactiveTintColor: Colors.PrimaryBlack,
-        tabBarStyle: {
-          elevation: 0,
-          backgroundColor: Colors.PrimaryLightGrey,
-          shadowColor: Colors.PrimaryWhite,
-          //marginHorizontal: 20,
-          //borderRadius: 25,
-          //marginHorizontal: 10,
-        },
-        tabBarItemStyle: {},
-        //tabBarGap: 1,
-        tabBarIndicatorStyle: {height: 1},
-        tabBarPressColor: Colors.PrimaryLightGrey,
-        tabBarPressOpacity: 0.2,
-      }}>
-      <Tab.Screen name="Ongoing" component={OngoingList} />
-      <Tab.Screen name="Completed" component={CompletedList} />
-      <Tab.Screen name="Cancelled" component={CancelledList} />
-    </Tab.Navigator>
+    <View className="flex-1">
+      <View className="-mb-5">
+        <Header title="Bookings" />
+      </View>
+      <Tab.Navigator
+        initialRouteName="Ongoing"
+        screenOptions={{
+          tabBarActiveTintColor: Colors.PrimaryBlue,
+          //tabBarContentContainerStyle: {flexBasis: 1},
+          // tabBarShowLabel: false,
+          tabBarLabelStyle: {
+            //color: Colors.PrimaryBlack,
+            //fontFamily: FontFamily,
+            fontSize: 16,
+            letterSpacing: 0.5,
+            textTransform: 'none',
+          },
+          tabBarInactiveTintColor: Colors.PrimaryBlack,
+          tabBarStyle: {
+            marginTop: 0,
+            elevation: 0,
+            backgroundColor: Colors.PrimaryLightGrey,
+            shadowColor: Colors.PrimaryWhite,
+            //marginHorizontal: 20,
+            //borderRadius: 25,
+            //marginHorizontal: 10,
+          },
+          tabBarItemStyle: {},
+          //tabBarGap: 1,
+          tabBarIndicatorStyle: {height: 1},
+          tabBarPressColor: Colors.PrimaryLightGrey,
+          tabBarPressOpacity: 0.2,
+        }}>
+        <Tab.Screen name="Ongoing" component={OngoingList} />
+        <Tab.Screen name="Completed" component={CompletedList} />
+        <Tab.Screen name="Cancelled" component={CancelledList} />
+      </Tab.Navigator>
+    </View>
   );
 };
 
