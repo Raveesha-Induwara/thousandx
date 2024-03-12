@@ -21,12 +21,17 @@ export class ClientService {
     return this.userModel.find().exec();
   }
 
-  async findOneUser(mobileNo: MobilePhoneLocale): Promise<Client> {
+  async findUserId(mobileNo: string): Promise<any> {
+    const user = this.userModel.findOne({mobileNo: mobileNo}).exec();
+    return (await user)._id;
+  }
+
+  async findOTPCode(mobileNo: string): Promise<string> {
     const user = await this.userModel.findOne({ mobileNo: mobileNo });
     if (!user) {
       throw new BadRequestException("This mobile number is not registered.");
     }
-    return user;
+    return user.verificationCode;
   }
 
   async createUser(createClientDto: CreateClientDto): Promise<Client> {
@@ -50,7 +55,7 @@ export class ClientService {
     updateClientDto: UpdateClientDto,
   ): Promise<Client> {
     const updatedUser = await this.userModel
-      .findByIdAndUpdate(id, updateClientDto, {new: true})
+      .findByIdAndUpdate(id, updateClientDto, { new: true })
       .exec();
     return updatedUser;
   }

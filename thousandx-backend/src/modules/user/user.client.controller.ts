@@ -17,7 +17,6 @@ import {
 } from "@nestjs/swagger";
 import { UpdateClientDto } from "./dto/update-user.dto";
 import { Client } from "./schemas/client.schema";
-import { MobilePhoneLocale } from "validator";
 
 @ApiTags("Client")
 @Controller("client")
@@ -30,12 +29,16 @@ export class ClientController {
     return this.usersService.findUsers();
   }
 
+  @Get("/client/:mobileNo")
+  @ApiOperation({ summary: "Get client id using mobile number" })
+  async findUserId(@Param("mobileNo") mobileNo: string): Promise<Client[]> {
+    return this.usersService.findUserId(mobileNo);
+  }
+
   @Get(":mobileNo")
-  @ApiOperation({ summary: "Get one client using mobile number" })
-  async findOneUser(
-    @Param("mobileNo") mobileNo: MobilePhoneLocale,
-  ): Promise<Client> {
-    return this.usersService.findOneUser(mobileNo);
+  @ApiOperation({ summary: "Get OTP code for relevant mobile number" })
+  async findOTPCode(@Param("mobileNo") mobileNo: string): Promise<string> {
+    return this.usersService.findOTPCode(mobileNo);
   }
 
   @Post()

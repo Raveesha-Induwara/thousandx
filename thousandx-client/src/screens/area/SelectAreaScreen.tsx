@@ -3,20 +3,21 @@ import {
   Text,
   Image,
   ScrollView,
-  TouchableOpacity,
   Dimensions,
   StatusBar,
   SafeAreaView,
   StyleSheet,
+  BackHandler,
+  Alert,
 } from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {Colors} from '../../utils/Colors';
-import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
-import {useNav} from '../../navigation/RootNavigation';
+import {Screen, useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import {PrimaryButton} from '../../components/PrimaryButton';
 import {Dropdown} from 'react-native-element-dropdown';
 import axios from 'axios';
+import {useFocusEffect} from '@react-navigation/native';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -30,13 +31,11 @@ const RPH = (percentage: number) => {
   return (percentage / 100) * screenHeight;
 };
 
-// ===================================================
 // use conditional rendering for display error
 interface ErrorMsgProps {
   flag: boolean;
   message: string;
 }
-
 const ErrorMsg: React.FC<ErrorMsgProps> = ({flag, message}) => (
   <View>
     {!flag ? (
@@ -48,26 +47,24 @@ const ErrorMsg: React.FC<ErrorMsgProps> = ({flag, message}) => (
     )}
   </View>
 );
-// ===================================================
 
-export const SelectAreaScreen = () => {
+export const SelectAreaScreen: Screen<'SelectArea'> = ({route}) => {
   const navigation = useNav();
   const {t} = useTranslation();
 
-  // Below useState used for input fields validation
+  // Below useStates used for input fields validation
   const [isFocus, setIsFocus] = useState(false);
   const [flag1, setFlag1] = useState(false);
   const [flag2, setFlag2] = useState(false);
   const [flag, setFlag] = useState(false);
-
-  // ===================================================
-  // Below useState used for api calls
+  // Below useStates used for api calls
+  const [clientId, setClientId] = useState(null);
   const [district, setDistrict] = useState('All');
   const [town, setTown] = useState('');
   const [districtData, setDistrictData] = useState([]);
   const [cityData, setCityData] = useState([]);
 
-  // Get main categories from DB through api call
+  // Get district data from DB
   useEffect(() => {
     axios
       .get('http://10.0.2.2:3000/dev/api/v1/location')
@@ -77,7 +74,7 @@ export const SelectAreaScreen = () => {
       .catch(err => console.error(err));
   }, []);
 
-  //Get sub categories from DB through api call
+  // Get city data under relevant district
   useEffect(() => {
     axios
       .get(`http://10.0.2.2:3000/dev/api/v1/location/${district}`)
@@ -86,14 +83,56 @@ export const SelectAreaScreen = () => {
       })
       .catch(err => console.error(err));
   }, [district]);
-  // ===================================================
 
-  const handleSubmit = () => {
+  // Get city data under relevant district
+  useEffect(() => {
+    axios
+      .get(
+        `http://10.0.2.2:3000/dev/api/v1/client/client/${route.params.mobileNo}`,
+      )
+      .then(response => {
+        setClientId(response.data);
+      })
+      .catch(err => console.error(err));
+  }, [route.params.mobileNo]);
+
+  // Update user district and town to DB
+  useEffect(() => {
+    axios
+      .patch(`http://10.0.2.2:3000/dev/api/v1/client/${clientId}`, {
+        district: district,
+        homeTown: town,
+      })
+      .then(() => {})
+      .catch(err => console.error(err));
+  }, [district, town, clientId]);
+
+  // Back handler function
+  // Stop Going back from Select Area to Login
+  const handlerBackPress = () => {
+    Alert.alert('Exit from App', 'Are you sure want to exit?', [
+      {
+        text: 'Cancel',
+        onPress: () => null,
+        style: 'cancel',
+      },
+      {
+        text: 'Exit',
+        onPress: () => BackHandler.exitApp(),
+      },
+    ]);
+    return true;
+  };
+  useFocusEffect(() => {
+    BackHandler.addEventListener('hardwareBackPress', handlerBackPress);
+    return () => {
+      BackHandler.removeEventListener('hardwareBackPress', handlerBackPress);
+    };
+  });
+
+  const handleFormSubmit = () => {
     if (flag1 && flag2) {
-      //console.log(town, district);
       navigation.navigate('Tab');
-      // setTown('');
-      // setDistrict('');
       setFlag1(false);
       setFlag2(false);
     } else {
@@ -108,19 +147,6 @@ export const SelectAreaScreen = () => {
         showsVerticalScrollIndicator={false}
         style={{backgroundColor: Colors.PrimaryWhite}}>
         <View style={{marginHorizontal: RPW(8), marginVertical: RPH(10)}}>
-          <View>
-            <TouchableOpacity
-              onPress={() => {
-                navigation.goBack();
-              }}>
-              <FontAwesome6
-                name="angle-left"
-                size={35}
-                color={Colors.PrimaryBlack}
-              />
-            </TouchableOpacity>
-          </View>
-
           <View className="my-8 items-center">
             <Text className="text-2xl font-extrabold text-primaryBlack">
               Select your area
@@ -215,7 +241,11 @@ export const SelectAreaScreen = () => {
 
           {/* Call button component */}
           <View className="mt-5">
-            <PrimaryButton text="Continue" action={handleSubmit} flag={true} />
+            <PrimaryButton
+              text="Continue"
+              action={handleFormSubmit}
+              flag={true}
+            />
           </View>
         </View>
       </ScrollView>

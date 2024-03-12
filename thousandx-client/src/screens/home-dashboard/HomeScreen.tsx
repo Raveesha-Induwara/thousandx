@@ -5,6 +5,7 @@ import {
   StatusBar,
   FlatList,
   Dimensions,
+  BackHandler,
 } from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {useNav} from '../../navigation/RootNavigation';
@@ -20,6 +21,7 @@ import {SearchBarComponent} from '../../components/Searchbar';
 import {useBottomTabBarHeight} from '@react-navigation/bottom-tabs';
 import {CardSlider} from '../../components/CardSlider';
 import axios from 'axios';
+import { useFocusEffect } from '@react-navigation/native';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -63,6 +65,19 @@ export const HomeScreen = ({}) => {
       })
       .catch(err => console.error(err));
   }, []);
+
+  // Back handler function
+  // Stop Going back from Home to Login
+  const handlerBackPress = () => {
+    BackHandler.exitApp();
+    return true;
+  };
+  useFocusEffect(() => {
+    BackHandler.addEventListener('hardwareBackPress', handlerBackPress);
+    return () => {
+      BackHandler.removeEventListener('hardwareBackPress', handlerBackPress);
+    };
+  });
 
   // Category items render method
   const _renderCategories = ({item}: any) => {

@@ -7,9 +7,9 @@ export type RootStackParamList = {
   Explore: {mainCategory: string; subCategory: string};
   SignUp: undefined;
   SignIn: undefined;
-  SelectArea: undefined;
+  SelectArea: {mobileNo: string};
   Welcome: undefined;
-  Verification: undefined;
+  Verification: {mobileNo: string};
   SplashScreen1: undefined;
   SplashScreen2: undefined;
   SplashScreen3: undefined;

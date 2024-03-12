@@ -21,7 +21,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Tab"
+        initialRouteName="SignUp"
         screenOptions={{
           headerShown: false,
           headerStyle: {
