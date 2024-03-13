@@ -1,8 +1,16 @@
 {
   "translation": {
-     "English": "English",
+    "English": "English",
     "Sinhala": "සිංහල",
     "Tamil": "தமிழ்",
-    "Language": "மொழி"
+    "Language": "மொழி",
+    "Edit Profile": "சுயவிவரத்தைத் திருத்து",
+    "Manage Address": "முகவரியை நிர்வகிக்கவும்",
+    "Settings": "அமைப்புகள்",
+    "Help & FAQ":"ஆதரவு",
+    "Privacy and Policy": "தனியுரிமை மற்றும் கொள்கை",
+    "My Profile": "என் கணக்கு",
+    "Terms of use": "ஒழுங்குமுறைகள்",
+    "Logout": "விடு"
   }
 }
