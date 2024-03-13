@@ -29,7 +29,7 @@ export class ClientController {
     return this.usersService.findUsers();
   }
 
-  @Get("/client/:mobileNo")
+  @Get("/id/:mobileNo")
   @ApiOperation({ summary: "Get client id using mobile number" })
   async findUserId(@Param("mobileNo") mobileNo: string): Promise<Client[]> {
     return this.usersService.findUserId(mobileNo);

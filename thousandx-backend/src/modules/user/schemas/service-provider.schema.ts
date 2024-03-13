@@ -4,10 +4,10 @@ import { HydratedDocument } from "mongoose";
 
 export type ServiceProviderDocument = HydratedDocument<ServiceProvider>;
 
-@Schema()
+@Schema({ collection: "service_provider" })
 export class ServiceProvider {
-  @Prop({ required: true })
-  userID: string;
+  // @Prop({ required: true })
+  // userID: string;
 
   @Prop({ required: true })
   name: string;
@@ -52,4 +52,5 @@ export class ServiceProvider {
   language: string;
 }
 
-export const ServiceProviderSchema = SchemaFactory.createForClass(ServiceProvider);
+export const ServiceProviderSchema =
+  SchemaFactory.createForClass(ServiceProvider);

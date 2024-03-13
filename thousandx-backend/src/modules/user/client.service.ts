@@ -23,6 +23,9 @@ export class ClientService {
 
   async findUserId(mobileNo: string): Promise<any> {
     const user = this.userModel.findOne({mobileNo: mobileNo}).exec();
+    if (!user) {
+      throw new BadRequestException("This mobile number is not registered.");
+    }
     return (await user)._id;
   }
 
