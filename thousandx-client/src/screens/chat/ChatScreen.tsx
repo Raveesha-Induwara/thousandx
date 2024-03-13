@@ -12,6 +12,8 @@ import {
 } from 'react-native';
 import {initializeApp} from 'firebase/app';
 import {getDatabase, ref, onValue, push, off} from 'firebase/database';
+import EvilIcons from 'react-native-vector-icons/EvilIcons';
+import {Colors} from '../../utils/Colors';
 
 interface Message {
   text: string;
@@ -77,11 +79,11 @@ const ChatScreen = () => {
   return (
     <View style={styles.container}>
       <FlatList
-        data={messages}
+        data={messages.slice().reverse()}
         renderItem={renderMessage}
         keyExtractor={item => item.timestamp.toString()}
         contentContainerStyle={styles.messagesContainer}
-        inverted
+        inverted={true}
       />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -92,8 +94,14 @@ const ChatScreen = () => {
           value={messageInput}
           onChangeText={text => setMessageInput(text)}
         />
-        <TouchableOpacity style={styles.sendButton} onPress={sendMessage}>
-          <Text style={styles.sendButtonText}>Send</Text>
+        <TouchableOpacity onPress={sendMessage}>
+          <View className="w-9 items-center">
+            <EvilIcons
+              name="sc-telegram"
+              size={35}
+              color={Colors.PrimaryBlack}
+            />
+          </View>
         </TouchableOpacity>
       </KeyboardAvoidingView>
     </View>
@@ -105,6 +113,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F5F5F5',
     paddingBottom: 78,
+    paddingTop: 30,
   },
 
   messagesContainer: {
@@ -119,7 +128,7 @@ const styles = StyleSheet.create({
   },
   sentMessage: {
     alignSelf: 'flex-end',
-    backgroundColor: '#001899',
+    backgroundColor: '#38A188',
   },
   receivedMessage: {
     alignSelf: 'flex-start',
