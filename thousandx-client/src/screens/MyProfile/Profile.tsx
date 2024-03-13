@@ -89,7 +89,6 @@ const Profile = () => {
             className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
             onPress={() => {
               // Navigating to manage address screen
-              //add the screen name
               navigation.navigate('ManageScreen');
             }}>
             <View className="w-9 items-center">
@@ -101,7 +100,7 @@ const Profile = () => {
             </View>
             <View className="flex-1 justify-center ">
               <Text className="font-semibold text-black text-lg">
-                Manage Address
+                {t('Manage Address')}
               </Text>
             </View>
             <View className="w-9 items-center">
@@ -113,14 +112,15 @@ const Profile = () => {
             className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
             onPress={() => {
               // Navigating to Language screen
-              //add the screen name
               navigation.navigate('LanguageSelectionScreen');
             }}>
             <View className="w-9 items-center">
               <AntDesign name="earth" size={20} color={Colors.PrimaryBlack} />
             </View>
             <View className="flex-1 justify-center ">
-              <Text className="font-bold text-black text-lg">Language</Text>
+              <Text className="font-bold text-black text-lg">
+                {t('Language')}
+              </Text>
             </View>
             <View className="w-9 items-center">
               <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
@@ -131,14 +131,15 @@ const Profile = () => {
             className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
             onPress={() => {
               // Navigating to Settings screen
-              //add the screen name
               navigation.navigate('LanguageSelectionScreen');
             }}>
             <View className="w-9 items-center">
               <AntDesign name="setting" size={24} color={Colors.PrimaryBlack} />
             </View>
             <View className="flex-1 justify-center ">
-              <Text className="font-bold text-black text-lg">Settings</Text>
+              <Text className="font-bold text-black text-lg">
+                {t('Settings')}
+              </Text>
             </View>
             <View className="w-9 items-center">
               <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
@@ -149,7 +150,6 @@ const Profile = () => {
             className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
             onPress={() => {
               // Navigating to Help & FAQ screen
-              //add the screen name
               navigation.navigate('LanguageSelectionScreen');
             }}>
             <View className="w-9 items-center">
@@ -160,30 +160,8 @@ const Profile = () => {
               />
             </View>
             <View className="flex-1 justify-center ">
-              <Text className="font-bold text-black text-lg">Help & FAQ</Text>
-            </View>
-            <View className="w-9 items-center">
-              <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
-            </View>
-          </TouchableOpacity>
-          {/*Add the tab of  Privacy and Policy screen*/}
-          <TouchableOpacity
-            className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
-            onPress={() => {
-              // Navigating to  Privacy and Policy screen
-              //add the screen name
-              navigation.navigate('LanguageSelectionScreen');
-            }}>
-            <View className="w-9 items-center">
-              <AntDesign
-                name="solution1"
-                size={24}
-                color={Colors.PrimaryBlack}
-              />
-            </View>
-            <View className="flex-1 justify-center ">
               <Text className="font-bold text-black text-lg">
-                Privacy and Policy
+                {t('Help & FAQ')}
               </Text>
             </View>
             <View className="w-9 items-center">
@@ -195,7 +173,29 @@ const Profile = () => {
             className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
             onPress={() => {
               // Navigating to  Privacy and Policy screen
-              //add the screen name
+              navigation.navigate('LanguageSelectionScreen');
+            }}>
+            <View className="w-9 items-center">
+              <AntDesign
+                name="solution1"
+                size={24}
+                color={Colors.PrimaryBlack}
+              />
+            </View>
+            <View className="flex-1 justify-center ">
+              <Text className="font-bold text-black text-lg">
+                {t('Privacy and Policy')}
+              </Text>
+            </View>
+            <View className="w-9 items-center">
+              <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
+            </View>
+          </TouchableOpacity>
+          {/*Add the tab of  Privacy and Policy screen*/}
+          <TouchableOpacity
+            className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
+            onPress={() => {
+              // Navigating to  Privacy and Policy screen
               navigation.navigate('LanguageSelectionScreen');
             }}>
             <View className="w-9 items-center">
@@ -206,7 +206,9 @@ const Profile = () => {
               />
             </View>
             <View className="flex-1 justify-center ">
-              <Text className="font-bold text-black text-lg">Terms of use</Text>
+              <Text className="font-bold text-black text-lg">
+                {t('Terms of use')}
+              </Text>
             </View>
             <View className="w-9 items-center">
               <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
@@ -222,7 +224,9 @@ const Profile = () => {
               <AntDesign name="logout" size={24} color={Colors.PrimaryBlack} />
             </View>
             <View className="flex-1 justify-center ml-2.5">
-              <Text className="font-bold text-black text-base">Logout</Text>
+              <Text className="font-bold text-black text-base">
+                {t('Logout')}
+              </Text>
             </View>
           </TouchableOpacity>
         </View>
