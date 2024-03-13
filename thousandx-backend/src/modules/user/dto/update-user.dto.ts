@@ -1,4 +1,4 @@
-import { IsOptional, IsString, Length } from "class-validator";
+import { IsNumber, IsOptional, IsString, Length } from "class-validator";
 
 export class UpdateClientDto {
   @IsOptional()
@@ -15,7 +15,7 @@ export class UpdateClientDto {
 
   @IsOptional()
   @IsString()
-  picture?: string;
+  profilePic?: string;
 
   @IsOptional()
   @IsString()
@@ -28,10 +28,6 @@ export class UpdateClientDto {
   @IsOptional()
   @IsString()
   dob?: Date;
-
-  @IsOptional()
-  @IsString()
-  language?: string;
 }
 
 export class UpdateServiceProviderDto {
@@ -49,7 +45,11 @@ export class UpdateServiceProviderDto {
 
   @IsOptional()
   @IsString()
-  avatarUrl?: string;
+  NIC: string;
+
+  @IsOptional()
+  @IsString()
+  profilePic?: string;
 
   @IsOptional()
   @IsString()
@@ -64,8 +64,20 @@ export class UpdateServiceProviderDto {
   dob?: Date;
 
   @IsOptional()
-  @IsString()
-  language?: string;
+  @IsNumber()
+  hourlyRate?: number;
+
+  @IsOptional()
+  @IsNumber()
+  description?: string;
+
+  @IsOptional()
+  @IsNumber()
+  noOfReviews?: number;
+
+  @IsOptional()
+  @IsNumber()
+  rating?: number;
 }
 
 export class UpdateAdminDto {

@@ -84,12 +84,10 @@ export const SelectAreaScreen: Screen<'SelectArea'> = ({route}) => {
       .catch(err => console.error(err));
   }, [district]);
 
-  // Get city data under relevant district
+  // Get the client id using mobile number
   useEffect(() => {
     axios
-      .get(
-        `http://10.0.2.2:3000/dev/api/v1/client/client/${route.params.mobileNo}`,
-      )
+      .get(`http://10.0.2.2:3000/dev/api/v1/client/id/${route.params.mobileNo}`)
       .then(response => {
         setClientId(response.data);
       })

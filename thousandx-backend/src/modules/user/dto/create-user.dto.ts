@@ -3,17 +3,12 @@ import {
   IsEmail,
   IsMobilePhone,
   IsNotEmpty,
-  IsNumber,
   IsOptional,
   IsString,
   Length,
 } from "class-validator";
 
 export class CreateClientDto {
-  @IsNumber()
-  @IsOptional()
-  clientID: number = 1;
-
   @ApiProperty()
   @IsString()
   name: string;

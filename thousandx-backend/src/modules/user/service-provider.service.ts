@@ -5,7 +5,6 @@ import {
   ServiceProvider,
   ServiceProviderDocument,
 } from "src/modules/user/schemas/service-provider.schema";
-import { v4 as uuid } from "uuid";
 import { CreateServiceProviderDto } from "./dto/create-user.dto";
 import { UpdateServiceProviderDto } from "./dto/update-user.dto";
 

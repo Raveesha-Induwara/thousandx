@@ -45,7 +45,7 @@ export class ClientController {
   @ApiOperation({ summary: "Create a new client" })
   @ApiCreatedResponse({ description: "Created user object as response" })
   @ApiBadRequestResponse({ description: "User cannot register. Try again!" })
-  async createUser(@Body() createClientDto: CreateClientDto) {
+  async createUser(@Body() createClientDto: CreateClientDto): Promise<Client> {
     return this.usersService.createUser(createClientDto);
   }
 
