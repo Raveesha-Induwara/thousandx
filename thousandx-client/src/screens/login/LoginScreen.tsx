@@ -2,12 +2,10 @@ import {Screen, useNav} from '../../navigation/RootNavigation';
 import {ScrollView, View} from 'react-native';
 import {Button, KeyboardAvoidingView, Text} from '../../components/rneui';
 import React from 'react';
-import {useTranslation} from 'react-i18next';
 import Form from '../../components/form';
 
 export const LoginScreen: Screen<'Login'> = ({route}) => {
   const navigation = useNav();
-  const {t} = useTranslation();
   const [form] = Form.useForm();
   return (
     <KeyboardAvoidingView>
@@ -28,9 +26,7 @@ export const LoginScreen: Screen<'Login'> = ({route}) => {
                   name: 'Name',
                   props: {placeholder: 'Name'},
                   options: {
-                    rules: [
-                      {required: true, message: 'Name is required'},
-                    ],
+                    rules: [{required: true, message: 'Name is required'}],
                   },
                 },
                 {

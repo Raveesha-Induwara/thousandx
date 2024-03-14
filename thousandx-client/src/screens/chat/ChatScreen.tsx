@@ -57,7 +57,7 @@ const ChatScreen = () => {
       const newMessage: Message = {
         text: messageInput,
         timestamp: new Date().getTime(),
-        sender: 'user1', // Replace with actual user identification
+        sender: 'user2', // Replace with actual user identification
       };
 
       const messagesRef = ref(getDatabase(firebaseApp), 'messages');
@@ -70,7 +70,7 @@ const ChatScreen = () => {
     <View
       style={[
         styles.messageContainer,
-        item.sender === 'user1' ? styles.sentMessage : styles.receivedMessage,
+        item.sender === 'user2' ? styles.sentMessage : styles.receivedMessage,
       ]}>
       <Text style={styles.messageText}>{item.text}</Text>
     </View>
