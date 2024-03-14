@@ -105,11 +105,14 @@ const AddressManage = () => {
         },
         {
           text: 'Delete',
-          onPress: () => {
+          onPress: async () => {
             const updatedAddresses = [...addresses]; // Create a copy of the existing addresses array
             updatedAddresses.splice(index, 1); // Remove the address at the specified index
             setAddresses(updatedAddresses); // Update the state with the modified addresses
             setSelectedAddressIndex(null); // Reset the selected address index
+
+            // Save the updated addresses to local storage
+            await saveAddressesToLocal(updatedAddresses);
           },
           style: 'destructive', // Style the button as a destructive action
         },
@@ -125,12 +128,13 @@ const AddressManage = () => {
           navigation.goBack();
         }}
       />
-      <TouchableOpacity
-        className="relative top-0 left-0 right-0 bg-primaryBlue p-2 rounded-md m-4 mt-6 items-center"
-        onPress={handleAddAddress}>
-        <Text className="font-bold text-lg text-white ">Add Address</Text>
-      </TouchableOpacity>
-      <View className="flex-1 p-4 justify-center">
+
+      <View className="flex-1 p-4 bg-white justify-center">
+        <TouchableOpacity
+          className="relative top-0 left-0 right-0 bg-primaryBlue p-2 rounded-md m-4 mt-6 items-center"
+          onPress={handleAddAddress}>
+          <Text className="font-bold text-lg text-white ">Add Address</Text>
+        </TouchableOpacity>
         <View className="h-1" />
         <ScrollView className="flex-grow">
           {addresses.map((address, index) => (

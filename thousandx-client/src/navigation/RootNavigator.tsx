@@ -1,11 +1,13 @@
+// RootNavigator.js
 import {NavigationContainer} from '@react-navigation/native';
 import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {RootStackParamList} from './RootNavigation';
 import EditProfile from '../screens/my-profile/EditProfile.tsx'; // Import the Edit Profile Screen
-import Profile from '../screens/my-profile/ProfileScreen.tsx'; // Import the My Profile Screen
+import ProfileScreen from '../screens/my-profile/ProfileScreen.tsx'; // Import the My Profile Screen
 import AddressManage from '../screens/my-profile/AddressManage.tsx';
 import LanguageSelectionScreen from '../screens/my-profile/LanguageSelectionScreen.tsx';
+import {BookingDetailsScreen} from '../screens/bookingDetails/BookingDetailsScreen.tsx';
 import OrderInvoiceScreen from '../screens/orderInvoice/OrderInvoiceScreen.tsx';
 import TrackServiceScreen from '../screens/trackServiceStatus/TrackServiceScreen.tsx';
 import {TabNavigator} from '../navigation/TabNavigator.tsx';
@@ -20,9 +22,11 @@ import {SplashScreen1} from '../screens/splash/SplashScreen1.tsx';
 import {SplashScreen2} from '../screens/splash/SplashScreen2.tsx';
 import {SplashScreen3} from '../screens/splash/SplashScreen3.tsx';
 import {ServiceFilterScreen} from '../screens/filter/ServiceFilterScreen.tsx';
+import {Colors} from '../utils/Colors.ts';
 import {TaskerProfileScreen} from '../screens/TaskerProfile/TaskerProfileScreen.tsx';
 import {SchedulingScreen} from '../screens/TaskerProfile/SchedulingScreen.tsx';
-import {Colors} from '../utils/Colors.ts';
+import Settings from '../screens/my-profile/Settings.tsx';
+// import {FONT_FAMILY} from '../../App.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -48,7 +52,8 @@ export const RootNavigator: React.FC = () => {
           component={TabNavigator}
           options={{animation: 'slide_from_bottom'}}
         />
-        <Stack.Screen name="Profile" component={Profile} />
+        <Stack.Screen name="Profile" component={ProfileScreen} />
+        {/*Screen Added */}
         <Stack.Screen name="EditProfileScreen" component={EditProfile} />
         <Stack.Screen name="ManageScreen" component={AddressManage} />
         <Stack.Screen
@@ -129,6 +134,13 @@ export const RootNavigator: React.FC = () => {
           }}
         />
         <Stack.Screen
+          name="BookingDetails"
+          component={BookingDetailsScreen}
+          options={{
+            title: 'BookingDetails',
+          }}
+        />
+        <Stack.Screen
           name="TaskerProfile"
           component={TaskerProfileScreen}
           options={{
@@ -157,6 +169,7 @@ export const RootNavigator: React.FC = () => {
             title: 'TrackService',
           }}
         />
+        <Stack.Screen name="Setting" component={Settings} />
       </Stack.Navigator>
     </NavigationContainer>
   );

@@ -23,6 +23,7 @@ export type RootStackParamList = {
   SplashScreen2: undefined;
   SplashScreen3: undefined;
   Service_Filter: undefined;
+  Setting: undefined;
 };
 
 export type NavigationHookType = NativeStackNavigationProp<RootStackParamList>;
