@@ -21,6 +21,7 @@ import * as path from "path";
 import { ConfigModule } from "@nestjs/config";
 import { ServiceCategoryModule } from "../service-category/service-category.module";
 import { LocationModule } from "../location/location.module";
+import { ServiceModule } from "../service/service.module";
 
 @Module({
   imports: [
@@ -55,6 +56,7 @@ import { LocationModule } from "../location/location.module";
     // SyncModule,
     ServiceCategoryModule,
     LocationModule,
+    ServiceModule,
   ],
   controllers: [AppController],
   providers: [
