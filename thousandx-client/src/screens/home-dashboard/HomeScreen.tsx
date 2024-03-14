@@ -91,7 +91,7 @@ export const HomeScreen = ({}) => {
           <View
             className="w-20 py-4 px-4 items-center justify-items-center rounded-xl"
             style={
-              item === category
+              item.category === category
                 ? {backgroundColor: Colors.PrimaryGrey}
                 : {backgroundColor: Colors.PrimaryLightGrey}
             }>
@@ -99,7 +99,9 @@ export const HomeScreen = ({}) => {
               name={item.iconName}
               size={35}
               color={
-                item === category ? Colors.PrimaryBlack : Colors.PrimaryBlue
+                item.category === category
+                  ? Colors.PrimaryBlack
+                  : Colors.PrimaryBlue
               }
             />
           </View>
