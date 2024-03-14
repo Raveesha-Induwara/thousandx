@@ -26,6 +26,7 @@ import {LoginScreen} from '../screens/login/LoginScreen.tsx';
 import {Colors} from '../utils/Colors.ts';
 import {TaskerProfileScreen} from '../screens/TaskerProfile/TaskerProfileScreen.tsx';
 import {SchedulingScreen} from '../screens/TaskerProfile/SchedulingScreen.tsx';
+import Settings from '../screens/MyProfile/Settings.tsx';
 // import {FONT_FAMILY} from '../../App.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -176,6 +177,7 @@ export const RootNavigator: React.FC = () => {
             title: 'TrackService',
           }}
         />
+        <Stack.Screen name="Setting" component={Settings} />
       </Stack.Navigator>
     </NavigationContainer>
   );
