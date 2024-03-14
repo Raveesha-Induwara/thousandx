@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {View, StatusBar, Dimensions} from 'react-native';
 import {
   SafeAreaView,
@@ -12,6 +12,7 @@ import {useTranslation} from 'react-i18next';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import {PrimaryButton} from '../../components/PrimaryButton';
 import Form from '../../components/form';
+import axios from 'axios';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -29,15 +30,29 @@ export const SignUpScreen: React.FC = () => {
   const navigation = useNav();
   const {t} = useTranslation();
   const [form] = Form.useForm();
+  // ===================================================
+  const [userName, setUserName] = useState(null);
+  const [mobileNo, setMobileNo] = useState('');
+  const [error, setError] = useState(null);
 
-  // Navigate to the OTP screen
-  const goToRequestOTPScreen = () => {
-    navigation.navigate('Verification');
-  };
-  // Navigate to the Welcome screen
-  const goToBackScreen = () => {
-    navigation.navigate('Welcome');
-  };
+  // Call create new user api
+  useEffect(() => {
+    axios
+      .post('http://10.0.2.2:3000/dev/api/v1/client', {
+        name: userName,
+        mobileNo: mobileNo,
+      })
+      .then(() => {
+        setError(null);
+        navigation.navigate('Verification', {mobileNo});
+      })
+      .catch(err => {
+        if (err.response && userName != null) {
+          setError(err.response.data.message);
+        }
+      });
+  }, [userName, mobileNo, navigation]);
+  // ===================================================
 
   return (
     <SafeAreaView className="flex-1">
@@ -47,7 +62,11 @@ export const SignUpScreen: React.FC = () => {
         style={{backgroundColor: Colors.PrimaryWhite}}>
         <View style={{marginHorizontal: RPW(8), marginVertical: RPH(10)}}>
           <View>
-            <TouchableOpacity onPress={goToBackScreen}>
+            <TouchableOpacity
+              // Navigate to the Welcome screen
+              onPress={() => {
+                navigation.goBack();
+              }}>
               <FontAwesome6
                 name="angle-left"
                 size={35}
@@ -55,7 +74,6 @@ export const SignUpScreen: React.FC = () => {
               />
             </TouchableOpacity>
           </View>
-
           <View className="my-10 items-center">
             <Text className="text-3xl font-extrabold text-primaryBlack">
               Sign Up
@@ -64,18 +82,17 @@ export const SignUpScreen: React.FC = () => {
               Create your account
             </Text>
           </View>
-
           {/* Form */}
           <Form
             form={form}
             onFinish={value => {
-              console.log('Values', JSON.stringify(value));
-              goToRequestOTPScreen();
+              setUserName(value.name);
+              setMobileNo(value.mobileNo);
             }}>
             <Form.Items
               schema={[
                 {
-                  id: 'mobile',
+                  id: 'mobileNo',
                   type: 'phone',
                   name: 'Mobile number',
                   props: {
@@ -93,7 +110,7 @@ export const SignUpScreen: React.FC = () => {
                   },
                 },
                 {
-                  id: 'username',
+                  id: 'name',
                   type: 'email',
                   name: 'User name',
                   props: {placeholder: 'User name'},
@@ -104,6 +121,16 @@ export const SignUpScreen: React.FC = () => {
               ]}
             />
           </Form>
+
+          {/*conditional Rendering to display error message */}
+          <View className="-mt-5">
+            {error != null ? (
+              <Text className="text-red-500 text-sm">{error}</Text>
+            ) : (
+              <Text />
+            )}
+          </View>
+
           {/* Call button component */}
           <View className="mt-5">
             <PrimaryButton

@@ -3190,9 +3190,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-navigation/material-top-tabs@npm:^6.6.6":
-  version: 6.6.11
-  resolution: "@react-navigation/material-top-tabs@npm:6.6.11"
+"@react-navigation/material-top-tabs@npm:^6.6.12":
+  version: 6.6.12
+  resolution: "@react-navigation/material-top-tabs@npm:6.6.12"
   dependencies:
     color: "npm:^4.2.3"
     warn-once: "npm:^0.1.0"
@@ -3202,7 +3202,7 @@ __metadata:
     react-native: "*"
     react-native-pager-view: ">= 4.0.0"
     react-native-tab-view: ">= 3.0.0"
-  checksum: 66359963ad08ef58a18b6a8e6309e18f44808c309127e87f97bf41aa8993a6726186ecc4798e2d53e6338480d14d7813e529dc9c19457ed0e62d535cb7cc3032
+  checksum: 305a1555296ed084f667a04be56602e41234874b7d09a57ac641fc9da01b8a7026e7a3c35198a8035c672c0d863973afa314038b04f4e0129e5c44ff2eea4edc
   languageName: node
   linkType: hard
 
@@ -11161,7 +11161,7 @@ __metadata:
     "@react-native/metro-config": "npm:^0.73.2"
     "@react-native/typescript-config": "npm:^0.73.1"
     "@react-navigation/bottom-tabs": "npm:^6.5.11"
-    "@react-navigation/material-top-tabs": "npm:^6.6.6"
+    "@react-navigation/material-top-tabs": "npm:^6.6.12"
     "@react-navigation/native": "npm:^6.1.10"
     "@react-navigation/native-stack": "npm:^6.9.17"
     "@rneui/base": "npm:^4.0.0-rc.8"

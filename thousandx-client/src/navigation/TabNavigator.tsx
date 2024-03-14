@@ -8,8 +8,7 @@ import {Colors} from '../utils/Colors';
 import {HomeScreen} from '../screens/home-dashboard/HomeScreen';
 import {BookingScreen} from '../screens/booking/BookingScreen';
 import ChatScreen from '../screens/chat/ChatScreen';
-import Profile from '../screens/MyProfile/Profile';
-import {FONT_FAMILY} from '../../App';
+import ProfileScreen from '../screens/my-profile/ProfileScreen';
 
 // Get screen dimension
 const screenHeight = Dimensions.get('window').height;
@@ -29,7 +28,6 @@ export const TabNavigator = () => {
         tabBarShowLabel: true,
         tabBarLabelStyle: styles.tabBarLabelStyle,
         tabBarHideOnKeyboard: true,
-        tabBarInactiveTintColor: Colors.SecondaryGrey,
         tabBarActiveTintColor: Colors.PrimaryBlack,
         headerShown: false,
         tabBarStyle: styles.tabBarStyle,
@@ -72,19 +70,7 @@ export const TabNavigator = () => {
         name="Booking"
         component={BookingScreen}
         options={{
-          title: 'My Booking',
-          // headerShown: true,
-          // headerTitleAlign: 'center',
-          // headerShadowVisible: false,
-
-          // headerTitleStyle: {
-          //   fontFamily: FONT_FAMILY,
-          //   fontWeight: '700',
-          //   color: Colors.PrimaryBlack,
-          // },
-          // headerStyle: {
-          //   backgroundColor: Colors.PrimaryWhite,
-          // },
+          tabBarLabel: 'Booking',
         }}
       />
       <Tab.Screen
@@ -96,7 +82,7 @@ export const TabNavigator = () => {
       />
       <Tab.Screen
         name="Profile"
-        component={Profile}
+        component={ProfileScreen}
         options={{
           tabBarLabel: 'Profile',
         }}
@@ -113,7 +99,7 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   tabBarLabelStyle: {
-    marginTop: 0,
+    marginTop: -6,
     marginBottom: 6,
     fontWeight: 'bold',
     fontSize: 14,

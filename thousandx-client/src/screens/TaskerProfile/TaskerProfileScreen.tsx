@@ -8,7 +8,6 @@ import {Button} from '@rneui/themed';
 
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
-import classNames from 'classnames';
 
 import Header from '../../components/header/HeaderNav';
 import TaskerDetails from './Data/TaskerDetails';
@@ -184,7 +183,9 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                     backgroundColor: Colors.PrimaryBlue,
                   },
                 ]}
-                onPress={navigation.navigate('Scheduling')}>
+                onPress={() => {
+                  navigation.navigate('Scheduling');
+                }}>
                 BOOKING
               </Button>
             </View>

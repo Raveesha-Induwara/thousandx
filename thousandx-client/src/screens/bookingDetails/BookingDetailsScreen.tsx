@@ -13,9 +13,8 @@ import {Screen, useNav} from '../../navigation/RootNavigation';
 import OrdersInfo from '../../data/OrderInfo';
 
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import {Colors, FontFamily} from '../../utils/Colors';
+import {Colors} from '../../utils/Colors';
 import {CustomButton} from '../../components/CustomButton';
-import {title} from 'radash';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 
 export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {

@@ -1,12 +1,20 @@
-import React from 'react';
-import {View, Text, Dimensions, SafeAreaView, StatusBar} from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {
+  View,
+  Text,
+  Dimensions,
+  SafeAreaView,
+  StatusBar,
+  Alert,
+} from 'react-native';
 import {ScrollView, TouchableOpacity} from '../../components/rneui';
 import {Colors} from '../../utils/Colors';
 import {useTranslation} from 'react-i18next';
-import {useNav} from '../../navigation/RootNavigation';
+import {Screen, useNav} from '../../navigation/RootNavigation';
 import {PrimaryButton} from '../../components/PrimaryButton';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import Form from '../../components/form';
+import axios from 'axios';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -20,25 +28,36 @@ const RPH = (percentage: number) => {
   return (percentage / 100) * screenHeight;
 };
 
-export const VerificationScreen: React.FC = () => {
+export const VerificationScreen: Screen<'Verification'> = ({route}) => {
+  const mobileNo = route.params.mobileNo;
   const navigation = useNav();
   const {t} = useTranslation();
   const [form] = Form.useForm();
+  const [resendClicked, setResendClicked] = useState(false);
+  const [verificationCode, setVerificationCode] = useState(null);
+
+  // Call the api to get verification code
+  useEffect(() => {
+    axios
+      .get(`http://10.0.2.2:3000/dev/api/v1/client/${route.params.mobileNo}`)
+      .then(response => {
+        Alert.alert('OTP code', `Your OTP code is ${response.data.toString()}`);
+        setVerificationCode(response.data);
+      })
+      .catch(err => {
+        Alert.alert(err.response.data.toString());
+      });
+  }, [resendClicked, route.params.mobileNo]);
 
   // Navigate to the Next screen according to previous state
   const goToNextScreen = () => {
     const routes = navigation.getState()?.routes; // Get the previous route name
     const prevRoute = routes[routes.length - 2]; // -2 because -1 is the current route
     if (prevRoute.name === 'SignUp') {
-      navigation.navigate('SelectArea');
+      navigation.navigate('SelectArea', {mobileNo});
     } else {
       navigation.navigate('Tab');
     }
-  };
-
-  // Navigate to the Welcome screen
-  const goToBackScreen = () => {
-    navigation.goBack();
   };
 
   return (
@@ -48,7 +67,10 @@ export const VerificationScreen: React.FC = () => {
         {/* Main container */}
         <View style={{marginHorizontal: RPW(8), marginVertical: RPH(10)}}>
           <View>
-            <TouchableOpacity onPress={goToBackScreen}>
+            <TouchableOpacity
+              onPress={() => {
+                navigation.goBack();
+              }}>
               <FontAwesome6
                 name="angle-left"
                 size={35}
@@ -71,8 +93,12 @@ export const VerificationScreen: React.FC = () => {
             <Form
               form={form}
               onFinish={value => {
-                console.log('Values', JSON.stringify(value));
-                goToNextScreen();
+                // eslint-disable-next-line eqeqeq
+                if (verificationCode == value.verificationCode) {
+                  goToNextScreen();
+                } else {
+                  Alert.alert('Verification code is Invalid');
+                }
               }}>
               <Form.Items
                 schema={[
@@ -102,7 +128,12 @@ export const VerificationScreen: React.FC = () => {
             <Text className="text-xl font-bold text-primaryBlack">
               Didn't you get sms?
             </Text>
-            <TouchableOpacity>
+            <TouchableOpacity
+              onPress={() =>
+                resendClicked === false
+                  ? setResendClicked(true)
+                  : setResendClicked(false)
+              }>
               <Text className="text-xl font-bold text-primaryYellow">
                 {'   '}
                 Resend Code

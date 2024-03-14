@@ -1,22 +1,16 @@
-import {useState} from 'react';
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import {
   SafeAreaView,
   StatusBar,
   StyleSheet,
-  Text,
   View,
   Dimensions,
-  TouchableOpacity,
 } from 'react-native';
-import StepIndicator from 'react-native-step-indicator';
 //import {statusData} from '../../data/oderStatus';
 import {Colors} from '../../utils/Colors';
-import AntDesign from 'react-native-vector-icons/AntDesign';
 import Timeline from 'react-native-timeline-flatlist';
 import {Header} from '../../components/HeaderNav';
 import {ScrollView} from '../../components/rneui';
-import {color} from '@rneui/base';
 
 const {width, height} = Dimensions.get('window');
 

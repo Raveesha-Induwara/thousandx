@@ -5,6 +5,7 @@ import {
   StatusBar,
   FlatList,
   Dimensions,
+  BackHandler,
 } from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {useNav} from '../../navigation/RootNavigation';
@@ -14,21 +15,17 @@ import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import {Colors} from '../../utils/Colors';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import CategoryData from '../../data/categoryData';
 import {ServiceCard} from '../../components/ServiceCard';
 import ServiceCardData from '../../data/serviceData';
 import {SearchBarComponent} from '../../components/Searchbar';
 import {useBottomTabBarHeight} from '@react-navigation/bottom-tabs';
 import {CardSlider} from '../../components/CardSlider';
+import axios from 'axios';
+import { useFocusEffect } from '@react-navigation/native';
 
 // Get screen dimension
-const screenHeight = Dimensions.get('window').height;
 const screenWidth = Dimensions.get('window').width;
 
-// RPH ans RPW are functions to set responsive width and height
-const RPH = (percentage: number) => {
-  return (percentage / 100) * screenHeight;
-};
 const RPW = (percentage: number) => {
   return (percentage / 100) * screenWidth;
 };
@@ -51,13 +48,36 @@ export const HomeScreen = ({}) => {
   const tabBarHeight = useBottomTabBarHeight();
 
   const [category, setCategory] = useState('');
+  const [categoryData, setCategoryData] = useState(null);
   const [servicesCardList, setServicesCardList] = useState();
-  const [selectedCategory, setSelectedCategory] = useState(null);
 
   // Rerender the services according to the selected category
   useEffect(() => {
     setServicesCardList(getServicesList(category, ServiceCardData));
   }, [category]);
+
+  // Get main categories from DB through api call
+  useEffect(() => {
+    axios
+      .get('http://10.0.2.2:3000/dev/api/v1/service-category')
+      .then(response => {
+        setCategoryData(response.data);
+      })
+      .catch(err => console.error(err));
+  }, []);
+
+  // Back handler function
+  // Stop Going back from Home to Login
+  const handlerBackPress = () => {
+    BackHandler.exitApp();
+    return true;
+  };
+  useFocusEffect(() => {
+    BackHandler.addEventListener('hardwareBackPress', handlerBackPress);
+    return () => {
+      BackHandler.removeEventListener('hardwareBackPress', handlerBackPress);
+    };
+  });
 
   // Category items render method
   const _renderCategories = ({item}: any) => {
@@ -67,12 +87,11 @@ export const HomeScreen = ({}) => {
           className="items-center"
           onPress={() => {
             setCategory(item.category);
-            setSelectedCategory(item);
           }}>
           <View
             className="w-20 py-4 px-4 items-center justify-items-center rounded-xl"
             style={
-              item === selectedCategory
+              item.category === category
                 ? {backgroundColor: Colors.PrimaryGrey}
                 : {backgroundColor: Colors.PrimaryLightGrey}
             }>
@@ -80,7 +99,7 @@ export const HomeScreen = ({}) => {
               name={item.iconName}
               size={35}
               color={
-                item === selectedCategory
+                item.category === category
                   ? Colors.PrimaryBlack
                   : Colors.PrimaryBlue
               }
@@ -185,8 +204,8 @@ export const HomeScreen = ({}) => {
           style={{marginHorizontal: RPW(6)}}
           horizontal={true}
           showsHorizontalScrollIndicator={false}
-          data={CategoryData}
-          keyExtractor={item => item.id.toString()}
+          data={categoryData}
+          keyExtractor={item => item.category_id.toString()}
           renderItem={_renderCategories}
         />
 
