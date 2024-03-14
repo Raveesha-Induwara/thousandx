@@ -16,12 +16,11 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import {Colors} from '../../utils/Colors';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {ServiceCard} from '../../components/ServiceCard';
-import ServiceCardData from '../../data/serviceData';
 import {SearchBarComponent} from '../../components/Searchbar';
 import {useBottomTabBarHeight} from '@react-navigation/bottom-tabs';
 import {CardSlider} from '../../components/CardSlider';
 import axios from 'axios';
-import { useFocusEffect } from '@react-navigation/native';
+import {useFocusEffect} from '@react-navigation/native';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -36,7 +35,7 @@ const getServicesList = (category: string, data: any) => {
     return data;
   } else {
     let serviceList: Array<object> = data.filter(
-      (item: any) => item.category === category,
+      (item: any) => item.serviceCategory === category,
     );
     return serviceList;
   }
@@ -50,11 +49,12 @@ export const HomeScreen = ({}) => {
   const [category, setCategory] = useState('');
   const [categoryData, setCategoryData] = useState(null);
   const [servicesCardList, setServicesCardList] = useState();
+  const [serviceProviderData, setServiceProviderData] = useState(null);
 
   // Rerender the services according to the selected category
   useEffect(() => {
-    setServicesCardList(getServicesList(category, ServiceCardData));
-  }, [category]);
+    setServicesCardList(getServicesList(category, serviceProviderData));
+  }, [category, serviceProviderData]);
 
   // Get main categories from DB through api call
   useEffect(() => {
@@ -62,6 +62,16 @@ export const HomeScreen = ({}) => {
       .get('http://10.0.2.2:3000/dev/api/v1/service-category')
       .then(response => {
         setCategoryData(response.data);
+      })
+      .catch(err => console.error(err));
+  }, []);
+
+  // Get service providers profile data from DB
+  useEffect(() => {
+    axios
+      .get('http://10.0.2.2:3000/dev/api/v1/service_provider')
+      .then(response => {
+        setServiceProviderData(response.data);
       })
       .catch(err => console.error(err));
   }, []);
@@ -175,7 +185,10 @@ export const HomeScreen = ({}) => {
           {/* When click the search bar go to new search screen */}
           <TouchableOpacity
             onPress={() => {
-              navigation.navigate('Explore');
+              navigation.navigate('Explore', {
+                mainCategory: 'All',
+                subCategory: 'All',
+              });
             }}>
             {/* Call the search bar component */}
             <SearchBarComponent />
@@ -225,16 +238,16 @@ export const HomeScreen = ({}) => {
             return (
               <View className="mt-4">
                 <ServiceCard
-                  id={item.id}
-                  category={item.category}
-                  image_link={item.imageLink}
-                  average_rating={item.average_rating}
-                  no_of_reviews={item.no_of_reviews}
+                  name={item.name}
+                  subCategory={item.subServiceCategory}
+                  //image_link={item.imageLink}
+                  average_rating={item.rating}
+                  no_of_reviews={item.noOfReviews}
                 />
               </View>
             );
           }}
-          keyExtractor={item => item.id}
+          keyExtractor={item => item._id}
           extraData={servicesCardList}
         />
       </ScrollView>

@@ -15,8 +15,14 @@ export class ServiceProviderService {
     private readonly userModel: Model<ServiceProviderDocument>,
   ) {}
 
+  // Get specific data from all service providers
   async findUsers(): Promise<ServiceProvider[]> {
-    return this.userModel.find().exec();
+    return this.userModel
+      .find(
+        {},
+        { _id: 1, name: 1, serviceCategory:1, subServiceCategory: 1, noOfReviews: 1, rating: 1, homeTown: 1 },
+      )
+      .exec();
   }
 
   async findUserId(mobileNo: string): Promise<any> {
