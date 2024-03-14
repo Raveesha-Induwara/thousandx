@@ -6,9 +6,9 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {Colors} from '../utils/Colors';
 import {HomeScreen} from '../screens/home-dashboard/HomeScreen';
-import {BookingScreen} from '../screens/Booking/BookingScreen';
+import {BookingScreen} from '../screens/booking/BookingScreen';
 import ChatScreen from '../screens/chat/ChatScreen';
-import Profile from '../screens/MyProfile/Profile';
+import Profile from '../screens/my-profile/ProfileScreen.tsx';
 import {FONT_FAMILY} from '../../App';
 
 // Get screen dimension

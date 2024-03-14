@@ -3,10 +3,10 @@ import {NavigationContainer} from '@react-navigation/native';
 import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {RootStackParamList} from './RootNavigation';
-import EditProfile from '../screens/MyProfile/EditProfile.tsx'; // Import the Edit Profile Screen
-import Profile from '../screens/MyProfile/Profile.tsx'; // Import the My Profile Screen
-import AddressManage from '../screens/MyProfile/AddressManage.tsx';
-import LanguageSelectionScreen from '../screens/MyProfile/LanguageSelectionScreen.tsx';
+import EditProfile from '../screens/my-profile/EditProfile.tsx'; // Import the Edit Profile Screen
+import {ProfileScreen} from '../screens/user-profile/ProfileScreen.tsx'; // Import the My Profile Screen
+import AddressManage from '../screens/my-profile/AddressManage.tsx';
+import LanguageSelectionScreen from '../screens/my-profile/LanguageSelectionScreen.tsx';
 import {BookingDetailsScreen} from '../screens/bookingDetails/BookingDetailsScreen.tsx';
 import OrderInvoiceScreen from '../screens/orderInvoice/OrderInvoiceScreen.tsx';
 import TrackServiceScreen from '../screens/trackServiceStatus/TrackServiceScreen.tsx';
@@ -26,7 +26,7 @@ import {LoginScreen} from '../screens/login/LoginScreen.tsx';
 import {Colors} from '../utils/Colors.ts';
 import {TaskerProfileScreen} from '../screens/TaskerProfile/TaskerProfileScreen.tsx';
 import {SchedulingScreen} from '../screens/TaskerProfile/SchedulingScreen.tsx';
-import Settings from '../screens/MyProfile/Settings.tsx';
+import Settings from '../screens/my-profile/Settings.tsx';
 // import {FONT_FAMILY} from '../../App.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -53,7 +53,7 @@ export const RootNavigator: React.FC = () => {
           component={TabNavigator}
           options={{animation: 'slide_from_bottom'}}
         />
-        <Stack.Screen name="profile" component={Profile} />
+        <Stack.Screen name="profile" component={ProfileScreen} />
         {/*Screen Added */}
         <Stack.Screen name="EditProfileScreen" component={EditProfile} />
         <Stack.Screen name="ManageScreen" component={AddressManage} />
