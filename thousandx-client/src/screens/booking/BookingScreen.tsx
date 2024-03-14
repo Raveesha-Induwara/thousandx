@@ -2,9 +2,14 @@ import * as React from 'react';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 
 import {Colors} from '../../utils/Colors';
-import {FlatList, View} from 'react-native';
-import {useState} from 'react';
+import {FlatList, Image, Text, TouchableOpacity, View} from 'react-native';
+import {Props} from 'react-native-tab-view/lib/typescript/src/TabBar';
+import {FontFamily} from '../../utils/Colors';
+import {useEffect, useState} from 'react';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 import OrdersList from '../../data/OrdersList';
+import {ImageProps} from '@rneui/base';
+import {useNav} from '../../navigation/RootNavigation';
 import OrderLabel from '../../components/orderLabel/orderLabel';
 import {Header} from '../../components/HeaderNav';
 
