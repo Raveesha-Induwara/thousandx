@@ -7,17 +7,23 @@ module.exports = {
         primaryBlue: {
           DEFAULT: '#001899',
         },
-        primaryYellow: {
-          DEFAULT: '#FDD400',
+        secondaryBlue: {
+          DEFAULT: '#4169e1',
         },
         primaryBlack: {
-          DEFAULT: '#050505',
+          DEFAULT: '#000',
+        },
+        secondaryBlack: {
+          DEFAULT: '#2C2B2B',
+        },
+        primaryYellow: {
+          DEFAULT: '#FF9F4B',
         },
         primaryWhite: {
-          DEFAULT: '#F4F4F4',
+          DEFAULT: '#FFFFFF',
         },
         primaryGrey: {
-          DEFAULT: '#A7A7A7',
+          DEFAULT: '#3C3E46',
         },
         primaryLightGrey: {
           DEFAULT: '#EFEFFA',
@@ -29,9 +35,8 @@ module.exports = {
           DEFAULT: '#EEEEEE',
         },
         SecondaryBlue: {
-          DEFAULT: '#EFEFFA'
-        }
-
+          DEFAULT: '#EFEFFA',
+        },
       },
       flex: {
         0.2: '0.2',
@@ -44,4 +49,3 @@ module.exports = {
   },
   plugins: [],
 };
-

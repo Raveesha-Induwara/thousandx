@@ -151,9 +151,9 @@ export const SelectAreaScreen: Screen<'SelectArea'> = ({route}) => {
             </Text>
           </View>
 
-          <View className="items-center">
+          <View className="-mt-20 -mb-20 items-center">
             <Image
-              source={require('../../assets/app-images/3_location.png')}
+              source={require('../../assets/app-images/location_track.png')}
               style={styles.Image}
             />
           </View>
@@ -173,7 +173,7 @@ export const SelectAreaScreen: Screen<'SelectArea'> = ({route}) => {
                 containerStyle={styles.containerStyle}
                 placeholderStyle={styles.placeholderStyle}
                 selectedTextStyle={styles.selectedTextStyle}
-                activeColor={Colors.PrimaryGrey}
+                activeColor={Colors.SecondaryBlue}
                 itemTextStyle={styles.itemTextStyle}
                 iconStyle={styles.iconStyle}
                 data={districtData}
@@ -211,7 +211,7 @@ export const SelectAreaScreen: Screen<'SelectArea'> = ({route}) => {
                 containerStyle={styles.containerStyle}
                 placeholderStyle={styles.placeholderStyle}
                 selectedTextStyle={styles.selectedTextStyle}
-                activeColor={Colors.PrimaryGrey}
+                activeColor={Colors.SecondaryBlue}
                 itemTextStyle={styles.itemTextStyle}
                 iconStyle={styles.iconStyle}
                 data={cityData}
@@ -253,7 +253,8 @@ export const SelectAreaScreen: Screen<'SelectArea'> = ({route}) => {
 
 const styles = StyleSheet.create({
   Image: {
-    width: RPW(60),
+    marginTop: -30,
+    width: RPW(80),
     resizeMode: 'contain',
   },
   dropdown: {

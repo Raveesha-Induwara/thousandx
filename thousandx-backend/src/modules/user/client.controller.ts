@@ -17,6 +17,7 @@ import {
 } from "@nestjs/swagger";
 import { UpdateClientDto } from "./dto/update-user.dto";
 import { Client } from "./schemas/client.schema";
+import { IsEmailOptions } from "validator";
 
 @ApiTags("Client")
 @Controller("client")
@@ -47,6 +48,18 @@ export class ClientController {
   @ApiBadRequestResponse({ description: "User cannot register. Try again!" })
   async createUser(@Body() createClientDto: CreateClientDto): Promise<Client> {
     return this.usersService.createUser(createClientDto);
+  }
+
+  @Get("/login/:mobileNo")
+  @ApiOperation({ summary: "Login a client" })
+  async loginUser(@Param("mobileNo") mobileNo: string): Promise<string> {
+    return this.usersService.loginUser(mobileNo);
+  }
+
+  @Get("/recover/:email")
+  @ApiOperation({ summary: "Find a user using email" })
+  async findEmail(@Param("email") email: IsEmailOptions): Promise<string> {
+    return this.usersService.findEmail(email);
   }
 
   @Patch(":id")

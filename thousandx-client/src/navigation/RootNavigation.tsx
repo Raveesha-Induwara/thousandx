@@ -16,6 +16,9 @@ export type RootStackParamList = {
   Explore: {mainCategory: string; subCategory: string};
   SignUp: undefined;
   SignIn: undefined;
+  RecoverAccount: undefined;
+  EmailVerification: {mail: string};
+  ResetMobile: undefined;
   SelectArea: {mobileNo: string};
   Welcome: undefined;
   Verification: {mobileNo: string};

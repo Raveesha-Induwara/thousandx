@@ -1,15 +1,9 @@
 import React, {useEffect, useState} from 'react';
 import {View, StatusBar, Dimensions} from 'react-native';
-import {
-  SafeAreaView,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-} from '../../components/rneui';
+import {SafeAreaView, ScrollView, Text} from '../../components/rneui';
 import {Colors} from '../../utils/Colors';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
-import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import {PrimaryButton} from '../../components/PrimaryButton';
 import Form from '../../components/form';
 import axios from 'axios';
@@ -30,7 +24,6 @@ export const SignUpScreen: React.FC = () => {
   const navigation = useNav();
   const {t} = useTranslation();
   const [form] = Form.useForm();
-  // ===================================================
   const [userName, setUserName] = useState(null);
   const [mobileNo, setMobileNo] = useState('');
   const [error, setError] = useState(null);
@@ -43,7 +36,6 @@ export const SignUpScreen: React.FC = () => {
         mobileNo: mobileNo,
       })
       .then(() => {
-        setError(null);
         navigation.navigate('Verification', {mobileNo});
       })
       .catch(err => {
@@ -52,7 +44,6 @@ export const SignUpScreen: React.FC = () => {
         }
       });
   }, [userName, mobileNo, navigation]);
-  // ===================================================
 
   return (
     <SafeAreaView className="flex-1">
@@ -61,24 +52,11 @@ export const SignUpScreen: React.FC = () => {
         showsVerticalScrollIndicator={false}
         style={{backgroundColor: Colors.PrimaryWhite}}>
         <View style={{marginHorizontal: RPW(8), marginVertical: RPH(10)}}>
-          <View>
-            <TouchableOpacity
-              // Navigate to the Welcome screen
-              onPress={() => {
-                navigation.goBack();
-              }}>
-              <FontAwesome6
-                name="angle-left"
-                size={35}
-                color={Colors.PrimaryBlack}
-              />
-            </TouchableOpacity>
-          </View>
           <View className="my-10 items-center">
             <Text className="text-3xl font-extrabold text-primaryBlack">
               Sign Up
             </Text>
-            <Text className="mt-3 text-lg font-bold text-SecondaryGrey">
+            <Text className="mt-3 text-lg font-bold text-secondaryBlack">
               Create your account
             </Text>
           </View>
@@ -133,11 +111,7 @@ export const SignUpScreen: React.FC = () => {
 
           {/* Call button component */}
           <View className="mt-5">
-            <PrimaryButton
-              text="Request OTP"
-              action={form.submit}
-              flag={true}
-            />
+            <PrimaryButton text="Sign Up" action={form.submit} flag={true} />
           </View>
         </View>
       </ScrollView>
