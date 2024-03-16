@@ -1,12 +1,11 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { Length } from "class-validator";
-import { Admin } from "mongodb";
 import { HydratedDocument } from "mongoose";
 
 export type AdminDocument = HydratedDocument<Admin>;
 
 @Schema()
-export class Client {
+export class Admin {
   @Prop({ unique: true, required: true })
   adminID: string;
 

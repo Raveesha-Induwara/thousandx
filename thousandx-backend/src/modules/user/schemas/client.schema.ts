@@ -7,9 +7,6 @@ export type ClientDocument = HydratedDocument<Client>;
 @Schema({ collection: "clients" })
 export class Client {
   @Prop({ required: true })
-  clientID: string;
-
-  @Prop({ required: true })
   name: string;
 
   @Prop({ unique: true, required: true })
@@ -27,7 +24,7 @@ export class Client {
   homeTown?: string;
 
   @Prop({ required: false })
-  avatarUrl?: string;
+  profilePic?: string;
 
   @Prop({ required: false })
   email?: string;
@@ -37,9 +34,6 @@ export class Client {
 
   @Prop({ required: false })
   dob?: Date;
-
-  @Prop({ required: false })
-  language?: string;
 }
 
 export const ClientSchema = SchemaFactory.createForClass(Client);

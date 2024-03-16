@@ -4,11 +4,8 @@ import { HydratedDocument } from "mongoose";
 
 export type ServiceProviderDocument = HydratedDocument<ServiceProvider>;
 
-@Schema()
+@Schema({ collection: "service_provider" })
 export class ServiceProvider {
-  @Prop({ required: true })
-  userID: string;
-
   @Prop({ required: true })
   name: string;
 
@@ -33,6 +30,18 @@ export class ServiceProvider {
   subServiceCategory: string;
 
   @Prop({ required: false })
+  hourlyRate: number;
+
+  @Prop({ required: false })
+  description: string;
+
+  @Prop({ required: false, default: 0 })
+  noOfReviews: number;
+
+  @Prop({ required: false, default: 0 })
+  rating: number;
+
+  @Prop({ required: false })
   @MaxLength(12)
   NIC: string;
 
@@ -47,9 +56,7 @@ export class ServiceProvider {
 
   @Prop({ required: false })
   dob: Date;
-
-  @Prop({ required: false })
-  language: string;
 }
 
-export const ServiceProviderSchema = SchemaFactory.createForClass(ServiceProvider);
+export const ServiceProviderSchema =
+  SchemaFactory.createForClass(ServiceProvider);

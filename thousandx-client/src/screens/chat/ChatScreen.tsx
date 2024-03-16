@@ -12,6 +12,8 @@ import {
 } from 'react-native';
 import {initializeApp} from 'firebase/app';
 import {getDatabase, ref, onValue, push, off} from 'firebase/database';
+import EvilIcons from 'react-native-vector-icons/EvilIcons';
+import {Colors} from '../../utils/Colors';
 
 interface Message {
   text: string;
@@ -32,7 +34,7 @@ const firebaseConfig = {
 
 const firebaseApp = initializeApp(firebaseConfig);
 
-const Login = () => {
+const ChatScreen = () => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [messageInput, setMessageInput] = useState('');
 
@@ -55,7 +57,7 @@ const Login = () => {
       const newMessage: Message = {
         text: messageInput,
         timestamp: new Date().getTime(),
-        sender: 'user1', // Replace with actual user identification
+        sender: 'user2', // Replace with actual user identification
       };
 
       const messagesRef = ref(getDatabase(firebaseApp), 'messages');
@@ -68,7 +70,7 @@ const Login = () => {
     <View
       style={[
         styles.messageContainer,
-        item.sender === 'user1' ? styles.sentMessage : styles.receivedMessage,
+        item.sender === 'user2' ? styles.sentMessage : styles.receivedMessage,
       ]}>
       <Text style={styles.messageText}>{item.text}</Text>
     </View>
@@ -77,11 +79,11 @@ const Login = () => {
   return (
     <View style={styles.container}>
       <FlatList
-        data={messages}
+        data={messages.slice().reverse()}
         renderItem={renderMessage}
         keyExtractor={item => item.timestamp.toString()}
         contentContainerStyle={styles.messagesContainer}
-        inverted={false}
+        inverted={true}
       />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -92,8 +94,14 @@ const Login = () => {
           value={messageInput}
           onChangeText={text => setMessageInput(text)}
         />
-        <TouchableOpacity style={styles.sendButton} onPress={sendMessage}>
-          <Text style={styles.sendButtonText}>Send</Text>
+        <TouchableOpacity onPress={sendMessage}>
+          <View className="w-9 items-center">
+            <EvilIcons
+              name="sc-telegram"
+              size={35}
+              color={Colors.PrimaryBlack}
+            />
+          </View>
         </TouchableOpacity>
       </KeyboardAvoidingView>
     </View>
@@ -105,6 +113,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F5F5F5',
     paddingBottom: 78,
+    paddingTop: 30,
   },
 
   messagesContainer: {
@@ -159,4 +168,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default Login;
+export default ChatScreen;
