@@ -3692,7 +3692,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"axios@npm:^1.6.2, axios@npm:^1.6.7":
+"axios@npm:^1.6.2":
   version: 1.6.7
   resolution: "axios@npm:1.6.7"
   dependencies:
@@ -9968,7 +9968,6 @@ __metadata:
     "@typescript-eslint/eslint-plugin": "npm:^6.20.0"
     "@typescript-eslint/parser": "npm:^6.20.0"
     "@vendia/serverless-express": "npm:^4.12.6"
-    axios: "npm:^1.6.7"
     bcryptjs: "npm:^2.4.3"
     class-transformer: "npm:^0.5.1"
     class-validator: "npm:^0.14.1"

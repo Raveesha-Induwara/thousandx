@@ -1,4 +1,5 @@
-import {View, Text, StyleSheet, SafeAreaView} from 'react-native';
+import {View, Text, StyleSheet} from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import React, {useState} from 'react';
 import {Screen} from '../../navigation/RootNavigation';
 import {invoiceData} from '../../data/InvoiceData';
@@ -8,9 +9,9 @@ import {Colors} from '../../utils/Colors';
 const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
   const [invoice, setInvoice] = useState(invoiceData);
   return (
-    <SafeAreaView className="flex-1">
+    <SafeAreaView className="flex-1 bg-primaryWhite">
       <ScrollView>
-        <View className="flex-1 px-6 mt-20 bg-colors-PrimaryWhite">
+        <View className="flex-1 px-6 pt-10 ">
           {/* title */}
           <View className="w-full">
             <Text className="text-2xl font-bold text-center text-colors-PrimaryBlack">
@@ -39,8 +40,8 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
               <Text style={styles.text}>{invoiceData.customerName}</Text>
             </View>
             <View className="flex-row my-2">
-              <Text style={styles.label}>Email:</Text>
-              <Text style={styles.text}>{invoiceData.customerEmail}</Text>
+              <Text style={styles.label}>No:</Text>
+              <Text style={styles.text}>{invoiceData.customerNumber}</Text>
             </View>
             <View className="flex-row my-2">
               <Text style={styles.label}>Address:</Text>

@@ -38,7 +38,10 @@ const Profile = () => {
 
   return (
     <>
-      <StatusBar backgroundColor={Colors.SecondaryBlue} />
+      <StatusBar
+        backgroundColor={Colors.SecondaryBlue}
+        barStyle={'light-content'}
+      />
       <ScrollView className="bg-primaryWhite">
         <View>
           <HeaderMyProfile />

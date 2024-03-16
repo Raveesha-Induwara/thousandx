@@ -79,7 +79,10 @@ const ChatScreen = () => {
 
   return (
     <View style={styles.container}>
-      <StatusBar backgroundColor={Colors.PrimaryWhite} />
+      <StatusBar
+        backgroundColor={Colors.PrimaryWhite}
+        barStyle={'dark-content'}
+      />
       <FlatList
         data={messages.slice().reverse()}
         renderItem={renderMessage}

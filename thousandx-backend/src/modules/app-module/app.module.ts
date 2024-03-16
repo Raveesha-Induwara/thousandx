@@ -18,6 +18,7 @@ import { UserModule } from "../user/user.module";
 // import { SyncModule } from '../sync/sync.module';
 import { AcceptLanguageResolver, I18nModule, QueryResolver } from "nestjs-i18n";
 import * as path from "path";
+import { BookingModule } from "../booking/booking.module";
 import { ConfigModule } from "@nestjs/config";
 import { ServiceCategoryModule } from "../service-category/service-category.module";
 import { LocationModule } from "../location/location.module";
@@ -45,6 +46,7 @@ import { ServiceModule } from "../service/service.module";
         AcceptLanguageResolver,
       ],
     }),
+    BookingModule,
     //AuthModule,
     UserModule,
     // FoodModule,

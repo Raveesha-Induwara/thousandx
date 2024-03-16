@@ -42,7 +42,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
       <View className="mb-1 py-4 px-3 bg-primaryWhite rounded-xl shadow">
         <View className="flex-row">
           <Image
-            source={require('../assets/app-images/userProfile.webp')}
+            source={require('../assets/app-images/emptyProfile.jpg')}
             style={styles.Image}
           />
           <View className="ml-5">
