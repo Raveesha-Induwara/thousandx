@@ -1,7 +1,6 @@
 import {useState} from 'react';
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import {
-  SafeAreaView,
   StatusBar,
   StyleSheet,
   Text,
@@ -17,6 +16,7 @@ import Timeline from 'react-native-timeline-flatlist';
 import {Header} from '../../components/HeaderNav';
 import {ScrollView} from '../../components/rneui';
 import {color} from '@rneui/base';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 const {width, height} = Dimensions.get('window');
 
@@ -55,34 +55,32 @@ const TrackServiceScreen: Screen<'TrackService'> = ({route}) => {
 
   return (
     <SafeAreaView className="flex-1">
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        showsHorizontalScrollIndicator={false}>
+      <StatusBar
+        backgroundColor={Colors.PrimaryWhite}
+        barStyle={'dark-content'}
+      />
+      {/* Whole Container */}
+      <View className="flex-1 ">
+        {/* Header component */}
         <Header title="Service status"></Header>
-        {/* Whole Container */}
-        <View className="flex-1 -mt-5 ">
-          <StatusBar
-            backgroundColor={Colors.PrimaryBlue}
-            barStyle={'light-content'}
+
+        {/* Timeline Indicator */}
+        <View className="h-screen px-5 pt-5 -mt-10 bg-primaryLightGrey">
+          <Timeline
+            data={data}
+            circleSize={20}
+            separator={true}
+            circleColor={Colors.PrimaryYellow}
+            //lineColor=''
+            //timeStyle={}
+            //descriptionStyle={}
+            innerCircle="dot"
+            titleStyle={{
+              color: Colors.PrimaryBlack,
+            }}
           />
-          {/* Timeline Indicator */}
-          <View className="flex-1 pl-5 m-5 ">
-            <Timeline
-              data={data}
-              circleSize={20}
-              separator={true}
-              circleColor={Colors.PrimaryYellow}
-              //lineColor=''
-              //timeStyle={}
-              //descriptionStyle={}
-              innerCircle="dot"
-              titleStyle={{
-                color: Colors.PrimaryBlack,
-              }}
-            />
-          </View>
         </View>
-      </ScrollView>
+      </View>
     </SafeAreaView>
   );
 };

@@ -8,7 +8,7 @@ import { AppService } from "./app.service";
 import { AuthModule } from "../auth/auth.module";
 import { MongooseModule } from "@nestjs/mongoose";
 import CommonConfig from "../common/CommonConfig";
-import { ClientModule } from "../client/user.module";
+import { UserModule } from "../user/users.module";
 // import { FoodModule } from '../food/food.module';
 // import { MealModule } from '../meal/meal.module';
 // import { AdminModule } from '../admin/admin.module';
@@ -18,6 +18,7 @@ import { ClientModule } from "../client/user.module";
 // import { SyncModule } from '../sync/sync.module';
 import { AcceptLanguageResolver, I18nModule, QueryResolver } from "nestjs-i18n";
 import * as path from "path";
+import { BookingModule } from "../booking/booking.module";
 
 @Module({
   imports: [
@@ -35,8 +36,9 @@ import * as path from "path";
         AcceptLanguageResolver,
       ],
     }),
+    BookingModule,
     //AuthModule,
-    ClientModule,
+    UserModule,
     // FoodModule,
     // MealModule,
     // AdminModule,

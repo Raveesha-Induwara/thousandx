@@ -30,6 +30,10 @@ const serverlessConfiguration: AWS = {
   functions: { api },
   package: { individually: true },
   custom: {
+    'serverless-offline': {
+      host: '::',
+      httpPort:3000,
+    },
     esbuild: {
       bundle: true,
       minify: false,

@@ -20,7 +20,7 @@ export const Header: React.FC<HeaderProps> = ({title}) => {
   const navigation = useNav();
 
   return (
-    <View className="mb-8 py-10 rounded-b-3xl shadow-sm">
+    <View className="py-10 mb-8 shadow-sm rounded-b-3xl ">
       <View
         className="flex-row justify-between"
         style={{marginHorizontal: RPW(6)}}>

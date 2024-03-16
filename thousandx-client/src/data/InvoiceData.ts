@@ -1,9 +1,9 @@
 export const invoiceData = {
-    invoiceNumber: '12345',
-    invoiceDate: '01/01/2022',
-    customerName: 'John Smith',
-    customerEmail: 'john@example.com',
-    customerAddress: '123 Main St, Anytown USA 12345',
+    invoiceNumber: 'C125698',
+    invoiceDate: '01/01/2024',
+    customerName: 'W.P.A.Akalanka',
+    customerNumber: '0760256375',
+    customerAddress: '24/2B, Hokandara East, Hokandara',
     items: [
       {
         id: 1,
