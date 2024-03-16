@@ -29,9 +29,8 @@ module.exports = {
           DEFAULT: '#EEEEEE',
         },
         SecondaryBlue: {
-          DEFAULT: '#EFEFFA'
-        }
-
+          DEFAULT: '#EFEFFA',
+        },
       },
       flex: {
         0.2: '0.2',
@@ -44,4 +43,3 @@ module.exports = {
   },
   plugins: [],
 };
-
