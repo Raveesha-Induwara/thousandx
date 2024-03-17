@@ -31,24 +31,34 @@ export const WelcomeScreen: React.FC = () => {
   const {t} = useTranslation();
 
   return (
-    <SafeAreaView className="flex-1">
+    <SafeAreaView
+      className="flex-1"
+      style={{
+        backgroundColor: Colors.PrimaryWhite,
+      }}>
       <StatusBar backgroundColor={Colors.PrimaryWhite} />
       {/* Main container */}
-      <View style={{marginHorizontal: RPW(10), marginVertical: RPH(10)}}>
+      <View
+        style={{
+          marginHorizontal: RPW(10),
+        }}>
         {/* Image */}
-        <View className="my-5 items-center">
+        <View className="items-center">
           <Image
-            source={require('../../assets/app-images/signup.png')}
+            source={require('../../assets/app-images/mobile_search.png')}
             style={styles.imageStyle}
           />
         </View>
 
         {/* Call button component */}
-        <View className="mt-5">
+        <View className="-mt-20">
           <PrimaryButton
             text="Explore Now"
             action={() => {
-              navigation.navigate('Explore');
+              navigation.navigate('Explore', {
+                mainCategory: 'All',
+                subCategory: 'All',
+              });
             }}
             flag={false}
           />
@@ -61,28 +71,28 @@ export const WelcomeScreen: React.FC = () => {
           />
         </View>
 
-        <View className="flex-row mx-1 my-3 justify-between">
+        <View className="flex-row mx-1 my-5 justify-between">
           <TouchableOpacity>
-            <Text className="text-xl font-medium text-primaryBlack">
+            <Text className="text-xl font-semibold text-secondaryBlack">
               Sinhala
             </Text>
           </TouchableOpacity>
           <TouchableOpacity>
-            <Text className="text-xl font-medium text-primaryBlack">
+            <Text className="text-xl font-semibold text-secondaryBlack">
               English
             </Text>
           </TouchableOpacity>
         </View>
 
         <View className="flex-row items-center" style={styles.bottomText}>
-          <Text className="text-lg font-semibold text-primaryBlack">
+          <Text className="text-lg font-bold text-secondaryBlack">
             Already have an account?
           </Text>
           <TouchableOpacity
             onPress={() => {
               navigation.navigate('SignIn');
             }}>
-            <Text className="text-xl font-bold text-primaryBlue">
+            <Text className="text-xl font-bold text-secondaryBlue">
               {'   '}
               Login
             </Text>
@@ -95,13 +105,12 @@ export const WelcomeScreen: React.FC = () => {
 
 const styles = StyleSheet.create({
   imageStyle: {
-    width: RPW(60),
-    height: RPH(45),
+    width: RPW(70),
     resizeMode: 'contain',
   },
   bottomText: {
     position: 'absolute',
-    marginTop: RPH(80),
+    marginTop: RPH(90),
     marginHorizontal: RPW(8),
   },
 });

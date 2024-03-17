@@ -106,7 +106,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
       </View>
     );
-  } else
+  } else {
     return (
       <SafeAreaView className="flex-1 ">
         <StatusBar
@@ -217,7 +217,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                 {/* Map */}
                 <TouchableOpacity>
                   <ImageBackground
-                    source={require('../../assets/Images/locationTemp.png')}>
+                    source={require('../../assets/app-images/locationTemp.png')}>
                     <View className="h-40">
                       {/* <MapView
                     className="w-full h-full"
@@ -278,4 +278,5 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
         </View>
       </SafeAreaView>
     );
+  }
 };

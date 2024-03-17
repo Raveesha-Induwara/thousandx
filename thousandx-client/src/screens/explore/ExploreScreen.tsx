@@ -7,7 +7,7 @@ import {
   FlatList,
   Dimensions,
 } from 'react-native';
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {ScrollView} from '../../components/rneui';
 import {useNav} from '../../navigation/RootNavigation';
 import {Colors} from '../../utils/Colors';
@@ -15,22 +15,29 @@ import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import {SearchBarComponent} from '../../components/Searchbar';
 import {ServiceCard} from '../../components/ServiceCard';
-import ServiceCardDate from '../../data/serviceData';
+import axios from 'axios';
 
 // Get screen dimension
-const screenHeight = Dimensions.get('window').height;
 const screenWidth = Dimensions.get('window').width;
 
 // RPH ans RPW are functions to set responsive width and height
-const RPH = (percentage: number) => {
-  return (percentage / 100) * screenHeight;
-};
 const RPW = (percentage: number) => {
   return (percentage / 100) * screenWidth;
 };
 
 export const ExploreScreen = () => {
   const navigation = useNav();
+  const [serviceProviderData, setServiceProviderData] = useState(null);
+
+  // Get service providers profile data from DB
+  useEffect(() => {
+    axios
+      .get('http://10.0.2.2:3000/dev/api/v1/service_provider')
+      .then(response => {
+        setServiceProviderData(response.data);
+      })
+      .catch(err => console.error(err));
+  }, []);
 
   return (
     <SafeAreaView className="flex-1">
@@ -83,17 +90,18 @@ export const ExploreScreen = () => {
 
           <FlatList
             showsVerticalScrollIndicator={false}
-            data={ServiceCardDate}
-            keyExtractor={item => item.id}
+            data={serviceProviderData}
+            keyExtractor={item => item._id}
             renderItem={({item}) => {
               return (
                 <View className="mt-4">
                   <ServiceCard
-                    id={item.id}
-                    category={item.category}
-                    image_link={item.imageLink}
-                    average_rating={item.average_rating}
-                    no_of_reviews={item.no_of_reviews}
+                    name={item.name}
+                    subCategory={item.subServiceCategory}
+                    //image_link={item.imageLink}
+                    homeTown={item.homeTown}
+                    average_rating={item.rating}
+                    no_of_reviews={item.noOfReviews}
                   />
                 </View>
               );
