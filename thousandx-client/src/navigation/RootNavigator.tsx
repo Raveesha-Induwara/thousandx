@@ -26,6 +26,7 @@ import {Colors} from '../utils/Colors.ts';
 import {TaskerProfileScreen} from '../screens/TaskerProfile/TaskerProfileScreen.tsx';
 import {SchedulingScreen} from '../screens/TaskerProfile/SchedulingScreen.tsx';
 import Settings from '../screens/my-profile/Settings.tsx';
+import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
 // import {FONT_FAMILY} from '../../App.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -34,7 +35,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Tab"
+        initialRouteName="Splash"
         screenOptions={{
           headerShown: false,
           headerStyle: {
@@ -60,6 +61,7 @@ export const RootNavigator: React.FC = () => {
           name="LanguageSelectionScreen"
           component={LanguageSelectionScreen}
         />
+        <Stack.Screen name="Splash" component={SplashScreen} />
         <Stack.Screen
           name="Notification"
           component={NotificationScreen}

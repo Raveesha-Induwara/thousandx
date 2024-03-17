@@ -16,14 +16,15 @@ export type RootStackParamList = {
   Explore: {mainCategory: string; subCategory: string};
   SignUp: undefined;
   SignIn: undefined;
-  SelectArea: {mobileNo: string};
+  SelectArea: {phone: string};
   Welcome: undefined;
-  Verification: {mobileNo: string};
+  Verification: {phone: string; mode: 'login' | 'signup'};
   SplashScreen1: undefined;
   SplashScreen2: undefined;
   SplashScreen3: undefined;
   Service_Filter: undefined;
   Setting: undefined;
+  Splash: undefined;
 };
 
 export type NavigationHookType = NativeStackNavigationProp<RootStackParamList>;

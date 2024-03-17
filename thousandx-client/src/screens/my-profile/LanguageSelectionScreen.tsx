@@ -4,7 +4,7 @@ import {View, Text, TouchableOpacity} from 'react-native';
 import {useTranslation} from 'react-i18next';
 import {useNavigation} from '@react-navigation/native';
 import i18next from 'i18next';
-import Header from '../../components/Header/HeaderNav';
+import Header from '../../components/header/HeaderNav';
 
 const LanguageSelectionScreen = () => {
   const {t} = useTranslation();

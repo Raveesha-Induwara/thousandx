@@ -1,6 +1,7 @@
-import React, {useEffect, useState} from 'react';
-import {View, StatusBar, Dimensions} from 'react-native';
+import React, {useCallback, useState} from 'react';
+import {Dimensions, StatusBar, View} from 'react-native';
 import {
+  Button,
   SafeAreaView,
   ScrollView,
   Text,
@@ -10,9 +11,9 @@ import {Colors} from '../../utils/Colors';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
-import {PrimaryButton} from '../../components/PrimaryButton';
 import Form from '../../components/form';
-import axios from 'axios';
+import {useConnection} from '@sezenta/react-native-connection';
+import {setValidationErrors} from '../../common/Utils.ts';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -31,28 +32,50 @@ export const SignUpScreen: React.FC = () => {
   const {t} = useTranslation();
   const [form] = Form.useForm();
   // ===================================================
-  const [userName, setUserName] = useState(null);
-  const [mobileNo, setMobileNo] = useState('');
-  const [error, setError] = useState(null);
+  // const [userName, setUserName] = useState(null);
+  // const [mobileNo, setMobileNo] = useState('');
+  // const [error, setError] = useState(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const connection = useConnection();
 
   // Call create new user api
-  useEffect(() => {
-    axios
-      .post('http://10.0.2.2:3000/dev/api/v1/client', {
-        name: userName,
-        mobileNo: mobileNo,
-      })
-      .then(() => {
-        setError(null);
-        navigation.navigate('Verification', {mobileNo});
-      })
-      .catch(err => {
-        if (err.response && userName != null) {
-          setError(err.response.data.message);
+  // useEffect(() => {
+  //   axios
+  //     .post('http://10.0.2.2:3000/dev/api/v1/client', {
+  //       name: userName,
+  //       mobileNo: mobileNo,
+  //     })
+  //     .then(() => {
+  //       setError(null);
+  //       navigation.navigate('Verification', {mobileNo});
+  //     })
+  //     .catch(err => {
+  //       if (err.response && userName != null) {
+  //         setError(err.response.data.message);
+  //       }
+  //     });
+  // }, [userName, mobileNo, navigation]);
+  // // ===================================================
+
+  const submit = useCallback(
+    async (values: any) => {
+      setLoading(true);
+      try {
+        await connection.post('auth/signup/client/create-otp', values);
+        navigation.navigate('Verification', {
+          phone: values.phone,
+          mode: 'signup',
+        });
+      } catch (e) {
+        if (!setValidationErrors(form, e)) {
+          console.error('Error', e);
         }
-      });
-  }, [userName, mobileNo, navigation]);
-  // ===================================================
+      } finally {
+        setLoading(false);
+      }
+    },
+    [connection, form, navigation],
+  );
 
   return (
     <SafeAreaView className="flex-1">
@@ -83,16 +106,11 @@ export const SignUpScreen: React.FC = () => {
             </Text>
           </View>
           {/* Form */}
-          <Form
-            form={form}
-            onFinish={value => {
-              setUserName(value.name);
-              setMobileNo(value.mobileNo);
-            }}>
+          <Form form={form} onFinish={submit}>
             <Form.Items
               schema={[
                 {
-                  id: 'mobileNo',
+                  id: 'phone',
                   type: 'phone',
                   name: 'Mobile number',
                   props: {
@@ -109,34 +127,34 @@ export const SignUpScreen: React.FC = () => {
                     ],
                   },
                 },
-                {
-                  id: 'name',
-                  type: 'email',
-                  name: 'User name',
-                  props: {placeholder: 'User name'},
-                  options: {
-                    rules: [{required: true, message: 'User name is required'}],
-                  },
-                },
+                // {
+                //   id: 'name',
+                //   type: 'email',
+                //   name: 'User name',
+                //   props: {placeholder: 'User name'},
+                //   options: {
+                //     rules: [{required: true, message: 'User name is required'}],
+                //   },
+                // },
               ]}
             />
           </Form>
 
           {/*conditional Rendering to display error message */}
-          <View className="-mt-5">
-            {error != null ? (
-              <Text className="text-red-500 text-sm">{error}</Text>
-            ) : (
-              <Text />
-            )}
-          </View>
+          {/*<View className="-mt-5">*/}
+          {/*  {error != null ? (*/}
+          {/*    <Text className="text-red-500 text-sm">{error}</Text>*/}
+          {/*  ) : (*/}
+          {/*    <Text />*/}
+          {/*  )}*/}
+          {/*</View>*/}
 
           {/* Call button component */}
           <View className="mt-5">
-            <PrimaryButton
-              text="Request OTP"
-              action={form.submit}
-              flag={true}
+            <Button
+              loading={loading}
+              title="Request OTP"
+              onPress={() => form.submit()}
             />
           </View>
         </View>

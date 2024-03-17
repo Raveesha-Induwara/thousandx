@@ -1,4 +1,4 @@
-import React, {FC, useEffect} from 'react';
+import React, {FC, useCallback, useEffect} from 'react';
 import {ButtonProps, createTheme, ThemeProvider} from '@rneui/themed';
 
 import {useColorScheme} from 'nativewind';
@@ -10,9 +10,10 @@ import {Platform, StatusBar} from 'react-native';
 import {FormConfigProvider} from './src/components/form-components/FormConfigProvider';
 import {EventContextProvider} from './src/components/form/lib/EventContext';
 import './src/assets/i18n/i18n'; //Import this for language change
-import {API_BASE} from '@env';
+import {API_BASE, LOG_NETWORK} from '@env';
 
 console.log('API_URL', API_BASE);
+console.log('LOG_NETWORK', LOG_NETWORK);
 
 export const FONT_FAMILY = 'Poppins';
 
@@ -179,10 +180,14 @@ const App: FC = () => {
   //     await AsyncStorage.removeItem('@auth-session');
   //   }
   // }, []);
-
+  const userIdProvider = useCallback((u: any) => 'default', []);
   return (
     <EventContextProvider>
-      <ConnectionProvider baseUrl={API_BASE} userId={u => u?.id}>
+      <ConnectionProvider
+        baseUrl={API_BASE}
+        profile="default"
+        userId={userIdProvider}
+        logEnabled={LOG_NETWORK === 'true'}>
         <ThemeProvider theme={theme}>
           <SafeAreaProvider>
             <FormConfigProvider>

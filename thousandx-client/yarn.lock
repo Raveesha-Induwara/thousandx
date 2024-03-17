@@ -3253,16 +3253,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sezenta/react-native-connection@npm:^0.0.17":
-  version: 0.0.17
-  resolution: "@sezenta/react-native-connection@npm:0.0.17"
+"@sezenta/react-native-connection@npm:^0.0.24":
+  version: 0.0.24
+  resolution: "@sezenta/react-native-connection@npm:0.0.24"
   peerDependencies:
     "@react-native-async-storage/async-storage": ^1.21.0
     axios: ^1.6.2
     jwt-decode: ^4.0.0
     react: 18.2.0
     react-native: 0.72.6
-  checksum: 2220f2e1fec049da0e8d49d979a37b7f4db583cd2d62f1cc1540b18351dbfc979cdf13befa5eea75577f71a296b9ecfcfa03824719958fd69b9169b78578de1e
+  checksum: 2bb0a040319480e0cfaf5fa8f7af1fdf0a46c80c5b8c97a4e390bcd7ba21af3e21c8da0c78a03ac1af9d3f4262037884ad90a5f5b0bf82e3561488b7f05f405f
   languageName: node
   linkType: hard
 
@@ -7326,10 +7326,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jwt-decode@npm:^4.0.0":
-  version: 4.0.0
-  resolution: "jwt-decode@npm:4.0.0"
-  checksum: de75bbf89220746c388cf6a7b71e56080437b77d2edb29bae1c2155048b02c6b8c59a3e5e8d6ccdfd54f0b8bda25226e491a4f1b55ac5f8da04cfbadec4e546c
+"jwt-decode@npm:^3.1.2":
+  version: 3.1.2
+  resolution: "jwt-decode@npm:3.1.2"
+  checksum: a951547946b5e8b1d9df818152d6b1dbaf13eebb3a6e6daceedf888968f5d255959852c8188aae2c825dc9104a99d25cb6c23f25d76545d1aa0315b968b6912e
   languageName: node
   linkType: hard
 
@@ -10414,7 +10414,7 @@ __metadata:
     "@react-navigation/native-stack": "npm:^6.9.17"
     "@rneui/base": "npm:^4.0.0-rc.8"
     "@rneui/themed": "npm:^4.0.0-rc.8"
-    "@sezenta/react-native-connection": "npm:^0.0.17"
+    "@sezenta/react-native-connection": "npm:^0.0.24"
     "@types/events": "npm:^3"
     "@types/jest": "npm:^29.5.12"
     "@types/react": "npm:^18.2.6"
@@ -10430,7 +10430,7 @@ __metadata:
     events: "npm:^3.3.0"
     firebase: "npm:^10.8.1"
     i18next: "npm:^23.7.13"
-    jwt-decode: "npm:^4.0.0"
+    jwt-decode: "npm:^3.1.2"
     libphonenumber-js: "npm:^1.10.53"
     nativewind: "npm:^2.0.11"
     prettier: "npm:2.8.8"
