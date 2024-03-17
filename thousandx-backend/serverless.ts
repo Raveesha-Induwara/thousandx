@@ -1,6 +1,7 @@
 import type { AWS } from "@serverless/typescript";
 
 import api from "@functions/api";
+import {Resources} from "./src/resources";
 
 const serverlessConfiguration: AWS = {
   service: "thousandx-backend",
@@ -32,6 +33,7 @@ const serverlessConfiguration: AWS = {
   },
   // import the function via paths
   functions: { api },
+  resources: { Resources },
   package: { individually: true },
   custom: {
     "serverless-offline": {

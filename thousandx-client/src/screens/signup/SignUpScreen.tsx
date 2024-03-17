@@ -1,7 +1,7 @@
 import React, {useCallback, useState} from 'react';
 import {Dimensions, StatusBar, View} from 'react-native';
 import {
-  Button,
+  Button, KeyboardAvoidingView,
   SafeAreaView,
   ScrollView,
   Text,
@@ -78,8 +78,7 @@ export const SignUpScreen: React.FC = () => {
   );
 
   return (
-    <SafeAreaView className="flex-1">
-      <StatusBar backgroundColor={Colors.PrimaryWhite} />
+    <KeyboardAvoidingView>
       <ScrollView
         showsVerticalScrollIndicator={false}
         style={{backgroundColor: Colors.PrimaryWhite}}>
@@ -159,6 +158,6 @@ export const SignUpScreen: React.FC = () => {
           </View>
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </KeyboardAvoidingView>
   );
 };
