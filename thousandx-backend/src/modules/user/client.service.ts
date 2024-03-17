@@ -1,12 +1,10 @@
 import { BadRequestException, Injectable } from "@nestjs/common";
 import { Model } from "mongoose";
 import { InjectModel } from "@nestjs/mongoose";
-import {
-  Client,
-  ClientDocument,
-} from "src/modules/user/schemas/client.schema";
+import { Client, ClientDocument } from "src/modules/user/schemas/client.schema";
 import { CreateClientDto } from "./dto/create-user.dto";
 import { UpdateClientDto } from "./dto/update-user.dto";
+import { IsEmailOptions } from "validator";
 
 @Injectable()
 export class ClientService {
@@ -20,7 +18,7 @@ export class ClientService {
   }
 
   async findUserId(mobileNo: string): Promise<any> {
-    const user = this.userModel.findOne({mobileNo: mobileNo}).exec();
+    const user = this.userModel.findOne({ mobileNo: mobileNo }).exec();
     if (!user) {
       throw new BadRequestException("This mobile number is not registered.");
     }
@@ -33,6 +31,14 @@ export class ClientService {
       throw new BadRequestException("This mobile number is not registered.");
     }
     return user.verificationCode;
+  }
+
+  async findEmail(email: IsEmailOptions): Promise<string> {
+    const user = await this.userModel.findOne({ email: email });
+    if (!user) {
+      throw new BadRequestException("This email is not registered.");
+    }
+    return user.email;
   }
 
   async createUser(createClientDto: CreateClientDto): Promise<Client> {
@@ -48,6 +54,16 @@ export class ClientService {
     createClientDto.verificationCode = verifyCode;
     const createdUser = await this.userModel.create(createClientDto);
     return createdUser.save();
+  }
+
+  async loginUser(mobileNo: string): Promise<string> {
+    const user = await this.userModel.findOne({
+      mobileNo: mobileNo,
+    });
+    if (!user) {
+      throw new BadRequestException("This mobile number is not registered.");
+    }
+    return "Valid number";
   }
 
   async updateUser(

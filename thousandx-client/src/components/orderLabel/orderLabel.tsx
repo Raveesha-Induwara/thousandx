@@ -62,7 +62,7 @@ const orderLabel: React.FC<{item: Booking}> = ({item}) => {
            
           )} */}
           <Image
-            source={require('../../assets/Images/emptyProfile.jpg')}
+            source={require('../../assets/app-images/emptyProfile.jpg')}
             style={{width: 80, height: 80, borderRadius: 40}}
           />
         </View>

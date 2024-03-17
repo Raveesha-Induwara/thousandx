@@ -1,17 +1,16 @@
-import { Module } from "@nestjs/common";
-import { AuthController } from "./auth.controller";
-import { UserModule } from "../user/user.module";
-import { JwtModule } from "@nestjs/jwt";
-import { AuthService } from "./auth.service";
-import { ClientService } from "../user/client.service";
-import { PassportModule } from "@nestjs/passport";
-import { JwtStrategy } from "./jwt.strategy";
-import { JwtAuthGuard } from "./jwt-auth.guard";
-import { MongooseModule } from "@nestjs/mongoose";
-import { Client, ClientSchema } from "../user/schemas/client.schema";
-import { ConfigModule, ConfigService } from "@nestjs/config";
-import { getJwtOptions } from "./Utils";
-import { APP_GUARD } from "@nestjs/core";
+import {Module} from "@nestjs/common";
+import {AuthController} from "./auth.controller";
+import {UserModule} from "../user/user.module";
+import {JwtModule} from "@nestjs/jwt";
+import {AuthService} from "./auth.service";
+import {PassportModule} from "@nestjs/passport";
+import {JwtStrategy} from "./jwt.strategy";
+import {MongooseModule} from "@nestjs/mongoose";
+import {Client, ClientSchema} from "../user/schemas/client.schema";
+import {ConfigModule, ConfigService} from "@nestjs/config";
+import {getJwtOptions} from "./Utils";
+import {DbModule} from "../db-module/db.module";
+import {AuthClientService} from "./auth-client.service";
 
 @Module({
   imports: [
@@ -21,26 +20,21 @@ import { APP_GUARD } from "@nestjs/core";
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        privateKey: config.get<string>("JWT_SECRET"),
+        privateKey: config.get<string>("auth.jwt.privateKey"),
         signOptions: getJwtOptions(),
       }),
     }),
-    MongooseModule.forFeature([{ name: Client.name, schema: ClientSchema }]),
+    MongooseModule.forFeature([{name: Client.name, schema: ClientSchema}]),
     UserModule,
+    DbModule
   ],
   controllers: [AuthController],
   providers: [
     JwtStrategy,
     AuthService,
-    // {
-    //   provide: APP_GUARD,
-    //   useClass: JwtAuthGuard,
-    // },
-    {
-      provide: "CLIENT_SERVICE",
-      useClass: ClientService,
-    },
+    AuthClientService,
   ],
   exports: [JwtStrategy, PassportModule],
 })
-export class AuthModule {}
+export class AuthModule {
+}

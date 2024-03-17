@@ -4,17 +4,17 @@ import { ConfigService } from '@nestjs/config';
 
 export const getJwtRefreshOptions = (expiresIn?: string) => {
   const signOptions: SignOptions = {
-    issuer: `Big Value Box`,
+    issuer: `ThousandX`,
     subject: 'refresh',
     expiresIn: expiresIn || '30d',
-    //algorithm: 'RS256',
+    algorithm: 'RS256',
   };
   return signOptions;
 };
 
 export const getRefreshTokenVerifyOptions = (config: ConfigService) => {
   const signOptions: JwtVerifyOptions = {
-    issuer: `Big Value Box`,
+    issuer: `ThousandX`,
     subject: 'refresh',
     algorithms: ['RS256'],
     publicKey: config.get('auth.jwt.publicKey'),
@@ -24,10 +24,10 @@ export const getRefreshTokenVerifyOptions = (config: ConfigService) => {
 
 export const getJwtOptions = () => {
   const signOptions: SignOptions = {
-    issuer: `Big Value Box`,
+    issuer: `ThousandX`,
     subject: 'user',
     expiresIn: '5m',
-    //algorithm: 'RS256',
+    algorithm: 'RS256',
   };
   return signOptions;
 };

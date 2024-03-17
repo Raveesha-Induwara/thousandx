@@ -1,21 +1,41 @@
-import {
-  IsJWT,
-  IsNotEmpty,
-  IsOptional,
-  MaxLength,
-  ValidateNested,
-} from "class-validator";
-import { ApiProperty } from "@nestjs/swagger";
-import { Type } from "class-transformer";
-import { Client } from "../../user/schemas/client.schema";
+import {IsJWT, IsOptional, IsPhoneNumber, IsString, ValidateNested,} from "class-validator";
+import {ApiProperty} from "@nestjs/swagger";
+import {Type} from "class-transformer";
+
+export class LoginOtpRequestDto {
+  @IsPhoneNumber()
+  @ApiProperty({
+    description: "The phone of user",
+  })
+  phone: string;
+}
+
+export class LoginOtpResponseDto {
+  @IsString()
+  @ApiProperty({
+    description: "The phone of user",
+  })
+  status: string;
+
+  @IsString()
+  @ApiProperty({
+    description: "The phone of user",
+  })
+  message: string;
+}
 
 export class LoginRequestDto {
-  @IsNotEmpty()
-  @MaxLength(12)
+  @IsPhoneNumber()
   @ApiProperty({
-    description: "The mobileNo of user",
+    description: "The phone of user",
   })
-  mobileNo: string;
+  phone: string;
+
+  @IsString()
+  @ApiProperty({
+    description: "The otp",
+  })
+  otp: string;
 }
 
 export class LoginTokens {
@@ -25,11 +45,11 @@ export class LoginTokens {
   })
   accessToken: string;
 
-  // @IsJWT()
-  // @ApiProperty({
-  //   description: "The refresh token",
-  // })
-  // refreshToken: string;
+  @IsJWT()
+  @ApiProperty({
+    description: "The refresh token",
+  })
+  refreshToken: string;
 }
 
 export class LoginResponseDto {
@@ -42,12 +62,10 @@ export class LoginResponseDto {
   tokens?: LoginTokens;
 
   @IsOptional()
-  @ValidateNested()
-  @Type(() => Client)
   @ApiProperty({
     description: "The user",
   })
-  user: Client;
+  user: any;
 
   @ApiProperty({
     description: "The status of login request",

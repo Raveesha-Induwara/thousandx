@@ -7,6 +7,7 @@ import {
   Alert,
   ScrollView,
   KeyboardAvoidingView,
+  StatusBar,
 } from 'react-native';
 import React, {useEffect, useState} from 'react';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -68,6 +69,7 @@ const EditProfile = () => {
 
   return (
     <View className="flex-1 bg-white">
+      <StatusBar backgroundColor={Colors.PrimaryWhite} />
       <KeyboardAvoidingView className="flex-grow">
         {/*Edit page Header added */}
         <Header
@@ -184,7 +186,7 @@ const EditProfile = () => {
           <View className="flex-0.2 bg-white pt-8 px-12 ">
             {/* Save Changes Button */}
             <TouchableOpacity
-              className="bg-primaryBlue rounded-full p-3 items-center"
+              className="bg-secondaryBlue rounded-full p-3 items-center"
               onPress={() => form.submit()}>
               <Text className="text-white font-bold text-base">
                 Save Changes

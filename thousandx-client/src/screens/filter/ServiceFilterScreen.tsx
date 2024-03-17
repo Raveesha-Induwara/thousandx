@@ -185,7 +185,6 @@ export const ServiceFilterScreen = () => {
           <PrimaryButton
             text="Search"
             action={() => {
-              //console.log(mainCategory, ' & ', subCategory);
               navigation.navigate('Explore', {
                 mainCategory: mainCategory,
                 subCategory: subCategory,

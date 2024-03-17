@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   Dimensions,
   Image,
@@ -14,8 +14,8 @@ import {ScrollView, TouchableOpacity} from '../../components/rneui';
 import {PrimaryButton} from '../../components/PrimaryButton';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
-import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import Form from '../../components/form';
+import axios from 'axios';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -33,15 +33,22 @@ export const SignInScreen = () => {
   const navigation = useNav();
   const {t} = useTranslation();
   const [form] = Form.useForm();
+  const [mobileNo, setMobileNo] = useState('');
+  const [error, setError] = useState(null);
 
-  // Navigate to the OTP screen
-  const goToRequestOTPScreen = () => {
-    navigation.navigate('Verification');
-  };
-  // Navigate to the Welcome screen
-  const goToBackScreen = () => {
-    navigation.navigate('Welcome');
-  };
+  // Call create new user api
+  useEffect(() => {
+    axios
+      .get(`http://10.0.2.2:3000/dev/api/v1/client/login/${mobileNo}`)
+      .then(() => {
+        navigation.navigate('Verification', {mobileNo});
+      })
+      .catch(err => {
+        if (err.response && mobileNo !== '') {
+          setError(err.response.data.message);
+        }
+      });
+  }, [mobileNo, navigation]);
 
   return (
     <SafeAreaView className="flex-1">
@@ -51,21 +58,11 @@ export const SignInScreen = () => {
           showsVerticalScrollIndicator={false}
           style={{backgroundColor: Colors.PrimaryWhite}}>
           <View style={{marginHorizontal: RPW(8), marginVertical: RPH(10)}}>
-            <View>
-              <TouchableOpacity onPress={goToBackScreen}>
-                <FontAwesome6
-                  name="angle-left"
-                  size={35}
-                  color={Colors.PrimaryBlack}
-                />
-              </TouchableOpacity>
-            </View>
-
-            <View className="my-10 items-center">
+            <View className="my-8 items-center">
               <Text className="text-3xl font-extrabold text-primaryBlack">
                 Welcome back!
               </Text>
-              <Text className="mt-3 text-lg font-bold text-SecondaryGrey">
+              <Text className="mt-3 text-lg font-bold text-secondaryBlack">
                 Login to your account
               </Text>
             </View>
@@ -73,24 +70,22 @@ export const SignInScreen = () => {
             {/* Image */}
             <View className="my-5 items-center">
               <Image
-                source={require('../../assets/app-images/signin.png')}
+                source={require('../../assets/app-images/login.png')}
                 style={styles.imageStyle}
               />
             </View>
 
             {/* Form */}
-            <View className="mt-5">
-              {/* Form */}
+            <View>
               <Form
                 form={form}
                 onFinish={value => {
-                  console.log('Values', JSON.stringify(value));
-                  goToRequestOTPScreen();
+                  setMobileNo(value.mobileNo);
                 }}>
                 <Form.Items
                   schema={[
                     {
-                      id: 'mobile',
+                      id: 'mobileNo',
                       type: 'phone',
                       name: 'Mobile number',
                       props: {
@@ -115,12 +110,26 @@ export const SignInScreen = () => {
               </Form>
             </View>
 
-            {/* Call button component */}
-            <PrimaryButton
-              text="Request OTP"
-              action={form.submit}
-              flag={true}
-            />
+            {/*conditional Rendering to display error message */}
+            <View className="-mt-7">
+              {error != null ? (
+                <Text className="text-red-500 text-sm">{error}</Text>
+              ) : (
+                <Text />
+              )}
+            </View>
+
+            {/* Recover account */}
+            <TouchableOpacity
+              className="-mt-2 mb-6 flex-row justify-end"
+              onPress={() => navigation.navigate('RecoverAccount')}>
+              <Text className="text-lg font-bold text-secondaryBlue">
+                Recover Account
+              </Text>
+            </TouchableOpacity>
+
+            {/* Button component */}
+            <PrimaryButton text="Login" action={form.submit} flag={true} />
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -130,8 +139,7 @@ export const SignInScreen = () => {
 
 const styles = StyleSheet.create({
   imageStyle: {
-    width: RPW(70),
-    height: RPH(25),
+    height: RPH(30),
     resizeMode: 'contain',
   },
 });

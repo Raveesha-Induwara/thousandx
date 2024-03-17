@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   ScrollView,
   Alert,
+  StatusBar,
 } from 'react-native';
 import Header from '../../components/header/HeaderNav';
 import {useNavigation} from '@react-navigation/native';
@@ -122,6 +123,10 @@ const AddressManage = () => {
 
   return (
     <>
+      <StatusBar
+        backgroundColor={Colors.PrimaryWhite}
+        barStyle={'dark-content'}
+      />
       <Header
         title={'Manage Address'}
         onPress={() => {

@@ -1,20 +1,13 @@
-import React, {useEffect, useState} from 'react';
-import {
-  View,
-  Text,
-  Dimensions,
-  SafeAreaView,
-  StatusBar,
-  Alert,
-} from 'react-native';
-import {ScrollView, TouchableOpacity} from '../../components/rneui';
+import React, {useCallback, useState} from 'react';
+import {Dimensions, SafeAreaView, StatusBar, Text, View} from 'react-native';
+import {Button, ScrollView, TouchableOpacity} from '../../components/rneui';
 import {Colors} from '../../utils/Colors';
 import {useTranslation} from 'react-i18next';
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {PrimaryButton} from '../../components/PrimaryButton';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import Form from '../../components/form';
-import axios from 'axios';
+import {useConnection} from '@sezenta/react-native-connection';
+import {setValidationErrors} from '../../common/Utils.ts';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -29,36 +22,64 @@ const RPH = (percentage: number) => {
 };
 
 export const VerificationScreen: Screen<'Verification'> = ({route}) => {
-  const mobileNo = route.params.mobileNo;
+  const {phone, mode} = route.params;
   const navigation = useNav();
   const {t} = useTranslation();
   const [form] = Form.useForm();
   const [resendClicked, setResendClicked] = useState(false);
-  const [verificationCode, setVerificationCode] = useState(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const connection = useConnection();
+  // const [verificationCode, setVerificationCode] = useState(null);
 
   // Call the api to get verification code
-  useEffect(() => {
-    axios
-      .get(`http://10.0.2.2:3000/dev/api/v1/client/${route.params.mobileNo}`)
-      .then(response => {
-        Alert.alert('OTP code', `Your OTP code is ${response.data.toString()}`);
-        setVerificationCode(response.data);
-      })
-      .catch(err => {
-        Alert.alert(err.response.data.toString());
-      });
-  }, [resendClicked, route.params.mobileNo]);
+  // useEffect(() => {
+  //   axios
+  //     .get(`http://10.0.2.2:3000/dev/api/v1/client/${route.params.phone}`)
+  //     .then(response => {
+  //       Alert.alert('OTP code', `Your OTP code is ${response.data.toString()}`);
+  //       setVerificationCode(response.data);
+  //     })
+  //     .catch(err => {
+  //       Alert.alert(err.response.data.toString());
+  //     });
+  // }, [resendClicked, route.params.phone]);
 
   // Navigate to the Next screen according to previous state
-  const goToNextScreen = () => {
-    const routes = navigation.getState()?.routes; // Get the previous route name
-    const prevRoute = routes[routes.length - 2]; // -2 because -1 is the current route
-    if (prevRoute.name === 'SignUp') {
-      navigation.navigate('SelectArea', {mobileNo});
-    } else {
-      navigation.navigate('Tab');
-    }
-  };
+  // const goToNextScreen = () => {
+  //   const routes = navigation.getState()?.routes; // Get the previous route name
+  //   const prevRoute = routes[routes.length - 2]; // -2 because -1 is the current route
+  //   if (prevRoute.name === 'SignUp') {
+  //     navigation.navigate('SelectArea', {phone});
+  //   } else {
+  //     navigation.navigate('Tab');
+  //   }
+  // };
+
+  const submit = useCallback(
+    async (values: any) => {
+      setLoading(true);
+      try {
+        const resp = await connection.post(`auth/${mode}/client`, {
+          phone,
+          otp: values.otp,
+        });
+        const {tokens} = resp.data;
+        await connection.login(tokens.accessToken, tokens.refreshToken);
+        if (mode === 'signup') {
+          navigation.navigate('SelectArea', {phone});
+        } else {
+          navigation.navigate('Tab');
+        }
+      } catch (e: any) {
+        if (!setValidationErrors(form, e)) {
+          console.error('Error', e);
+        }
+      } finally {
+        setLoading(false);
+      }
+    },
+    [connection, form, mode, navigation, phone],
+  );
 
   return (
     <SafeAreaView className="flex-1">
@@ -93,17 +114,18 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
             <Form
               form={form}
               onFinish={value => {
-                // eslint-disable-next-line eqeqeq
-                if (verificationCode == value.verificationCode) {
-                  goToNextScreen();
-                } else {
-                  Alert.alert('Verification code is Invalid');
-                }
+                submit(value);
+
+                // if (verificationCode == value.verificationCode) {
+                //   goToNextScreen();
+                // } else {
+                //   Alert.alert('Verification code is Invalid');
+                // }
               }}>
               <Form.Items
                 schema={[
                   {
-                    id: 'verificationCode',
+                    id: 'otp',
                     type: 'number',
                     options: {
                       rules: [
@@ -112,8 +134,8 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
                           message: 'Verification code is required',
                         },
                         {
-                          len: 4,
-                          message: 'Verification code is only 4 digit number',
+                          len: 6,
+                          message: 'Verification code is only 6 digit number',
                         },
                       ],
                     },
@@ -143,7 +165,7 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
 
           {/* Call the custom button component */}
           <View className="my-8">
-            <PrimaryButton text="Verify" action={form.submit} flag={true} />
+            <Button title="Verify" onPress={form.submit} />
           </View>
 
           {/* Reset account */}

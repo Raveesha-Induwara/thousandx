@@ -11,8 +11,6 @@ import {Colors} from '../../utils/Colors';
 
 import Header from '../../components/header/HeaderNav';
 import TaskerDetails from './Data/TaskerDetails';
-//import {LeftOutlined } from '@ant-design/react-native'
-// import { Icon } from '@rneui/themed';
 
 export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
   const navigation = useNav();

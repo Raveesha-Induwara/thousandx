@@ -7,23 +7,37 @@ import {
   Dimensions,
   BackHandler,
 } from 'react-native';
+
 import React, {useEffect, useState} from 'react';
+
 import {useNav} from '../../navigation/RootNavigation';
+
 import {useTranslation} from 'react-i18next';
+
 import {ScrollView} from '../../components/rneui';
+
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
+
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
+
 import {Colors} from '../../utils/Colors';
+
 import {SafeAreaView} from 'react-native-safe-area-context';
+
 import {ServiceCard} from '../../components/ServiceCard';
-import ServiceCardData from '../../data/serviceData';
+
 import {SearchBarComponent} from '../../components/Searchbar';
+
 import {useBottomTabBarHeight} from '@react-navigation/bottom-tabs';
+
 import {CardSlider} from '../../components/CardSlider';
+
 import axios from 'axios';
-import { useFocusEffect } from '@react-navigation/native';
+
+import {useFocusEffect} from '@react-navigation/native';
 
 // Get screen dimension
+
 const screenWidth = Dimensions.get('window').width;
 
 const RPW = (percentage: number) => {
@@ -31,55 +45,88 @@ const RPW = (percentage: number) => {
 };
 
 // Change the service card data set according to category state
+
 const getServicesList = (category: string, data: any) => {
   if (category === '') {
     return data;
   } else {
     let serviceList: Array<object> = data.filter(
-      (item: any) => item.category === category,
+      (item: any) => item.serviceCategory === category,
     );
+
     return serviceList;
   }
 };
 
 export const HomeScreen = ({}) => {
   const navigation = useNav();
+
   const {t} = useTranslation();
+
   const tabBarHeight = useBottomTabBarHeight();
 
   const [category, setCategory] = useState('');
+
   const [categoryData, setCategoryData] = useState(null);
+
   const [servicesCardList, setServicesCardList] = useState();
 
+  const [serviceProviderData, setServiceProviderData] = useState(null);
+
   // Rerender the services according to the selected category
+
   useEffect(() => {
-    setServicesCardList(getServicesList(category, ServiceCardData));
-  }, [category]);
+    setServicesCardList(getServicesList(category, serviceProviderData));
+  }, [category, serviceProviderData]);
 
   // Get main categories from DB through api call
+
   useEffect(() => {
     axios
+
       .get('http://10.0.2.2:3000/dev/api/v1/service-category')
+
       .then(response => {
         setCategoryData(response.data);
       })
+
+      .catch(err => console.error(err));
+  }, []);
+
+  // Get service providers profile data from DB
+
+  useEffect(() => {
+    axios
+
+      .get('http://10.0.2.2:3000/dev/api/v1/service_provider')
+
+      .then(response => {
+        setServiceProviderData(response.data);
+      })
+
       .catch(err => console.error(err));
   }, []);
 
   // Back handler function
+
   // Stop Going back from Home to Login
+
   const handlerBackPress = () => {
     BackHandler.exitApp();
+
     return true;
   };
+
   useFocusEffect(() => {
     BackHandler.addEventListener('hardwareBackPress', handlerBackPress);
+
     return () => {
       BackHandler.removeEventListener('hardwareBackPress', handlerBackPress);
     };
   });
 
   // Category items render method
+
   const _renderCategories = ({item}: any) => {
     return (
       <View className="mr-4">
@@ -105,6 +152,7 @@ export const HomeScreen = ({}) => {
               }
             />
           </View>
+
           <Text className="mt-1 text-sm font-semibold text-primaryBlack">
             {item.category}
           </Text>
@@ -119,8 +167,10 @@ export const HomeScreen = ({}) => {
         backgroundColor={Colors.PrimaryBlue}
         barStyle={'light-content'}
       />
+
       <ScrollView className="flex-grow" showsVerticalScrollIndicator={false}>
         {/* Header bar */}
+
         <View
           className="bg-primaryBlue flex-1 flex-row px-8 pt-10 pb-5 items-center justify-items-end"
           style={{paddingHorizontal: RPW(6)}}>
@@ -134,17 +184,20 @@ export const HomeScreen = ({}) => {
                     color={Colors.PrimaryYellow}
                   />
                 </View>
+
                 <View>
                   <View className="flex-row items-center">
                     <Text className="text-base text-white font-extrabold pr-2">
                       Kottawa
                     </Text>
+
                     <FontAwesome
                       name="angle-down"
                       size={30}
                       color={Colors.PrimaryYellow}
                     />
                   </View>
+
                   <Text className="text-sm text-white font-bold">
                     456,Hokandara East
                   </Text>
@@ -164,6 +217,7 @@ export const HomeScreen = ({}) => {
         </View>
 
         {/* Screen Title */}
+
         <Text
           className="mt-7 text-lg font-bold text-primaryBlack"
           style={{marginHorizontal: RPW(6)}}>
@@ -171,18 +225,26 @@ export const HomeScreen = ({}) => {
         </Text>
 
         {/* Search bar */}
+
         <View className="mt-4 flex-grow" style={{marginHorizontal: RPW(6)}}>
           {/* When click the search bar go to new search screen */}
+
           <TouchableOpacity
             onPress={() => {
-              navigation.navigate('Explore');
+              navigation.navigate('Explore', {
+                mainCategory: 'All',
+
+                subCategory: 'All',
+              });
             }}>
             {/* Call the search bar component */}
+
             <SearchBarComponent />
           </TouchableOpacity>
         </View>
 
         {/* Offers Scroller */}
+
         <Text
           className="mt-10 text-lg font-bold text-primaryBlack"
           style={{marginHorizontal: RPW(6)}}>
@@ -190,9 +252,11 @@ export const HomeScreen = ({}) => {
         </Text>
 
         {/* Call the Offer card FlatList custom component */}
+
         <CardSlider />
 
         {/* Categories Scroller */}
+
         <Text
           className="text-lg font-bold text-primaryBlack"
           style={{marginHorizontal: RPW(6)}}>
@@ -210,6 +274,7 @@ export const HomeScreen = ({}) => {
         />
 
         {/* Service Card */}
+
         <Text
           className="mt-8 text-lg font-bold text-primaryBlack"
           style={{marginHorizontal: RPW(6)}}>
@@ -225,16 +290,17 @@ export const HomeScreen = ({}) => {
             return (
               <View className="mt-4">
                 <ServiceCard
-                  id={item.id}
-                  category={item.category}
-                  image_link={item.imageLink}
-                  average_rating={item.average_rating}
-                  no_of_reviews={item.no_of_reviews}
+                  name={item.name}
+                  subCategory={item.subServiceCategory}
+                  //image_link={item.imageLink}
+                  average_rating={item.rating}
+                  no_of_reviews={item.noOfReviews}
+                  homeTown={''}
                 />
               </View>
             );
           }}
-          keyExtractor={item => item.id}
+          keyExtractor={item => item._id}
           extraData={servicesCardList}
         />
       </ScrollView>

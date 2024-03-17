@@ -13,7 +13,7 @@ import {useTranslation} from 'react-i18next';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {RootStackParamList} from '../../navigation/RootNavigation';
 const Profile = () => {
-  StatusBar.setBackgroundColor(Colors.PrimaryBlue);
+  StatusBar.setBackgroundColor(Colors.SecondaryBlue);
   const navigation = useNavigation<NavigationProp<RootStackParamList>>();
   const {t} = useTranslation();
 
@@ -38,11 +38,15 @@ const Profile = () => {
 
   return (
     <>
+      <StatusBar
+        backgroundColor={Colors.SecondaryBlue}
+        barStyle={'light-content'}
+      />
       <ScrollView className="bg-primaryWhite">
         <View>
           <HeaderMyProfile />
         </View>
-        <View className="flex-1 bg-primaryBlue">
+        <View className="flex-1 bg-secondaryBlue">
           <View className="items-center mb-3 pt-5">
             <Image
               source={{
@@ -101,7 +105,7 @@ const Profile = () => {
             </View>
             <View className="flex-1 justify-center ">
               <Text className="font-semibold text-black text-lg">
-                Manage Address
+                {t('Manage Address')}
               </Text>
             </View>
             <View className="w-9 items-center">
@@ -120,7 +124,9 @@ const Profile = () => {
               <AntDesign name="earth" size={20} color={Colors.PrimaryBlack} />
             </View>
             <View className="flex-1 justify-center ">
-              <Text className="font-bold text-black text-lg">Language</Text>
+              <Text className="font-bold text-black text-lg">
+                {t('Language')}
+              </Text>
             </View>
             <View className="w-9 items-center">
               <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
@@ -138,7 +144,9 @@ const Profile = () => {
               <AntDesign name="setting" size={24} color={Colors.PrimaryBlack} />
             </View>
             <View className="flex-1 justify-center ">
-              <Text className="font-bold text-black text-lg">Settings</Text>
+              <Text className="font-bold text-black text-lg">
+                {t('Settings')}
+              </Text>
             </View>
             <View className="w-9 items-center">
               <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
@@ -160,7 +168,9 @@ const Profile = () => {
               />
             </View>
             <View className="flex-1 justify-center ">
-              <Text className="font-bold text-black text-lg">Help & FAQ</Text>
+              <Text className="font-bold text-black text-lg">
+                {t('Help & FAQ')}
+              </Text>
             </View>
             <View className="w-9 items-center">
               <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
@@ -183,7 +193,7 @@ const Profile = () => {
             </View>
             <View className="flex-1 justify-center ">
               <Text className="font-bold text-black text-lg">
-                Privacy and Policy
+                {t('Privacy and Policy')}
               </Text>
             </View>
             <View className="w-9 items-center">
@@ -206,7 +216,9 @@ const Profile = () => {
               />
             </View>
             <View className="flex-1 justify-center ">
-              <Text className="font-bold text-black text-lg">Terms of use</Text>
+              <Text className="font-bold text-black text-lg">
+                {t('Terms of use')}
+              </Text>
             </View>
             <View className="w-9 items-center">
               <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
@@ -222,7 +234,9 @@ const Profile = () => {
               <AntDesign name="logout" size={24} color={Colors.PrimaryBlack} />
             </View>
             <View className="flex-1 justify-center ml-2.5">
-              <Text className="font-bold text-black text-base">Logout</Text>
+              <Text className="font-bold text-black text-base">
+                {t('Logout')}
+              </Text>
             </View>
           </TouchableOpacity>
         </View>

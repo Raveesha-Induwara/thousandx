@@ -9,6 +9,7 @@ import {
   StyleSheet,
   KeyboardAvoidingView,
   Platform,
+  StatusBar,
 } from 'react-native';
 import {initializeApp} from 'firebase/app';
 import {getDatabase, ref, onValue, push, off} from 'firebase/database';
@@ -78,6 +79,10 @@ const ChatScreen = () => {
 
   return (
     <View style={styles.container}>
+      <StatusBar
+        backgroundColor={Colors.PrimaryWhite}
+        barStyle={'dark-content'}
+      />
       <FlatList
         data={messages.slice().reverse()}
         renderItem={renderMessage}
