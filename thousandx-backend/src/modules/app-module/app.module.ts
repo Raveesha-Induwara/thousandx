@@ -1,13 +1,12 @@
 import { Module } from "@nestjs/common";
 import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
-import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+// import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
+// import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 // import { DateInterceptor } from '../common/DateInterceptor';
 // import { FileUrlInterceptor } from '../common/FileUrlInterceptor';
 import { AuthModule } from "../auth/auth.module";
 import { MongooseModule } from "@nestjs/mongoose";
-import CommonConfig from "../../../common/CommonConfig";
 import { UserModule } from "../user/user.module";
 // import { FoodModule } from '../food/food.module';
 // import { MealModule } from '../meal/meal.module';
@@ -23,14 +22,14 @@ import { ConfigModule } from "@nestjs/config";
 import { ServiceCategoryModule } from "../service-category/service-category.module";
 import { LocationModule } from "../location/location.module";
 import { ServiceModule } from "../service/service.module";
+import {DbModule} from "../db-module/db.module";
+import {Configuration} from "../../common/Configuration";
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      cache: true,
-      envFilePath: [".env.template"],
-      load: [CommonConfig],
+      load: [Configuration],
     }),
     MongooseModule.forRoot(process.env.DB_URL, { dbName: process.env.DB_NAME }),
 
@@ -46,8 +45,9 @@ import { ServiceModule } from "../service/service.module";
         AcceptLanguageResolver,
       ],
     }),
+    DbModule,
     BookingModule,
-    //AuthModule,
+    AuthModule,
     UserModule,
     // FoodModule,
     // MealModule,
