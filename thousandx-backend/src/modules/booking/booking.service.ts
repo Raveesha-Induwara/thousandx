@@ -3,6 +3,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Booking, BookingDocument } from './schemas/booking.schema';
 import * as mongoose from 'mongoose';
 import { CreateBookingDto } from './dto/create-booking.dto';
+import { UpdateBookingDto } from './dto/update-booking.dto';
 
 @Injectable()
 export class BookingService {
@@ -43,6 +44,11 @@ export class BookingService {
     async findById(id:string):Promise<Booking>{
         const Booking = this.bookingModel.findById(id);
         return Booking;
+    }
+
+    async updateById(userid:string,updateBookingDto:UpdateBookingDto):Promise<Booking>{
+     const updatedBooking = await this.bookingModel.findByIdAndUpdate(userid,updateBookingDto,{new:true}).exec();
+     return updatedBooking;
     }
 
 }

@@ -20,6 +20,7 @@ import {Colors} from '../../utils/Colors';
 import {CustomButton} from '../../components/CustomButton';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import axios from 'axios';
+import {useFocusEffect} from '@react-navigation/native';
 
 // interface for booking data set
 // interface booking {
@@ -44,7 +45,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
     axios
       .get(`http://10.0.2.2:3000/dev/api/v1/bookings/${route.params.bookingId}`)
       .then(res => {
-        console.log(res.data);
+        //console.log(res.data);
         setBooking(res.data);
         setLoading(false);
       })
@@ -53,9 +54,27 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
       });
   };
 
-  useEffect(() => {
+  //change booking status to cancelled
+  const canceledStatus = {
+    status: 'cancelled',
+  };
+  const cancelBooking = async () => {
+    axios
+      .patch(
+        `http://10.0.2.2:3000/dev/api/v1/bookings/${route.params.bookingId}`,
+        canceledStatus,
+      )
+      .then(res => {
+        console.log(res.data);
+      })
+      .catch(err => {
+        console.log(err);
+      });
+  };
+
+  useFocusEffect(() => {
     fetchDataFromMongoDB();
-  }, []);
+  });
 
   console.log(booking);
 
@@ -93,7 +112,8 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
       {
         text: 'Yes',
         onPress: () => {
-          console.log('canceled');
+          cancelBooking();
+          navigation.goBack();
         },
       },
     ]);

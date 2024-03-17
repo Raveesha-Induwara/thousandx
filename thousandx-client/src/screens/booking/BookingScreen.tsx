@@ -12,11 +12,11 @@ import {
   View,
 } from 'react-native';
 import {useEffect, useState} from 'react';
-import OrdersList from '../../data/OrdersList';
 import OrderLabel from '../../components/orderLabel/orderLabel';
 import {Header} from '../../components/HeaderNav';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import axios from 'axios';
+import {useFocusEffect} from '@react-navigation/native';
 // import {useTranslation} from 'react-i18next';
 const Tab = createMaterialTopTabNavigator();
 
@@ -84,18 +84,18 @@ const OngoingList: React.FC = () => {
   const [isLoading, setLoading] = useState(true);
 
   //api call
-  useEffect(() => {
+  useFocusEffect(() => {
     axios
       .get('http://10.0.2.2:3000/dev/api/v1/bookings/ongoing')
       .then(res => {
-        console.log(res.data);
+        //console.log(res.data);
         setBookings(res.data);
         setLoading(false);
       })
       .catch(err => {
         console.log(err);
       });
-  }, []);
+  });
 
   //loading view when data set loading
   if (isLoading) {
@@ -126,7 +126,7 @@ const CompletedList: React.FC = () => {
     axios
       .get('http://10.0.2.2:3000/dev/api/v1/bookings/completed')
       .then(res => {
-        console.log(res.data);
+        //console.log(res.data);
         setBookings(res.data);
         setLoading(false);
       })
@@ -135,9 +135,9 @@ const CompletedList: React.FC = () => {
       });
   };
 
-  useEffect(() => {
+  useFocusEffect(() => {
     fetchDataFromMongoDB();
-  }, []);
+  });
 
   //loading view when data set loading
   if (isLoading) {
@@ -169,7 +169,7 @@ const CancelledList: React.FC = () => {
     axios
       .get('http://10.0.2.2:3000/dev/api/v1/bookings/cancelled')
       .then(res => {
-        console.log(res.data);
+        //console.log(res.data);
         setBookings(res.data);
         setLoading(false);
       })
@@ -178,9 +178,9 @@ const CancelledList: React.FC = () => {
       });
   };
 
-  useEffect(() => {
+  useFocusEffect(() => {
     fetchDataFromMongoDB();
-  }, []);
+  });
 
   //loading view when data set loading
   if (isLoading) {
