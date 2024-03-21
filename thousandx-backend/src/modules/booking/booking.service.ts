@@ -13,12 +13,12 @@ export class BookingService {
         private bookingModel: mongoose.Model<BookingDocument>
     ){} 
     
-    //get all listed bookings
+     //get all listed bookings
     async findAll(): Promise<Booking[]>{
         const bookings = await this.bookingModel.find().exec()
         return bookings
     }
- //get all listed ongoing bookings
+     //get all listed ongoing bookings
     async findAllOngoing(): Promise<Booking[]>{
         const bookings = await this.bookingModel.find({status:'ongoing'}).exec()
         return bookings
