@@ -11,6 +11,8 @@ import {NavigationProp, useNavigation} from '@react-navigation/native';
 import {RootStackParamList} from '../../navigation/RootNavigation';
 import Header from '../../components/header/HeaderNav';
 import {useTranslation} from 'react-i18next';
+import {Button} from '@rneui/themed';
+import {Colors} from '../../utils/Colors';
 
 const AddressDisplayScreen = () => {
   const navigation = useNavigation<NavigationProp<RootStackParamList>>();
@@ -56,11 +58,21 @@ const AddressDisplayScreen = () => {
           navigation.goBack();
         }}
       />
-      <TouchableOpacity
-        style={styles.addButton}
-        onPress={() => navigation.navigate('AddressFormScreen')}>
-        <Text style={styles.addButtonText}>Add Address</Text>
-      </TouchableOpacity>
+      {/* Save Changes Button */}
+      <View className="flex-0.2 bg-white pt-6 px-12 ">
+        {/* Save Changes Button */}
+        <Button
+          buttonStyle={{
+            backgroundColor: Colors.PrimaryBlue,
+            borderColor: 'transparent',
+            borderRadius: 80,
+          }}
+          title={t('Add Address')}
+          onPress={() => {
+            navigation.navigate('AddressFormScreen');
+          }}
+        />
+      </View>
       <ScrollView>
         {addresses.map((address, index) => (
           <TouchableOpacity
