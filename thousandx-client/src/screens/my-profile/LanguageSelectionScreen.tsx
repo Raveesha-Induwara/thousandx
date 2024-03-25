@@ -25,17 +25,17 @@ const LanguageSelectionScreen = () => {
       <View className="flex-1 justify-center items-center bg-white">
         <TouchableOpacity
           onPress={() => changeLanguage('en')}
-          className="bg-blue-500 w-4/5 p-5 rounded-xl my-3">
+          className="bg-primaryBlue w-4/5 p-5 rounded-xl my-3">
           <Text className="text-white text-center">{t('English')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => changeLanguage('si')}
-          className="bg-blue-500 w-4/5 p-5 rounded-xl my-3">
+          className="bg-primaryBlue w-4/5 p-5 rounded-xl my-3">
           <Text className="text-white text-center">{t('Sinhala')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => changeLanguage('ta')}
-          className="bg-blue-500 w-4/5 p-5 rounded-xl my-3">
+          className="bg-primaryBlue w-4/5 p-5 rounded-xl my-3">
           <Text className="text-white text-center">{t('Tamil')}</Text>
         </TouchableOpacity>
       </View>
