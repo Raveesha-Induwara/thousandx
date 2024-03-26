@@ -1,6 +1,6 @@
 import React from 'react';
-import {Dimensions, StyleSheet} from 'react-native';
-import {Button, Image, View} from '../../components/rneui';
+import {Dimensions, StyleSheet, Image} from 'react-native';
+import {Button, View} from '../../components/rneui';
 import Onboarding from 'react-native-onboarding-swiper';
 import {useNav} from '../../navigation/RootNavigation';
 import {Colors} from '../../utils/Colors';
@@ -19,7 +19,7 @@ const RPW = (percentage: number) => {
 };
 
 const backgroundColor = (isLight: boolean) =>
-  isLight ? Colors.PrimaryBlack : Colors.PrimaryWhite;
+  isLight ? Colors.SecondaryBlue : Colors.PrimaryWhite;
 const color = (isLight: boolean) => backgroundColor(!isLight);
 
 const Done = ({isLight, ...props}: any) => (
@@ -30,7 +30,7 @@ const Done = ({isLight, ...props}: any) => (
     }}
     containerStyle={{
       marginHorizontal: RPW(10),
-      width: RPW(20),
+      width: RPW(23),
     }}
     titleStyle={{color: color(isLight)}}
     {...props}
@@ -45,7 +45,7 @@ const Next = ({isLight, nextLabel, ...props}: any) => (
     }}
     containerStyle={{
       marginHorizontal: RPW(10),
-      width: RPW(20),
+      width: RPW(23),
     }}
     titleStyle={{color: color(isLight)}}
     {...props}>
@@ -53,18 +53,21 @@ const Next = ({isLight, nextLabel, ...props}: any) => (
   </Button>
 );
 
-const Skip = ({isLight, skipLabel, ...props}: any) => (
+const Skip = ({skipLabel, ...props}: any) => (
   <Button
     title={'Skip'}
+    // eslint-disable-next-line react-native/no-inline-styles
     buttonStyle={{
-      backgroundColor: backgroundColor(isLight),
+      borderWidth: 1,
+      borderColor: Colors.PrimaryGrey,
+      backgroundColor: Colors.PrimaryWhite,
     }}
+    // eslint-disable-next-line react-native/no-inline-styles
     containerStyle={{
       marginHorizontal: RPW(10),
-      width: RPW(20),
-      opacity: 0.7,
+      width: RPW(23),
     }}
-    titleStyle={{color: color(isLight)}}
+    titleStyle={{color: Colors.PrimaryGrey}}
     {...props}>
     {skipLabel}
   </Button>
@@ -88,7 +91,7 @@ export const OnboardingScreen = () => {
       onSkip={() => navigation.navigate('Welcome')}
       onDone={() => navigation.navigate('Welcome')}
       bottomBarColor={Colors.PrimaryWhite}
-      bottomBarHeight={RPH(20)}
+      bottomBarHeight={RPH(15)}
       bottomBarHighlight={true}
       // Custom Components Properties
       DoneButtonComponent={Done}
@@ -104,7 +107,10 @@ export const OnboardingScreen = () => {
         {
           backgroundColor: Colors.PrimaryWhite,
           image: (
-            <Image source={require('../../assets/app-images/service-1.png')} />
+            <Image
+              source={require('../../assets/app-images/onBoardScreen-1.png')}
+              style={styles.ImageStyles}
+            />
           ),
           title: 'Find High Quality Service Providers Near You',
           subtitle:
@@ -113,7 +119,10 @@ export const OnboardingScreen = () => {
         {
           backgroundColor: Colors.PrimaryWhite,
           image: (
-            <Image source={require('../../assets/app-images/service-1.png')} />
+            <Image
+              source={require('../../assets/app-images/onBoardScreen-1.png')}
+              style={styles.ImageStyles}
+            />
           ),
           title: 'View Artisans profiles to see their works with ease',
           subtitle:
@@ -122,7 +131,10 @@ export const OnboardingScreen = () => {
         {
           backgroundColor: Colors.PrimaryWhite,
           image: (
-            <Image source={require('../../assets/app-images/service-2.png')} />
+            <Image
+              source={require('../../assets/app-images/onBoardScreen-1.png')}
+              style={styles.ImageStyles}
+            />
           ),
           title:
             'Discover top-tier service providers in your area without lifting a finger',
@@ -140,12 +152,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: RPW(10),
     backgroundColor: Colors.PrimaryWhite,
   },
-  ImageContainerStyles: {
-    //resizeMode: 'contain',
-    backgroundColor: Colors.PrimaryYellow,
+  ImageStyles: {
+    width: RPW(70),
+    height: RPH(20),
+    resizeMode: 'cover',
   },
   TitleStyles: {
-    marginTop: 15,
+    marginTop: -15,
     fontSize: 20,
     fontWeight: 'bold',
     lineHeight: 28,

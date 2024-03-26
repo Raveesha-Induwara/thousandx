@@ -174,7 +174,7 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
           <TouchableOpacity
             className="-mt-3 flex-row justify-end"
             onPress={() => navigation.navigate('RecoverAccount')}>
-            <Text className="text-xl font-bold text-secondaryBlue">
+            <Text className="text-lg font-semibold text-secondaryBlue">
               {t('Recover Account')}
             </Text>
           </TouchableOpacity>

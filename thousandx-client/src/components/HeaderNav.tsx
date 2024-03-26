@@ -28,12 +28,12 @@ export const Header: React.FC<HeaderProps> = ({title}) => {
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <FontAwesome6
             name="angle-left"
-            size={35}
+            size={30}
             color={Colors.PrimaryBlack}
           />
         </TouchableOpacity>
         <View className="">
-          <Text className="text-2xl font-extrabold text-primaryBlack">
+          <Text className="text-2xl font-semibold text-secondaryBlack">
             {title}
           </Text>
         </View>

@@ -90,7 +90,7 @@ export const RecoveryAccountScreen = () => {
                   {
                     id: 'mail',
                     type: 'email',
-                    name: 'Recovery email',
+                    name: t('Enter your Recovery email'),
                     props: {placeholder: 'Email address'},
                     options: {
                       rules: [

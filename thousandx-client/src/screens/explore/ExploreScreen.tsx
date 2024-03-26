@@ -61,22 +61,22 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
               }}>
               <FontAwesome6
                 name="angle-left"
-                size={35}
+                size={30}
                 color={Colors.PrimaryBlack}
               />
             </TouchableOpacity>
             <TouchableOpacity className="flex-row items-center">
               <FontAwesome6
                 name="location-dot"
-                size={25}
+                size={20}
                 color={Colors.PrimaryYellow}
               />
-              <Text className="mx-2 text-lg text-primaryBlue font-extrabold">
+              <Text className="mx-2 text-base text-primaryBlue font-normal">
                 Kottawa
               </Text>
               <FontAwesome
                 name="angle-down"
-                size={40}
+                size={30}
                 color={Colors.PrimaryBlue}
               />
             </TouchableOpacity>
@@ -89,11 +89,13 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
           </View>
 
           <View className="flex-row mt-8 mb-5 justify-between items-center">
-            <Text className="text-primaryBlack font-bold text-lg">
+            <Text className="text-primaryBlack font-normal text-base">
               Result for{'  '}
-              <Text className="text-primaryBlue">{mainCategory}</Text>
+              <Text className="text-primaryBlue font-semibold">
+                {mainCategory}
+              </Text>
             </Text>
-            <Text className="text-primaryBlue font-bold text-sm">
+            <Text className="text-primaryBlue font-normal text-base">
               {serviceProviderData.length} Founds
             </Text>
           </View>

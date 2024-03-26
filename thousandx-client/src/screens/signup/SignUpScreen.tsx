@@ -63,10 +63,10 @@ export const SignUpScreen: React.FC = () => {
           marginTop: RPH(10),
         }}>
         <View className="my-8 items-center">
-          <Text className="text-3xl font-extrabold text-primaryBlack">
+          <Text className="text-2xl font-semibold text-primaryBlack">
             {t('Sign Up')}
           </Text>
-          <Text className="mt-3 text-lg font-bold text-secondaryBlack">
+          <Text className="mt-3 text-lg font-normal text-secondaryBlack">
             {t('Create your account')}
           </Text>
         </View>

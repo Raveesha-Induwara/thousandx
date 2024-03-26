@@ -64,10 +64,10 @@ export const SignInScreen = () => {
           marginTop: RPH(10),
         }}>
         <View className="my-8 items-center">
-          <Text className="text-3xl font-extrabold text-primaryBlack">
+          <Text className="text-2xl font-semibold text-primaryBlack">
             {t('Welcome back')}!
           </Text>
-          <Text className="mt-3 text-lg font-bold text-secondaryBlack">
+          <Text className="mt-3 text-lg font-normal text-secondaryBlack">
             {t('Login to your account')}
           </Text>
         </View>
@@ -113,7 +113,7 @@ export const SignInScreen = () => {
         <TouchableOpacity
           className="-mt-2 mb-6 flex-row justify-end"
           onPress={() => navigation.navigate('RecoverAccount')}>
-          <Text className="text-lg font-bold text-secondaryBlue">
+          <Text className="text-lg font-semibold text-secondaryBlue">
             {t('Recover Account')}
           </Text>
         </TouchableOpacity>
