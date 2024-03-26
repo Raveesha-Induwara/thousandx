@@ -24,6 +24,9 @@ export type RootStackParamList = {
   SplashScreen3: undefined;
   Service_Filter: undefined;
   Setting: undefined;
+  PaymentMethod: undefined;
+  CompletedOrder: undefined;
+  Review: undefined;
 };
 
 export type NavigationHookType = NativeStackNavigationProp<RootStackParamList>;
