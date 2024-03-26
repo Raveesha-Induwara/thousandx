@@ -1,6 +1,6 @@
 import {Image, StatusBar, Text, TouchableOpacity, View} from 'react-native';
 import React, {useState} from 'react';
-import HeaderMyProfile from '../../components/header/HeaderMyProfile';
+import HeaderMyProfile from '../../components/Header/HeaderMyProfile';
 import {
   NavigationProp,
   useFocusEffect,
