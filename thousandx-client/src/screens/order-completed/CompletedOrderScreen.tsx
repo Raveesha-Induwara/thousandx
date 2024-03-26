@@ -7,7 +7,7 @@ import {
 } from '../../components/rneui';
 import React, {useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import Header from '../../components/Header/HeaderNav';
+import Header from '../../components/header/HeaderNav';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
 import OrdersInfo from '../../data/OrderInfo';

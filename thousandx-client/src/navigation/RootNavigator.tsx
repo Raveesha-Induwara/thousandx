@@ -30,7 +30,12 @@ import {PaymentMethodScreen} from '../screens/payment-methods/PaymentMethodsScre
 import {CompletedOrderScreen} from '../screens/order-completed/CompletedOrderScreen.tsx';
 import {ReviewScreen} from '../screens/review/ReviewScreen.tsx';
 import {BookingInitiatingScreen} from '../screens/booking-initiation/BookingInitiatingScreen.tsx';
+import { RecoveryAccountScreen } from '../screens/account-recovery/RecoveryAccountScreen.tsx';
+import { EmailVerificationScreen } from '../screens/account-recovery/EmailVerificationScreen.tsx';
+import { ResetMobileScreen } from '../screens/account-recovery/ResetMobileScreen.tsx';
 import ChatScreen from '../screens/chat/ChatScreen.tsx';
+import AddressFormScreen from '../screens/my-profile/AddressFormScreen.tsx';
+import { SplashScreen } from '../screens/splash/SplashScreen.tsx';
 // import {FONT_FAMILY} from '../../App.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();

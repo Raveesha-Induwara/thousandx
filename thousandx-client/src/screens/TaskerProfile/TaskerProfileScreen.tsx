@@ -8,7 +8,7 @@ import {Button} from '@rneui/themed';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
 
-import Header from '../../components/Header/HeaderNav';
+import Header from '../../components/header/HeaderNav';
 import TaskerDetails from './Data/TaskerDetails';
 
 // Define the TaskerProfileScreen component

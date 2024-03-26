@@ -5,7 +5,7 @@ let OrdersInfo = {
   time: '01.30 PM',
   status: 'Ongoing',
   serviceType: 'Tech services',
-  businessProfilePhoto: require('../assets/Images/c1.jpg'),
+  businessProfilePhoto: require('../assets/app-images/service-1.png'),
   MyLocation: '459 ,Debarawewe, Thissamaharam',
   Taskerlocation: '24/2B ,Hokandara East, Hokandara',
   invoiceId: 125,
