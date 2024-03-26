@@ -1,16 +1,15 @@
 import {Module} from "@nestjs/common";
-import {AuthController} from "./auth.controller";
-import {UserModule} from "../user/user.module";
 import {JwtModule} from "@nestjs/jwt";
 import {AuthService} from "./auth.service";
 import {PassportModule} from "@nestjs/passport";
 import {JwtStrategy} from "./jwt.strategy";
-import {MongooseModule} from "@nestjs/mongoose";
-import {Client, ClientSchema} from "../user/schemas/client.schema";
 import {ConfigModule, ConfigService} from "@nestjs/config";
 import {getJwtOptions} from "./Utils";
 import {DbModule} from "../db-module/db.module";
+import {AuthClientController} from "./auth-client.controller";
+import { AuthTaskerController } from "./auth-tasker.controller";
 import {AuthClientService} from "./auth-client.service";
+import { AuthTaskerService } from "./auth-tasker.service";
 
 @Module({
   imports: [
@@ -24,15 +23,14 @@ import {AuthClientService} from "./auth-client.service";
         signOptions: getJwtOptions(),
       }),
     }),
-    MongooseModule.forFeature([{name: Client.name, schema: ClientSchema}]),
-    UserModule,
     DbModule
   ],
-  controllers: [AuthController],
+  controllers: [AuthClientController, AuthTaskerController],
   providers: [
     JwtStrategy,
     AuthService,
     AuthClientService,
+    AuthTaskerService,
   ],
   exports: [JwtStrategy, PassportModule],
 })

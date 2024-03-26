@@ -1,16 +1,16 @@
 import React, {useCallback, useState} from 'react';
-import {Dimensions, StatusBar, View} from 'react-native';
 import {
-  Button, KeyboardAvoidingView,
-  SafeAreaView,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-} from '../../components/rneui';
+  Dimensions,
+  Keyboard,
+  StyleSheet,
+  View,
+  KeyboardAvoidingView,
+  Image,
+} from 'react-native';
+import {Button, ScrollView, Text} from '../../components/rneui';
 import {Colors} from '../../utils/Colors';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
-import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import Form from '../../components/form';
 import {useConnection} from '@sezenta/react-native-connection';
 import {setValidationErrors} from '../../common/Utils.ts';
@@ -31,31 +31,8 @@ export const SignUpScreen: React.FC = () => {
   const navigation = useNav();
   const {t} = useTranslation();
   const [form] = Form.useForm();
-  // ===================================================
-  // const [userName, setUserName] = useState(null);
-  // const [mobileNo, setMobileNo] = useState('');
-  // const [error, setError] = useState(null);
   const [loading, setLoading] = useState<boolean>(false);
   const connection = useConnection();
-
-  // Call create new user api
-  // useEffect(() => {
-  //   axios
-  //     .post('http://10.0.2.2:3000/dev/api/v1/client', {
-  //       name: userName,
-  //       mobileNo: mobileNo,
-  //     })
-  //     .then(() => {
-  //       setError(null);
-  //       navigation.navigate('Verification', {mobileNo});
-  //     })
-  //     .catch(err => {
-  //       if (err.response && userName != null) {
-  //         setError(err.response.data.message);
-  //       }
-  //     });
-  // }, [userName, mobileNo, navigation]);
-  // // ===================================================
 
   const submit = useCallback(
     async (values: any) => {
@@ -78,86 +55,78 @@ export const SignUpScreen: React.FC = () => {
   );
 
   return (
-    <KeyboardAvoidingView>
+    <KeyboardAvoidingView className="flex-1 bg-primaryWhite">
       <ScrollView
         showsVerticalScrollIndicator={false}
-        style={{backgroundColor: Colors.PrimaryWhite}}>
-        <View style={{marginHorizontal: RPW(8), marginVertical: RPH(10)}}>
-          <View>
-            <TouchableOpacity
-              // Navigate to the Welcome screen
-              onPress={() => {
-                navigation.goBack();
-              }}>
-              <FontAwesome6
-                name="angle-left"
-                size={35}
-                color={Colors.PrimaryBlack}
-              />
-            </TouchableOpacity>
-          </View>
-          <View className="my-10 items-center">
-            <Text className="text-3xl font-extrabold text-primaryBlack">
-              Sign Up
-            </Text>
-            <Text className="mt-3 text-lg font-bold text-SecondaryGrey">
-              Create your account
-            </Text>
-          </View>
-          {/* Form */}
-          <Form form={form} onFinish={submit}>
-            <Form.Items
-              schema={[
-                {
-                  id: 'phone',
-                  type: 'phone',
-                  name: 'Mobile number',
-                  props: {
-                    placeholder: 'Mobile number',
-                    defaultCountry: 'LK',
-                  },
-                  options: {
-                    rules: [
-                      {required: true, message: 'Mobile number is required'},
-                      {
-                        validator: 'phone',
-                        message: 'Invalid phone number',
-                      },
-                    ],
-                  },
-                },
-                // {
-                //   id: 'name',
-                //   type: 'email',
-                //   name: 'User name',
-                //   props: {placeholder: 'User name'},
-                //   options: {
-                //     rules: [{required: true, message: 'User name is required'}],
-                //   },
-                // },
-              ]}
-            />
-          </Form>
-
-          {/*conditional Rendering to display error message */}
-          {/*<View className="-mt-5">*/}
-          {/*  {error != null ? (*/}
-          {/*    <Text className="text-red-500 text-sm">{error}</Text>*/}
-          {/*  ) : (*/}
-          {/*    <Text />*/}
-          {/*  )}*/}
-          {/*</View>*/}
-
-          {/* Call button component */}
-          <View className="mt-5">
-            <Button
-              loading={loading}
-              title="Request OTP"
-              onPress={() => form.submit()}
-            />
-          </View>
+        style={{
+          marginHorizontal: RPW(8),
+          marginTop: RPH(10),
+        }}>
+        <View className="my-8 items-center">
+          <Text className="text-3xl font-extrabold text-primaryBlack">
+            {t('Sign Up')}
+          </Text>
+          <Text className="mt-3 text-lg font-bold text-secondaryBlack">
+            {t('Create your account')}
+          </Text>
         </View>
+
+        {/* Image */}
+        <View className="my-5 items-center">
+          <Image
+            source={require('../../assets/app-images/login.png')}
+            style={styles.imageStyle}
+          />
+        </View>
+
+        {/* Form */}
+        <Form form={form} onFinish={submit}>
+          <Form.Items
+            schema={[
+              {
+                id: 'phone',
+                type: 'phone',
+                name: t('Mobile number'),
+                props: {
+                  placeholder: t('Mobile number'),
+                  defaultCountry: 'LK',
+                },
+                options: {
+                  rules: [
+                    {required: true, message: 'Mobile number is required'},
+                    {
+                      validator: 'phone',
+                      message: 'Invalid phone number',
+                    },
+                  ],
+                },
+              },
+            ]}
+          />
+        </Form>
       </ScrollView>
+      {/* Button */}
+      <View className="mb-8">
+        <Button
+          loading={loading}
+          title={t('Request OTP')}
+          buttonStyle={{
+            backgroundColor: Colors.SecondaryBlue,
+            marginHorizontal: RPW(8),
+          }}
+          onPress={() => {
+            Keyboard.dismiss();
+            form.submit();
+          }}
+        />
+      </View>
     </KeyboardAvoidingView>
   );
 };
+
+const styles = StyleSheet.create({
+  imageStyle: {
+    height: RPH(30),
+    resizeMode: 'contain',
+  },
+});

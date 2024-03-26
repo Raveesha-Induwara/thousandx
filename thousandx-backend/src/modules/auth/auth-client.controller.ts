@@ -11,11 +11,12 @@ import {ApiBody, ApiOperation, ApiTags} from "@nestjs/swagger";
 import {Public} from "./decorators/public.decorator";
 import {AuthClientService} from "./auth-client.service";
 
-@ApiTags("Authentication")
+@ApiTags("Client Authentication")
 @Controller("auth")
-export class AuthController {
-  constructor(private readonly authService: AuthService, private readonly authClientService: AuthClientService) {
-  }
+export class AuthClientController {
+  constructor(
+    private readonly authService: AuthService,
+    private readonly authClientService: AuthClientService) {}
 
   @Public()
   @Post("/login/client/create-otp")

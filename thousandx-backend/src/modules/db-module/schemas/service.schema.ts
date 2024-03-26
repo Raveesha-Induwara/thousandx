@@ -5,8 +5,11 @@ export type ServiceDocument = HydratedDocument<Service>;
 
 @Schema({ collection: "service" })
 export class Service {
-  @Prop({ type: mongoose.Schema.Types.ObjectId, ref: "service_provider" })
-  serviceProviderID: service_provider;
+  @Prop({ required: true })
+  _id: string;
+
+  @Prop({ type: mongoose.Schema.Types.ObjectId, ref: "tasker" })
+  taskerID: tasker;
 
   @Prop({ required: true })
   category: string;
@@ -25,3 +28,8 @@ export class Service {
 }
 
 export const ServiceSchema = SchemaFactory.createForClass(Service);
+
+export const ServiceModel = {
+  name: Service.name,
+  schema: ServiceSchema,
+};

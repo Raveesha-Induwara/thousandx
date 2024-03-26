@@ -26,10 +26,9 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
   const navigation = useNav();
   const {t} = useTranslation();
   const [form] = Form.useForm();
-  const [resendClicked, setResendClicked] = useState(false);
+  const [resendClicked, setResendClicked] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const connection = useConnection();
-  // const [verificationCode, setVerificationCode] = useState(null);
 
   // Call the api to get verification code
   // useEffect(() => {
@@ -66,7 +65,7 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
         const {tokens} = resp.data;
         await connection.login(tokens.accessToken, tokens.refreshToken);
         if (mode === 'signup') {
-          navigation.navigate('SelectArea', {phone});
+          navigation.navigate('SelectArea', {phone: phone});
         } else {
           navigation.navigate('Tab');
         }
@@ -102,10 +101,10 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
 
           <View className="my-10">
             <Text className="text-2xl font-extrabold text-primaryBlack">
-              Verification
+              {t('Verification')}
             </Text>
             <Text className="mt-3 text-lg font-bold text-SecondaryGrey">
-              Please enter OTP that we send to the mobile number
+              {t('Please enter OTP that we send to the mobile number')}
             </Text>
           </View>
 
@@ -113,15 +112,13 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
           <View className="-mt-5 justify-around">
             <Form
               form={form}
-              onFinish={value => {
-                submit(value);
-
-                // if (verificationCode == value.verificationCode) {
-                //   goToNextScreen();
-                // } else {
-                //   Alert.alert('Verification code is Invalid');
-                // }
-              }}>
+              onFinish={submit}
+              // if (verificationCode === value.verificationCode) {
+              //   goToNextScreen();
+              // } else {
+              //   Alert.alert('Verification code is Invalid');
+              // }
+            >
               <Form.Items
                 schema={[
                   {
@@ -148,7 +145,7 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
           {/* Resend verification code */}
           <View className="-mt-1 flex-row">
             <Text className="text-xl font-bold text-primaryBlack">
-              Didn't you get sms?
+              {t("Didn't you get sms?")}
             </Text>
             <TouchableOpacity
               onPress={() =>
@@ -156,22 +153,29 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
                   ? setResendClicked(true)
                   : setResendClicked(false)
               }>
-              <Text className="text-xl font-bold text-primaryYellow">
+              <Text className="text-xl font-bold text-secondaryBlue">
                 {'   '}
-                Resend Code
+                {t('Resend Code')}
               </Text>
             </TouchableOpacity>
           </View>
 
-          {/* Call the custom button component */}
+          {/* Button */}
           <View className="my-8">
-            <Button title="Verify" onPress={form.submit} />
+            <Button
+              title="Verify"
+              buttonStyle={{backgroundColor: Colors.SecondaryBlue}}
+              loading={loading}
+              onPress={form.submit}
+            />
           </View>
 
           {/* Reset account */}
-          <TouchableOpacity className="-mt-3 flex-row justify-end">
-            <Text className="text-xl font-bold text-primaryYellow">
-              Recover Account
+          <TouchableOpacity
+            className="-mt-3 flex-row justify-end"
+            onPress={() => navigation.navigate('RecoverAccount')}>
+            <Text className="text-xl font-bold text-secondaryBlue">
+              {t('Recover Account')}
             </Text>
           </TouchableOpacity>
         </View>

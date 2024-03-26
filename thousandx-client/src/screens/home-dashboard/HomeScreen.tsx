@@ -3,152 +3,124 @@ import {
   Text,
   TouchableOpacity,
   StatusBar,
-  FlatList,
   Dimensions,
   BackHandler,
+  FlatList,
+  ScrollView,
 } from 'react-native';
-
 import React, {useEffect, useState} from 'react';
-
 import {useNav} from '../../navigation/RootNavigation';
-
 import {useTranslation} from 'react-i18next';
-
-import {ScrollView} from '../../components/rneui';
-
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
-
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
-
 import {Colors} from '../../utils/Colors';
-
 import {SafeAreaView} from 'react-native-safe-area-context';
-
 import {ServiceCard} from '../../components/ServiceCard';
-
 import {SearchBarComponent} from '../../components/Searchbar';
-
 import {useBottomTabBarHeight} from '@react-navigation/bottom-tabs';
-
 import {CardSlider} from '../../components/CardSlider';
-
-import axios from 'axios';
-
 import {useFocusEffect} from '@react-navigation/native';
+import {useConnection} from '@sezenta/react-native-connection';
+import classNames from 'classnames';
 
 // Get screen dimension
-
 const screenWidth = Dimensions.get('window').width;
-
 const RPW = (percentage: number) => {
   return (percentage / 100) * screenWidth;
 };
 
 // Change the service card data set according to category state
-
 const getServicesList = (category: string, data: any) => {
-  if (category === '') {
+  if (category === 'All') {
     return data;
   } else {
     let serviceList: Array<object> = data.filter(
       (item: any) => item.serviceCategory === category,
     );
-
     return serviceList;
   }
 };
 
 export const HomeScreen = ({}) => {
   const navigation = useNav();
-
   const {t} = useTranslation();
-
+  const connection = useConnection();
   const tabBarHeight = useBottomTabBarHeight();
-
-  const [category, setCategory] = useState('');
-
-  const [categoryData, setCategoryData] = useState(null);
-
-  const [servicesCardList, setServicesCardList] = useState();
-
-  const [serviceProviderData, setServiceProviderData] = useState(null);
+  const [category, setCategory] = useState('All');
+  const [categoryData, setCategoryData] = useState<any>([]);
+  const [servicesCardList, setServicesCardList] = useState<any>([]);
+  const [serviceProviderData, setServiceProviderData] = useState<any>([]);
 
   // Rerender the services according to the selected category
-
   useEffect(() => {
     setServicesCardList(getServicesList(category, serviceProviderData));
   }, [category, serviceProviderData]);
 
-  // Get main categories from DB through api call
-
+  //Get main categories from DB through api call
   useEffect(() => {
-    axios
-
-      .get('http://10.0.2.2:3000/dev/api/v1/service-category')
-
-      .then(response => {
+    try {
+      const res = connection.get('service-category');
+      res.then(response => {
         setCategoryData(response.data);
-      })
-
-      .catch(err => console.error(err));
-  }, []);
+      });
+    } catch (e) {
+      console.log('Error ', e);
+    }
+  }, [connection]);
 
   // Get service providers profile data from DB
-
   useEffect(() => {
-    axios
-
-      .get('http://10.0.2.2:3000/dev/api/v1/service_provider')
-
-      .then(response => {
+    try {
+      const res = connection.get('service_provider');
+      res.then(response => {
         setServiceProviderData(response.data);
-      })
-
-      .catch(err => console.error(err));
-  }, []);
+      });
+    } catch (e) {
+      console.log('Error ', e);
+    }
+  }, [connection]);
 
   // Back handler function
-
   // Stop Going back from Home to Login
-
   const handlerBackPress = () => {
     BackHandler.exitApp();
-
     return true;
   };
 
   useFocusEffect(() => {
     BackHandler.addEventListener('hardwareBackPress', handlerBackPress);
-
     return () => {
       BackHandler.removeEventListener('hardwareBackPress', handlerBackPress);
     };
   });
 
   // Category items render method
-
   const _renderCategories = ({item}: any) => {
     return (
-      <View className="mr-4">
+      <View className="mr-5">
         <TouchableOpacity
           className="items-center"
           onPress={() => {
             setCategory(item.category);
           }}>
           <View
-            className="w-20 py-4 px-4 items-center justify-items-center rounded-xl"
-            style={
-              item.category === category
-                ? {backgroundColor: Colors.PrimaryGrey}
-                : {backgroundColor: Colors.PrimaryLightGrey}
-            }>
+            className={classNames(
+              'w-15 py-3 px-3 items-center justify-items-center rounded-xl border-2',
+              {
+                'bg-primaryLightGrey border-primaryBlack':
+                  item.category === category,
+              },
+              {
+                'border-secondaryBlue': item.category !== category,
+              },
+            )}>
             <FontAwesome6
               name={item.iconName}
               size={35}
               color={
                 item.category === category
-                  ? Colors.PrimaryBlack
-                  : Colors.PrimaryBlue
+                  ? Colors.PrimaryGrey
+                  : Colors.SecondaryBlue
               }
             />
           </View>
@@ -162,17 +134,15 @@ export const HomeScreen = ({}) => {
   };
 
   return (
-    <SafeAreaView className="flex-1">
+    <SafeAreaView className="flex-1 ">
       <StatusBar
-        backgroundColor={Colors.PrimaryBlue}
+        backgroundColor={Colors.SecondaryBlue}
         barStyle={'light-content'}
       />
-
-      <ScrollView className="flex-grow" showsVerticalScrollIndicator={false}>
+      <ScrollView className="flex-grow bg-primaryWhite">
         {/* Header bar */}
-
         <View
-          className="bg-primaryBlue flex-1 flex-row px-8 pt-10 pb-5 items-center justify-items-end"
+          className="bg-secondaryBlue flex-1 flex-row px-8 pt-10 pb-5 items-center justify-items-end"
           style={{paddingHorizontal: RPW(6)}}>
           <View className="flex-grow">
             <TouchableOpacity>
@@ -221,7 +191,7 @@ export const HomeScreen = ({}) => {
         <Text
           className="mt-7 text-lg font-bold text-primaryBlack"
           style={{marginHorizontal: RPW(6)}}>
-          Hello, What needs you?
+          {t('Hello, What needs you?')}
         </Text>
 
         {/* Search bar */}
@@ -238,7 +208,6 @@ export const HomeScreen = ({}) => {
               });
             }}>
             {/* Call the search bar component */}
-
             <SearchBarComponent />
           </TouchableOpacity>
         </View>
@@ -248,19 +217,17 @@ export const HomeScreen = ({}) => {
         <Text
           className="mt-10 text-lg font-bold text-primaryBlack"
           style={{marginHorizontal: RPW(6)}}>
-          Special offers
+          {t('Special offers')}
         </Text>
 
         {/* Call the Offer card FlatList custom component */}
-
         <CardSlider />
 
         {/* Categories Scroller */}
-
         <Text
           className="text-lg font-bold text-primaryBlack"
           style={{marginHorizontal: RPW(6)}}>
-          Categories
+          {t('Categories')}
         </Text>
 
         <FlatList
@@ -269,40 +236,32 @@ export const HomeScreen = ({}) => {
           horizontal={true}
           showsHorizontalScrollIndicator={false}
           data={categoryData}
-          keyExtractor={item => item.category_id.toString()}
+          keyExtractor={(item: any) => item.category_id}
           renderItem={_renderCategories}
         />
 
         {/* Service Card */}
-
         <Text
           className="mt-8 text-lg font-bold text-primaryBlack"
           style={{marginHorizontal: RPW(6)}}>
-          Services
+          {t('Services')}
         </Text>
 
-        <FlatList
-          horizontal={false}
-          showsVerticalScrollIndicator={false}
-          data={servicesCardList}
-          style={{marginBottom: tabBarHeight + 20, marginHorizontal: RPW(6)}}
-          renderItem={({item}) => {
-            return (
-              <View className="mt-4">
-                <ServiceCard
-                  name={item.name}
-                  subCategory={item.subServiceCategory}
-                  //image_link={item.imageLink}
-                  average_rating={item.rating}
-                  no_of_reviews={item.noOfReviews}
-                  homeTown={''}
-                />
-              </View>
-            );
-          }}
-          keyExtractor={item => item._id}
-          extraData={servicesCardList}
-        />
+        <ScrollView
+          style={{marginBottom: tabBarHeight + 20, marginHorizontal: RPW(6)}}>
+          {servicesCardList.map((item: any) => (
+            <View className="mt-4">
+              <ServiceCard
+                firstName={item.firstName}
+                lastName={item.lastName}
+                homeTown={item.homeTown}
+                rating={item.rating}
+                noOfReviews={item.noOfReviews}
+                subCategory={item.subServiceCategory}
+              />
+            </View>
+          ))}
+        </ScrollView>
       </ScrollView>
     </SafeAreaView>
   );

@@ -1,19 +1,12 @@
 import { Module } from "@nestjs/common";
-import { MongooseModule } from "@nestjs/mongoose";
-import { ClientController } from "./client.controller";
-import { ClientService } from "./client.service";
-import { Client, ClientSchema } from "./schemas/client.schema";
-import { ServiceProvider, ServiceProviderSchema } from "./schemas/service-provider.schema";
-import { ServiceProviderController } from "./service-provider.controller";
-import { ServiceProviderService } from "./service-provider.service";
+import { ClientController } from "./client-user.controller";
+import { ClientService } from "./client-user.service";
+import { ServiceProviderController } from "./tasker-user.controller";
+import { ServiceProviderService } from "./tasker-user.service";
+import { DbModule } from "../db-module/db.module";
 
 @Module({
-  imports: [
-    MongooseModule.forFeature([
-      { name: Client.name, schema: ClientSchema },
-      { name: ServiceProvider.name, schema: ServiceProviderSchema },
-    ]),
-  ],
+  imports: [DbModule],
   controllers: [ClientController, ServiceProviderController],
   providers: [ClientService, ServiceProviderService],
   exports: [ClientService, ServiceProviderService],

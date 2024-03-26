@@ -3,7 +3,7 @@ import { HydratedDocument } from 'mongoose';
 
 export type RefreshTokenDocument = HydratedDocument<RefreshToken>;
 
-@Schema()
+@Schema({ collection: "refreshtoken" })
 export class RefreshToken {
   @Prop({ required: true })
   _id: string;

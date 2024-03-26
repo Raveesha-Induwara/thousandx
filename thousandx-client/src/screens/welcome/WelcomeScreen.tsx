@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  View,
   Image,
   SafeAreaView,
   StatusBar,
@@ -9,10 +8,9 @@ import {
   StyleSheet,
 } from 'react-native';
 import {Colors} from '../../utils/Colors';
-import {PrimaryButton} from '../../components/PrimaryButton';
 import {useTranslation} from 'react-i18next';
 import {useNav} from '../../navigation/RootNavigation';
-import {TouchableOpacity} from '../../components/rneui';
+import {Button, TouchableOpacity, View} from '../../components/rneui';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -52,41 +50,51 @@ export const WelcomeScreen: React.FC = () => {
 
         {/* Call button component */}
         <View className="-mt-20">
-          <PrimaryButton
-            text="Explore Now"
-            action={() => {
-              navigation.navigate('Explore', {
-                mainCategory: 'All',
-                subCategory: 'All',
-              });
-            }}
-            flag={false}
-          />
-          <PrimaryButton
-            text="Sign Up"
-            action={() => {
-              navigation.navigate('SignUp');
-            }}
-            flag={true}
-          />
+          <View className="my-2">
+            <Button
+              loading={false}
+              title={t('Explore Now')}
+              buttonStyle={{
+                backgroundColor: Colors.SecondaryBlue,
+              }}
+              onPress={() => {
+                navigation.navigate('Explore', {
+                  mainCategory: 'All',
+                  subCategory: 'All',
+                });
+              }}
+            />
+          </View>
+          <View className="my-2">
+            <Button
+              loading={false}
+              title={t('Sign Up')}
+              buttonStyle={{
+                backgroundColor: Colors.SecondaryBlue,
+              }}
+              onPress={() => {
+                navigation.navigate('SignUp');
+              }}
+            />
+          </View>
         </View>
 
         <View className="flex-row mx-1 my-5 justify-between">
           <TouchableOpacity>
             <Text className="text-xl font-semibold text-secondaryBlack">
-              Sinhala
+              {t('Sinhala')}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity>
             <Text className="text-xl font-semibold text-secondaryBlack">
-              English
+              {t('English')}
             </Text>
           </TouchableOpacity>
         </View>
 
         <View className="flex-row items-center" style={styles.bottomText}>
           <Text className="text-lg font-bold text-secondaryBlack">
-            Already have an account?
+            {t('Already have an account?')}
           </Text>
           <TouchableOpacity
             onPress={() => {
@@ -94,7 +102,7 @@ export const WelcomeScreen: React.FC = () => {
             }}>
             <Text className="text-xl font-bold text-secondaryBlue">
               {'   '}
-              Login
+              {t('Login')}
             </Text>
           </TouchableOpacity>
         </View>
@@ -109,8 +117,8 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   bottomText: {
-    position: 'absolute',
-    marginTop: RPH(90),
+    position: 'relative',
+    marginTop: RPH(10),
     marginHorizontal: RPW(8),
   },
 });

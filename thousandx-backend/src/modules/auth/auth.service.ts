@@ -3,7 +3,6 @@ import {JwtService} from "@nestjs/jwt";
 import {v4 as uuid} from "uuid";
 import {InjectModel} from "@nestjs/mongoose";
 import {Model} from "mongoose";
-import {Client} from "../user/schemas/client.schema";
 import {RefreshTokenRequestDto} from "./dto/login.dto";
 import {getJwtOptions, getJwtRefreshOptions, getRefreshTokenVerifyOptions} from "./Utils";
 import {ConfigService} from "@nestjs/config";
@@ -17,12 +16,13 @@ export class AuthService {
   constructor(
     private readonly jwtService: JwtService,
     private readonly config: ConfigService,
-    @InjectModel(ClientUser.name) private clientUserModel: Model<ClientUserDocument>,
-    @InjectModel(RefreshToken.name) private refreshTokenModel: Model<RefreshTokenDocument>,
-  ) {
-  }
+    @InjectModel(ClientUser.name)
+    private clientUserModel: Model<ClientUserDocument>,
+    @InjectModel(RefreshToken.name)
+    private refreshTokenModel: Model<RefreshTokenDocument>,
+  ) {}
 
-  createPayload = (user?: Client): object => {
+  createPayload = (user?: ClientUser): object => {
     return {
       ...user,
       // picture: user.picture
@@ -43,7 +43,7 @@ export class AuthService {
       tokenId: uuid(),
       created: Date.now(),
       userId: userId,
-      userType
+      userType,
     };
     await this.refreshTokenModel.create(token);
 
@@ -61,12 +61,10 @@ export class AuthService {
     //   .getRepository(RefreshToken)
     //   .delete({ created: LessThan(Date.now() - 1000 * 60 * 60) });
 
-    return {refreshToken, accessToken};
+    return { refreshToken, accessToken };
   };
 
-  async refreshToken(
-    request: RefreshTokenRequestDto,
-  ): Promise<any> {
+  async refreshToken(request: RefreshTokenRequestDto): Promise<any> {
     let verified;
     try {
       verified = this.jwtService.verify(
@@ -82,7 +80,9 @@ export class AuthService {
       throw new ForbiddenException();
     }
     const currentPayload: any = this.jwtService.decode(request.refreshToken);
-    const currentTokenDoc = await this.refreshTokenModel.findOne({_id: currentPayload.clientId}).exec();
+    const currentTokenDoc = await this.refreshTokenModel
+      .findOne({ _id: currentPayload.clientId })
+      .exec();
 
     if (!currentTokenDoc) {
       throw new ForbiddenException();
@@ -91,7 +91,9 @@ export class AuthService {
     const currentToken = currentTokenDoc.toJSON();
     let user: any;
     if (currentToken.userType === UserType.Client) {
-      user = await this.clientUserModel.findOne({_id: currentPayload.user._id})
+      user = await this.clientUserModel.findOne({
+        _id: currentPayload.user._id,
+      });
     }
 
     if (!user) {
@@ -100,7 +102,9 @@ export class AuthService {
 
     if (currentPayload.tokenId === currentToken.tokenId) {
       if (currentPayload.created !== currentToken.created) {
-        await this.refreshTokenModel.deleteOne({_id: currentToken._id}).exec();
+        await this.refreshTokenModel
+          .deleteOne({ _id: currentToken._id })
+          .exec();
         throw new ForbiddenException();
       }
 
@@ -110,19 +114,25 @@ export class AuthService {
         created: Date.now(),
       };
 
-      await this.refreshTokenModel.updateOne({_id: currentToken._id}, tokenUpdate).exec();
+      await this.refreshTokenModel
+        .updateOne({ _id: currentToken._id }, tokenUpdate)
+        .exec();
 
       return await this.createTokens(user, currentToken.userType);
     } else {
       if (currentToken.created < Date.now() - 1000 * 60 * 60 * 24 * 30) {
-        await this.refreshTokenModel.deleteOne({_id: currentToken._id}).exec();
+        await this.refreshTokenModel
+          .deleteOne({ _id: currentToken._id })
+          .exec();
         throw new ForbiddenException();
       }
 
       const tokenUpdate = {
         created: Date.now(),
       };
-      await this.refreshTokenModel.updateOne({_id: currentToken._id}, tokenUpdate).exec();
+      await this.refreshTokenModel
+        .updateOne({ _id: currentToken._id }, tokenUpdate)
+        .exec();
 
       return await this.createTokens(user, currentToken.userType);
     }

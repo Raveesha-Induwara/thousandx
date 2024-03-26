@@ -14,20 +14,18 @@ export type RootStackParamList = {
   Tab: undefined;
   Notification: undefined;
   Explore: {mainCategory: string; subCategory: string};
+  Splash: undefined;
+  OnBoarding: undefined;
+  Welcome: undefined;
   SignUp: undefined;
   SignIn: undefined;
+  Verification: {phone: string; mode: 'login' | 'signup'};
   RecoverAccount: undefined;
   EmailVerification: {mail: string};
   ResetMobile: undefined;
   SelectArea: {phone: string};
-  Welcome: undefined;
-  Verification: {phone: string; mode: 'login' | 'signup'};
-  SplashScreen1: undefined;
-  SplashScreen2: undefined;
-  SplashScreen3: undefined;
   Service_Filter: undefined;
   Setting: undefined;
-  Splash: undefined;
 };
 
 export type NavigationHookType = NativeStackNavigationProp<RootStackParamList>;

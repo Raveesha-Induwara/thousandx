@@ -5,10 +5,19 @@ export type TownDocument = HydratedDocument<Town>;
 
 @Schema({ collection: "town" })
 export class Town {
-  @Prop({ unique: true, required: true })
+  @Prop({ required: true })
+  _id: string;
+
+  @Prop({ required: true })
   townName: string;
 
   @Prop({ required: true })
   districtName: string;
 }
+
 export const TownSchema = SchemaFactory.createForClass(Town);
+
+export const TownModel = {
+  name: Town.name,
+  schema: TownSchema,
+};

@@ -7,8 +7,9 @@ import {
   ScrollView,
   Alert,
   StatusBar,
+  SafeAreaView,
 } from 'react-native';
-import Header from '../../components/header/HeaderNav';
+import {Header} from '../../components/HeaderNav';
 import {useNavigation} from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Colors} from '../../utils/Colors';
@@ -127,72 +128,72 @@ const AddressManage = () => {
         backgroundColor={Colors.PrimaryWhite}
         barStyle={'dark-content'}
       />
-      <Header
-        title={'Manage Address'}
-        onPress={() => {
-          navigation.goBack();
-        }}
-      />
+      <ScrollView className="flex-1 bg-white">
+        {/* Call the Header component */}
+        <Header title="Edit Profile" />
 
-      <View className="flex-1 p-4 bg-white justify-center">
-        <TouchableOpacity
-          className="relative top-0 left-0 right-0 bg-primaryBlue p-2 rounded-md m-4 mt-6 items-center"
-          onPress={handleAddAddress}>
-          <Text className="font-bold text-lg text-white ">Add Address</Text>
-        </TouchableOpacity>
-        <View className="h-1" />
-        <ScrollView className="flex-grow">
-          {addresses.map((address, index) => (
-            <View
-              key={index}
-              style={[
-                styles.addressCard,
-                selectedAddressIndex === index && styles.selectedAddress,
-              ]}>
-              <TouchableOpacity
-                className="w-7 h-7 rounded-2xl outline-blue-900 border-2 mr-3 bg-white justify-center items-center"
-                onPress={() => handleAddressSelect(index)}>
-                {selectedAddressIndex === index && (
-                  <AntDesign
-                    name="checkcircle"
-                    size={20}
-                    color={Colors.PrimaryBlack}
-                  />
-                )}
-              </TouchableOpacity>
-              <View className="flex-row flex-1">
-                <Text className="items-center text-base text-black">
-                  {address.houseNumber}, {address.laneName}, {address.town},{' '}
-                  {address.province}
-                </Text>
-              </View>
-              <View className="flex-row items-center">
+        <View className="flex-1 p-4 justify-center">
+          <TouchableOpacity
+            className="relative top-0 left-0 right-0 bg-primaryBlue p-2 rounded-md m-4 mt-6 items-center"
+            onPress={handleAddAddress}>
+            <Text className="font-bold text-lg text-white ">Add Address</Text>
+          </TouchableOpacity>
+          <View className="h-1" />
+          <ScrollView className="flex-grow">
+            {addresses.map((address, index) => (
+              <View
+                key={index}
+                style={[
+                  styles.addressCard,
+                  selectedAddressIndex === index && styles.selectedAddress,
+                ]}>
                 <TouchableOpacity
-                  className="bg-primaryBlue p-2 rounded-md m-1"
-                  onPress={() => handleEditAddress(index)}>
-                  <Text className="text-white font-bold">Edit</Text>
+                  className="w-7 h-7 rounded-2xl outline-blue-900 border-2 mr-3 bg-white justify-center items-center"
+                  onPress={() => handleAddressSelect(index)}>
+                  {selectedAddressIndex === index && (
+                    <AntDesign
+                      name="checkcircle"
+                      size={20}
+                      color={Colors.PrimaryBlack}
+                    />
+                  )}
                 </TouchableOpacity>
-                <TouchableOpacity
-                  className="bg-red-700 p-2 rounded-md m-1"
-                  onPress={() => handleDeleteAddress(index)}>
-                  <Text className="text-white font-bold">Delete</Text>
-                </TouchableOpacity>
+                <View className="flex-row flex-1">
+                  <Text className="items-center text-base text-black">
+                    {address.houseNumber}, {address.laneName}, {address.town},{' '}
+                    {address.province}
+                  </Text>
+                </View>
+                <View className="flex-row items-center">
+                  <TouchableOpacity
+                    className="bg-primaryBlue p-2 rounded-md m-1"
+                    onPress={() => handleEditAddress(index)}>
+                    <Text className="text-white font-bold">Edit</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    className="bg-red-700 p-2 rounded-md m-1"
+                    onPress={() => handleDeleteAddress(index)}>
+                    <Text className="text-white font-bold">Delete</Text>
+                  </TouchableOpacity>
+                </View>
               </View>
-            </View>
-          ))}
-        </ScrollView>
-        {isAddingAddress && (
-          <AddressForm
-            onSubmit={(newAddress: Address) => handleAddressSubmit(newAddress)}
-            onClose={handleAddressClose}
-            initialValues={
-              selectedAddressIndex !== null
-                ? addresses[selectedAddressIndex]
-                : null
-            }
-          />
-        )}
-      </View>
+            ))}
+          </ScrollView>
+          {isAddingAddress && (
+            <AddressForm
+              onSubmit={(newAddress: Address) =>
+                handleAddressSubmit(newAddress)
+              }
+              onClose={handleAddressClose}
+              initialValues={
+                selectedAddressIndex !== null
+                  ? addresses[selectedAddressIndex]
+                  : null
+              }
+            />
+          )}
+        </View>
+      </ScrollView>
     </>
   );
 };

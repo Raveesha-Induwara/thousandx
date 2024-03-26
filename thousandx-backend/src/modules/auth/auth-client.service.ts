@@ -12,7 +12,6 @@ import {UserType} from "../../enums/user-type.enum";
 import {OtpType} from "../../enums/otp-type.enum";
 import {AuthService} from "./auth.service";
 
-
 @Injectable()
 export class AuthClientService {
   constructor(

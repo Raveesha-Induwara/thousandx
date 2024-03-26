@@ -8,7 +8,7 @@ export type SubCategoryDocument = HydratedDocument<SubCategory>;
 @Schema()
 export class SubCategory extends Document {
   @Prop({ required: true })
-  sub_category_id: number;
+  _id: string;
 
   @Prop({ required: true })
   name: string;
@@ -17,18 +17,23 @@ export class SubCategory extends Document {
 // Parent Schema
 @Schema({ collection: "service_category" })
 export class ServiceCategory extends Document {
-  @Prop({ unique: true, required: true })
-  category_id: number;
-
   @Prop({ required: true })
+  _id: string;
+
+  @Prop({ unique: true, required: true })
   category: string;
 
   @Prop({ required: true, default: "" })
   iconName: string;
 
-  @Prop({ required: true, default: [] })
+  @Prop({ required: false, default: [] })
   sub_category: Array<SubCategoryDocument>;
 }
 
 export const ServiceCategorySchema =
   SchemaFactory.createForClass(ServiceCategory);
+
+export const ServiceCategoryModel = {
+  name: ServiceCategory.name,
+  schema: ServiceCategorySchema,
+};

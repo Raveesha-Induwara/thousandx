@@ -11,12 +11,14 @@ import {
 } from 'react-native';
 import React, {useEffect, useState} from 'react';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import Header from '../../components/header/HeaderNav';
+//import Header from '../../components/header/HeaderNav';
 import {useNavigation} from '@react-navigation/native';
 import ImagePicker from 'react-native-image-crop-picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {Colors} from '../../utils/Colors';
 import Form from '../../components/form';
+import {Header} from '../../components/HeaderNav';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 //Edit Profile Function
 const EditProfile = () => {
@@ -68,17 +70,14 @@ const EditProfile = () => {
   };
 
   return (
-    <View className="flex-1 bg-white">
-      <StatusBar backgroundColor={Colors.PrimaryWhite} />
+    <SafeAreaView className="flex-1 bg-white">
+      <StatusBar
+        backgroundColor={Colors.PrimaryWhite}
+        barStyle={'dark-content'}
+      />
+      {/* Call the Header component */}
+      <Header title="Edit Profile" />
       <KeyboardAvoidingView className="flex-grow">
-        {/*Edit page Header added */}
-        <Header
-          title={'Edit Profile'}
-          onPress={() => {
-            // Navigating to EditProfileScreen
-            navigation.goBack();
-          }}
-        />
         <ScrollView
           keyboardShouldPersistTaps={'handled'}
           className="flex-1 bg-white mt-5">
@@ -195,7 +194,7 @@ const EditProfile = () => {
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </View>
+    </SafeAreaView>
   );
 };
 

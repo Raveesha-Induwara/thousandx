@@ -1,22 +1,14 @@
-import {
-  Body,
-  Controller,
-  Delete,
-  Get,
-  Param,
-  Patch,
-  Post,
-} from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, Patch, Post } from "@nestjs/common";
 import {
   ApiBadRequestResponse,
   ApiCreatedResponse,
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import { ServiceProviderService } from "./service-provider.service";
+import { ServiceProviderService } from "./tasker-user.service";
 import { CreateServiceProviderDto } from "./dto/create-user.dto";
 import { UpdateServiceProviderDto } from "./dto/update-user.dto";
-import { ServiceProvider } from "./schemas/service-provider.schema";
+import { TaskerUser } from "../db-module/schemas/tasker-user.schema";
 
 @ApiTags("Service Provider")
 @Controller("service_provider")
@@ -25,23 +17,21 @@ export class ServiceProviderController {
 
   @Get()
   @ApiOperation({ summary: "Get all service providers" })
-  async findUsers(): Promise<ServiceProvider[]> {
+  async findUsers(): Promise<TaskerUser[]> {
     return this.usersService.findUsers();
   }
 
-  @Get("/id/:mobileNo")
-  @ApiOperation({ summary: "Get service provider id using mobile number" })
-  async findUserId(
-    @Param("mobileNo") mobileNo: string,
-  ): Promise<ServiceProvider[]> {
-    return this.usersService.findUserId(mobileNo);
+  @Get("/:category")
+  @ApiOperation({ summary: "Get service provider profiles under relevant category" })
+  async findUserId(@Param("category") category: string): Promise<TaskerUser[]> {
+    return this.usersService.findUserId(category);
   }
 
-  @Get(":mobileNo")
-  @ApiOperation({ summary: "Get OTP code for relevant mobile number" })
-  async findOTPCode(@Param("mobileNo") mobileNo: string): Promise<string> {
-    return this.usersService.findOTPCode(mobileNo);
-  }
+  // @Get(":mobileNo")
+  // @ApiOperation({ summary: "Get OTP code for relevant mobile number" })
+  // async findOTPCode(@Param("mobileNo") mobileNo: string): Promise<string> {
+  //   return this.usersService.findOTPCode(mobileNo);
+  // }
 
   @Post()
   @ApiOperation({ summary: "Create a new service provider" })

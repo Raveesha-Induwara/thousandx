@@ -14,10 +14,11 @@ import React, {useEffect, useState} from 'react';
 import {Colors} from '../../utils/Colors';
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
-import {PrimaryButton} from '../../components/PrimaryButton';
 import {Dropdown} from 'react-native-element-dropdown';
-import axios from 'axios';
+import {Button} from '../../components/rneui';
 import {useFocusEffect} from '@react-navigation/native';
+import axios from 'axios';
+import {useConnection} from '@sezenta/react-native-connection';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -48,7 +49,7 @@ const ErrorMsg: React.FC<ErrorMsgProps> = ({flag, message}) => (
   </View>
 );
 
-export const SelectAreaScreen: Screen<'SelectArea'> = ({route}) => {
+export const SelectAreaScreen: Screen<'SelectArea'> = ({}) => {
   const navigation = useNav();
   const {t} = useTranslation();
 
@@ -61,49 +62,84 @@ export const SelectAreaScreen: Screen<'SelectArea'> = ({route}) => {
   const [clientId, setClientId] = useState(null);
   const [district, setDistrict] = useState('All');
   const [town, setTown] = useState('');
-  const [districtData, setDistrictData] = useState([]);
-  const [cityData, setCityData] = useState([]);
+  const [districtData, setDistrictData] = useState<any>();
+  const [cityData, setCityData] = useState<any>();
+  const [loading, setLoading] = useState<boolean>(false);
+  const connection = useConnection();
 
   // Get district data from DB
   useEffect(() => {
-    axios
-      .get('http://10.0.2.2:3000/dev/api/v1/location')
-      .then(response => {
+    try {
+      const res = connection.get('location');
+      res.then(response => {
         setDistrictData(response.data);
-      })
-      .catch(err => console.error(err));
-  }, []);
+      });
+    } catch (e) {
+      console.log('Error ', e);
+    }
+  }, [connection]);
 
   // Get city data under relevant district
   useEffect(() => {
-    axios
-      .get(`http://10.0.2.2:3000/dev/api/v1/location/${district}`)
-      .then(response => {
+    try {
+      const res = connection.get(`location/${district}`);
+      res.then(response => {
         setCityData(response.data);
-      })
-      .catch(err => console.error(err));
-  }, [district]);
+      });
+    } catch (e) {
+      console.log('Error ', e);
+    }
+  }, [connection, district]);
 
-  // Get the client id using mobile number
-  useEffect(() => {
-    axios
-      .get(`http://10.0.2.2:3000/dev/api/v1/client/id/${route.params.mobileNo}`)
-      .then(response => {
-        setClientId(response.data);
-      })
-      .catch(err => console.error(err));
-  }, [route.params.mobileNo]);
+  // useEffect(() => {
+  //   try {
+  //     const response = connection.get(`location/${district}`);
+  //     console.log(response);
+  //     setCityData(response);
+  //   } catch (e) {
+  //     console.log('Error ', e);
+  //   }
+  // }, [connection, district]);
 
-  // Update user district and town to DB
-  useEffect(() => {
-    axios
-      .patch(`http://10.0.2.2:3000/dev/api/v1/client/${clientId}`, {
-        district: district,
-        homeTown: town,
-      })
-      .then(() => {})
-      .catch(err => console.error(err));
-  }, [district, town, clientId]);
+  // useEffect(() => {
+  //   axios
+  //     .get('http://10.0.2.2:4000/dev/api/v1/location')
+  //     .then(response => {
+  //       setDistrictData(response.data);
+  //     })
+  //     .catch(err => console.error(err));
+  // }, []);
+
+  //Get city data under relevant district
+  // useEffect(() => {
+  //   axios
+  //     .get(`http://10.0.2.2:4000/dev/api/v1/location/${district}`)
+  //     .then(response => {
+  //       setCityData(response.data);
+  //     })
+  //     .catch(err => console.error(err));
+  // }, [district]);
+
+  //Get the client id using mobile number
+  // useEffect(() => {
+  //   axios
+  //     .get(`client/id/${route.params.phone}`)
+  //     .then(response => {
+  //       setClientId(response.data);
+  //     })
+  //     .catch(err => console.error(err));
+  // }, [route.params.phone]);
+
+  //Update user district and town to DB
+  // useEffect(() => {
+  //   axios
+  //     .patch(`client/${clientId}`, {
+  //       district: district,
+  //       homeTown: town,
+  //     })
+  //     .then(() => {})
+  //     .catch(err => console.error(err));
+  // }, [district, town, clientId]);
 
   // Back handler function
   // Stop Going back from Select Area to Login
@@ -121,6 +157,7 @@ export const SelectAreaScreen: Screen<'SelectArea'> = ({route}) => {
     ]);
     return true;
   };
+
   useFocusEffect(() => {
     BackHandler.addEventListener('hardwareBackPress', handlerBackPress);
     return () => {
@@ -130,6 +167,7 @@ export const SelectAreaScreen: Screen<'SelectArea'> = ({route}) => {
 
   const handleFormSubmit = () => {
     if (flag1 && flag2) {
+      setLoading(true);
       navigation.navigate('Tab');
       setFlag1(false);
       setFlag2(false);
@@ -147,7 +185,7 @@ export const SelectAreaScreen: Screen<'SelectArea'> = ({route}) => {
         <View style={{marginHorizontal: RPW(8), marginVertical: RPH(10)}}>
           <View className="my-8 items-center">
             <Text className="text-2xl font-extrabold text-primaryBlack">
-              Select your area
+              {t('Select your area')}
             </Text>
           </View>
 
@@ -163,7 +201,7 @@ export const SelectAreaScreen: Screen<'SelectArea'> = ({route}) => {
             {/* Drop down field for select district */}
             <View className="my-3">
               <Text className="mb-2 text-lg font-semibold text-primaryBlack">
-                Enter your district
+                {t('Select your district')}
               </Text>
               <Dropdown
                 style={[
@@ -182,7 +220,7 @@ export const SelectAreaScreen: Screen<'SelectArea'> = ({route}) => {
                 labelField="districtName"
                 valueField="districtName"
                 value={district}
-                placeholder={!isFocus ? 'Select district' : '...'}
+                placeholder={!isFocus ? t('Select district') : '...'}
                 onFocus={() => setIsFocus(true)}
                 onBlur={() => setIsFocus(false)}
                 dropdownPosition="auto"
@@ -201,7 +239,7 @@ export const SelectAreaScreen: Screen<'SelectArea'> = ({route}) => {
             {/* Drop down field for select town */}
             <View className="">
               <Text className="mb-2 text-lg font-semibold text-primaryBlack">
-                Enter your home town
+                {t('Select your city')}
               </Text>
               <Dropdown
                 style={[
@@ -220,7 +258,7 @@ export const SelectAreaScreen: Screen<'SelectArea'> = ({route}) => {
                 labelField="townName"
                 valueField="townName"
                 value={town}
-                placeholder={!isFocus ? 'Select town' : '...'}
+                placeholder={!isFocus ? t('Select town') : '...'}
                 onFocus={() => setIsFocus(true)}
                 onBlur={() => setIsFocus(false)}
                 dropdownPosition="auto"
@@ -237,12 +275,14 @@ export const SelectAreaScreen: Screen<'SelectArea'> = ({route}) => {
             </View>
           </View>
 
-          {/* Call button component */}
           <View className="mt-5">
-            <PrimaryButton
-              text="Continue"
-              action={handleFormSubmit}
-              flag={true}
+            <Button
+              title={t('Continue')}
+              loading={loading}
+              buttonStyle={{
+                backgroundColor: Colors.SecondaryBlue,
+              }}
+              onPress={handleFormSubmit}
             />
           </View>
         </View>

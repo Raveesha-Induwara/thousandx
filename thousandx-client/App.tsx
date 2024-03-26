@@ -1,16 +1,15 @@
 import React, {FC, useCallback, useEffect} from 'react';
 import {ButtonProps, createTheme, ThemeProvider} from '@rneui/themed';
-
 import {useColorScheme} from 'nativewind';
 import {RootNavigator} from './src/navigation/RootNavigator';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {ConnectionProvider} from '@sezenta/react-native-connection';
 import {Platform, StatusBar} from 'react-native';
-
 import {FormConfigProvider} from './src/components/form-components/FormConfigProvider';
 import {EventContextProvider} from './src/components/form/lib/EventContext';
 import './src/assets/i18n/i18n'; //Import this for language change
 import {API_BASE, LOG_NETWORK} from '@env';
+// import SplashScreen from 'react-native-splash-screen';
 
 console.log('API_URL', API_BASE);
 console.log('LOG_NETWORK', LOG_NETWORK);
@@ -19,8 +18,8 @@ export const FONT_FAMILY = 'Poppins';
 
 const theme = createTheme({
   lightColors: {
-    primary: '#38A188',
-    secondary: '#EFFAF8',
+    primary: '#001899',
+    secondary: '#4169e1',
     white: '#fff',
     black: '#000',
     grey0: '#767676',
@@ -154,6 +153,12 @@ const theme = createTheme({
 
 const App: FC = () => {
   const {colorScheme, setColorScheme} = useColorScheme();
+
+  // useEffect(() => {
+  //   if (Platform.OS === 'android') {
+  //     SplashScreen.hide();
+  //   }
+  // }, []);
 
   useEffect(() => {
     StatusBar.setBarStyle(

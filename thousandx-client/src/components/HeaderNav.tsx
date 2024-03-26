@@ -3,6 +3,7 @@ import {View, Text, TouchableOpacity, Dimensions} from 'react-native';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../utils/Colors';
 import {useNav} from '../navigation/RootNavigation';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -20,9 +21,9 @@ export const Header: React.FC<HeaderProps> = ({title}) => {
   const navigation = useNav();
 
   return (
-    <View className="py-10 mb-8 shadow-sm rounded-b-3xl ">
+    <SafeAreaView className="mb-8 shadow-sm rounded-b-3xl bg-primaryWhite">
       <View
-        className="flex-row justify-between"
+        className="py-6 -mt-6 flex-row justify-between items-center"
         style={{marginHorizontal: RPW(6)}}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <FontAwesome6
@@ -38,6 +39,6 @@ export const Header: React.FC<HeaderProps> = ({title}) => {
         </View>
         <View />
       </View>
-    </View>
+    </SafeAreaView>
   );
 };

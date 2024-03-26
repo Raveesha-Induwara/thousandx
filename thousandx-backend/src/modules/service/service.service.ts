@@ -1,8 +1,8 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Service, ServiceDocument } from './schema/service.schema';
-import { Model } from 'mongoose';
-import { CreateServiceDto } from './dto/create-service.dto';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Service, ServiceDocument } from "../db-module/schemas/service.schema";
+import { Model } from "mongoose";
+import { CreateServiceDto } from "./dto/create-service.dto";
 
 @Injectable()
 export class ServiceService {
@@ -16,7 +16,7 @@ export class ServiceService {
   }
 
   async createService(createServiceDto: CreateServiceDto): Promise<Service> {
-    const service =  await this.serviceModel.create(createServiceDto);
+    const service = await this.serviceModel.create(createServiceDto);
     return service.save();
   }
 }
