@@ -8,7 +8,6 @@ import {Calendar, LocaleConfig} from 'react-native-calendars';
 import {useState} from 'react';
 import {Button} from '@rneui/themed';
 import {Colors} from '../../utils/Colors';
-import taskDetails from '../../data/TaskDetails';
 import TimeSlots from '../../data/TimeSlots';
 
 // Define the SchedulingScreen component
@@ -51,7 +50,12 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
         className="bg-white h-screen">
         <View className="pb-5 pt-0">
           {/* Header */}
-          <Header title={'Date & Time'} onPress={() => {}}></Header>
+          <Header
+            title={'Date & Time'}
+            onPress={() => {
+              // Navigating back
+              navigation.goBack();
+            }}></Header>
         </View>
 
         {/* Calendar component */}

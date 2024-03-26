@@ -11,6 +11,7 @@ import {FormConfigProvider} from './src/components/form-components/FormConfigPro
 import {EventContextProvider} from './src/components/form/lib/EventContext';
 import './src/assets/i18n/i18n'; //Import this for language change
 import {API_BASE} from '@env';
+import { Colors } from './src/utils/Colors';
 
 console.log('API_URL', API_BASE);
 
@@ -101,6 +102,7 @@ const theme = createTheme({
     },
     Text: {
       style: {
+        //color: Colors.PrimaryBlue,
         fontSize: 16,
         lineHeight: 24,
         fontFamily: FONT_FAMILY,

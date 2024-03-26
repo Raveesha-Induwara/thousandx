@@ -7,6 +7,7 @@ import {
   StyleSheet,
   Dimensions,
 } from 'react-native';
+import {Screen, useNav} from '../navigation/RootNavigation';
 import React from 'react';
 import {Colors} from '../utils/Colors';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
@@ -18,6 +19,8 @@ interface ServiceCardProps {
   average_rating: string;
   no_of_reviews: string;
 }
+
+
 
 // Get screen dimension
 const screenHeight = Dimensions.get('window').height;
@@ -37,6 +40,12 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
   average_rating,
   no_of_reviews,
 }) => {
+  const navigation = useNav();
+
+const gotoTaskerProfilescreen = () => {
+  navigation.navigate('TaskerProfile');
+}
+
   return (
     <View className="mb-1 flex-row py-4 px-3 bg-primaryLightGrey rounded-xl shadow">
       <View className="mt-1">
@@ -62,7 +71,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
         </View>
 
         <View className="mt-3">
-          <TouchableOpacity>
+          <TouchableOpacity onPress={gotoTaskerProfilescreen}>
             <View className="py-3 w-40 bg-primaryYellow rounded-lg items-center">
               <Text className="font-extrabold text-primaryBlack">
                 View profile
