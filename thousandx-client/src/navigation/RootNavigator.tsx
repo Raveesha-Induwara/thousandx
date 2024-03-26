@@ -24,6 +24,7 @@ import {SchedulingScreen} from '../screens/TaskerProfile/SchedulingScreen.tsx';
 import Settings from '../screens/my-profile/Settings.tsx';
 import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
 import {RecoveryAccountScreen} from '../screens/account-recovery/RecoveryAccountScreen.tsx';
+import AddressFormScreen from '../screens/my-profile/AddressFormScreen.tsx';
 import {ResetMobileScreen} from '../screens/account-recovery/ResetMobileScreen.tsx';
 import {EmailVerificationScreen} from '../screens/account-recovery/EmailVerificationScreen.tsx';
 import {OnboardingScreen} from '../screens/splash/OnBoardingScreen.tsx';
@@ -175,6 +176,7 @@ export const RootNavigator: React.FC = () => {
           }}
         />
         <Stack.Screen name="Setting" component={Settings} />
+        <Stack.Screen name="AddressFormScreen" component={AddressFormScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

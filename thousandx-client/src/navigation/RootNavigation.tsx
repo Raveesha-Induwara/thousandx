@@ -26,6 +26,7 @@ export type RootStackParamList = {
   SelectArea: {phone: string};
   Service_Filter: undefined;
   Setting: undefined;
+  AddressFormScreen: undefined;
 };
 
 export type NavigationHookType = NativeStackNavigationProp<RootStackParamList>;
