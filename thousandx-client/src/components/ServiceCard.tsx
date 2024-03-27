@@ -3,117 +3,92 @@ import {
   Text,
   TouchableOpacity,
   Image,
-  //ImageProps,
+  ImageProps,
   StyleSheet,
   Dimensions,
 } from 'react-native';
+import {Screen, useNav} from '../navigation/RootNavigation';
 import React from 'react';
 import {Colors} from '../utils/Colors';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import EvilIcons from 'react-native-vector-icons/EvilIcons';
 
 interface ServiceCardProps {
-  name: string;
-  subCategory: string;
-  //image_link: ImageProps;
-  homeTown: string;
+  id: string;
+  category: string;
+  image_link: ImageProps;
   average_rating: string;
   no_of_reviews: string;
 }
 
+
+
 // Get screen dimension
+const screenHeight = Dimensions.get('window').height;
 const screenWidth = Dimensions.get('window').width;
 
-// RPW is functions to set responsive width
+// RPH ans RPW are functions to set responsive width and height
+const RPH = (percentage: number) => {
+  return (percentage / 100) * screenHeight;
+};
 const RPW = (percentage: number) => {
   return (percentage / 100) * screenWidth;
 };
 
 export const ServiceCard: React.FC<ServiceCardProps> = ({
-  name,
-  subCategory,
-  //image_link,
-  homeTown,
+  category,
+  image_link,
   average_rating,
   no_of_reviews,
 }) => {
+  const navigation = useNav();
+
+const gotoTaskerProfilescreen = () => {
+  navigation.navigate('TaskerProfile');
+}
+
   return (
-    <TouchableOpacity>
-      <View className="mb-1 py-4 px-3 bg-primaryWhite rounded-xl shadow">
-        <View className="flex-row">
-          <Image
-            source={require('../assets/app-images/emptyProfile.jpg')}
-            style={styles.Image}
-          />
-          <View className="ml-5">
-            <Text className="mt-1 text-base text-primaryBlack font-bold">
-              {name}
+    <View className="mb-1 flex-row py-4 px-3 bg-primaryLightGrey rounded-xl shadow">
+      <View className="mt-1">
+        <Image source={image_link} style={styles.Image} />
+      </View>
+
+      <View className="ml-5">
+        <View>
+          <Text className="mt-1 text-base text-primaryBlack font-bold">
+            KC Electricians
+          </Text>
+          <Text className="text-sm font-extrabold">{category}</Text>
+          <View className="mt-1 flex-row items-center">
+            <FontAwesome name="star" size={20} color={Colors.PrimaryYellow} />
+            <Text className="ml-2 text-sm font-extrabold text-black">
+              {average_rating}
             </Text>
-            <Text className="text-base font-extrabold">{subCategory}</Text>
           </View>
+          <Text className="mt-1 text-sm font-extrabold">
+            {no_of_reviews}
+            <Text> Reviews</Text>
+          </Text>
         </View>
 
-        <View className="mt-2">
-          {/* Reviews & Rating */}
-          <View className="mt-2 ml-5 flex-row">
-            <View className="flex-row">
-              <FontAwesome name="star" size={20} color={Colors.PrimaryYellow} />
-              <Text className="ml-2 text-sm font-extrabold text-black">
-                {average_rating}
-              </Text>
-            </View>
-            <Text className="ml-10 text-base font-extrabold text-SecondaryGrey">
-              {no_of_reviews}
-              <Text> Reviews</Text>
-            </Text>
-          </View>
-
-          {/* Location & hourly rate */}
-          <View className="mt-2 ml-5 flex-row">
-            {/* Hourly rate */}
-            <View className="flex-row">
-              <EvilIcons
-                name="credit-card"
-                size={25}
-                color={Colors.PrimaryBlack}
-              />
-              <Text className="ml-2 text-base font-semibold text-primaryBlack">
-                onwards
-              </Text>
-            </View>
-            {/* Location */}
-            <View className="flex-row ml-5 items-center">
-              <EvilIcons
-                name="location"
-                size={25}
-                color={Colors.PrimaryBlack}
-              />
-              <Text className="ml-2 text-base font-semibold text-primaryBlack">
-                {homeTown}
-              </Text>
-            </View>
-          </View>
-
-          {/* <View className="mt-3">
-          <TouchableOpacity>
+        <View className="mt-3">
+          <TouchableOpacity onPress={gotoTaskerProfilescreen}>
             <View className="py-3 w-40 bg-primaryYellow rounded-lg items-center">
               <Text className="font-extrabold text-primaryBlack">
                 View profile
               </Text>
             </View>
           </TouchableOpacity>
-        </View> */}
         </View>
       </View>
-    </TouchableOpacity>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
   Image: {
-    width: RPW(12),
-    height: RPW(12),
-    borderRadius: 50,
+    width: RPW(40),
+    height: RPH(15),
+    borderRadius: 10,
     resizeMode: 'cover',
   },
 });

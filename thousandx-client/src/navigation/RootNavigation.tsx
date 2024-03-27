@@ -1,6 +1,7 @@
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {FC, PropsWithChildren} from 'react';
 import {RouteProp, useNavigation} from '@react-navigation/native';
+import { ImageProps } from 'react-native';
 export type RootStackParamList = {
   Profile: undefined;
   EditProfileScreen: undefined;
@@ -28,6 +29,11 @@ export type RootStackParamList = {
   Service_Filter: undefined;
   Setting: undefined;
   Splash: undefined;
+  AddressFormScreen: undefined;
+  Review: undefined;
+  BookingInitiation: undefined;
+  ServiceCard: {id:string, category:string, image_link:ImageProps, average_rating:string, no_of_reviews:string};
+  ChatScreen: undefined;
 };
 
 export type NavigationHookType = NativeStackNavigationProp<RootStackParamList>;

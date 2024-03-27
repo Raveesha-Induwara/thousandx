@@ -1,216 +1,138 @@
 import React, {useState, useEffect} from 'react';
 import {
-  StyleSheet,
-  Text,
   View,
+  Text,
+  StyleSheet,
   TouchableOpacity,
   ScrollView,
-  Alert,
-  StatusBar,
 } from 'react-native';
+import axios from 'axios';
+import {NavigationProp, useNavigation} from '@react-navigation/native';
+import {RootStackParamList} from '../../navigation/RootNavigation';
 import Header from '../../components/header/HeaderNav';
-import {useNavigation} from '@react-navigation/native';
-import AntDesign from 'react-native-vector-icons/AntDesign';
+import {useTranslation} from 'react-i18next';
+import {Button} from '@rneui/themed';
 import {Colors} from '../../utils/Colors';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import AddressForm from '../../components/form/lib/AddressForm';
-import {Address} from '../../components/form/lib/AddressForm';
 
-const AddressManage = () => {
-  // Initialize state variables
-  const navigation = useNavigation();
-  const [selectedAddressIndex, setSelectedAddressIndex] = useState<
-    number | null
-  >(null);
-  const [isAddingAddress, setAddingAddress] = useState(false);
-  const [addresses, setAddresses] = useState<Address[]>([]);
-  // Load addresses from AsyncStorage on component mount
+const AddressDisplayScreen = () => {
+  const navigation = useNavigation<NavigationProp<RootStackParamList>>();
+  const [addresses, setAddresses] = useState([]);
+  const {t} = useTranslation();
+
   useEffect(() => {
-    const loadAddresses = async () => {
-      try {
-        const storedAddresses = await AsyncStorage.getItem('addresses');
-        if (storedAddresses) {
-          const parsedAddresses: Address[] = JSON.parse(storedAddresses);
-          setAddresses(parsedAddresses);
-        }
-      } catch (error) {
-        console.error('Error loading addresses:', error);
-      }
-    };
-
-    loadAddresses();
+    fetchAddresses();
   }, []);
-  // Save updated addresses to local storage
-  const saveAddressesToLocal = async (newAddresses: Address[]) => {
+
+  const fetchAddresses = async () => {
     try {
-      const addressesString = JSON.stringify(newAddresses);
-      await AsyncStorage.setItem('addresses', addressesString);
+      const response = await axios.get(
+        'http://10.0.2.2:3000/dev/api/v1/service-category',
+      ); // Replace with your backend URL
+      setAddresses(response.data);
     } catch (error) {
-      console.error('Error saving addresses to local storage:', error);
+      console.error('Error fetching addresses:', error);
     }
   };
-  // Handle adding a new address
-  const handleAddAddress = () => {
-    setAddingAddress(true);
-  };
-  // Handle editing an existing address
+
   const handleEditAddress = (index: number) => {
-    setSelectedAddressIndex(index);
-    setAddingAddress(true);
+    // Implement edit address functionality here
+    console.log('Edit address:', addresses[index]);
   };
-  // Define a function to handle address submission
-  const handleAddressSubmit = (newAddress: Address) => {
-    // Create a copy of the existing addresses array
-    let updatedAddresses = [...addresses];
-    // Check if an address is being edited (selectedAddressIndex is not null)
-    if (selectedAddressIndex !== null) {
-      // Update the existing address at the selected index
-      updatedAddresses[selectedAddressIndex] = newAddress;
-    } else {
-      // Add the new address to the end of the array
-      updatedAddresses = [...addresses, newAddress];
+
+  const handleDeleteAddress = async (index: number) => {
+    try {
+      await axios.delete(`http://10.0.2.2:3000/dev/api/v1/address/${index}`); // Replace with your backend URL
+      const updatedAddresses = [...addresses];
+      updatedAddresses.splice(index, 1);
+      setAddresses(updatedAddresses);
+    } catch (error) {
+      console.error('Error deleting address:', error);
     }
-
-    // Update the state with the modified addresses
-    setAddresses(updatedAddresses);
-    // Save the updated addresses to local storage
-    saveAddressesToLocal(updatedAddresses);
-    // Reset the selected address index and stop adding/editing addresses
-    setSelectedAddressIndex(null);
-    setAddingAddress(false);
-  };
-
-  const handleAddressClose = () => {
-    setSelectedAddressIndex(null);
-    setAddingAddress(false);
-  };
-
-  const handleAddressSelect = (index: number) => {
-    if (selectedAddressIndex !== index) {
-      setSelectedAddressIndex(index);
-    } else {
-      // If the selected index is the same, unselect it
-      setSelectedAddressIndex(null);
-    }
-  };
-  // Define a function to handle address deletion
-  const handleDeleteAddress = (index: number) => {
-    // Show an alert dialog to confirm address deletion
-    Alert.alert(
-      'Confirm Delete',
-      'Are you sure you want to delete this address?',
-      [
-        {
-          text: 'Cancel',
-          style: 'cancel',
-        },
-        {
-          text: 'Delete',
-          onPress: async () => {
-            const updatedAddresses = [...addresses]; // Create a copy of the existing addresses array
-            updatedAddresses.splice(index, 1); // Remove the address at the specified index
-            setAddresses(updatedAddresses); // Update the state with the modified addresses
-            setSelectedAddressIndex(null); // Reset the selected address index
-
-            // Save the updated addresses to local storage
-            await saveAddressesToLocal(updatedAddresses);
-          },
-          style: 'destructive', // Style the button as a destructive action
-        },
-      ],
-    );
   };
 
   return (
-    <>
-      <StatusBar
-        backgroundColor={Colors.PrimaryWhite}
-        barStyle={'dark-content'}
-      />
+    <View style={styles.container}>
       <Header
-        title={'Manage Address'}
+        title={t('Manage Address')}
         onPress={() => {
           navigation.goBack();
         }}
       />
-
-      <View className="flex-1 p-4 bg-white justify-center">
-        <TouchableOpacity
-          className="relative top-0 left-0 right-0 bg-primaryBlue p-2 rounded-md m-4 mt-6 items-center"
-          onPress={handleAddAddress}>
-          <Text className="font-bold text-lg text-white ">Add Address</Text>
-        </TouchableOpacity>
-        <View className="h-1" />
-        <ScrollView className="flex-grow">
-          {addresses.map((address, index) => (
-            <View
-              key={index}
-              style={[
-                styles.addressCard,
-                selectedAddressIndex === index && styles.selectedAddress,
-              ]}>
-              <TouchableOpacity
-                className="w-7 h-7 rounded-2xl outline-blue-900 border-2 mr-3 bg-white justify-center items-center"
-                onPress={() => handleAddressSelect(index)}>
-                {selectedAddressIndex === index && (
-                  <AntDesign
-                    name="checkcircle"
-                    size={20}
-                    color={Colors.PrimaryBlack}
-                  />
-                )}
-              </TouchableOpacity>
-              <View className="flex-row flex-1">
-                <Text className="items-center text-base text-black">
-                  {address.houseNumber}, {address.laneName}, {address.town},{' '}
-                  {address.province}
-                </Text>
-              </View>
-              <View className="flex-row items-center">
-                <TouchableOpacity
-                  className="bg-primaryBlue p-2 rounded-md m-1"
-                  onPress={() => handleEditAddress(index)}>
-                  <Text className="text-white font-bold">Edit</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  className="bg-red-700 p-2 rounded-md m-1"
-                  onPress={() => handleDeleteAddress(index)}>
-                  <Text className="text-white font-bold">Delete</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          ))}
-        </ScrollView>
-        {isAddingAddress && (
-          <AddressForm
-            onSubmit={(newAddress: Address) => handleAddressSubmit(newAddress)}
-            onClose={handleAddressClose}
-            initialValues={
-              selectedAddressIndex !== null
-                ? addresses[selectedAddressIndex]
-                : null
-            }
-          />
-        )}
+      {/* Save Changes Button */}
+      <View className="flex-0.2 bg-white pt-6 px-12 ">
+        {/* Save Changes Button */}
+        <Button
+          buttonStyle={{
+            backgroundColor: Colors.PrimaryBlue,
+            borderColor: 'transparent',
+            borderRadius: 80,
+          }}
+          title={t('Add Address')}
+          onPress={() => {
+            navigation.navigate('AddressFormScreen');
+          }}
+        />
       </View>
-    </>
+      <ScrollView>
+        {addresses.map((address, index) => (
+          <TouchableOpacity
+            key={index}
+            style={styles.card}
+            onPress={() => handleEditAddress(index)}>
+            <Text style={styles.addressText}>{address}</Text>
+            <TouchableOpacity
+              style={styles.deleteButton}
+              onPress={() => handleDeleteAddress(index)}>
+              <Text style={styles.buttonText}>Delete</Text>
+            </TouchableOpacity>
+          </TouchableOpacity>
+        ))}
+      </ScrollView>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
-  addressCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 16,
-    backgroundColor: 'white',
-    borderRadius: 12,
-    marginBottom: 12,
-    justifyContent: 'space-between',
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
   },
-  selectedAddress: {
-    borderWidth: 2,
-    borderColor: 'lightblue',
+  addButton: {
+    backgroundColor: '#4CAF50',
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 5,
+    alignSelf: 'center',
+    marginVertical: 10,
+  },
+  addButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  card: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: 20,
+    marginHorizontal: 10,
+    marginVertical: 5,
+    backgroundColor: '#f0f0f0',
+    borderRadius: 10,
+  },
+  addressText: {
+    flex: 1,
+    fontSize: 16,
+  },
+  deleteButton: {
+    backgroundColor: 'red',
+    padding: 10,
+    borderRadius: 5,
+  },
+  buttonText: {
+    color: '#fff',
+    fontWeight: 'bold',
   },
 });
 
-export default AddressManage;
+export default AddressDisplayScreen;
