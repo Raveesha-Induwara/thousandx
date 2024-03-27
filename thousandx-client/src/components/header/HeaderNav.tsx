@@ -8,8 +8,8 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({title, onPress}) => {
   return (
-    <View className="bg-white flex-row pt-12 flex-initial items-center justify-center">
-      <TouchableOpacity onPress={onPress} className=" mr-2 right-8 flex-0.2 ">
+    <View className="bg-white flex-row pt-12 flex-initial justify-center">
+      <TouchableOpacity onPress={onPress} className="ml-3 mr-2 flex-0.2">
         <AntDesign
           name="arrowleft"
           size={25}
@@ -20,10 +20,13 @@ const Header: React.FC<HeaderProps> = ({title, onPress}) => {
             height: 30,
             right: 50,
             color: 'black',
+            alignContent: 'center',
           }}
         />
       </TouchableOpacity>
-      <Text className=" text-xl font-bold text-black right-8 ">{title}</Text>
+      <Text className="right-3 text-xl font-bold text-black flex-0.5 ">
+        {title}
+      </Text>
     </View>
   );
 };

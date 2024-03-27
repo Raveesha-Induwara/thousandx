@@ -1,4 +1,5 @@
 import {
+  StyleSheet,
   Text,
   View,
   Image,
@@ -6,42 +7,24 @@ import {
   Alert,
   ScrollView,
   KeyboardAvoidingView,
-  Keyboard,
-  Dimensions,
+  StatusBar,
 } from 'react-native';
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Header from '../../components/header/HeaderNav';
 import {useNavigation} from '@react-navigation/native';
 import ImagePicker from 'react-native-image-crop-picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import Form, {setValidationErrors} from '../../components/form';
-import {Button} from '@rneui/themed';
-import {useConnection} from '@sezenta/react-native-connection';
 import {Colors} from '../../utils/Colors';
-import {useTranslation} from 'react-i18next';
+import Form from '../../components/form';
 
 //Edit Profile Function
 const EditProfile = () => {
   const [form] = Form.useForm();
   const [selectedImage, setSelectedImage] = useState(''); // Add state to store the selected image URI
 
-  const [loading, setLoading] = useState<boolean>(false);
-  const connection = useConnection();
+  const [isProfileEnlarged, setProfileEnlarged] = useState(false);
   const navigation = useNavigation();
-  const {t} = useTranslation();
-  // Get screen dimension
-  const screenWidth = Dimensions.get('window').width;
-  const screenHeight = Dimensions.get('window').height;
-
-  // RPW and RPH are functions to set responsive width and height
-  const RPW = (percentage: number) => {
-    return (percentage / 100) * screenWidth;
-  };
-  const RPH = (percentage: number) => {
-    return (percentage / 100) * screenHeight;
-  };
-
   useEffect(() => {
     // Load the previously selected image from local storage when the component mounts
     loadSelectedImage();
@@ -56,6 +39,11 @@ const EditProfile = () => {
     } catch (error) {
       console.error('Error loading selected image:', error);
     }
+  };
+
+  //-------------------Profile Picture Click Handle-----------------------------------
+  const handleProfileClick = () => {
+    setProfileEnlarged(!isProfileEnlarged);
   };
   // Function to handle image selection
   const handleSelectImage = async () => {
@@ -78,119 +66,152 @@ const EditProfile = () => {
       Alert.alert('Error updating profile photo. Please try again.');
     }
   };
-  const submit = useCallback(
-    async (values: any) => {
-      setLoading(true);
-      try {
-        await connection.patch('', values); //update the route path
-        navigation.goBack();
-      } catch (e) {
-        if (!setValidationErrors(form, e)) {
-          console.error('Error', e);
-          Alert.alert('Not updated');
-        }
-      } finally {
-        setLoading(false);
-      }
-    },
-    [connection, form, navigation],
-  );
 
   return (
-    <KeyboardAvoidingView className="flex-grow bg-white">
-      {/*Edit page Header added */}
-      <Header
-        title={t('Edit Profile')}
-        onPress={() => {
-          // Navigating to EditProfileScreen
-          navigation.goBack();
-        }}
-      />
-      <ScrollView
-        keyboardShouldPersistTaps={'handled'}
-        className="flex-1 bg-white"
-        style={{marginHorizontal: RPW(4), marginVertical: RPH(8)}}>
-        <View className=" items-center justify-center flex-1 ">
-          {/* Profile picture section */}
-          <TouchableOpacity className="items-center justify-center">
-            <Image
-              source={{
-                uri: selectedImage || '../../assets/Images/Profile-pic.jpg', //need to set default pic this not work
-              }} // Replace with the profile image source
-              className="w-36 h-36 rounded-full "
-            />
-            <TouchableOpacity
-              className="absolute bottom-0 right-0 p-2.5 bg-primaryBlue rounded-lg"
-              onPress={() => handleSelectImage()}>
-              <AntDesign
-                name="edit"
-                size={18}
-                style={{
-                  width: 18,
-                  height: 18,
-                  color: Colors.PrimaryWhite,
-                  alignContent: 'center',
-                }}
-              />
-            </TouchableOpacity>
-          </TouchableOpacity>
-          <Text />
-        </View>
-
-        {/* User input fields */}
-
-        <View className="flex-1  content-center px-7">
-          <Form form={form} onFinish={submit}>
-            <Form.Items
-              className="bg-primaryYellow"
-              schema={[
-                {
-                  id: 'name',
-                  type: 'name',
-                  name: t('Name'),
-                  props: {placeholder: t('Name')},
-                  options: {
-                    rules: [{required: true, message: t('Name is required')}],
-                  },
-                },
-                {
-                  id: 'username',
-                  type: 'email',
-                  name: t('Email'),
-                  props: {placeholder: t('Email address')},
-                  options: {
-                    rules: [
-                      {required: false, message: t('Email is required')},
-                      {
-                        type: 'email',
-                        message: t('Should be a valid email'),
-                      },
-                    ],
-                  },
-                },
-              ]}
-            />
-          </Form>
-        </View>
-      </ScrollView>
-      <View className="flex-0.2 bg-white pt-3 px-12 ">
-        {/* Save Changes Button */}
-        <Button
-          loading={loading}
-          buttonStyle={{
-            backgroundColor: Colors.PrimaryBlue,
-            borderColor: 'transparent',
-            borderRadius: 80,
-          }}
-          title={t('Save changes')}
+    <View className="flex-1 bg-white">
+      <StatusBar backgroundColor={Colors.PrimaryWhite} />
+      <KeyboardAvoidingView className="flex-grow">
+        {/*Edit page Header added */}
+        <Header
+          title={'Edit Profile'}
           onPress={() => {
-            Keyboard.dismiss();
-            form.submit();
+            // Navigating to EditProfileScreen
+            navigation.goBack();
           }}
         />
-      </View>
-    </KeyboardAvoidingView>
+        <ScrollView
+          keyboardShouldPersistTaps={'handled'}
+          className="flex-1 bg-white mt-5">
+          <View className=" items-center justify-center flex-1">
+            {/* Profile picture section */}
+            <TouchableOpacity
+              onPress={handleProfileClick}
+              className="items-center justify-center">
+              <Image
+                source={{
+                  uri: selectedImage || '../../assets/Images/Profile-pic.jpg', //need to set default pic this not work
+                }} // Replace with the profile image source
+                style={[
+                  styles.profilePicture,
+                  isProfileEnlarged && styles.enlargedProfile,
+                ]}
+              />
+              {isProfileEnlarged && (
+                <TouchableOpacity
+                  className="absolute bottom-0 right-0 p-2.5 bg-blue-900 rounded-lg"
+                  onPress={() => handleSelectImage()}>
+                  <AntDesign
+                    name="edit"
+                    size={18}
+                    // Inline Css added Unable to add Tailwind Css
+                    // eslint-disable-next-line react-native/no-inline-styles
+                    style={{
+                      width: 18,
+                      height: 18,
+                      color: Colors.PrimaryWhite,
+                      alignContent: 'center',
+                    }}
+                  />
+                </TouchableOpacity>
+              )}
+            </TouchableOpacity>
+            <Text />
+          </View>
+
+          {/* ----------------------------------------------------------------- */}
+
+          {/* User input fields */}
+
+          <View className="flex-1  content-center px-7">
+            <Form form={form}>
+              <Form.Items
+                className="bg-primaryYellow"
+                schema={[
+                  {
+                    id: 'name',
+                    type: 'email',
+                    name: 'Name',
+                    props: {placeholder: 'Name'},
+                    options: {
+                      rules: [{required: true, message: 'Name is required'}],
+                    },
+                  },
+                  {
+                    id: 'username',
+                    type: 'email',
+                    name: 'Email',
+                    props: {placeholder: 'Email address'},
+                    options: {
+                      rules: [
+                        {required: true, message: 'Email is required'},
+                        {
+                          type: 'email',
+                          message: 'Should be a valid email',
+                        },
+                      ],
+                    },
+                  },
+                  {
+                    id: 'current mobile ',
+                    type: 'phone',
+                    name: 'Current Mobile Number',
+                    props: {placeholder: 'Current Mobile Number'},
+                    options: {
+                      rules: [
+                        {
+                          required: true,
+                          message: 'Current Mobile Number is required',
+                        },
+                      ],
+                    },
+                  },
+                  {
+                    id: 'new mobile',
+                    type: 'phone',
+                    name: 'New Mobile Number',
+                    props: {placeholder: 'New Mobile Number'},
+                    options: {
+                      rules: [
+                        {
+                          required: true,
+                          message: 'New Mobile Number is required',
+                        },
+                      ],
+                    },
+                  },
+                ]}
+              />
+            </Form>
+          </View>
+          <View className="flex-0.2 bg-white pt-8 px-12 ">
+            {/* Save Changes Button */}
+            <TouchableOpacity
+              className="bg-secondaryBlue rounded-full p-3 items-center"
+              onPress={() => form.submit()}>
+              <Text className="text-white font-bold text-base">
+                Save Changes
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </View>
   );
 };
+
+//-------------------Style Sheet----------------------------
+const styles = StyleSheet.create({
+  //--------------Profile Picture --------------------------
+  profilePicture: {
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+  },
+  enlargedProfile: {
+    width: 150,
+    height: 150,
+    borderRadius: 80,
+  },
+});
 
 export default EditProfile;

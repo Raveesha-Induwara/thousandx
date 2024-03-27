@@ -1,5 +1,5 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {FlatList, ScrollView, TextInput, View} from 'react-native';
+import {FlatList, ScrollView, View} from 'react-native';
 import {KeyboardAvoidingView, Text} from '../../components/rneui';
 import React from 'react';
 import {useTranslation} from 'react-i18next';
@@ -8,40 +8,54 @@ import {Calendar, LocaleConfig} from 'react-native-calendars';
 import {useState} from 'react';
 import {Button} from '@rneui/themed';
 import {Colors} from '../../utils/Colors';
-import TimeSlots from '../../data/TimeSlots';
+// import taskDetails from './Data/taskDetails';
+import taskDetails from './Data/taskDetails';
+import TimeSlots from './Data/TimeSlots';
 
-// Define the SchedulingScreen component
 export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
-  const navigation = useNav(); // Navigation instance
-  const {t} = useTranslation(); // Translation function
-
-  // Function to navigate to BookingInitiation screen
-  const gotoBookingScreen = () => {
-    navigation.navigate('BookingInitiation');
-  };
-
-  // Create instance of TimeSlots class
+  const navigation = useNav();
+  const {t} = useTranslation();
   const timeSlots = new TimeSlots();
+  let slotData: string[];
+  const [selected, setSelected] = useState('');
+  const [slots, setSlots] = useState(timeSlots.timeSlotInfo[0].slotsp);
 
-  // Define state variables
-  const [selected, setSelected] = useState(''); // State for selected date
-  const [slots, setSlots] = useState(timeSlots.timeSlotInfo[0].slotsp); // State for time slots
-
-  // Function to get time slot list for a given date
   const getTimeSlotList = (date: string, data: any) => {
     let timeslots = data.filter((item: any) => item.date === date);
     return timeslots;
   };
 
-  // Event handler for date press in calendar
   const handleDatePress = (day: any) => {
     const date = day.dateString;
     setSelected(date);
-    setSlots(getTimeSlotList(day.dateString, timeSlots.timeSlotInfo)[0].slotsp);
+    setSlots(getTimeSlotList(day.dateString, timeSlots.timeSlotInfo)[0].slotsp)
+    //const slots = getTimeSlotList(day.dateString, timeSlots.timeSlotInfo);
+    // setSlotData(slots);
+
+    // Call another function with the selected date
+    // anotherFunction(date);
 
     const resultSlots = getTimeSlotList(day.dateString, timeSlots.timeSlotInfo);
-    console.log(resultSlots[0].slotsp); // Log time slots for debugging
+    //console.log(getTimeSlotList(day.dateString, timeSlots.timeSlotInfo));
+
+    slotData = resultSlots[0].slotsp;
+    console.log(slotData);
+    console.log("slots", slots)
+    // return (
+    //   <View>
+    //     {selected &&
+    //     <Text>Jayakody</Text>}
+    //     <FlatList
+    //       data={slotData}
+    //       renderItem={({item}) => (
+    //         <Text className="text-black">{item.name}</Text>
+    //       )}
+    //     />
+    //   </View>
+    // );
   };
+
+  
 
   return (
     <KeyboardAvoidingView>
@@ -49,16 +63,10 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
         keyboardShouldPersistTaps={'handled'}
         className="bg-white h-screen">
         <View className="pb-5 pt-0">
-          {/* Header */}
-          <Header
-            title={'Date & Time'}
-            onPress={() => {
-              // Navigating back
-              navigation.goBack();
-            }}></Header>
+          <Header title={'Date & Time'} onPress={() => {}}></Header>
         </View>
 
-        {/* Calendar component */}
+        {/* Calender component */}
         <View>
           <Calendar
             onDayPress={day => {
@@ -69,8 +77,18 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
                 day.dateString,
                 timeSlots.timeSlotInfo,
               );
+              //console.log(getTimeSlotList(day.dateString, timeSlots.timeSlotInfo));
+              // if (resultSlots[0].slotsp == undefined) {
+              //   //resultSlots[0].slotsp=["No slots"]
+              // } else {
+              //   console.log(resultSlots[0].slotsp);
+              //   console.log('slots', slots);
+              // }
+              slotData = resultSlots[0].slotsp;
 
-              handleDatePress(day);
+              
+                handleDatePress(day);
+              
             }}
             markedDates={{
               [selected]: {
@@ -80,46 +98,46 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
               },
             }}
           />
-          <View>{selected && <Text></Text>}</View>
+          <View>
+        {selected &&
+        <Text></Text>}
+        {/* <FlatList
+          data={slotData}
+          renderItem={({item}) => (
+            <Text className="text-black">{item.name}</Text>
+          )}
+        /> */}
+      </View>
 
-          <View className="ml-5">
-            <View>
-              <Text>Available time slots</Text>
-            </View>
-
-            <View className="mt-3">
-              {/* Render time slots */}
-              {slots && (
-                <FlatList
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                  data={slots}
-                  renderItem={({item}) => (
-                    <Button
-                      buttonStyle={[
-                        {
-                          height: 50,
-                          width: 70,
-                          marginRight: 20,
-                          backgroundColor: Colors.PrimaryGrey,
-                        },
-                      ]}>
-                      {item.name}
-                    </Button>
-                  )}
-                />
-              )}
-            </View>
-          </View>
-
-          {/* Task description input */}
-          <ScrollView className="mt-7 ml-5 mr-5">
-            <Text>Task Description</Text>
-            <TextInput className="border rounded-lg mt-3" numberOfLines={10} />
-          </ScrollView>
+      <View>
+        {slots &&
+        // <Text>{selected}</Text>
+        <FlatList
+          data={slots}
+          
+          renderItem={({item}) => (
+            <Button
+            buttonStyle={[
+              {
+                height: 50,
+                width: 70,
+                marginRight: 50,
+                backgroundColor: Colors.PrimaryBlue,
+              },
+            ]}
+            // onPress={()=>console.log(details.taskInfo)}
+          >
+            {item.name}
+          </Button>
+            // <Text className="text-black">{item.name}</Text>
+          )}
+        />
+      }
+        
+      </View>
+          {/* <Text>Kavya</Text> */}
         </View>
 
-        {/* Confirm booking button */}
         <View className="pt-32 pb-20 pl-12">
           <Button
             buttonStyle={[
@@ -130,12 +148,15 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
                 backgroundColor: Colors.PrimaryBlue,
               },
             ]}
-            onPress={gotoBookingScreen}>
+            // onPress={()=>console.log(details.taskInfo)}
+          >
             Confirm Booking
           </Button>
         </View>
         <View className="p-8 pb-0 pt-0 flex items-center bg-white h-full">
-          {/* Placeholder for additional content */}
+          {/* <Text>Sample Screen</Text> */}
+          {/* <Text>{route.params.username}</Text> */}
+          {/* <Text>{route.params.password}</Text> */}
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
