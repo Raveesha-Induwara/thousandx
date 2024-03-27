@@ -22,11 +22,16 @@ import {Colors} from '../utils/Colors.ts';
 import {TaskerProfileScreen} from '../screens/TaskerProfile/TaskerProfileScreen.tsx';
 import {SchedulingScreen} from '../screens/TaskerProfile/SchedulingScreen.tsx';
 import Settings from '../screens/my-profile/Settings.tsx';
-import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
+import {PaymentMethodScreen} from '../screens/payment-methods/PaymentMethodsScreen.tsx';
+import {CompletedOrderScreen} from '../screens/order-completed/CompletedOrderScreen.tsx';
+import {ReviewScreen} from '../screens/review/ReviewScreen.tsx';
+import {BookingInitiatingScreen} from '../screens/booking-initiation/BookingInitiatingScreen.tsx';
 import {RecoveryAccountScreen} from '../screens/account-recovery/RecoveryAccountScreen.tsx';
-import AddressFormScreen from '../screens/my-profile/AddressFormScreen.tsx';
-import {ResetMobileScreen} from '../screens/account-recovery/ResetMobileScreen.tsx';
 import {EmailVerificationScreen} from '../screens/account-recovery/EmailVerificationScreen.tsx';
+import {ResetMobileScreen} from '../screens/account-recovery/ResetMobileScreen.tsx';
+import ChatScreen from '../screens/chat/ChatScreen.tsx';
+import AddressFormScreen from '../screens/my-profile/AddressFormScreen.tsx';
+import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
 import {OnboardingScreen} from '../screens/splash/OnBoardingScreen.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -35,7 +40,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Splash"
+        initialRouteName="Scheduling"
         screenOptions={{
           headerShown: false,
           headerStyle: {
@@ -173,6 +178,44 @@ export const RootNavigator: React.FC = () => {
           component={TrackServiceScreen}
           options={{
             title: 'TrackService',
+          }}
+        />
+        <Stack.Screen
+          name="PaymentMethod"
+          component={PaymentMethodScreen}
+          options={{
+            title: 'PaymentMethod',
+          }}
+        />
+        <Stack.Screen
+          name="CompletedOrder"
+          component={CompletedOrderScreen}
+          options={{
+            title: 'PaymentMethod',
+          }}
+        />
+
+        <Stack.Screen
+          name="Review"
+          component={ReviewScreen}
+          options={{
+            title: 'Review',
+          }}
+        />
+
+        <Stack.Screen
+          name="BookingInitiation"
+          component={BookingInitiatingScreen}
+          options={{
+            title: 'BookingInitiation',
+          }}
+        />
+
+        <Stack.Screen
+          name="ChatScreen"
+          component={ChatScreen}
+          options={{
+            title: 'ChatScreen',
           }}
         />
         <Stack.Screen name="Setting" component={Settings} />
