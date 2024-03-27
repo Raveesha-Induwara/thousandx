@@ -23,11 +23,11 @@ export class ServiceCategoryController {
     return this.serviceCategoryService.findSubCategory(category);
   }
 
-  // @Post()
-  // @ApiOperation({ summary: "Create new service category" })
-  // async createCategory(@Body() createCategoryDto: CreateCategoryDto) {
-  //   return this.serviceCategoryService.createCategory(createCategoryDto);
-  // }
+  @Post()
+  @ApiOperation({ summary: "Create new service category" })
+  async createCategory(@Body() createCategoryDto: CreateCategoryDto) {
+    return this.serviceCategoryService.createCategory(createCategoryDto);
+  }
 
   // @Patch()
   // @ApiOperation({ summary: "Update existing service category" })

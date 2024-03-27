@@ -1,10 +1,11 @@
-import { Injectable } from "@nestjs/common";
+import { BadRequestException, Injectable } from "@nestjs/common";
 import {
   ServiceCategory,
   ServiceCategoryDocument,
 } from "./schema/service.schema";
 import { Model } from "mongoose";
 import { InjectModel } from "@nestjs/mongoose";
+import { CreateCategoryDto } from "./dto/create-category.dto";
 // import { CreateCategoryDto } from "./dto/create-category.dto";
 // import { UpdateCategoryDto } from "./dto/update-category.dto";
 // import { promises } from "fs";
@@ -33,20 +34,20 @@ export class ServiceCategoryService {
   }
 
   // // add new service category
-  // async createCategory(
-  //   createCategoryDto: CreateCategoryDto,
-  // ): Promise<ServiceCategory> {
-  //   const category = await this.serviceCategoryModel.findOne({
-  //     category: createCategoryDto.category,
-  //   });
-  //   if (category) {
-  //     throw new BadRequestException(`${category.category} is already exists`);
-  //   }
+  async createCategory(
+    createCategoryDto: CreateCategoryDto,
+  ): Promise<ServiceCategory> {
+    const category = await this.serviceCategoryModel.findOne({
+      category: createCategoryDto.category,
+    });
+    if (category) {
+      throw new BadRequestException(`${category.category} is already exists`);
+    }
 
-  //   const createdCategory =
-  //     await this.serviceCategoryModel.create(createCategoryDto);
-  //   return createdCategory.save();
-  // }
+    const createdCategory =
+      await this.serviceCategoryModel.create(createCategoryDto);
+    return createdCategory.save();
+  }
 
   // // update service category details
   // async updateCategory(

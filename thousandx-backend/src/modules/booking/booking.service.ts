@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Booking, BookingDocument } from './schemas/booking.schema';
+import { Booking, BookingDocument } from '../db-module/schemas/booking.schema';
 import * as mongoose from 'mongoose';
 import { CreateBookingDto } from './dto/create-booking.dto';
 import { UpdateBookingDto } from './dto/update-booking.dto';

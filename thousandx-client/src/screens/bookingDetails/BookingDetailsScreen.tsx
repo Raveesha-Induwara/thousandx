@@ -10,7 +10,7 @@ import {
   ImageBackground,
   ActivityIndicator,
 } from 'react-native';
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import OrdersInfo from '../../data/OrderInfo';
 import {SafeAreaView} from 'react-native-safe-area-context';
@@ -54,6 +54,12 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
       });
   };
 
+  useFocusEffect(
+    useCallback(() => {
+      fetchDataFromMongoDB();
+    }, []),
+  );
+  
   //change booking status to cancelled
   const canceledStatus = {
     status: 'cancelled',
@@ -72,9 +78,6 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
       });
   };
 
-  useFocusEffect(() => {
-    fetchDataFromMongoDB();
-  });
 
   console.log(booking);
 

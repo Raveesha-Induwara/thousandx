@@ -136,7 +136,7 @@ export const HomeScreen = ({}) => {
             setCategory(item.category);
           }}>
           <View
-            className="w-20 py-4 px-4 items-center justify-items-center rounded-xl"
+            className="items-center w-20 px-4 py-4 justify-items-center rounded-xl"
             style={
               item.category === category
                 ? {backgroundColor: Colors.PrimaryGrey}
@@ -172,11 +172,11 @@ export const HomeScreen = ({}) => {
         {/* Header bar */}
 
         <View
-          className="bg-primaryBlue flex-1 flex-row px-8 pt-10 pb-5 items-center justify-items-end"
+          className="flex-row items-center flex-1 px-8 pt-10 pb-5 bg-primaryBlue justify-items-end"
           style={{paddingHorizontal: RPW(6)}}>
           <View className="flex-grow">
             <TouchableOpacity>
-              <View className="flex-1 flex-row items-center">
+              <View className="flex-row items-center flex-1">
                 <View className="pr-2">
                   <FontAwesome6
                     name="location-dot"
@@ -187,7 +187,7 @@ export const HomeScreen = ({}) => {
 
                 <View>
                   <View className="flex-row items-center">
-                    <Text className="text-base text-white font-extrabold pr-2">
+                    <Text className="pr-2 text-base font-extrabold text-white">
                       Kottawa
                     </Text>
 
@@ -198,7 +198,7 @@ export const HomeScreen = ({}) => {
                     />
                   </View>
 
-                  <Text className="text-sm text-white font-bold">
+                  <Text className="text-sm font-bold text-white">
                     456,Hokandara East
                   </Text>
                 </View>
@@ -219,21 +219,20 @@ export const HomeScreen = ({}) => {
         {/* Screen Title */}
 
         <Text
-          className="mt-7 text-lg font-bold text-primaryBlack"
+          className="text-lg font-bold mt-7 text-primaryBlack"
           style={{marginHorizontal: RPW(6)}}>
           Hello, What needs you?
         </Text>
 
         {/* Search bar */}
 
-        <View className="mt-4 flex-grow" style={{marginHorizontal: RPW(6)}}>
+        <View className="flex-grow mt-4" style={{marginHorizontal: RPW(6)}}>
           {/* When click the search bar go to new search screen */}
 
           <TouchableOpacity
             onPress={() => {
               navigation.navigate('Explore', {
                 mainCategory: 'All',
-
                 subCategory: 'All',
               });
             }}>
@@ -269,12 +268,10 @@ export const HomeScreen = ({}) => {
           horizontal={true}
           showsHorizontalScrollIndicator={false}
           data={categoryData}
-          keyExtractor={item => item.category_id.toString()}
+          //keyExtractor={item => item.category_id.toString()}
           renderItem={_renderCategories}
         />
-
         {/* Service Card */}
-
         <Text
           className="mt-8 text-lg font-bold text-primaryBlack"
           style={{marginHorizontal: RPW(6)}}>

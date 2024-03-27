@@ -11,7 +11,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import {useEffect, useState} from 'react';
+import {useCallback, useEffect, useState} from 'react';
 import OrderLabel from '../../components/orderLabel/orderLabel';
 import {Header} from '../../components/HeaderNav';
 import {SafeAreaView} from 'react-native-safe-area-context';
@@ -84,7 +84,7 @@ const OngoingList: React.FC = () => {
   const [isLoading, setLoading] = useState(true);
 
   //api call
-  useFocusEffect(() => {
+  const fetchDataFromMongoDB = async () => {
     axios
       .get('http://10.0.2.2:3000/dev/api/v1/bookings/ongoing')
       .then(res => {
@@ -95,7 +95,13 @@ const OngoingList: React.FC = () => {
       .catch(err => {
         console.log(err);
       });
-  });
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      fetchDataFromMongoDB();
+    }, []),
+  );
 
   //loading view when data set loading
   if (isLoading) {
@@ -135,9 +141,11 @@ const CompletedList: React.FC = () => {
       });
   };
 
-  useFocusEffect(() => {
-    fetchDataFromMongoDB();
-  });
+  useFocusEffect(
+    useCallback(() => {
+      fetchDataFromMongoDB();
+    }, []),
+  );
 
   //loading view when data set loading
   if (isLoading) {
@@ -178,9 +186,11 @@ const CancelledList: React.FC = () => {
       });
   };
 
-  useFocusEffect(() => {
-    fetchDataFromMongoDB();
-  });
+  useFocusEffect(
+    useCallback(() => {
+      fetchDataFromMongoDB();
+    }, []),
+  );
 
   //loading view when data set loading
   if (isLoading) {
