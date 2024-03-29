@@ -180,7 +180,44 @@ export const RootNavigator: React.FC = () => {
             title: 'TrackService',
           }}
         />
+        <Stack.Screen
+          name="PaymentMethod"
+          component={PaymentMethodScreen}
+          options={{
+            title: 'PaymentMethod',
+          }}
+        />
+        <Stack.Screen
+          name="CompletedOrder"
+          component={CompletedOrderScreen}
+          options={{
+            title: 'PaymentMethod',
+          }}
+        />
+
+        <Stack.Screen
+          name="Review"
+          component={ReviewScreen}
+          options={{
+            title: 'Review',
+          }}
+        />
+        <Stack.Screen
+          name="BookingInitiation"
+          component={BookingInitiatingScreen}
+          options={{
+            title: 'BookingInitiation',
+          }}
+        />
+        <Stack.Screen
+          name="ChatScreen"
+          component={ChatScreen}
+          options={{
+            title: 'ChatScreen',
+          }}
+        />
         <Stack.Screen name="Setting" component={Settings} />
+        <Stack.Screen name="AddressFormScreen" component={AddressFormScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

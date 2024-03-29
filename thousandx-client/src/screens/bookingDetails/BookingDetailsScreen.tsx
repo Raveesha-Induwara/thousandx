@@ -90,14 +90,10 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
   // };
 
   const cancelBooking = async () => {
-    const canceledStatus = {
-      status: 'cancelled',
-    };
     try {
-      await connection.post(
-        `bookings/${route.params.bookingId}`,
-        canceledStatus,
-      );
+      await connection.patch(`bookings/${route.params.bookingId}`, {
+        status: 'cancelled',
+      });
     } catch (e) {
       console.log('Error', e);
     } finally {
@@ -116,7 +112,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
     console.log('Help?');
   };
   const goToEditAddressScreen = () => {
-    navigation.navigate('ManageScreen');
+    // navigation.navigate('ManageScreen');
   };
 
   // Get screen dimension
