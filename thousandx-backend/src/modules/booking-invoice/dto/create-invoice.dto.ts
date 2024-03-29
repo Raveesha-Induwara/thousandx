@@ -1,8 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { Type } from "class-transformer";
-import {IsArray, IsString, ValidateNested} from "class-validator";
-import { BookingInvoiceItem, BookingInvoiceItemDocument} from "src/modules/db-module/schemas/bookingInvoice.schema";
-
+import {IsArray, IsNumber, IsString} from "class-validator";
 
 export class CreateInvoiceDto{
     
@@ -24,6 +21,11 @@ export class CreateInvoiceDto{
     @IsString()
     @ApiProperty()
     taskerID:string;
+
+
+    @IsNumber()
+    @ApiProperty()
+    totalPrice:number;
 
    @ApiProperty()
    @IsArray()

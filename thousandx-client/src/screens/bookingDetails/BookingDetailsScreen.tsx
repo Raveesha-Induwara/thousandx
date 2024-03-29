@@ -6,24 +6,21 @@ import {
   Alert,
   Dimensions,
   StatusBar,
-  Image,
   ImageBackground,
   ActivityIndicator,
 } from 'react-native';
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import OrdersInfo from '../../data/OrderInfo';
 import {SafeAreaView} from 'react-native-safe-area-context';
-
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Colors} from '../../utils/Colors';
-import {CustomButton} from '../../components/CustomButton';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import axios from 'axios';
 import {useFocusEffect} from '@react-navigation/native';
+import {Button} from '@rneui/themed';
 
 // interface for booking data set
-// interface booking {
+// interface Booking {
 //   _id: string;
 //   clientName: string;
 //   taskerName: string;
@@ -38,7 +35,7 @@ import {useFocusEffect} from '@react-navigation/native';
 
 export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
   const navigation = useNav();
-  const [booking, setBooking] = useState([]);
+  const [booking, setBooking] = useState([]); //Booking | null>(null)
   const [isLoading, setLoading] = useState(true);
 
   const fetchDataFromMongoDB = async () => {
@@ -59,7 +56,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
       fetchDataFromMongoDB();
     }, []),
   );
-  
+
   //change booking status to cancelled
   const canceledStatus = {
     status: 'cancelled',
@@ -77,7 +74,6 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
         console.log(err);
       });
   };
-
 
   console.log(booking);
 
@@ -191,15 +187,28 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                   <Text className="text-base font-semibold text-primaryBlack">
                     {booking.timeSlot}
                   </Text>
-                  <TouchableOpacity>
+
+                  {/* Reschedule booking button */}
+                  <View className="justify-center mt-3">
+                    <Button
+                      title={'Reschedule'}
+                      onPress={() => console.log('Reschedule booking!')}
+                      style={{
+                        backgroundColor: Colors.PrimaryWhite,
+                        borderColor: Colors.PrimaryBlue,
+                      }}
+                    />
+                  </View>
+                  {/* <TouchableOpacity>
                     <View className="justify-center p-1 mt-5 border-[1px] rounded-md border-primaryBlue">
                       <Text className="self-center text-base font-bold text-primaryBlue">
                         Reschedule
                       </Text>
                     </View>
-                  </TouchableOpacity>
+                  </TouchableOpacity> */}
                 </View>
               </View>
+
               {/* Location */}
               {/* My location */}
               <View className="flex w-full p-4 mt-4 bg-white rounded-lg shadow-sm h-fit">
@@ -259,19 +268,25 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                 <View className="flex-row justify-between mt-4">
                   {/* Need Help? button */}
                   <View className="flex-1 bg-white ">
-                    <CustomButton
+                    <Button title={'Need Help?'} onPress={goToNeedHelpScreen} />
+                    {/* <CustomButton
                       text="Need Help?"
                       action={goToNeedHelpScreen}
                       flag={false}
-                    />
+                    /> */}
                   </View>
+
                   {/* Track service button */}
                   <View className="flex-1 mx-2 bg-white ">
-                    <CustomButton
+                    <Button
+                      title={'TrackService'}
+                      onPress={goToTrackSericeScreen}
+                    />
+                    {/* <CustomButton
                       text="Track service"
                       action={goToTrackSericeScreen}
                       flag={false}
-                    />
+                    /> */}
                   </View>
                 </View>
               </View>
@@ -280,22 +295,24 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
 
           {/* Bottom fixed Buttons */}
 
-          <View className="absolute bottom-0 flex-row justify-between m-0 mx-1">
+          <View className="absolute bottom-0 flex-row justify-between m-0 mx-4 mb-2">
             {/*Cancell Booking button */}
             <View className="flex-1 m-1 bg-transparent">
-              <CustomButton
+              <Button title={'Cancel Booking'} onPress={alertBeforeCancel} />
+              {/* <CustomButton
                 text="Cancell Booking"
                 action={alertBeforeCancel}
                 flag={false}
-              />
+              /> */}
             </View>
             {/* View invoice button */}
             <View className="flex-1 m-1 bg-transparent ">
-              <CustomButton
+              {/* <CustomButton
                 text="View invoice"
                 action={goToOrderInvoiceScreen}
                 flag={true}
-              />
+              /> */}
+              <Button title={'View Invoice'} onPress={goToOrderInvoiceScreen} />
             </View>
           </View>
         </View>
