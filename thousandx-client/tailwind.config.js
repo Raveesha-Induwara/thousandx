@@ -17,7 +17,7 @@ module.exports = {
           DEFAULT: '#2C2B2B',
         },
         primaryYellow: {
-          DEFAULT: '#FF9F4B',
+          DEFAULT: '#FDD400',
         },
         primaryWhite: {
           DEFAULT: '#FFFFFF',

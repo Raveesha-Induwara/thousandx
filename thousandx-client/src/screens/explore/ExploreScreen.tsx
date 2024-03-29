@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   Dimensions,
   FlatList,
+  ActivityIndicator,
 } from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {Screen, useNav} from '../../navigation/RootNavigation';
@@ -27,6 +28,7 @@ const RPW = (percentage: number) => {
 export const ExploreScreen: Screen<'Explore'> = ({route}) => {
   const navigation = useNav();
   const connection = useConnection();
+  const [isLoading, setLoading] = useState(true);
   const [serviceProviderData, setServiceProviderData] = useState<any>([]);
   const [mainCategory, setMainCategory] = useState('All');
   //const [subCategory, setSubCategory] = useState('All');
@@ -43,87 +45,96 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
       const res = connection.get(`service_provider/${mainCategory}`);
       res.then(response => {
         setServiceProviderData(response.data);
+        setLoading(false);
       });
     } catch (e) {
       console.log('Error ', e);
     }
   }, [mainCategory, connection]);
 
-  return (
-    <SafeAreaView className="flex-1">
-      <StatusBar backgroundColor={Colors.PrimaryWhite} />
-      <View className="flex-grow bg-primaryWhite">
-        <View className="my-5" style={{marginHorizontal: RPW(6)}}>
-          <View className="flex-row pt-10 items-center justify-between">
-            <TouchableOpacity
-              onPress={() => {
-                navigation.goBack();
-              }}>
-              <FontAwesome6
-                name="angle-left"
-                size={30}
-                color={Colors.PrimaryBlack}
-              />
-            </TouchableOpacity>
-            <TouchableOpacity className="flex-row items-center">
-              <FontAwesome6
-                name="location-dot"
-                size={20}
-                color={Colors.PrimaryYellow}
-              />
-              <Text className="mx-2 text-base text-primaryBlue font-normal">
-                Kottawa
+  if (isLoading) {
+    return (
+      <View className="flex-1 justify-center">
+        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
+      </View>
+    );
+  } else {
+    return (
+      <SafeAreaView className="flex-1">
+        <StatusBar backgroundColor={Colors.PrimaryWhite} />
+        <View className="flex-grow bg-primaryWhite">
+          <View className="my-5" style={{marginHorizontal: RPW(6)}}>
+            <View className="flex-row pt-10 items-center justify-between">
+              <TouchableOpacity
+                onPress={() => {
+                  navigation.goBack();
+                }}>
+                <FontAwesome6
+                  name="angle-left"
+                  size={30}
+                  color={Colors.PrimaryBlack}
+                />
+              </TouchableOpacity>
+              <TouchableOpacity className="flex-row items-center">
+                <FontAwesome6
+                  name="location-dot"
+                  size={20}
+                  color={Colors.PrimaryYellow}
+                />
+                <Text className="mx-2 text-base text-primaryBlue font-normal">
+                  Kottawa
+                </Text>
+                <FontAwesome
+                  name="angle-down"
+                  size={30}
+                  color={Colors.PrimaryBlue}
+                />
+              </TouchableOpacity>
+            </View>
+
+            {/* Search bar */}
+            <View className="mt-5 flex-grow">
+              {/* Call the search bar component */}
+              <SearchBarComponent />
+            </View>
+
+            <View className="flex-row mt-8 mb-5 justify-between items-center">
+              <Text className="text-primaryBlack font-normal text-base">
+                Result for{'  '}
+                <Text className="text-primaryBlue font-semibold">
+                  {mainCategory}
+                </Text>
               </Text>
-              <FontAwesome
-                name="angle-down"
-                size={30}
-                color={Colors.PrimaryBlue}
-              />
-            </TouchableOpacity>
-          </View>
-
-          {/* Search bar */}
-          <View className="mt-5 flex-grow">
-            {/* Call the search bar component */}
-            <SearchBarComponent />
-          </View>
-
-          <View className="flex-row mt-8 mb-5 justify-between items-center">
-            <Text className="text-primaryBlack font-normal text-base">
-              Result for{'  '}
-              <Text className="text-primaryBlue font-semibold">
-                {mainCategory}
+              <Text className="text-primaryBlue font-normal text-base">
+                {serviceProviderData.length} Founds
               </Text>
-            </Text>
-            <Text className="text-primaryBlue font-normal text-base">
-              {serviceProviderData.length} Founds
-            </Text>
-          </View>
+            </View>
 
-          <View className="mb-72">
-            <FlatList
-              style={{marginBottom: RPW(90)}}
-              showsVerticalScrollIndicator={false}
-              data={serviceProviderData}
-              keyExtractor={item => item._id}
-              renderItem={({item}) => {
-                return (
-                  <View className="my-2">
-                    <ServiceCard
-                      firstName={item.firstName}
-                      lastName={item.lastName}
-                      subCategory={item.subServiceCategory}
-                      homeTown={item.homeTown}
-                      rating={item.rating}
-                      noOfReviews={item.noOfReviews}
-                    />
-                  </View>
-                );
-              }}
-            />
+            <View className="mb-72">
+              <FlatList
+                style={{marginBottom: RPW(90)}}
+                showsVerticalScrollIndicator={false}
+                data={serviceProviderData}
+                keyExtractor={item => item._id}
+                renderItem={({item}) => {
+                  return (
+                    <View className="my-2">
+                      <ServiceCard
+                        firstName={item.firstName}
+                        lastName={item.lastName}
+                        subCategory={item.subServiceCategory}
+                        homeTown={item.homeTown}
+                        rating={item.rating}
+                        noOfReviews={item.noOfReviews}
+                      />
+                    </View>
+                  );
+                }}
+              />
+            </View>
           </View>
         </View>
-      </View>
-    </SafeAreaView>
-  );
+      </SafeAreaView>
+    );
+  }
 };

@@ -7,9 +7,8 @@ import {ConnectionProvider} from '@sezenta/react-native-connection';
 import {Platform, StatusBar} from 'react-native';
 import {FormConfigProvider} from './src/components/form-components/FormConfigProvider';
 import {EventContextProvider} from './src/components/form/lib/EventContext';
-import './src/assets/i18n/i18n'; //Import this for language change
+import './src/assets/i18n/i18n';
 import {API_BASE, LOG_NETWORK} from '@env';
-import { Colors } from './src/utils/Colors';
 
 console.log('API_URL', API_BASE);
 console.log('LOG_NETWORK', LOG_NETWORK);
@@ -18,8 +17,8 @@ export const FONT_FAMILY = 'Poppins';
 
 const theme = createTheme({
   lightColors: {
-    primary: '#001899',
-    secondary: '#4169e1',
+    primary: '#4169e1',
+    secondary: '#001899',
     white: '#fff',
     black: '#000',
     grey0: '#767676',
@@ -155,12 +154,6 @@ const theme = createTheme({
 const App: FC = () => {
   const {colorScheme, setColorScheme} = useColorScheme();
 
-  // useEffect(() => {
-  //   if (Platform.OS === 'android') {
-  //     SplashScreen.hide();
-  //   }
-  // }, []);
-
   useEffect(() => {
     StatusBar.setBarStyle(
       colorScheme === 'light' ? 'dark-content' : 'light-content',
@@ -186,6 +179,7 @@ const App: FC = () => {
   //     await AsyncStorage.removeItem('@auth-session');
   //   }
   // }, []);
+
   const userIdProvider = useCallback((u: any) => 'default', []);
   return (
     <EventContextProvider>

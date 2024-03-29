@@ -18,8 +18,7 @@ export class AuthClientService {
     private readonly authService: AuthService,
     @InjectModel(ClientUser.name) private clientUserModel: Model<ClientUserDocument>,
     @InjectModel(Otp.name) private otpModel: Model<OtpDocument>,
-  ) {
-  }
+  ) {}
 
   async createLoginOtp(request: LoginOtpRequestDto): Promise<LoginOtpResponseDto> {
     const existingUser = await this.clientUserModel.findOne({phone: request.phone}).exec();
@@ -41,6 +40,7 @@ export class AuthClientService {
     return {status: 'Success', message: 'OTP sent successfully'}
   }
 
+  // sign up new user
   async createSignupOtp(request: LoginOtpRequestDto): Promise<LoginOtpResponseDto> {
     const existingUser = await this.clientUserModel.findOne({phone: request.phone}).exec();
     if (existingUser) {

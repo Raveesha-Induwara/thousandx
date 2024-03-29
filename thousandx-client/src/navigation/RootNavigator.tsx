@@ -1,8 +1,8 @@
-import {NavigationContainer} from '@react-navigation/native';
 import React from 'react';
+import {NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {RootStackParamList} from './RootNavigation';
-import EditProfile from '../screens/my-profile/EditProfile.tsx';
+import {EditProfile} from '../screens/my-profile/EditProfile.tsx';
 import ProfileScreen from '../screens/my-profile/ProfileScreen.tsx';
 import AddressManage from '../screens/my-profile/AddressManage.tsx';
 import LanguageSelectionScreen from '../screens/my-profile/LanguageSelectionScreen.tsx';
@@ -30,7 +30,7 @@ import {RecoveryAccountScreen} from '../screens/account-recovery/RecoveryAccount
 import {EmailVerificationScreen} from '../screens/account-recovery/EmailVerificationScreen.tsx';
 import {ResetMobileScreen} from '../screens/account-recovery/ResetMobileScreen.tsx';
 import ChatScreen from '../screens/chat/ChatScreen.tsx';
-import AddressFormScreen from '../screens/my-profile/AddressFormScreen.tsx';
+import {AddressFormScreen} from '../screens/my-profile/AddressFormScreen.tsx';
 import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
 import {OnboardingScreen} from '../screens/splash/OnBoardingScreen.tsx';
 
@@ -40,7 +40,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Scheduling"
+        initialRouteName="Tab"
         screenOptions={{
           headerShown: false,
           headerStyle: {
@@ -60,7 +60,7 @@ export const RootNavigator: React.FC = () => {
         />
         <Stack.Screen name="Profile" component={ProfileScreen} />
         <Stack.Screen name="EditProfileScreen" component={EditProfile} />
-        <Stack.Screen name="ManageScreen" component={AddressManage} />
+        <Stack.Screen name="AddressManage" component={AddressManage} />
         <Stack.Screen
           name="LanguageSelectionScreen"
           component={LanguageSelectionScreen}

@@ -4,7 +4,7 @@ import {Button} from '@rneui/themed';
 import {KeyboardAvoidingView, Text} from '../../components/rneui';
 import React, {useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import Header from '../../components/header/HeaderNav';
+import Header from '../../components/header/HeaderJiyath';
 import {RadioButton} from '../../components/RadioButton';
 import {paymentMethodInfo} from '../../data/PaymentMethods';
 import AddNewCardForm from '../../components/form/lib/AddNewCardForm';

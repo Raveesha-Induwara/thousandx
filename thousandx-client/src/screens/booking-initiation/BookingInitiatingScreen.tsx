@@ -7,7 +7,7 @@ import {Colors} from '../../utils/Colors';
 //import AddressForm from '../../components/form/lib/AddressForm';
 import {addressInfo} from '../../data/AddressData';
 //import RadioGroup from 'react-native-radio-buttons-group';
-import Header from '../../components/header/HeaderNav';
+import Header from '../../components/header/HeaderJiyath';
 //import {Address} from '../../components/form/lib/AddressForm';
 
 // BookingInitiatingScreen component

@@ -1,9 +1,16 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {Keyboard, Pressable, ScrollView, TextInput, TouchableOpacity, View} from 'react-native';
+import {
+  Keyboard,
+  Pressable,
+  ScrollView,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import {KeyboardAvoidingView, Text} from '../../components/rneui';
 import React, {useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import Header from '../../components/header/HeaderNav';
+import Header from '../../components/header/HeaderJiyath';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
 import OrdersInfo from '../../data/OrderInfo';
@@ -24,7 +31,7 @@ export const ReviewScreen: Screen<'Review'> = ({route}) => {
     // Perform button action here
     // For example, you can do something with the input text
     console.log('Button Pressed! Input Text:', inputText);
-  }
+  };
   return (
     <KeyboardAvoidingView>
       <ScrollView
@@ -39,17 +46,26 @@ export const ReviewScreen: Screen<'Review'> = ({route}) => {
               navigation.goBack();
             }}
           />
-          <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <TextInput
-        style={{ borderWidth: 1, padding: 10, marginBottom: 20, width: 200 }}
-        placeholder="Enter text"
-        value={inputText}
-        onChangeText={setInputText}
-      />
-      <TouchableOpacity onPress={handleButtonPress}>
-        <Text style={{ padding: 10, backgroundColor: 'blue', color: 'white' }}>Press Me</Text>
-      </TouchableOpacity>
-    </View>
+          <View
+            style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+            <TextInput
+              style={{
+                borderWidth: 1,
+                padding: 10,
+                marginBottom: 20,
+                width: 200,
+              }}
+              placeholder="Enter text"
+              value={inputText}
+              onChangeText={setInputText}
+            />
+            <TouchableOpacity onPress={handleButtonPress}>
+              <Text
+                style={{padding: 10, backgroundColor: 'blue', color: 'white'}}>
+                Press Me
+              </Text>
+            </TouchableOpacity>
+          </View>
           {/* <Text>{route.params.username}</Text> */}
           {/* <Text>{route.params.password}</Text> */}
         </View>

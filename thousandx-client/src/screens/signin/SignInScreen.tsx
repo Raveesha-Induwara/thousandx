@@ -85,7 +85,7 @@ export const SignInScreen = () => {
           <Form.Items
             schema={[
               {
-                id: 'mobileNo',
+                id: 'phone',
                 type: 'phone',
                 name: t('Mobile number'),
                 props: {

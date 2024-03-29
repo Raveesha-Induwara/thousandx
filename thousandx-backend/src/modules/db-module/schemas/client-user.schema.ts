@@ -33,7 +33,7 @@ export class ClientUser {
   email?: string;
 
   @Prop({ unique: true, required: false })
-  address?: string;
+  address?: Array<string>;
 
   @Prop({ required: false })
   dob?: Date;
