@@ -17,6 +17,8 @@ import {Header} from '../../components/HeaderNav';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import axios from 'axios';
 import {useFocusEffect} from '@react-navigation/native';
+import {use} from 'i18next';
+import {useConnection} from '@sezenta/react-native-connection';
 // import {useTranslation} from 'react-i18next';
 const Tab = createMaterialTopTabNavigator();
 
@@ -82,25 +84,38 @@ export const BookingScreen: React.FC = () => {
 const OngoingList: React.FC = () => {
   const [bookings, setBookings] = useState([]);
   const [isLoading, setLoading] = useState(true);
+  const connection = useConnection();
 
   //api call
-  const fetchDataFromMongoDB = async () => {
-    axios
-      .get('http://10.0.2.2:3000/dev/api/v1/bookings/ongoing')
-      .then(res => {
-        //console.log(res.data);
+  // const fetchDataFromMongoDB = async () => {
+  //   axios
+  //     .get('http://10.0.2.2:3000/dev/api/v1/bookings/ongoing')
+  //     .then(res => {
+  //       //console.log(res.data);
+  //       setBookings(res.data);
+  //       setLoading(false);
+  //     })
+  //     .catch(err => {
+  //       console.log(err);
+  //     });
+  // };
+
+  const fetchDataFromMongoDB = () => {
+    try {
+      const res = connection.get('bookings/ongoing');
+      res.then(res => {
         setBookings(res.data);
         setLoading(false);
-      })
-      .catch(err => {
-        console.log(err);
       });
+    } catch (e) {
+      console.log('Error', e);
+    }
   };
 
   useFocusEffect(
     useCallback(() => {
       fetchDataFromMongoDB();
-    }, []),
+    }, [connection]),
   );
 
   //loading view when data set loading
@@ -127,24 +142,37 @@ const OngoingList: React.FC = () => {
 const CompletedList: React.FC = () => {
   const [bookings, setBookings] = useState([]);
   const [isLoading, setLoading] = useState(true);
+  const connection = useConnection();
 
-  const fetchDataFromMongoDB = async () => {
-    axios
-      .get('http://10.0.2.2:3000/dev/api/v1/bookings/completed')
-      .then(res => {
-        //console.log(res.data);
+  // const fetchDataFromMongoDB = async () => {
+  //   axios
+  //     .get('http://10.0.2.2:3000/dev/api/v1/bookings/completed')
+  //     .then(res => {
+  //       //console.log(res.data);
+  //       setBookings(res.data);
+  //       setLoading(false);
+  //     })
+  //     .catch(err => {
+  //       console.log(err);
+  //     });
+  // };
+
+  const fetchDataFromMongoDB = () => {
+    try {
+      const res = connection.get('bookings/completed');
+      res.then(res => {
         setBookings(res.data);
         setLoading(false);
-      })
-      .catch(err => {
-        console.log(err);
       });
+    } catch (e) {
+      console.log('Error', e);
+    }
   };
 
   useFocusEffect(
     useCallback(() => {
       fetchDataFromMongoDB();
-    }, []),
+    }, [connection]),
   );
 
   //loading view when data set loading
@@ -171,25 +199,38 @@ const CompletedList: React.FC = () => {
 const CancelledList: React.FC = () => {
   const [bookings, setBookings] = useState([]);
   const [isLoading, setLoading] = useState(true);
+  const connection = useConnection();
 
-  //api call
-  const fetchDataFromMongoDB = async () => {
-    axios
-      .get('http://10.0.2.2:3000/dev/api/v1/bookings/cancelled')
-      .then(res => {
-        //console.log(res.data);
+  // api call
+  // const fetchDataFromMongoDB = async () => {
+  //   axios
+  //     .get('http://10.0.2.2:3000/dev/api/v1/bookings/cancelled')
+  //     .then(res => {
+  //       //console.log(res.data);
+  //       setBookings(res.data);
+  //       setLoading(false);
+  //     })
+  //     .catch(err => {
+  //       console.log(err);
+  //     });
+  // };
+
+  const fetchDataFromMongoDB = () => {
+    try {
+      const res = connection.get('bookings/cancelled');
+      res.then(res => {
         setBookings(res.data);
         setLoading(false);
-      })
-      .catch(err => {
-        console.log(err);
       });
+    } catch (e) {
+      console.log('Error', e);
+    }
   };
 
   useFocusEffect(
     useCallback(() => {
       fetchDataFromMongoDB();
-    }, []),
+    }, [connection]),
   );
 
   //loading view when data set loading

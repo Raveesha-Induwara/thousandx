@@ -7,31 +7,45 @@ import {ScrollView} from '../../components/rneui';
 import {Colors} from '../../utils/Colors';
 import axios from 'axios';
 import {useFocusEffect} from '@react-navigation/native';
+import {useConnection} from '@sezenta/react-native-connection';
 
 const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
   const [invoice, setInvoice] = useState([]);
   const [isLoading, setLoading] = useState(true);
+  const connection = useConnection();
 
-  const fetchDataFromMongoDB = async () => {
-    axios
-      .get(
-        `http://10.0.2.2:3000/dev/api/v1/booking/invoice/${route.params.invoiceId}`,
-      )
-      .then(res => {
-        //console.log(res.data);
+  // const fetchDataFromMongoDB = async () => {
+  //   axios
+  //     .get(
+  //       `http://10.0.2.2:3000/dev/api/v1/booking/invoice/${route.params.invoiceId}`,
+  //     )
+  //     .then(res => {
+  //       //console.log(res.data);
+  //       setInvoice(res.data);
+  //       setLoading(false);
+  //       console.log(res.data);
+  //     })
+  //     .catch(err => {
+  //       console.log(err);
+  //     });
+  // };
+
+  const fetchDataFromMongoDB = () => {
+    try {
+      const res = connection.get(`booking/invoice/${route.params.invoiceId}`);
+      res.then(res => {
         setInvoice(res.data);
         setLoading(false);
-        console.log(res.data);
-      })
-      .catch(err => {
-        console.log(err);
       });
+    } catch (e) {
+      console.log('Error', e);
+    }
   };
 
   useFocusEffect(
     useCallback(() => {
       fetchDataFromMongoDB();
-    }, []),
+    }, [connection]),
   );
 
   if (isLoading) {

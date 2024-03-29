@@ -18,6 +18,7 @@ import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import axios from 'axios';
 import {useFocusEffect} from '@react-navigation/native';
 import {Button} from '@rneui/themed';
+import {useConnection} from '@sezenta/react-native-connection';
 
 // interface for booking data set
 // interface Booking {
@@ -35,47 +36,74 @@ import {Button} from '@rneui/themed';
 
 export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
   const navigation = useNav();
-  const [booking, setBooking] = useState([]); //Booking | null>(null)
+  const [booking, setBooking] = useState<any>([]);
   const [isLoading, setLoading] = useState(true);
+  const connection = useConnection();
 
-  const fetchDataFromMongoDB = async () => {
-    axios
-      .get(`http://10.0.2.2:3000/dev/api/v1/bookings/${route.params.bookingId}`)
-      .then(res => {
-        //console.log(res.data);
+  // const fetchDataFromMongoDB = async () => {
+  //   axios
+  //     .get(`http://10.0.2.2:3000/dev/api/v1/bookings/${route.params.bookingId}`)
+  //     .then(res => {
+  //       //console.log(res.data);
+  //       setBooking(res.data);
+  //       setLoading(false);
+  //     })
+  //     .catch(err => {
+  //       console.log(err);
+  //     });
+  // };
+
+  const fetchDataFromMongoDB = () => {
+    try {
+      const res = connection.get(`bookings/${route.params.bookingId}`);
+      res.then(res => {
         setBooking(res.data);
         setLoading(false);
-      })
-      .catch(err => {
-        console.log(err);
       });
+    } catch (e) {
+      console.log('Error', e);
+    }
   };
 
   useFocusEffect(
     useCallback(() => {
       fetchDataFromMongoDB();
-    }, []),
+    }, [connection]),
   );
 
   //change booking status to cancelled
-  const canceledStatus = {
-    status: 'cancelled',
-  };
-  const cancelBooking = async () => {
-    axios
-      .patch(
-        `http://10.0.2.2:3000/dev/api/v1/bookings/${route.params.bookingId}`,
-        canceledStatus,
-      )
-      .then(res => {
-        console.log(res.data);
-      })
-      .catch(err => {
-        console.log(err);
-      });
-  };
+  // const canceledStatus = {
+  //   status: 'cancelled',
+  // };
+  // const cancelBooking = async () => {
+  //   axios
+  //     .patch(
+  //       `http://10.0.2.2:3000/dev/api/v1/bookings/${route.params.bookingId}`,
+  //       canceledStatus,
+  //     )
+  //     .then(res => {
+  //       console.log(res.data);
+  //     })
+  //     .catch(err => {
+  //       console.log(err);
+  //     });
+  // };
 
-  console.log(booking);
+  const cancelBooking = async () => {
+    const canceledStatus = {
+      status: 'cancelled',
+    };
+    try {
+      await connection.post(
+        `bookings/${route.params.bookingId}`,
+        canceledStatus,
+      );
+    } catch (e) {
+      console.log('Error', e);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   /*Screen Navigation functions*/
   const goToTrackSericeScreen = () => {
