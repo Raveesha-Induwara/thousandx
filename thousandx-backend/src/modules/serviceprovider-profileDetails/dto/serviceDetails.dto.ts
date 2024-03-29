@@ -17,6 +17,10 @@ export class ServiceDetailsDto {
 
     @ApiProperty()
     @IsString()
+    location:string;
+
+    @ApiProperty()
+    @IsString()
     @IsOptional()
     serviceSubCategory:string;
 
@@ -26,8 +30,17 @@ export class ServiceDetailsDto {
     jobDescription:string;
 
     @ApiProperty()
+    @IsString()
+    price:string;
+
+    @ApiProperty()
     @IsNumber()
     rating:number;
+
+    @ApiProperty()
+    @IsOptional()
+    @IsNumber()
+    completedJobCount:number;
 
     @ApiProperty()
     @IsNumber()

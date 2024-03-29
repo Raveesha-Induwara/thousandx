@@ -17,13 +17,22 @@ export class ServiceDetails{
     serviceMainCategory:string;
 
     @Prop({required:true})
+    location:string;
+
+    @Prop({required:true})
     serviceSubCategory:string;
 
     @Prop({required:true})
     jobDescription:string;
 
     @Prop({required:true})
+    price:string;
+
+    @Prop({required:true})
     rating:number;
+
+    @Prop({required:true})
+    completedJobCount:number;
 
     @Prop({required:false})
     reviewCount:number;
