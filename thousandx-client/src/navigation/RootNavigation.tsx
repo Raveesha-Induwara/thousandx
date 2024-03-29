@@ -34,6 +34,9 @@ export type RootStackParamList = {
   BookingInitiation: undefined;
   ServiceCard: {id:string, category:string, image_link:ImageProps, average_rating:string, no_of_reviews:string};
   ChatScreen: undefined;
+  PaymentMethod: undefined;
+  CompletedOrder: undefined;
+  AddServiceRequiredAddress: undefined;
 };
 
 export type NavigationHookType = NativeStackNavigationProp<RootStackParamList>;

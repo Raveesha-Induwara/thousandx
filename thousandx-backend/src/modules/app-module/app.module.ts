@@ -24,6 +24,7 @@ import { LocationModule } from "../location/location.module";
 import { ServiceModule } from "../service/service.module";
 import {DbModule} from "../db-module/db.module";
 import {Configuration} from "../../common/Configuration";
+import { ServiceDetailsModule } from "../serviceprovider-profileDetails/serviceDetails.module";
 
 @Module({
   imports: [
@@ -59,6 +60,7 @@ import {Configuration} from "../../common/Configuration";
     ServiceCategoryModule,
     LocationModule,
     ServiceModule,
+    ServiceDetailsModule
   ],
   controllers: [AppController],
   providers: [

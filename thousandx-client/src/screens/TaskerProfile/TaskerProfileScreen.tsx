@@ -1,7 +1,7 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import {ScrollView, View} from 'react-native';
 import {Image, KeyboardAvoidingView, Text} from '../../components/rneui';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {useTranslation} from 'react-i18next';
 import {Button} from '@rneui/themed';
 
@@ -10,12 +10,30 @@ import {Colors} from '../../utils/Colors';
 
 import Header from '../../components/header/HeaderNav';
 import TaskerDetails from './Data/TaskerDetails';
+import axios from 'axios';
 
 // Define the TaskerProfileScreen component
 export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
   const navigation = useNav(); // Navigation instance
   const {t} = useTranslation(); // Translation function
   const taskerDetails = new TaskerDetails(); // Tasker details data
+
+  const [serviceDetails, setServiceDetails] = useState("");
+
+  //api call
+  useEffect(() => {
+    axios
+      .get('http://10.0.2.2:4000/dev/api/v1/ServiceDetails/1')
+      .then(res => {
+        console.log(res.data);
+        setServiceDetails(res.data);
+        // setLoading(false);
+      })
+      .catch(err => {
+        console.log(err);
+      });
+      console.log(serviceDetails);
+  }, []);
 
   return (
     <KeyboardAvoidingView>
