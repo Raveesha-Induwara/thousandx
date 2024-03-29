@@ -4,7 +4,6 @@ import { ServiceDetails } from './schemas/serviceDetails.schema';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ServiceDetailsService } from './serviceDetails.service';
 import { ServiceDetailsDto } from './dto/serviceDetails.dto';
-// import { CreateBookingDto } from './dto/create-booking.dto';
 
 @ApiTags('ServiceDetails')
 @Controller('serviceDetails')

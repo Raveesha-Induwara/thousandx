@@ -25,6 +25,7 @@ import { ServiceModule } from "../service/service.module";
 import {DbModule} from "../db-module/db.module";
 import {Configuration} from "../../common/Configuration";
 import { ServiceDetailsModule } from "../serviceprovider-profileDetails/serviceDetails.module";
+import { CompletedOrderModule } from "../completed-order/completedOrder.module";
 
 @Module({
   imports: [
@@ -60,7 +61,8 @@ import { ServiceDetailsModule } from "../serviceprovider-profileDetails/serviceD
     ServiceCategoryModule,
     LocationModule,
     ServiceModule,
-    ServiceDetailsModule
+    ServiceDetailsModule,
+    CompletedOrderModule
   ],
   controllers: [AppController],
   providers: [

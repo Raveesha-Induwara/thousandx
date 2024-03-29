@@ -5,7 +5,7 @@ import {
   Text,
   TouchableOpacity,
 } from '../../components/rneui';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import Header from '../../components/header/HeaderNav';
 import Icon from 'react-native-vector-icons/FontAwesome6';
@@ -13,6 +13,7 @@ import {Colors} from '../../utils/Colors';
 import OrdersInfo from '../../data/OrderInfo';
 import CompletedOrdersInfo from '../../data/CompletedOrderInfo';
 import {invoiceData} from '../../data/InvoiceData';
+import axios from 'axios';
 
 // Define the CompletedOrderScreen component
 export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
@@ -21,6 +22,7 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
   const [invoice, setInvoice] = useState(invoiceData); // State for invoice data
   const [completedOrder, setCompletedOrder] = useState(CompletedOrdersInfo); // State for completed order information
   const {t} = useTranslation(); // Translation function
+  const [completedOrderDetails, setCompletedOrderDetails] = useState({});
 
   // Function to navigate to Review screen
   const goToReviewScreen = () => {
@@ -37,7 +39,23 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
     navigation.navigate('OrderInvoice');
   };
 
+  //api call
+  useEffect(() => {
+    axios
+      .get('http://10.0.2.2:4000/dev/api/v1/completedOrder/1')
+      .then(res => {
+        console.log(res.data);
+        setCompletedOrderDetails(res.data);
+        // setLoading(false);
+      })
+      .catch(err => {
+        console.log(err);
+      });
+      console.log(completedOrderDetails);
+  }, []);
+
   return (
+
     <KeyboardAvoidingView>
       <ScrollView
         keyboardShouldPersistTaps={'handled'}
@@ -57,7 +75,7 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
               <View>
                 {/* Order ID */}
                 <View className="flex flex-row justify-center ">
-                  <Text className="text-cyan-500">Order ID : {order.id}</Text>
+                  <Text className="text-cyan-500">Order ID : {completedOrderDetails._id}</Text>
                 </View>
                 {/* Order completion message */}
                 <View className="flex flex-row justify-center">
@@ -67,7 +85,7 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
                 <View className="flex flex-row justify-center">
                   <Text>
                     <Text className="text-primaryBlue font-semibold">
-                      {order.businessName}
+                      {completedOrderDetails.businessName}
                     </Text>{' '}
                     has completed your task.
                   </Text>
@@ -84,7 +102,7 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
                       name="location-dot"
                       size={20}
                       color={Colors.PrimaryGrey}></Icon>
-                    <Text className="text-sm">{order.Taskerlocation}</Text>
+                    <Text className="text-sm">{completedOrderDetails.taskerLocation}</Text>
                   </View>
                   {/* Order date and time */}
                   <View className="flex flex-row space-x-2 pt-2">
@@ -93,7 +111,7 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
                       size={15}
                       color={Colors.PrimaryGrey}></Icon>
                     <Text className="text-sm">
-                      {order.date}, {order.time}
+                      {completedOrderDetails.date}, {completedOrderDetails.time}
                     </Text>
                   </View>
                 </View>
@@ -140,9 +158,10 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
                     <Text className="text-base font-semibold">
                       Order Details
                     </Text>
-                    <Text className="text-sm">{order.serviceType}</Text>
+                    <Text className="text-sm">{completedOrderDetails.serviceType}</Text>
                   </View>
                 </View>
+                
                 {/* Price details */}
                 <View className="flex flex-row space-x-2 pt-5">
                   <Icon name="tag" size={15} color={Colors.PrimaryGrey}></Icon>
@@ -150,6 +169,7 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
                     <Text className="text-base font-semibold">
                       Price Details
                     </Text>
+                  
                     {/* Invoice items */}
                     {invoice.items.map(item => (
                       <View key={item.id} className="flex flex-row space-x-10">
@@ -162,6 +182,7 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
                     ))}
                   </View>
                 </View>
+                
                 {/* Picture of completed work */}
                 <View className="flex flex-row space-x-2 pt-5">
                   <Icon
