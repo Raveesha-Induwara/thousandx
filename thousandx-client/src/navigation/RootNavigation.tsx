@@ -1,8 +1,6 @@
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {FC, PropsWithChildren} from 'react';
 import {RouteProp, useNavigation} from '@react-navigation/native';
-import {ImageProps} from 'react-native';
-
 export type RootStackParamList = {
   Profile: undefined;
   EditProfileScreen: undefined;

@@ -3,6 +3,7 @@ import {ScrollView, View} from 'react-native';
 import {Image, KeyboardAvoidingView, Text} from '../../components/rneui';
 import React from 'react';
 import {useTranslation} from 'react-i18next';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Button} from '@rneui/themed';
 
 import Icon from 'react-native-vector-icons/FontAwesome6';
@@ -11,40 +12,31 @@ import {Colors} from '../../utils/Colors';
 import Header from '../../components/header/HeaderJiyath';
 import TaskerDetails from './Data/TaskerDetails';
 
-// Define the TaskerProfileScreen component
 export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
-  const navigation = useNav(); // Navigation instance
-  const {t} = useTranslation(); // Translation function
-  const taskerDetails = new TaskerDetails(); // Tasker details data
-
+  const navigation = useNav();
+  const {t} = useTranslation();
+  const taskerDetails = new TaskerDetails();
+  //const profileHeader = "bg-red-800 h-5 w-screen"
   return (
     <KeyboardAvoidingView>
       <ScrollView
         keyboardShouldPersistTaps={'handled'}
-        className="h-screen bg-white">
+        className=" h-screen bg-white">
         <View className="pb-5 pt-0">
-          {/* Header */}
-          <Header
-            title={'Tasker Profile'}
-            onPress={() => {
-              // Navigating back
-              navigation.goBack();
-            }}
-          />
+          <Header title={'Tasker Profile'} onPress={() => {}} />
         </View>
 
         <View>
-          {/* Tasker profile information */}
+          {/* <AntDesign name="left" /> */}
           <View className="flex flex-row justify-center gap-12">
-            {/* Tasker profile image */}
-            <View className="border-black h-32 w-32 rounded-full">
+            <View className="border-black h-32 w-32  rounded-full">
               <Image
-                className="h-32 w-32 rounded-full"
+                className="h-32 w-32  rounded-full "
                 source={require('../TaskerProfile/ImageComponent/tasker.jpg')}
               />
             </View>
 
-            {/* Tasker details */}
+            {/* <Text className="font-extrabold">Tasker</Text> */}
             <View className="flex flex-col justify-center align-middle">
               <Text className="font-semibold">
                 {taskerDetails.taskerInfo[0].name}
@@ -62,11 +54,8 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
               </View>
             </View>
           </View>
-
-          {/* Tasker task details */}
           <View className="flex flex-col justify-center divide-y divide-black p-4">
             <View className="flex flex-row justify-center mt-10 pb-4">
-              {/* Task details */}
               <View className="w-80 h-96 bg-SecondaryBlue rounded-2xl shadow-2xl">
                 <View className="pl-5 pt-5">
                   <Text className="font-bold">
@@ -79,8 +68,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                     {taskerDetails.taskerInfo[0].price}
                     <Text>Onwards</Text>
                   </Text>
-                  {/* Buttons for chat and call */}
-                  <View className="flex flex-row justify-center p-8 gap-1">
+                  <View className="flex flex-row justify-center   p-8 gap-1">
                     <Button
                       buttonStyle={[
                         {
@@ -108,9 +96,10 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
               </View>
             </View>
 
-            {/* Tasker ratings */}
             <View className="flex flex-row justify-center space-x-8">
-              {/* Rating in number */}
+              {/* <Text>Kavya</Text> */}
+
+              {/* {Rating in number} */}
               <View className="flex flex-col justify-center">
                 <View>
                   <Text className="text-4xl mt-3 text-primaryYellow font-bold">
@@ -127,80 +116,37 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
               {/* Rating in stars */}
               <View className="flex flex-col mt-3 mb-3">
                 <View className="flex flex-row justify-end ">
-                  <Icon
-                    name="star"
-                    size={15}
-                    color={Colors.PrimaryBlack}></Icon>
-                  <Icon
-                    name="star"
-                    size={15}
-                    color={Colors.PrimaryBlack}></Icon>
-                  <Icon
-                    name="star"
-                    size={15}
-                    color={Colors.PrimaryBlack}></Icon>
-                  <Icon
-                    name="star"
-                    size={15}
-                    color={Colors.PrimaryBlack}></Icon>
-                  <Icon
-                    name="star"
-                    size={15}
-                    color={Colors.PrimaryBlack}></Icon>
+                  <AntDesign name="star" />
+                  <AntDesign name="star" />
+                  <AntDesign name="star" />
+                  <AntDesign name="star" />
+                  <AntDesign name="star" />
                 </View>
                 <View className="flex flex-row justify-end">
-                  <Icon
-                    name="star"
-                    size={15}
-                    color={Colors.PrimaryBlack}></Icon>
-                  <Icon
-                    name="star"
-                    size={15}
-                    color={Colors.PrimaryBlack}></Icon>
-                  <Icon
-                    name="star"
-                    size={15}
-                    color={Colors.PrimaryBlack}></Icon>
-                  <Icon
-                    name="star"
-                    size={15}
-                    color={Colors.PrimaryBlack}></Icon>
+                  <AntDesign name="star" />
+                  <AntDesign name="star" />
+                  <AntDesign name="star" />
+                  <AntDesign name="star" />
                 </View>
                 <View className="flex flex-row justify-end">
-                  <Icon
-                    name="star"
-                    size={15}
-                    color={Colors.PrimaryBlack}></Icon>
-                  <Icon
-                    name="star"
-                    size={15}
-                    color={Colors.PrimaryBlack}></Icon>
-                  <Icon
-                    name="star"
-                    size={15}
-                    color={Colors.PrimaryBlack}></Icon>
+                  <AntDesign name="star" />
+                  <AntDesign name="star" />
+                  <AntDesign name="star" />
                 </View>
                 <View className="flex flex-row justify-end ">
-                  <Icon
-                    name="star"
-                    size={15}
-                    color={Colors.PrimaryBlack}></Icon>
-                  <Icon
-                    name="star"
-                    size={15}
-                    color={Colors.PrimaryBlack}></Icon>
+                  <AntDesign name="star" />
+                  <AntDesign name="star" />
                 </View>
                 <View className="flex flex-row justify-end ">
-                  <Icon
-                    name="star"
-                    size={15}
-                    color={Colors.PrimaryBlack}></Icon>
+                  <AntDesign name="star" />
                 </View>
               </View>
 
               {/* Rating as a percentage in progress bar kinda line */}
               <View className="flex flex-col justify-center">
-                <View></View>
+                <View>
+                  <Text>Kavya</Text>
+                </View>
                 <View className="flex flex-row justify-end ">
                   <View className="flex flex-row">
                     <Text className="text-primaryBlue font-semibold">

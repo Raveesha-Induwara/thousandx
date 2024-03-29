@@ -24,6 +24,7 @@ import { LocationModule } from "../location/location.module";
 import { ServiceModule } from "../service/service.module";
 import {DbModule} from "../db-module/db.module";
 import {Configuration} from "../../common/Configuration";
+import { BookingInvoiceModule } from "../booking-invoice/booking-invoice.module";
 
 @Module({
   imports: [
@@ -45,8 +46,9 @@ import {Configuration} from "../../common/Configuration";
         AcceptLanguageResolver,
       ],
     }),
-    DbModule,
     AuthModule,
+    BookingInvoiceModule,
+    DbModule,
     UserModule,
     BookingModule,
     // FoodModule,

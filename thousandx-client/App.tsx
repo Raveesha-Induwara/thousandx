@@ -100,7 +100,6 @@ const theme = createTheme({
     },
     Text: {
       style: {
-        //color: Colors.PrimaryBlue,
         fontSize: 16,
         lineHeight: 24,
         fontFamily: FONT_FAMILY,

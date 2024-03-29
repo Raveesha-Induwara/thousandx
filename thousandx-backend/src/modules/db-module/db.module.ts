@@ -9,7 +9,7 @@ import { ServiceModel } from './schemas/service.schema';
 import { ServiceCategoryModel } from './schemas/service-category.schema';
 import { TownModel } from './schemas/town.schema';
 import { DistrictModel } from './schemas/district.schema';
-import { BookingModel } from './schemas/booking.schema';
+import {BookingModel} from './schemas/booking.schema'
 
 const models = MongooseModule.forFeature([
   ClientUserModel,
