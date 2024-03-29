@@ -2,22 +2,12 @@ import * as React from 'react';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 
 import {Colors} from '../../utils/Colors';
-import {
-  ActivityIndicator,
-  FlatList,
-  Image,
-  StatusBar,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import {useCallback, useEffect, useState} from 'react';
+import {ActivityIndicator, FlatList, StatusBar, View} from 'react-native';
+import {useCallback, useState} from 'react';
 import OrderLabel from '../../components/orderLabel/orderLabel';
 import {Header} from '../../components/HeaderNav';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import axios from 'axios';
 import {useFocusEffect} from '@react-navigation/native';
-import {use} from 'i18next';
 import {useConnection} from '@sezenta/react-native-connection';
 // import {useTranslation} from 'react-i18next';
 const Tab = createMaterialTopTabNavigator();
@@ -86,36 +76,22 @@ const OngoingList: React.FC = () => {
   const [isLoading, setLoading] = useState(true);
   const connection = useConnection();
 
-  //api call
-  // const fetchDataFromMongoDB = async () => {
-  //   axios
-  //     .get('http://10.0.2.2:3000/dev/api/v1/bookings/ongoing')
-  //     .then(res => {
-  //       //console.log(res.data);
-  //       setBookings(res.data);
-  //       setLoading(false);
-  //     })
-  //     .catch(err => {
-  //       console.log(err);
-  //     });
-  // };
-
-  const fetchDataFromMongoDB = () => {
+  const fetchDataFromMongoDB = useCallback(() => {
     try {
       const res = connection.get('bookings/ongoing');
-      res.then(res => {
-        setBookings(res.data);
+      res.then(response => {
+        setBookings(response.data);
         setLoading(false);
       });
     } catch (e) {
       console.log('Error', e);
     }
-  };
+  }, [connection]);
 
   useFocusEffect(
     useCallback(() => {
       fetchDataFromMongoDB();
-    }, [connection]),
+    }, [fetchDataFromMongoDB]),
   );
 
   //loading view when data set loading
@@ -125,7 +101,7 @@ const OngoingList: React.FC = () => {
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
       </View>
     );
-  } else
+  } else {
     return (
       <View className="flex-1 pb-20 bg-primaryLightGrey">
         <FlatList
@@ -135,6 +111,7 @@ const OngoingList: React.FC = () => {
         />
       </View>
     );
+  }
 };
 
 //-------------------------------------------Completed orders screen
@@ -144,35 +121,22 @@ const CompletedList: React.FC = () => {
   const [isLoading, setLoading] = useState(true);
   const connection = useConnection();
 
-  // const fetchDataFromMongoDB = async () => {
-  //   axios
-  //     .get('http://10.0.2.2:3000/dev/api/v1/bookings/completed')
-  //     .then(res => {
-  //       //console.log(res.data);
-  //       setBookings(res.data);
-  //       setLoading(false);
-  //     })
-  //     .catch(err => {
-  //       console.log(err);
-  //     });
-  // };
-
-  const fetchDataFromMongoDB = () => {
+  const fetchDataFromMongoDB = useCallback(() => {
     try {
       const res = connection.get('bookings/completed');
-      res.then(res => {
-        setBookings(res.data);
+      res.then(response => {
+        setBookings(response.data);
         setLoading(false);
       });
     } catch (e) {
       console.log('Error', e);
     }
-  };
+  }, [connection]);
 
   useFocusEffect(
     useCallback(() => {
       fetchDataFromMongoDB();
-    }, [connection]),
+    }, [fetchDataFromMongoDB]),
   );
 
   //loading view when data set loading
@@ -182,7 +146,7 @@ const CompletedList: React.FC = () => {
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
       </View>
     );
-  } else
+  } else {
     return (
       <View className="h-[100vh] bg-primaryLightGrey">
         <FlatList
@@ -192,6 +156,7 @@ const CompletedList: React.FC = () => {
         />
       </View>
     );
+  }
 };
 
 //-------------------------------------------Cancelled orders screen
@@ -201,36 +166,22 @@ const CancelledList: React.FC = () => {
   const [isLoading, setLoading] = useState(true);
   const connection = useConnection();
 
-  // api call
-  // const fetchDataFromMongoDB = async () => {
-  //   axios
-  //     .get('http://10.0.2.2:3000/dev/api/v1/bookings/cancelled')
-  //     .then(res => {
-  //       //console.log(res.data);
-  //       setBookings(res.data);
-  //       setLoading(false);
-  //     })
-  //     .catch(err => {
-  //       console.log(err);
-  //     });
-  // };
-
-  const fetchDataFromMongoDB = () => {
+  const fetchDataFromMongoDB = useCallback(() => {
     try {
       const res = connection.get('bookings/cancelled');
-      res.then(res => {
-        setBookings(res.data);
+      res.then(response => {
+        setBookings(response.data);
         setLoading(false);
       });
     } catch (e) {
       console.log('Error', e);
     }
-  };
+  }, [connection]);
 
   useFocusEffect(
     useCallback(() => {
       fetchDataFromMongoDB();
-    }, [connection]),
+    }, [fetchDataFromMongoDB]),
   );
 
   //loading view when data set loading
@@ -240,7 +191,7 @@ const CancelledList: React.FC = () => {
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
       </View>
     );
-  } else
+  } else {
     return (
       <View className="h-[100vh] bg-primaryLightGrey">
         <FlatList
@@ -250,4 +201,5 @@ const CancelledList: React.FC = () => {
         />
       </View>
     );
+  }
 };
