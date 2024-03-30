@@ -1,10 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-// import { Booking, BookingDocument } from './schemas/booking.schema';
 import * as mongoose from 'mongoose';
 import { ServiceDetails, ServiceDetailsDocument } from './schemas/serviceDetails.schema';
 import { ServiceDetailsDto } from './dto/serviceDetails.dto';
-// import { CreateBookingDto } from './dto/create-booking.dto';
 
 @Injectable()
 export class ServiceDetailsService {

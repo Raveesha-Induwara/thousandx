@@ -23,6 +23,7 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
   const [completedOrder, setCompletedOrder] = useState(CompletedOrdersInfo); // State for completed order information
   const {t} = useTranslation(); // Translation function
   const [completedOrderDetails, setCompletedOrderDetails] = useState({});
+  const [priceDetails, setPriceDetails] = useState([]);
 
   // Function to navigate to Review screen
   const goToReviewScreen = () => {
@@ -39,19 +40,36 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
     navigation.navigate('OrderInvoice');
   };
 
-  //api call
+  //api call for order details
   useEffect(() => {
     axios
       .get('http://10.0.2.2:4000/dev/api/v1/completedOrder/1')
       .then(res => {
-        console.log(res.data);
+        //console.log(res.data);
         setCompletedOrderDetails(res.data);
         // setLoading(false);
       })
       .catch(err => {
         console.log(err);
       });
-      console.log(completedOrderDetails);
+      //console.log(completedOrderDetails);
+  }, []);
+
+
+  //api call for price details
+  useEffect(() => {
+    axios
+      .get('http://10.0.2.2:4000/dev/api/v1/booking/invoice/invoiceId')
+      .then(res => {
+        //console.log(res.data);
+        setPriceDetails(res.data);
+        // setLoading(false);
+      })
+      .catch(err => {
+        console.log(err);
+      });
+      console.log(priceDetails);
+      console.log(priceDetails.bookingID)
   }, []);
 
   return (
@@ -171,13 +189,13 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
                     </Text>
                   
                     {/* Invoice items */}
-                    {invoice.items.map(item => (
+                    {priceDetails.items.map(item => (
                       <View key={item.id} className="flex flex-row space-x-10">
-                        <Text>{item.name}</Text>
+                        <Text>{item.itemName}</Text>
                         <Text>
-                          {item.quantity} x {item.price}
+                          {item.Quantity} x {item.unitPrice}
                         </Text>
-                        <Text>{item.total}</Text>
+                        <Text>{item.totalPrice}</Text>
                       </View>
                     ))}
                   </View>

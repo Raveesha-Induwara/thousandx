@@ -162,9 +162,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
 
               {/* Rating as a percentage in progress bar kinda line */}
               <View className="flex flex-col justify-center">
-                <View>
-                  <Text>Kavya</Text>
-                </View>
+                
                 <View className="flex flex-row justify-end ">
                   <View className="flex flex-row">
                     <Text className="text-primaryBlue font-semibold">

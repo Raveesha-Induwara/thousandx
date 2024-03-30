@@ -8,7 +8,7 @@ import {
   Dimensions,
 } from 'react-native';
 import axios from 'axios';
-import Header from '../../components/header/HeaderNav';
+import Header from '../../components/header/HeaderJiyath'
 import {useNavigation} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
 import Form, {setValidationErrors} from '../../components/form';

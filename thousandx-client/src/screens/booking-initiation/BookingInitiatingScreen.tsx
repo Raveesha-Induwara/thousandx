@@ -22,7 +22,7 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
     number | null
   >(null); // State to manage selected address index
   const [isAddingAddress, setAddingAddress] = useState(false); // State to manage adding address
-  const [selectedRadio, setSelectedRadio] = useState(addressInfo[0].id);
+  const [selectedRadio, setSelectedRadio] = useState(addressInfo);
 
   // Navigate to PaymentMethodScreen
   const navigateToPaymentMethodScreen = () => {
@@ -112,7 +112,6 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
 
           {/* Conditionally render the address form */}
           {isComponentVisible && <View />}
-          {isComponentVisible && navigation.navigate('AddressFormScreen')}
 
           <View>
             {/* Render radio buttons */}

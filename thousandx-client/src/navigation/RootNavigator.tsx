@@ -31,9 +31,7 @@ import {EmailVerificationScreen} from '../screens/account-recovery/EmailVerifica
 import {ResetMobileScreen} from '../screens/account-recovery/ResetMobileScreen.tsx';
 import ChatScreen from '../screens/chat/ChatScreen.tsx';
 import {AddressFormScreen} from '../screens/my-profile/AddressFormScreen.tsx';
-import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
 import {OnboardingScreen} from '../screens/splash/OnBoardingScreen.tsx';
-import AddressFormScreen from '../screens/my-profile/AddressFormScreen.tsx';
 import { SplashScreen } from '../screens/splash/SplashScreen.tsx';
 import AddServiceRequiredAddressScreen from '../screens/booking-initiation/ServiceRequiredAddressScreen.tsx';
 // import {FONT_FAMILY} from '../../App.tsx';
