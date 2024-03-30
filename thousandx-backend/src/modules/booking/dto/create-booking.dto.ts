@@ -39,4 +39,9 @@ export class CreateBookingDto {
     @ApiProperty()
     @IsString()
     clientAddress:string;
+
+    @ApiProperty()
+    @IsOptional()
+    @IsString()
+    invoiceId:string;
 }

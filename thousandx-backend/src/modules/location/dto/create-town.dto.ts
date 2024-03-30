@@ -1,22 +1,24 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsNumber, IsString } from "class-validator";
+import { IsString } from "class-validator";
 
 export class CreateDistrictDto {
-  @ApiProperty()
-  @IsNumber()
-  districtID: number;
-
-  @ApiProperty()
   @IsString()
+  @ApiProperty({
+    description: "District name",
+  })
   districtName: string;
 }
 
 export class CreateTownDto {
-  @ApiProperty()
   @IsString()
+  @ApiProperty({
+    description: "District name",
+  })
   districtName: string;
 
-  @ApiProperty()
   @IsString()
+  @ApiProperty({
+    description: "City name",
+  })
   townName: string;
 }

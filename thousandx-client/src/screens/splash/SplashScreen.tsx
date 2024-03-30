@@ -1,19 +1,19 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {ScrollView, View} from 'react-native';
+import {ScrollView, Text, View} from 'react-native';
 import React, {useEffect} from 'react';
-import {useTranslation} from 'react-i18next';
-import {KeyboardAvoidingView, Text} from '../../components/rneui.tsx';
+//import {useTranslation} from 'react-i18next';
+import {KeyboardAvoidingView} from '../../components/rneui.tsx';
 import {useUser} from '@sezenta/react-native-connection';
 
 export const SplashScreen: Screen<'Splash'> = () => {
   const navigation = useNav();
-  const {t} = useTranslation();
+  //const {t} = useTranslation();
   const user = useUser();
   useEffect(() => {
     if (user) {
       navigation.navigate('Tab');
     } else {
-      navigation.navigate('SignUp');
+      navigation.navigate('OnBoarding');
     }
   }, [navigation, user]);
 

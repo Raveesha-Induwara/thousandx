@@ -8,16 +8,16 @@ import { CreateDistrictDto, CreateTownDto } from './dto/create-town.dto';
 export class LocationController {
   constructor(private readonly locationService: LocationService) {}
 
-  @Post("/district")
-  @ApiOperation({ summary: "Add a new district" })
-  async createDistrict(@Body() createLocationDto: CreateDistrictDto) {
-    return this.locationService.createDistrict(createLocationDto);
-  }
+  // @Post("/district")
+  // @ApiOperation({ summary: "Add a new district" })
+  // async addDistrict(@Body() request: CreateDistrictDto) {
+  //   return this.locationService.addDistrict(request);
+  // }
 
   @Post("/town")
   @ApiOperation({ summary: "Add a new town" })
-  async createTown(@Body() createTownDto: CreateTownDto) {
-    return this.locationService.createTown(createTownDto);
+  async addTown(@Body() request: CreateTownDto) {
+    return this.locationService.addTown(request);
   }
 
   @Get()

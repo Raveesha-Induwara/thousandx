@@ -1,138 +1,132 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useCallback} from 'react';
 import {
   View,
   Text,
-  StyleSheet,
   TouchableOpacity,
   ScrollView,
+  Dimensions,
+  Alert,
 } from 'react-native';
-import axios from 'axios';
-import {NavigationProp, useNavigation} from '@react-navigation/native';
+import {
+  NavigationProp,
+  useFocusEffect,
+  useNavigation,
+} from '@react-navigation/native';
 import {RootStackParamList} from '../../navigation/RootNavigation';
-import Header from '../../components/header/HeaderNav';
 import {useTranslation} from 'react-i18next';
 import {Button} from '@rneui/themed';
+import {Header} from '../../components/HeaderNav';
+import {useConnection} from '@sezenta/react-native-connection';
 import {Colors} from '../../utils/Colors';
+
+// Get screen dimension
+const screenWidth = Dimensions.get('window').width;
+
+// RPW and RPH are functions to set responsive width and height
+const RPW = (percentage: number) => {
+  return (percentage / 100) * screenWidth;
+};
 
 const AddressDisplayScreen = () => {
   const navigation = useNavigation<NavigationProp<RootStackParamList>>();
-  const [addresses, setAddresses] = useState([]);
+  const [addresses, setAddresses] = useState<Array<any>>([]);
+  const [index, setIndex] = useState<number>(0);
   const {t} = useTranslation();
+  const connection = useConnection();
 
-  useEffect(() => {
-    fetchAddresses();
-  }, []);
-
-  const fetchAddresses = async () => {
+  // Get user addresses as an array
+  const fetchDataFromDB = useCallback(() => {
     try {
-      const response = await axios.get(
-        'http://10.0.2.2:3000/dev/api/v1/service-category',
-      ); // Replace with your backend URL
-      setAddresses(response.data);
-    } catch (error) {
-      console.error('Error fetching addresses:', error);
+      const res = connection.get('client/address/+94705632854');
+      res.then(response => {
+        setAddresses(response.data);
+      });
+    } catch (e) {
+      console.log('Error ', e);
     }
-  };
+  }, [connection]);
 
-  const handleEditAddress = (index: number) => {
-    // Implement edit address functionality here
-    console.log('Edit address:', addresses[index]);
-  };
+  // Fetch data
+  useFocusEffect(
+    useCallback(() => {
+      fetchDataFromDB();
+    }, [fetchDataFromDB]),
+  );
 
-  const handleDeleteAddress = async (index: number) => {
+  // Delete address
+  const deleteAddress = useCallback(async () => {
     try {
-      await axios.delete(`http://10.0.2.2:3000/dev/api/v1/address/${index}`); // Replace with your backend URL
-      const updatedAddresses = [...addresses];
-      updatedAddresses.splice(index, 1);
-      setAddresses(updatedAddresses);
-    } catch (error) {
-      console.error('Error deleting address:', error);
+      await connection.delete(`client/address/+94705632854/${index}`);
+    } catch (e) {
+      console.log('Error ', e);
+    } finally {
+      fetchDataFromDB();
     }
+  }, [connection, fetchDataFromDB, index]);
+
+  // Delete address function
+  const handleDeleteAddress = (indexNo: number) => {
+    setIndex(indexNo);
+    Alert.alert('Delete address', 'Are you sure to delete?', [
+      {
+        text: 'No',
+        onPress: () => null,
+        style: 'cancel',
+      },
+      {
+        text: 'Yes',
+        onPress: () => deleteAddress(),
+      },
+    ]);
+    return true;
   };
 
   return (
-    <View style={styles.container}>
-      <Header
-        title={t('Manage Address')}
-        onPress={() => {
-          navigation.goBack();
-        }}
-      />
-      {/* Save Changes Button */}
-      <View className="flex-0.2 bg-white pt-6 px-12 ">
-        {/* Save Changes Button */}
-        <Button
-          buttonStyle={{
-            backgroundColor: Colors.PrimaryBlue,
-            borderColor: 'transparent',
-            borderRadius: 80,
-          }}
-          title={t('Add Address')}
-          onPress={() => {
-            navigation.navigate('AddressFormScreen');
-          }}
-        />
+    <View className="flex-1 bg-primaryWhite">
+      {/* Header component */}
+      <View className="mt-5">
+        <Header title={t('Manage Address')} />
       </View>
-      <ScrollView>
-        {addresses.map((address, index) => (
-          <TouchableOpacity
-            key={index}
-            style={styles.card}
-            onPress={() => handleEditAddress(index)}>
-            <Text style={styles.addressText}>{address}</Text>
-            <TouchableOpacity
-              style={styles.deleteButton}
-              onPress={() => handleDeleteAddress(index)}>
-              <Text style={styles.buttonText}>Delete</Text>
-            </TouchableOpacity>
-          </TouchableOpacity>
-        ))}
-      </ScrollView>
+
+      <View
+        style={{
+          marginHorizontal: RPW(8),
+        }}>
+        {/* Save Changes Button */}
+        <View className="mb-8">
+          <Button
+            title={t('Add Address')}
+            onPress={() => {
+              navigation.navigate('AddressFormScreen');
+            }}
+          />
+        </View>
+        {/* Display address list */}
+        <ScrollView showsVerticalScrollIndicator={false}>
+          {addresses.length === 0 ? (
+            <Text className="text-lg self-center">No address added</Text>
+          ) : (
+            addresses.map((address, indexNo) => (
+              <TouchableOpacity
+                className="flex-row mb-2 px-2 py-2 justify-between items-center bg-primaryLightGrey rounded-lg"
+                key={index}>
+                {/* Address */}
+                <Text className="flex-0.7 text-base text-primaryGrey">
+                  {address}
+                </Text>
+                {/* Delete button */}
+                <Button
+                  title={t('Delete')}
+                  buttonStyle={{backgroundColor: Colors.SecondaryRed}}
+                  onPress={() => handleDeleteAddress(indexNo)}
+                />
+              </TouchableOpacity>
+            ))
+          )}
+        </ScrollView>
+      </View>
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-  },
-  addButton: {
-    backgroundColor: '#4CAF50',
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    borderRadius: 5,
-    alignSelf: 'center',
-    marginVertical: 10,
-  },
-  addButtonText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  card: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 20,
-    marginHorizontal: 10,
-    marginVertical: 5,
-    backgroundColor: '#f0f0f0',
-    borderRadius: 10,
-  },
-  addressText: {
-    flex: 1,
-    fontSize: 16,
-  },
-  deleteButton: {
-    backgroundColor: 'red',
-    padding: 10,
-    borderRadius: 5,
-  },
-  buttonText: {
-    color: '#fff',
-    fontWeight: 'bold',
-  },
-});
 
 export default AddressDisplayScreen;

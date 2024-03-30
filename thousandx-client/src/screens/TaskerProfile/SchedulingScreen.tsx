@@ -3,7 +3,7 @@ import {FlatList, ScrollView, View} from 'react-native';
 import {KeyboardAvoidingView, Text} from '../../components/rneui';
 import React from 'react';
 import {useTranslation} from 'react-i18next';
-import Header from '../../components/header/HeaderNav';
+import Header from '../../components/header/HeaderJiyath';
 import {Calendar, LocaleConfig} from 'react-native-calendars';
 import {useState} from 'react';
 import {Button} from '@rneui/themed';

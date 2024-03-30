@@ -1,19 +1,24 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsObject, IsOptional, IsString } from "class-validator";
+import { IsArray, IsOptional, IsString } from "class-validator";
 
 export class UpdateCategoryDto {
-  @ApiProperty()
-  @IsOptional()
   @IsString()
+  @ApiProperty({
+    description: "Main category name",
+  })
   category: string;
 
-  @ApiProperty()
   @IsOptional()
   @IsString()
+  @ApiProperty({
+    description: "Icon name of the category",
+  })
   iconName: string;
 
-  @ApiProperty()
   @IsOptional()
-  @IsObject()
-  subCategory: object;
+  @IsArray()
+  @ApiProperty({
+    description: "Sub category object array",
+  })
+  sub_category: Array<Object>;
 }

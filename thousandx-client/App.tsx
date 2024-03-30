@@ -1,15 +1,13 @@
 import React, {FC, useCallback, useEffect} from 'react';
 import {ButtonProps, createTheme, ThemeProvider} from '@rneui/themed';
-
 import {useColorScheme} from 'nativewind';
 import {RootNavigator} from './src/navigation/RootNavigator';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {ConnectionProvider} from '@sezenta/react-native-connection';
 import {Platform, StatusBar} from 'react-native';
-
 import {FormConfigProvider} from './src/components/form-components/FormConfigProvider';
 import {EventContextProvider} from './src/components/form/lib/EventContext';
-import './src/assets/i18n/i18n'; //Import this for language change
+import './src/assets/i18n/i18n';
 import {API_BASE, LOG_NETWORK} from '@env';
 
 console.log('API_URL', API_BASE);
@@ -19,8 +17,8 @@ export const FONT_FAMILY = 'Poppins';
 
 const theme = createTheme({
   lightColors: {
-    primary: '#38A188',
-    secondary: '#EFFAF8',
+    primary: '#4169e1',
+    secondary: '#001899',
     white: '#fff',
     black: '#000',
     grey0: '#767676',
@@ -180,6 +178,7 @@ const App: FC = () => {
   //     await AsyncStorage.removeItem('@auth-session');
   //   }
   // }, []);
+
   const userIdProvider = useCallback((u: any) => 'default', []);
   return (
     <EventContextProvider>

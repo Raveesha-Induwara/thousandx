@@ -3,7 +3,7 @@ import { HydratedDocument } from 'mongoose';
 
 export type OtpDocument = HydratedDocument<Otp>;
 
-@Schema()
+@Schema({ collection: "otp" })
 export class Otp {
   @Prop({ required: true })
   _id: string;

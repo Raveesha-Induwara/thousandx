@@ -1,0 +1,140 @@
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from "@nestjs/common";
+import { Model } from "mongoose";
+import { InjectModel } from "@nestjs/mongoose";
+import {
+  ClientUserDocument,
+  ClientUser,
+} from "../db-module/schemas/client-user.schema";
+import { UpdateClientAddressDto, UpdateClientDto } from "./dto/update-user.dto";
+import { IsEmailOptions } from "validator";
+import { Otp, OtpDocument } from "../db-module/schemas/otp.schema";
+
+@Injectable()
+export class ClientService {
+  constructor(
+    @InjectModel(ClientUser.name)
+    private readonly clientUserModel: Model<ClientUserDocument>,
+    @InjectModel(Otp.name)
+    private readonly otpModel: Model<OtpDocument>,
+  ) {}
+
+  async findUsers(): Promise<ClientUser[]> {
+    return this.clientUserModel.find().exec();
+  }
+
+  async findUserId(mobileNo: string): Promise<any> {
+    const user = this.clientUserModel.findOne({ mobileNo: mobileNo }).exec();
+    if (!user) {
+      throw new BadRequestException("This mobile number is not registered.");
+    }
+    return (await user)._id;
+  }
+
+  async getAddress(phone: string): Promise<Array<string>> {
+    const existingUser = await this.clientUserModel.findOne({ phone: phone });
+    if (!existingUser) {
+      throw new BadRequestException("This mobile number is not registered.");
+    }
+    return existingUser.address;
+  }
+
+  async deleteAddress(phone: string, index: number): Promise<string> {
+    const existingUser = await this.clientUserModel.findOne({ phone: phone });
+    if (existingUser.address.length == 0) {
+      return "No address available";
+    }
+    //remove element from array
+    existingUser.address.splice(index, 1);
+    let newAddressObject = { address: existingUser.address };
+
+    // update address list array
+    await this.clientUserModel
+      .findByIdAndUpdate(existingUser._id, newAddressObject, { new: true })
+      .exec();
+    return "Address deleted";
+  }
+
+  async findEmail(email: IsEmailOptions): Promise<string> {
+    const existingUser = await this.clientUserModel.findOne({ email: email });
+    if (!existingUser) {
+      throw new BadRequestException("This email is not registered.");
+    }
+    return existingUser.email;
+  }
+
+  // async createUser(createClientDto: CreateClientDto): Promise<Client> {
+  //   const user = await this.clientUserModel.findOne({
+  //     mobileNo: createClientDto.mobileNo,
+  //   });
+  //   if (user) {
+  //     throw new BadRequestException(
+  //       "This mobile number is already registered.",
+  //     );
+  //   }
+  //   let verifyCode: string = Math.floor(1000 + Math.random() * 9000).toString();
+  //   createClientDto.verificationCode = verifyCode;
+  //   const createdUser = await this.clientUserModel.create(createClientDto);
+  //   return createdUser.save();
+  // }
+
+  // async loginUser(mobileNo: string): Promise<string> {
+  //   const user = await this.clientUserModel.findOne({
+  //     mobileNo: mobileNo,
+  //   });
+  //   if (!user) {
+  //     throw new BadRequestException("This mobile number is not registered.");
+  //   }
+  //   return "Valid number";
+  // }
+
+  async updateUser(
+    phone: string,
+    updateClientDto: UpdateClientDto,
+  ): Promise<string> {
+    const existingUser = await this.clientUserModel
+      .findOne({ phone: phone })
+      .exec();
+
+    if (!existingUser) {
+      throw new NotFoundException("Phone number is not registered");
+    }
+
+    await this.clientUserModel
+      .findByIdAndUpdate(existingUser._id, updateClientDto, { new: true })
+      .exec();
+    return "SUCCESS";
+  }
+
+  async updateUserAddress(
+    phone: string,
+    request: UpdateClientAddressDto,
+  ): Promise<string> {
+    const existingUser = await this.clientUserModel
+      .findOne({ phone: phone })
+      .exec();
+
+    if (!existingUser) {
+      throw new NotFoundException("Phone number is not registered");
+    }
+    // add new address to the array
+    existingUser.address.push(request.address);
+    let newAddressObject = { address: existingUser.address };
+
+    // update address list array
+    await this.clientUserModel
+      .findByIdAndUpdate(existingUser._id, newAddressObject, { new: true })
+      .exec();
+    return "SUCCESS";
+  }
+
+  async deleteUser(id: string): Promise<ClientUser> {
+    const deletedUser = await this.clientUserModel
+      .findByIdAndDelete({ _id: id })
+      .exec();
+    return deletedUser;
+  }
+}

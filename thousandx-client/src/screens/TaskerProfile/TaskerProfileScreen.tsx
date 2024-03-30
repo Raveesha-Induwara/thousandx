@@ -9,7 +9,7 @@ import {Button} from '@rneui/themed';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
 
-import Header from '../../components/header/HeaderNav';
+import Header from '../../components/header/HeaderJiyath';
 import TaskerDetails from './Data/TaskerDetails';
 
 export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
