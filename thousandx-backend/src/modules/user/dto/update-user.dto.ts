@@ -1,9 +1,14 @@
+import { ApiProperty } from "@nestjs/swagger";
 import { IsNumber, IsOptional, IsString, Length } from "class-validator";
 
 export class UpdateClientDto {
   @IsOptional()
   @IsString()
-  name: string;
+  firstName?: string;
+
+  @IsOptional()
+  @IsString()
+  lastName?: string;
 
   @IsOptional()
   @IsString()
@@ -21,13 +26,19 @@ export class UpdateClientDto {
   @IsString()
   email?: string;
 
-  @IsOptional()
-  @IsString()
-  address?: string;
+  // @IsOptional()
+  // @IsString()
+  // address?: string;
 
   @IsOptional()
   @IsString()
   dob?: Date;
+}
+
+export class UpdateClientAddressDto {
+  @ApiProperty()
+  @IsString()
+  address: string;
 }
 
 export class UpdateServiceProviderDto {

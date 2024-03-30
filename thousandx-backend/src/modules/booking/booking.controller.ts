@@ -1,8 +1,9 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post } from '@nestjs/common';
 import { BookingService } from './booking.service';
-import { Booking } from './schemas/booking.schema';
+import { Booking } from '../db-module/schemas/booking.schema';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CreateBookingDto } from './dto/create-booking.dto';
+import { UpdateBookingDto } from './dto/update-booking.dto';
 
 @ApiTags('Booking')
 @Controller('bookings')
@@ -52,11 +53,16 @@ export class BookingController {
          return this.bookingService.findById(id);
     }
 
-    
-
-
-
-    
-
+    @Patch(':id')
+    @ApiOperation({summary:'Cancel booking'})
+    async updateBookingById(
+     @Param('id')
+     id:string,
+     @Body()
+     updateBookingDto:UpdateBookingDto
+     ):Promise<Booking>{
+     return this.bookingService.updateById(id,updateBookingDto);
+     }
+     
 
 }

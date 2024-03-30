@@ -1,17 +1,19 @@
 import {
   Dimensions,
-  SafeAreaView,
+  Keyboard,
   ScrollView,
-  StatusBar,
   Text,
   View,
+  KeyboardAvoidingView,
 } from 'react-native';
-import React from 'react';
-import {PrimaryButton} from '../../components/PrimaryButton';
+import React, {useCallback, useState} from 'react';
 import Form from '../../components/form';
 import {Colors} from '../../utils/Colors';
+import {Button} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
-import {Screen, useNav} from '../../navigation/RootNavigation';
+import {useNav} from '../../navigation/RootNavigation';
+import {useConnection} from '@sezenta/react-native-connection';
+import {setValidationErrors} from '../../common/Utils';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -28,37 +30,56 @@ const RPH = (percentage: number) => {
 export const ResetMobileScreen = () => {
   const navigation = useNav();
   const {t} = useTranslation();
+  const connection = useConnection();
   const [form] = Form.useForm();
+  const [loading, setLoading] = useState<boolean>(false);
+
+  const submit = useCallback(
+    async (values: any) => {
+      setLoading(true);
+      try {
+        const resp = await connection.post('', {
+          phone: values.newPhone,
+        });
+        const {tokens} = resp.data;
+        await connection.login(tokens.accessToken, tokens.refreshToken);
+        navigation.navigate('Verification', {
+          phone: values.newPhone,
+          mode: 'login',
+        });
+      } catch (e: any) {
+        if (!setValidationErrors(form, e)) {
+          console.error('Error', e);
+        }
+      } finally {
+        setLoading(false);
+      }
+    },
+    [connection, form, navigation],
+  );
 
   return (
-    <SafeAreaView className="flex-1">
-      <StatusBar backgroundColor={Colors.PrimaryWhite} />
+    <KeyboardAvoidingView className="flex-1">
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Main container */}
         <View style={{marginHorizontal: RPW(8), marginVertical: RPH(10)}}>
           <View className="my-8 items-center">
             <Text className="text-2xl font-extrabold text-primaryBlack">
-              Reset Mobile Number
+              {t('Reset Mobile Number')}
             </Text>
           </View>
 
           {/* Form */}
           <View className="justify-around">
-            <Form
-              form={form}
-              onFinish={value => {
-                navigation.navigate('Verification', {
-                  mobileNo: value.newMobileNo,
-                });
-              }}>
+            <Form form={form} onFinish={submit}>
               <Form.Items
                 schema={[
                   {
-                    id: 'newMobileNo',
+                    id: 'newPhone',
                     type: 'phone',
-                    name: 'Enter new mobile number',
+                    name: t('Enter new mobile number'),
                     props: {
-                      placeholder: 'New mobile number',
+                      placeholder: t('New mobile number'),
                       defaultCountry: 'LK',
                     },
                     options: {
@@ -78,13 +99,20 @@ export const ResetMobileScreen = () => {
               />
             </Form>
           </View>
-
-          {/* Custom button component */}
-          <View className="mb-8">
-            <PrimaryButton text="Verify" action={form.submit} flag={true} />
-          </View>
         </View>
       </ScrollView>
-    </SafeAreaView>
+      {/* Button */}
+      <View className="mb-5" style={{marginHorizontal: RPW(8)}}>
+        <Button
+          loading={loading}
+          title={t('Request OTP')}
+          buttonStyle={{backgroundColor: Colors.SecondaryBlue}}
+          onPress={() => {
+            Keyboard.dismiss();
+            form.submit;
+          }}
+        />
+      </View>
+    </KeyboardAvoidingView>
   );
 };

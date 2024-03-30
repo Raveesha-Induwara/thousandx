@@ -1,5 +1,4 @@
 import {
-  Alert,
   Dimensions,
   Image,
   SafeAreaView,
@@ -11,12 +10,11 @@ import {
   View,
 } from 'react-native';
 import React, {useState} from 'react';
-import {PrimaryButton} from '../../components/PrimaryButton';
 import Form from '../../components/form';
 import {Colors} from '../../utils/Colors';
 import {useTranslation} from 'react-i18next';
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import axios from 'axios';
+import {Button} from '../../components/rneui';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -30,7 +28,9 @@ const RPH = (percentage: number) => {
   return (percentage / 100) * screenHeight;
 };
 
-export const EmailVerificationScreen: Screen<'EmailVerification'> = ({route}) => {
+export const EmailVerificationScreen: Screen<'EmailVerification'> = ({
+  route,
+}) => {
   const navigation = useNav();
   const {t} = useTranslation();
   const [form] = Form.useForm();
@@ -71,7 +71,6 @@ export const EmailVerificationScreen: Screen<'EmailVerification'> = ({route}) =>
             <Form
               form={form}
               onFinish={value => {
-                // eslint-disable-next-line eqeqeq
                 //if (verificationCode == value.verificationCode) {
                 navigation.navigate('ResetMobile', {mail: 'route.params.mail'});
                 //} else {
@@ -119,9 +118,13 @@ export const EmailVerificationScreen: Screen<'EmailVerification'> = ({route}) =>
             </TouchableOpacity>
           </View>
 
-          {/* Call the custom button component */}
           <View className="my-8">
-            <PrimaryButton text="Verify" action={form.submit} flag={true} />
+            <Button
+              loading={false}
+              title={'Verify'}
+              buttonStyle={{backgroundColor: Colors.SecondaryBlue}}
+              onPress={form.submit}
+            />
           </View>
         </View>
       </ScrollView>

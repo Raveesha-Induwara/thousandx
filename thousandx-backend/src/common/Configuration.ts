@@ -60,7 +60,7 @@ DXeutDE89dp71I1TjTy/zbYwjakT15AD665waXdstxoWlXRXtLtlAFgmLXrFCCiO
 9JQ5LbXSbnpNUR3CjfHOgfbJi7gzcHCz4GKUPvUKjaqx7uWCMXmIwhFq5g8p
 -----END RSA PRIVATE KEY-----`,
       publicKey:
-        process.env['JWT_PRIVATE_KEY'] ??
+        process.env['JWT_PUBLIC_KEY'] ??
         `-----BEGIN PUBLIC KEY-----
 MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAivgXFsY398u6p7r2xKcM
 SMcxYmlSiS09hENgOspszmZT9zt5IHpYXv3sQGaYuBw1+H4SCzSH/xWiOJhHwG9A

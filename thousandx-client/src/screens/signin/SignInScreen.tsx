@@ -1,21 +1,20 @@
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import {
   Dimensions,
-  Image,
   KeyboardAvoidingView,
-  SafeAreaView,
-  StatusBar,
   StyleSheet,
-  Text,
   View,
+  Keyboard,
+  Image,
 } from 'react-native';
+import {Button, Text} from '../../components/rneui';
 import {Colors} from '../../utils/Colors';
 import {ScrollView, TouchableOpacity} from '../../components/rneui';
-import {PrimaryButton} from '../../components/PrimaryButton';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import Form from '../../components/form';
-import axios from 'axios';
+import {useConnection} from '@sezenta/react-native-connection';
+import {setValidationErrors} from '../../common/Utils.ts';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -33,107 +32,108 @@ export const SignInScreen = () => {
   const navigation = useNav();
   const {t} = useTranslation();
   const [form] = Form.useForm();
-  const [mobileNo, setMobileNo] = useState('');
-  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const connection = useConnection();
 
-  // Call create new user api
-  useEffect(() => {
-    axios
-      .get(`http://10.0.2.2:3000/dev/api/v1/client/login/${mobileNo}`)
-      .then(() => {
-        navigation.navigate('Verification', {mobileNo});
-      })
-      .catch(err => {
-        if (err.response && mobileNo !== '') {
-          setError(err.response.data.message);
+  const submit = useCallback(
+    async (values: any) => {
+      setLoading(true);
+      try {
+        await connection.post('auth/login/client/create-otp', values);
+        navigation.navigate('Verification', {
+          phone: values.phone,
+          mode: 'login',
+        });
+      } catch (e) {
+        if (!setValidationErrors(form, e)) {
+          console.error('Error', e);
         }
-      });
-  }, [mobileNo, navigation]);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [connection, form, navigation],
+  );
 
   return (
-    <SafeAreaView className="flex-1">
-      <StatusBar backgroundColor={Colors.PrimaryWhite} />
-      <KeyboardAvoidingView>
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          style={{backgroundColor: Colors.PrimaryWhite}}>
-          <View style={{marginHorizontal: RPW(8), marginVertical: RPH(10)}}>
-            <View className="my-8 items-center">
-              <Text className="text-3xl font-extrabold text-primaryBlack">
-                Welcome back!
-              </Text>
-              <Text className="mt-3 text-lg font-bold text-secondaryBlack">
-                Login to your account
-              </Text>
-            </View>
+    <KeyboardAvoidingView className="flex-1 bg-primaryWhite">
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        style={{
+          marginHorizontal: RPW(8),
+          marginTop: RPH(10),
+        }}>
+        <View className="my-8 items-center">
+          <Text className="text-2xl font-semibold text-primaryBlack">
+            {t('Welcome back')}!
+          </Text>
+          <Text className="mt-3 text-lg font-normal text-secondaryBlack">
+            {t('Login to your account')}
+          </Text>
+        </View>
 
-            {/* Image */}
-            <View className="my-5 items-center">
-              <Image
-                source={require('../../assets/app-images/login.png')}
-                style={styles.imageStyle}
-              />
-            </View>
+        {/* Image */}
+        <View className="my-5 items-center">
+          <Image
+            source={require('../../assets/app-images/login.png')}
+            style={styles.imageStyle}
+          />
+        </View>
 
-            {/* Form */}
-            <View>
-              <Form
-                form={form}
-                onFinish={value => {
-                  setMobileNo(value.mobileNo);
-                }}>
-                <Form.Items
-                  schema={[
+        {/* Form */}
+        <Form form={form} onFinish={submit}>
+          <Form.Items
+            schema={[
+              {
+                id: 'phone',
+                type: 'phone',
+                name: t('Mobile number'),
+                props: {
+                  placeholder: t('Mobile number'),
+                  defaultCountry: 'LK',
+                },
+                options: {
+                  rules: [
                     {
-                      id: 'mobileNo',
-                      type: 'phone',
-                      name: 'Mobile number',
-                      props: {
-                        placeholder: 'Mobile number',
-                        defaultCountry: 'LK',
-                      },
-                      options: {
-                        rules: [
-                          {
-                            required: true,
-                            message: 'Mobile number is required',
-                          },
-                          {
-                            validator: 'phone',
-                            message: 'Invalid phone number',
-                          },
-                        ],
-                      },
+                      required: true,
+                      message: 'Mobile number is required',
                     },
-                  ]}
-                />
-              </Form>
-            </View>
+                    {
+                      validator: 'phone',
+                      message: 'Invalid phone number',
+                    },
+                  ],
+                },
+              },
+            ]}
+          />
+        </Form>
 
-            {/*conditional Rendering to display error message */}
-            <View className="-mt-7">
-              {error != null ? (
-                <Text className="text-red-500 text-sm">{error}</Text>
-              ) : (
-                <Text />
-              )}
-            </View>
-
-            {/* Recover account */}
-            <TouchableOpacity
-              className="-mt-2 mb-6 flex-row justify-end"
-              onPress={() => navigation.navigate('RecoverAccount')}>
-              <Text className="text-lg font-bold text-secondaryBlue">
-                Recover Account
-              </Text>
-            </TouchableOpacity>
-
-            {/* Button component */}
-            <PrimaryButton text="Login" action={form.submit} flag={true} />
-          </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+        {/* Recover account */}
+        <TouchableOpacity
+          className="-mt-2 mb-6 flex-row justify-end"
+          onPress={() => navigation.navigate('RecoverAccount')}>
+          <Text className="text-lg font-semibold text-secondaryBlue">
+            {t('Recover Account')}
+          </Text>
+        </TouchableOpacity>
+      </ScrollView>
+      {/* Button */}
+      <View className="mb-8">
+        <Button
+          loading={loading}
+          title={t('Request OTP')}
+          buttonStyle={{
+            marginHorizontal: RPW(8),
+            backgroundColor: Colors.SecondaryBlue,
+          }}
+          onPress={() => {
+            Keyboard.dismiss();
+            form.submit();
+          }}
+        />
+      </View>
+    </KeyboardAvoidingView>
   );
 };
 

@@ -1,18 +1,15 @@
 import React from 'react';
-import {
-  View,
-  Image,
-  SafeAreaView,
-  StatusBar,
-  Dimensions,
-  Text,
-  StyleSheet,
-} from 'react-native';
+import {Image, StatusBar, Dimensions, Text, StyleSheet} from 'react-native';
 import {Colors} from '../../utils/Colors';
-import {PrimaryButton} from '../../components/PrimaryButton';
 import {useTranslation} from 'react-i18next';
 import {useNav} from '../../navigation/RootNavigation';
-import {TouchableOpacity} from '../../components/rneui';
+import {
+  Button,
+  ScrollView,
+  TouchableOpacity,
+  View,
+} from '../../components/rneui';
+import i18next from 'i18next';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -30,8 +27,12 @@ export const WelcomeScreen: React.FC = () => {
   const navigation = useNav();
   const {t} = useTranslation();
 
+  const changeLanguage = (language: string) => {
+    i18next.changeLanguage(language);
+  };
+
   return (
-    <SafeAreaView
+    <ScrollView
       className="flex-1"
       style={{
         backgroundColor: Colors.PrimaryWhite,
@@ -52,54 +53,66 @@ export const WelcomeScreen: React.FC = () => {
 
         {/* Call button component */}
         <View className="-mt-20">
-          <PrimaryButton
-            text="Explore Now"
-            action={() => {
-              navigation.navigate('Explore', {
-                mainCategory: 'All',
-                subCategory: 'All',
-              });
-            }}
-            flag={false}
-          />
-          <PrimaryButton
-            text="Sign Up"
-            action={() => {
-              navigation.navigate('SignUp');
-            }}
-            flag={true}
-          />
+          <View className="my-2">
+            <Button
+              loading={false}
+              title={t('Explore Now')}
+              buttonStyle={{
+                backgroundColor: Colors.SecondaryBlue,
+              }}
+              onPress={() => {
+                navigation.navigate('Explore', {
+                  mainCategory: 'All',
+                  subCategory: 'All',
+                });
+              }}
+            />
+          </View>
+          <View className="my-2">
+            <Button
+              loading={false}
+              title={t('Sign Up')}
+              buttonStyle={{
+                backgroundColor: Colors.SecondaryBlue,
+              }}
+              onPress={() => {
+                navigation.navigate('SignUp');
+              }}
+            />
+          </View>
         </View>
 
         <View className="flex-row mx-1 my-5 justify-between">
-          <TouchableOpacity>
-            <Text className="text-xl font-semibold text-secondaryBlack">
-              Sinhala
+          <TouchableOpacity onPress={() => changeLanguage('si')}>
+            <Text className="text-lg font-normal text-secondaryBlack">
+              {t('Sinhala')}
             </Text>
           </TouchableOpacity>
-          <TouchableOpacity>
-            <Text className="text-xl font-semibold text-secondaryBlack">
-              English
+          <TouchableOpacity onPress={() => changeLanguage('en')}>
+            <Text className="text-lg font-normal text-secondaryBlack">
+              {t('English')}
             </Text>
           </TouchableOpacity>
         </View>
 
-        <View className="flex-row items-center" style={styles.bottomText}>
-          <Text className="text-lg font-bold text-secondaryBlack">
-            Already have an account?
+        <View
+          className="relative mx-auto flex-row items-center"
+          style={{marginTop: RPH(8)}}>
+          <Text className="text-base font-normal text-secondaryBlack">
+            {t('Already have an account?')}
           </Text>
           <TouchableOpacity
             onPress={() => {
               navigation.navigate('SignIn');
             }}>
-            <Text className="text-xl font-bold text-secondaryBlue">
+            <Text className="text-base font-semibold text-secondaryBlue">
               {'   '}
-              Login
+              {t('Login')}
             </Text>
           </TouchableOpacity>
         </View>
       </View>
-    </SafeAreaView>
+    </ScrollView>
   );
 };
 
@@ -107,10 +120,5 @@ const styles = StyleSheet.create({
   imageStyle: {
     width: RPW(70),
     resizeMode: 'contain',
-  },
-  bottomText: {
-    position: 'absolute',
-    marginTop: RPH(90),
-    marginHorizontal: RPW(8),
   },
 });

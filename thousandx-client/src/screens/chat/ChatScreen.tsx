@@ -1,6 +1,5 @@
 // ChatScreen.js
 import React, {useState, useEffect} from 'react';
-import {Screen, useNav} from '../../navigation/RootNavigation';
 import {
   View,
   Text,
@@ -36,7 +35,7 @@ const firebaseConfig = {
 
 const firebaseApp = initializeApp(firebaseConfig);
 
-const ChatScreen: Screen<'ChatScreen'> = () => {
+const ChatScreen = () => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [messageInput, setMessageInput] = useState('');
 

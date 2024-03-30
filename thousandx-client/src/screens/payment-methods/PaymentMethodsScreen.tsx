@@ -4,10 +4,9 @@ import {Button} from '@rneui/themed';
 import {KeyboardAvoidingView, Text} from '../../components/rneui';
 import React, {useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import Header from '../../components/header/HeaderNav';
+import Header from '../../components/header/HeaderJiyath';
 import {RadioButton} from '../../components/RadioButton';
 import {paymentMethodInfo} from '../../data/PaymentMethods';
-import {PrimaryButton} from '../../components/PrimaryButton';
 import AddNewCardForm from '../../components/form/lib/AddNewCardForm';
 import {Colors} from '../../utils/Colors';
 
@@ -62,10 +61,10 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
 
           {/* Add New Payment Option button */}
           <View>
-            <PrimaryButton
+            {/* <PrimaryButton
               text="Add New Payment Option"
               action={toggleComponentVisibility}
-              flag={false}></PrimaryButton>
+              flag={false}></PrimaryButton> */}
             {isComponentVisible && (
               <AddNewCardForm onClose={() => {}} onSubmit={() => {}} />
             )}

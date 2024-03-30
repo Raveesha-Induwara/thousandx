@@ -3,10 +3,11 @@ import {
   IsEmail,
   IsMobilePhone,
   IsNotEmpty,
-  IsOptional,
+  IsNumber,
   IsString,
   Length,
 } from "class-validator";
+import { Double } from "mongodb";
 
 export class CreateClientDto {
   @ApiProperty()
@@ -16,22 +17,22 @@ export class CreateClientDto {
   @ApiProperty()
   @Length(10, 12)
   @IsMobilePhone()
-  mobileNo: string;
-
-  @IsString()
-  @IsOptional()
-  verificationCode: string;
+  phone: string;
 }
 
 export class CreateServiceProviderDto {
   @ApiProperty()
   @IsString()
-  name: string;
+  firstName: string;
+
+  @ApiProperty()
+  @IsString()
+  lastName: string;
 
   @ApiProperty()
   @Length(10, 12)
   @IsMobilePhone()
-  mobileNo: string;
+  phone: string;
 
   @ApiProperty()
   @IsString()
@@ -49,9 +50,13 @@ export class CreateServiceProviderDto {
   @IsString()
   subServiceCategory: string;
 
-  @IsOptional()
-  @IsString()
-  verificationCode: string;
+  @ApiProperty()
+  @IsNumber()
+  rating: Double;
+
+  @ApiProperty()
+  @IsNumber()
+  noOfReviews: number;
 }
 
 export class CreateAdminDto {

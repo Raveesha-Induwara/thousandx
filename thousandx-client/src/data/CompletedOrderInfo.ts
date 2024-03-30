@@ -5,11 +5,11 @@ let CompletedOrdersInfo = {
     time: '01.30 PM',
     status: 'Ongoing',
     serviceType: 'Tech services',
-    businessProfilePhoto: require('../assets/Images/tech_service.jpg'),
+    businessProfilePhoto: require('../assets/app-images/tech_service.jpg'),
     MyLocation: '459 ,Debarawewe, Thissamaharam',
     Taskerlocation: '24/2B ,Hokandara East, Hokandara',
     invoiceId: 125,
-    completedWorkImages: require('../assets/Images/tech_service.jpg')
+    completedWorkImages: require('../assets/app-images/tech_service.jpg')
   };
   
   export default CompletedOrdersInfo;

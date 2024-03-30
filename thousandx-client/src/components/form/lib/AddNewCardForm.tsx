@@ -77,11 +77,11 @@ const AddNewCardForm: React.FC<NewCardProps> = ({
   return (
     <Modal transparent={true} animationType="slide">
       {/* The Modal component provides a modal overlay */}
-      <View className="flex-1 justify-center items-center bg-transparent ">
-        <View className="w-3/4 bg-white p-5 rounded-lg items-center">
-          <Text className="mb-1 self-start text-base">Card Number</Text>
+      <View className="items-center justify-center flex-1 bg-transparent ">
+        <View className="items-center w-3/4 p-5 bg-white rounded-lg">
+          <Text className="self-start mb-1 text-base">Card Number</Text>
           <TextInput
-            className="h-10 w-full border-2 mb-2 p-2 rounded-md border-gray-300"
+            className="w-full h-10 p-2 mb-2 border-2 border-gray-300 rounded-md"
             value={cardNumber}
             onChangeText={text => {
               // Update the cardNumber state with the entered text
@@ -95,14 +95,14 @@ const AddNewCardForm: React.FC<NewCardProps> = ({
             placeholder="Enter card number"
           />
           {validationErrors.cardNumber ? (
-            <Text className="text-red-700 mb-1 self-start">
+            <Text className="self-start mb-1 text-red-700">
               {validationErrors.cardNumber}
             </Text>
           ) : null}
 
-          <Text className="mb-1 self-start text-base">CVV:</Text>
+          <Text className="self-start mb-1 text-base">CVV:</Text>
           <TextInput
-            className="h-10 w-full border-2 mb-2 p-2 rounded-md border-gray-300"
+            className="w-full h-10 p-2 mb-2 border-2 border-gray-300 rounded-md"
             value={cvv}
             onChangeText={text => {
               // Update the cvv state with the entered text
@@ -116,14 +116,14 @@ const AddNewCardForm: React.FC<NewCardProps> = ({
             placeholder="Enter CVV"
           />
           {validationErrors.cvv ? (
-            <Text className="text-red-700 mb-1 self-start">
+            <Text className="self-start mb-1 text-red-700">
               {validationErrors.cvv}
             </Text>
           ) : null}
 
-          <Text className="mb-1 self-start text-base">Name on Card:</Text>
+          <Text className="self-start mb-1 text-base">Name on Card:</Text>
           <TextInput
-            className="h-10 w-full border-2 mb-2 p-2 rounded-md border-gray-300"
+            className="w-full h-10 p-2 mb-2 border-2 border-gray-300 rounded-md"
             value={nameOnCard}
             onChangeText={text => {
               // Update the setNameOnCard state with the entered text
@@ -137,14 +137,14 @@ const AddNewCardForm: React.FC<NewCardProps> = ({
             placeholder="Name on Card"
           />
           {validationErrors.nameOnCard ? (
-            <Text className="text-red-700 mb-1 self-start">
+            <Text className="self-start mb-1 text-red-700">
               {validationErrors.nameOnCard}
             </Text>
           ) : null}
 
-          <Text className="mb-1 self-start text-base">Expiry Date:</Text>
+          <Text className="self-start mb-1 text-base">Expiry Date:</Text>
           <TextInput
-            className="h-10 w-full border-2 mb-2 p-2 rounded-md border-gray-300"
+            className="w-full h-10 p-2 mb-2 border-2 border-gray-300 rounded-md"
             value={expiry}
             onChangeText={text => {
               // Update the setExpiry state with the entered text
@@ -158,23 +158,23 @@ const AddNewCardForm: React.FC<NewCardProps> = ({
             placeholder="Expiry Date"
           />
           {validationErrors.expiry ? (
-            <Text className="text-red-700 mb-1 self-start">
+            <Text className="self-start mb-1 text-red-700">
               {validationErrors.expiry}
             </Text>
           ) : null}
 
           {/* Submit button */}
           <TouchableOpacity
-            className="bg-primaryBlue p-2 rounded-md mt-2 w-full items-center"
+            className="items-center w-full p-2 mt-2 rounded-md bg-primaryBlue"
             onPress={handleSubmit}>
-            <Text className="text-white font-bold">Submit</Text>
+            <Text className="font-bold text-white">Submit</Text>
           </TouchableOpacity>
 
           {/* Close button */}
           <TouchableOpacity
-            className="bg-primaryBlue p-2 rounded-md mt-2 w-full items-center"
+            className="items-center w-full p-2 mt-2 rounded-md bg-primaryBlue"
             onPress={onClose}>
-            <Text className="text-white font-bold">Close</Text>
+            <Text className="font-bold text-white">Close</Text>
           </TouchableOpacity>
         </View>
       </View>
