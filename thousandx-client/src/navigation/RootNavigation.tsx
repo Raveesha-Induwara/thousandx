@@ -29,6 +29,8 @@ export type RootStackParamList = {
   Setting: undefined;
   Splash: undefined;
   AddressFormScreen: undefined;
+  ChatScreen: undefined;
+  ChatDisplayScreen: {otherUser: string};
 };
 
 export type NavigationHookType = NativeStackNavigationProp<RootStackParamList>;

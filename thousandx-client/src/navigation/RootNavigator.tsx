@@ -31,6 +31,8 @@ import {RecoveryAccountScreen} from '../screens/account-recovery/RecoveryAccount
 import AddressFormScreen from '../screens/my-profile/AddressFormScreen.tsx';
 import {ResetMobileScreen} from '../screens/account-recovery/ResetMobileScreen.tsx';
 import {EmailVerificationScreen} from '../screens/account-recovery/EmailVerificationScreen.tsx';
+import ChatDisplayScreen from '../screens/chat/ChatDisplayScreen.tsx';
+import ChatScreen from '../screens/chat/ChatScreen.tsx';
 // import {FONT_FAMILY} from '../../App.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -39,7 +41,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Splash"
+        initialRouteName="Tab"
         screenOptions={{
           headerShown: false,
           headerStyle: {
@@ -198,6 +200,8 @@ export const RootNavigator: React.FC = () => {
         />
         <Stack.Screen name="Setting" component={Settings} />
         <Stack.Screen name="AddressFormScreen" component={AddressFormScreen} />
+        <Stack.Screen name="ChatDisplayScreen" component={ChatDisplayScreen} />
+        <Stack.Screen name="ChatScreen" component={ChatScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
