@@ -3,7 +3,7 @@ import { HydratedDocument } from 'mongoose';
 
 export type ClientUserDocument = HydratedDocument<ClientUser>;
 
-@Schema()
+@Schema({collection: 'clientuser'})
 export class ClientUser {
   @Prop({ required: true })
   _id: string;

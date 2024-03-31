@@ -11,6 +11,7 @@ import {ConfigModule, ConfigService} from "@nestjs/config";
 import {getJwtOptions} from "./Utils";
 import {DbModule} from "../db-module/db.module";
 import {AuthClientService} from "./auth-client.service";
+import {AuthAdminService} from "./auth-admin.service";
 
 @Module({
   imports: [
@@ -33,6 +34,7 @@ import {AuthClientService} from "./auth-client.service";
     JwtStrategy,
     AuthService,
     AuthClientService,
+    AuthAdminService,
   ],
   exports: [JwtStrategy, PassportModule],
 })

@@ -1,4 +1,4 @@
-import {IsJWT, IsOptional, IsPhoneNumber, IsString, ValidateNested,} from "class-validator";
+import {IsEmail, IsJWT, IsOptional, IsPhoneNumber, IsString, ValidateNested,} from "class-validator";
 import {ApiProperty} from "@nestjs/swagger";
 import {Type} from "class-transformer";
 
@@ -8,6 +8,20 @@ export class LoginOtpRequestDto {
     description: "The phone of user",
   })
   phone: string;
+}
+
+export class AdminLoginRequestDto {
+  @IsEmail()
+  @ApiProperty({
+    description: "The email of user",
+  })
+  email: string;
+
+  @IsString()
+  @ApiProperty({
+    description: "The password of user",
+  })
+  password: string;
 }
 
 export class LoginOtpResponseDto {

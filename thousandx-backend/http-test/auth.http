@@ -43,3 +43,8 @@ Content-Type: application/json
 }
 
 ###
+
+GET {{baseUrl}}/masterdata/get/all/1
+Content-Type: application/json
+
+###

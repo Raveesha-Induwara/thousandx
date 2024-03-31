@@ -10,6 +10,7 @@ import {ConfigService} from "@nestjs/config";
 import {ClientUser, ClientUserDocument} from "../db-module/schemas/client-user.schema";
 import {RefreshToken, RefreshTokenDocument} from "../db-module/schemas/refresh-token.schema";
 import {UserType} from "../../enums/user-type.enum";
+import {AdminUser, AdminUserDocument} from "../db-module/schemas/admin-user.schema";
 
 
 @Injectable()
@@ -18,6 +19,7 @@ export class AuthService {
     private readonly jwtService: JwtService,
     private readonly config: ConfigService,
     @InjectModel(ClientUser.name) private clientUserModel: Model<ClientUserDocument>,
+    @InjectModel(AdminUser.name) private adminUserModel: Model<AdminUserDocument>,
     @InjectModel(RefreshToken.name) private refreshTokenModel: Model<RefreshTokenDocument>,
   ) {
   }
@@ -92,6 +94,8 @@ export class AuthService {
     let user: any;
     if (currentToken.userType === UserType.Client) {
       user = await this.clientUserModel.findOne({_id: currentPayload.user._id})
+    } else if (currentToken.userType === UserType.Admin) {
+      user = await this.adminUserModel.findOne({_id: currentPayload.user._id})
     }
 
     if (!user) {
