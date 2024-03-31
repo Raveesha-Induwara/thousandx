@@ -32,7 +32,7 @@ export class ClientUser {
   @Prop({ required: false })
   email?: string;
 
-  @Prop({ unique: true, required: false })
+  @Prop({ required: false, default: [] })
   address?: Array<string>;
 
   @Prop({ required: false })

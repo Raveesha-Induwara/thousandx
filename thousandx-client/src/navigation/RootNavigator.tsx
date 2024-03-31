@@ -40,7 +40,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Splash"
+        initialRouteName="OnBoarding"
         screenOptions={{
           headerShown: false,
           headerStyle: {

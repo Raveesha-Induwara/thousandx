@@ -27,11 +27,13 @@ export class ClientService {
   }
 
   async findUserId(mobileNo: string): Promise<any> {
-    const user = this.clientUserModel.findOne({ mobileNo: mobileNo }).exec();
-    if (!user) {
+    const existingUser = await this.clientUserModel
+      .findOne({ mobileNo: mobileNo })
+      .exec();
+    if (!existingUser) {
       throw new BadRequestException("This mobile number is not registered.");
     }
-    return (await user)._id;
+    return existingUser._id;
   }
 
   async getAddress(phone: string): Promise<Array<string>> {

@@ -58,7 +58,7 @@ export const HomeScreen = ({}) => {
     setServicesCardList(getServicesList(category, serviceProviderData));
   }, [category, serviceProviderData]);
 
-  //Get main categories from DB through api call
+  //Get main categories from DB
   useEffect(() => {
     try {
       const res = connection.get('service-category');

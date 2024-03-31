@@ -1,4 +1,3 @@
-// ChatScreen.js
 import React, {useState, useEffect} from 'react';
 import {
   View,
@@ -12,25 +11,26 @@ import {
   StatusBar,
 } from 'react-native';
 import {initializeApp} from 'firebase/app';
-import {getDatabase, ref, onValue, push, off} from 'firebase/database';
+import {getDatabase, ref, onValue, push, off, get} from 'firebase/database';
 import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import {Colors} from '../../utils/Colors';
 
 interface Message {
   text: string;
   timestamp: number;
-  sender: string;
+  senderId: string; // Unique identifier for the sender
+  receiverId: string; // Unique identifier for the receiver
 }
 
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+// Firebase configuration
 const firebaseConfig = {
   apiKey: 'AIzaSyD0Hx2Jdq2rwJPNTmqj-peYA5eq1Vgoj14',
   authDomain: 'x-79e48.firebaseapp.com',
   projectId: 'x-79e48',
-  storageBucket: 'https://x-79e48-default-rtdb.firebaseio.com/',
+  storageBucket: 'x-79e48-default-rtdb.firebaseio.com',
   messagingSenderId: '1011387127027',
   appId: '1:1018711180026:android:5cf1fa11cdb18746b5bf43',
-  measurementId: 'G-MZQPK0DW8R',
+  measurementId: 'G-MZQPK0DW8R', // Optional
 };
 
 const firebaseApp = initializeApp(firebaseConfig);
@@ -40,45 +40,96 @@ const ChatScreen = () => {
   const [messageInput, setMessageInput] = useState('');
 
   useEffect(() => {
-    const messagesRef = ref(getDatabase(firebaseApp), 'messages');
-    onValue(messagesRef, snapshot => {
+    const currentUser = 'user3'; // Replace 'user1' with the current user's ID
+    const otherUser = 'user2'; // Replace 'user3' with the other user's ID
+
+    const chatId1 = `${currentUser}/${otherUser}`;
+    const chatId2 = `${otherUser}/${currentUser}`;
+
+    const messagesRef1 = ref(getDatabase(firebaseApp), `messages/${chatId1}`);
+    const messagesRef2 = ref(getDatabase(firebaseApp), `messages/${chatId2}`);
+
+    const onMessage = (snapshot: any) => {
       if (snapshot.val()) {
         const messageArray: Message[] = Object.values(snapshot.val());
         setMessages(messageArray);
       }
-    });
+    };
+
+    onValue(messagesRef1, onMessage);
+    onValue(messagesRef2, onMessage);
 
     return () => {
-      off(messagesRef, 'value');
+      off(messagesRef1, 'value');
+      off(messagesRef2, 'value');
     };
   }, []);
 
   const sendMessage = () => {
     if (messageInput.trim() !== '') {
+      const currentUser = 'user3'; // Replace 'user2' with the current user's ID
+      const otherUser = 'user2'; // Replace 'user1' with the other user's ID
+
       const newMessage: Message = {
         text: messageInput,
         timestamp: new Date().getTime(),
-        sender: 'user2', // Replace with actual user identification
+        senderId: currentUser,
+        receiverId: otherUser,
       };
 
-      const messagesRef = ref(getDatabase(firebaseApp), 'messages');
-      push(messagesRef, newMessage);
-      setMessageInput('');
+      const receiverChatRef = ref(
+        getDatabase(firebaseApp),
+        `messages/${otherUser}/${currentUser}`,
+      );
+
+      // Check if the receiver's chat already exists
+      get(receiverChatRef)
+        .then(snapshot => {
+          if (snapshot.exists()) {
+            // If receiver's chat exists, push the message to the existing node
+            push(receiverChatRef, newMessage)
+              .then(() => {
+                setMessageInput('');
+              })
+              .catch(error => {
+                console.error('Error sending message:', error);
+              });
+          } else {
+            // If receiver's chat doesn't exist, create a new chat node and push the message
+            const senderChatRef = ref(
+              getDatabase(firebaseApp),
+              `messages/${currentUser}/${otherUser}`,
+            );
+            push(senderChatRef, newMessage)
+              .then(() => {
+                setMessageInput('');
+              })
+              .catch(error => {
+                console.error('Error sending message:', error);
+              });
+          }
+        })
+        .catch(error => {
+          console.error('Error checking receiver chat:', error);
+        });
     }
   };
 
-  const renderMessage = ({item}: {item: Message}) => (
-    <View
-      style={[
-        styles.messageContainer,
-        item.sender === 'user2' ? styles.sentMessage : styles.receivedMessage,
-      ]}>
-      <Text style={styles.messageText}>{item.text}</Text>
-    </View>
-  );
+  const renderMessage = ({item}: {item: Message}) => {
+    const isSentByCurrentUser = item.senderId === 'user3'; // Replace 'user1' with the current user's ID
+    const messageContainerStyle = isSentByCurrentUser
+      ? styles.sentMessage
+      : styles.receivedMessage;
+
+    return (
+      <View style={[styles.messageContainer, messageContainerStyle]}>
+        <Text className="text-primaryWhite">{item.text}</Text>
+      </View>
+    );
+  };
 
   return (
-    <View style={styles.container}>
+    <View className="flex-1 bg-primaryWhite pb-52">
       <StatusBar
         backgroundColor={Colors.PrimaryWhite}
         barStyle={'dark-content'}
@@ -86,15 +137,15 @@ const ChatScreen = () => {
       <FlatList
         data={messages.slice().reverse()}
         renderItem={renderMessage}
-        keyExtractor={item => item.timestamp.toString()}
-        contentContainerStyle={styles.messagesContainer}
+        keyExtractor={(item, index) => index.toString()}
+        className="pb-4 px-4"
         inverted={true}
       />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={styles.inputContainer}>
+        className="flex-row items-center justify-between bg-primaryWhite p-2 mb-0 border-slate-300 border-t-2">
         <TextInput
-          style={styles.input}
+          className="flex-1 h-10 rounded-3xl border-2 px-4 bg-primaryLightGrey"
           placeholder="Type your message"
           value={messageInput}
           onChangeText={text => setMessageInput(text)}
@@ -114,17 +165,6 @@ const ChatScreen = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F5F5F5',
-    paddingBottom: 78,
-    paddingTop: 30,
-  },
-
-  messagesContainer: {
-    paddingHorizontal: 16,
-    paddingBottom: 16,
-  },
   messageContainer: {
     borderRadius: 8,
     padding: 8,
@@ -139,37 +179,14 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     backgroundColor: '#001899',
   },
-  messageText: {
-    color: '#FFFFFF',
-  },
-  inputContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between', // Adjusted for better spacing
-    borderTopWidth: 1,
-    borderColor: '#CCCCCC',
-    padding: 8,
-    backgroundColor: '#FFFFFF', // Background color for the input container
-    elevation: 5, // Add elevation for a subtle shadow effect (Android only)
-    marginBottom: 0,
-  },
-  input: {
+
+  // inputContainer: {
+  //   elevation: 5,
+  // },
+  loadingContainer: {
     flex: 1,
-    height: 40,
-    borderWidth: 1,
-    borderRadius: 20, // Increase the border radius for a more rounded appearance
-    paddingHorizontal: 16, // Increased horizontal padding for better readability
-    backgroundColor: '#F3F3F3', // Background color for the text input
-  },
-  sendButton: {
-    backgroundColor: '#007BFF',
-    borderRadius: 20, // Increase the border radius for consistency
-    paddingVertical: 10, // Adjusted padding for better appearance
-    paddingHorizontal: 16,
-  },
-  sendButtonText: {
-    color: '#FFFFFF',
-    fontWeight: 'bold',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
 

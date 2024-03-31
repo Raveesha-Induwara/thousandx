@@ -9,6 +9,7 @@ import { ServiceProviderService } from "./tasker-user.service";
 import { CreateServiceProviderDto } from "./dto/create-user.dto";
 import { UpdateServiceProviderDto } from "./dto/update-user.dto";
 import { TaskerUser } from "../db-module/schemas/tasker-user.schema";
+import { Public } from "../auth/decorators/public.decorator";
 
 @ApiTags("Service Provider")
 @Controller("service_provider")
@@ -21,8 +22,11 @@ export class ServiceProviderController {
     return this.usersService.findUsers();
   }
 
+  @Public()
   @Get("/:category")
-  @ApiOperation({ summary: "Get service provider profiles under relevant category" })
+  @ApiOperation({
+    summary: "Get service provider profiles under relevant category",
+  })
   async findUserId(@Param("category") category: string): Promise<TaskerUser[]> {
     return this.usersService.findUserId(category);
   }

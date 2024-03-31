@@ -11,7 +11,7 @@ export const SplashScreen: Screen<'Splash'> = () => {
   const user = useUser();
   useEffect(() => {
     if (user) {
-      navigation.navigate('Tab');
+      navigation.navigate('Splash');
     } else {
       navigation.navigate('OnBoarding');
     }
