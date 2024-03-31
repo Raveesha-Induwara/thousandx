@@ -34,7 +34,7 @@ import { CompletedOrderModule } from "../completed-order/completedOrder.module";
       isGlobal: true,
       load: [Configuration],
     }),
-    MongooseModule.forRoot(process.env.DB_URL, { dbName: process.env.DB_NAME  }, ),
+    MongooseModule.forRoot(process.env.DB_URL, { dbName: process.env.DB_NAME }),
 
     I18nModule.forRoot({
       fallbackLanguage: "en",

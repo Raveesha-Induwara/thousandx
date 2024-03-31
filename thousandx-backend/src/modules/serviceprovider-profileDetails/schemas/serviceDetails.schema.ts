@@ -29,6 +29,9 @@ export class ServiceDetails{
     price:string;
 
     @Prop({required:true})
+    phoneNumber:string;
+
+    @Prop({required:true})
     rating:number;
 
     @Prop({required:true})

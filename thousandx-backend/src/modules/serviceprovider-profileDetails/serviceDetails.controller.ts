@@ -1,5 +1,4 @@
 import { Body, Controller, Get, Param, Post } from '@nestjs/common';
-// import { BookingService } from './booking.service';
 import { ServiceDetails } from './schemas/serviceDetails.schema';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ServiceDetailsService } from './serviceDetails.service';

@@ -1,15 +1,5 @@
-export interface AddressData {
-    [x: string]: any
-    id : number,
-    value0: string,
-    value1: string,
-    value2: string,
-    value3: string,
-    value4: string,
-    value5: string
-}
 
-export const addressInfo: AddressData[] = [
+export const addressInfo = [
     {
         id : 1,
         value0: "Option 1",

@@ -34,6 +34,10 @@ export class ServiceDetailsDto {
     price:string;
 
     @ApiProperty()
+    @IsString()
+    phoneNumber:string;
+
+    @ApiProperty()
     @IsNumber()
     rating:number;
 

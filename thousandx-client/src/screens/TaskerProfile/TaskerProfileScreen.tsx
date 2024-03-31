@@ -1,7 +1,7 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {ScrollView, View} from 'react-native';
+import {ScrollView, View, Linking, Dimensions} from 'react-native';
 import {Image, KeyboardAvoidingView, Text} from '../../components/rneui';
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Button} from '@rneui/themed';
@@ -20,6 +20,20 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
 
   const [serviceDetails, setServiceDetails] = useState({});
 
+  // Get screen dimension
+  const screenWidth = Dimensions.get('window').width;
+
+  // RPH and RPW are functions to set responsive width and height
+  const RPW = (percentage: number) => {
+    return (percentage / 100) * screenWidth;
+  };
+
+  const makeCall = () => {
+    let phoneNumber = String(serviceDetails.phoneNumber);
+    let formattedPhoneNumber = 'tel:${phoneNumber}';
+    Linking.openURL(formattedPhoneNumber);
+  };
+
   //api call
   useEffect(() => {
     axios
@@ -32,7 +46,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
       .catch(err => {
         console.log(err);
       });
-      console.log(serviceDetails);
+    console.log(serviceDetails);
   }, []);
 
   return (
@@ -44,9 +58,11 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
           <Header title={'Tasker Profile'} onPress={() => {}} />
         </View>
 
-        <View>
+        <View className="my-5" style={{marginHorizontal: RPW(6)}}>
           {/* <AntDesign name="left" /> */}
-          <View className="flex flex-row justify-center gap-12">
+          <View
+            className="flex flex-row justify-center space-x-5"
+            style={{marginHorizontal: RPW(6)}}>
             <View className="border-black h-32 w-32  rounded-full">
               <Image
                 className="h-32 w-32  rounded-full "
@@ -56,9 +72,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
 
             {/* <Text className="font-extrabold">Tasker</Text> */}
             <View className="flex flex-col justify-center align-middle">
-              <Text className="font-semibold">
-                {serviceDetails.taskerName}
-              </Text>
+              <Text className="font-semibold">{serviceDetails.taskerName}</Text>
               <Text>{serviceDetails.serviceMainCategory}</Text>
               <View className="flex flex-row justify-start align-middle pt-3 gap-2">
                 <Icon
@@ -72,28 +86,28 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
               </View>
             </View>
           </View>
-          <View className="flex flex-col justify-center divide-y divide-black p-4">
+          <View className="flex flex-col justify-center divide-y divide-black my-5">
             <View className="flex flex-row justify-center mt-10 pb-4">
               <View className="w-80 h-96 bg-SecondaryBlue rounded-2xl shadow-2xl">
                 <View className="pl-5 pt-5">
                   <Text className="font-bold">
                     {serviceDetails.serviceSubCategory}
                   </Text>
-                  <Text className="mt-4">
-                    {serviceDetails.jobDescription}
-                  </Text>
+                  <Text className="mt-4">{serviceDetails.jobDescription}</Text>
                   <Text className="font-bold mt-4 text-primaryBlue">
                     {serviceDetails.price}
                     <Text>Onwards</Text>
                   </Text>
-                  <View className="flex flex-row justify-center   p-8 gap-1">
+                  <View
+                    className="flex flex-row justify-center   p-8 gap-1"
+                    style={{marginHorizontal: RPW(6)}}>
                     <Button
                       buttonStyle={[
                         {
                           height: 50,
                           width: 100,
                           marginRight: 50,
-                          backgroundColor: Colors.PrimaryBlue,
+                          backgroundColor: Colors.SecondaryBlue,
                         },
                       ]}>
                       Chat
@@ -106,7 +120,8 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                           marginLeft: 10,
                           backgroundColor: Colors.PrimaryYellow,
                         },
-                      ]}>
+                      ]}
+                      onPress={makeCall}>
                       Call
                     </Button>
                   </View>
@@ -114,73 +129,76 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
               </View>
             </View>
 
-            <View className="flex flex-row justify-center space-x-8">
-              {/* <Text>Kavya</Text> */}
-
-              {/* {Rating in number} */}
-              <View className="flex flex-col justify-center">
-                <View>
-                  <Text className="text-4xl mt-3 text-primaryYellow font-bold">
-                    {serviceDetails.rating}
-                  </Text>
-                </View>
-                <View>
-                  <Text className="text-primaryBlue font-semibold">
-                    Out of 5
-                  </Text>
-                </View>
-              </View>
-
-              {/* Rating in stars */}
-              <View className="flex flex-col mt-3 mb-3">
-                <View className="flex flex-row justify-end ">
-                  <AntDesign name="star" />
-                  <AntDesign name="star" />
-                  <AntDesign name="star" />
-                  <AntDesign name="star" />
-                  <AntDesign name="star" />
-                </View>
-                <View className="flex flex-row justify-end">
-                  <AntDesign name="star" />
-                  <AntDesign name="star" />
-                  <AntDesign name="star" />
-                  <AntDesign name="star" />
-                </View>
-                <View className="flex flex-row justify-end">
-                  <AntDesign name="star" />
-                  <AntDesign name="star" />
-                  <AntDesign name="star" />
-                </View>
-                <View className="flex flex-row justify-end ">
-                  <AntDesign name="star" />
-                  <AntDesign name="star" />
-                </View>
-                <View className="flex flex-row justify-end ">
-                  <AntDesign name="star" />
-                </View>
-              </View>
-
-              {/* Rating as a percentage in progress bar kinda line */}
-              <View className="flex flex-col justify-center">
-                
-                <View className="flex flex-row justify-end ">
-                  <View className="flex flex-row">
-                    <Text className="text-primaryBlue font-semibold">
-                      {serviceDetails.completedJobCount}
+            <View
+              className="pt-4 pb-4 my-5 space-x-2"
+              style={{marginHorizontal: RPW(6)}}>
+              <View className="flex flex-row justify-center align-middle">
+                <View className="flex flex-col justify-center">
+                  <View>
+                    <Text className="text-4xl mt-3 text-primaryYellow font-bold">
+                      {serviceDetails.rating}
                     </Text>
-                    <Text> completed jobs</Text>
+                  </View>
+                  <View>
+                    <Text className="text-primaryBlue font-semibold">
+                      Out of 5
+                    </Text>
+                  </View>
+                </View>
+
+                {/* Rating in stars */}
+                <View className="flex flex-row justify-center">
+                  <View className="flex flex-col justify-center align-middle ">
+                    <View className="flex flex-row justify-end mb-1 space-x-1">
+                      <AntDesign name="star" size={14} />
+                      <AntDesign name="star" size={14} />
+                      <AntDesign name="star" size={14} />
+                      <AntDesign name="star" size={14} />
+                      <AntDesign name="star" size={14} />
+                    </View>
+                    <View className="flex flex-row justify-end mb-1 space-x-1">
+                      <AntDesign name="star" size={14} />
+                      <AntDesign name="star" size={14} />
+                      <AntDesign name="star" size={14} />
+                      <AntDesign name="star" size={14} />
+                    </View>
+                    <View className="flex flex-row justify-end mb-1 space-x-1">
+                      <AntDesign name="star" size={14} />
+                      <AntDesign name="star" size={14} />
+                      <AntDesign name="star" size={14} />
+                    </View>
+                    <View className="flex flex-row justify-end mb-1 space-x-1">
+                      <AntDesign name="star" size={14} />
+                      <AntDesign name="star" size={14} />
+                    </View>
+                    <View className="flex flex-row justify-end mb-1">
+                      <AntDesign name="star" size={14} />
+                    </View>
+                  </View>
+                </View>
+
+                {/* Rating as a percentage in progress bar kinda line */}
+                <View className="flex flex-col justify-center">
+                  <View className="flex flex-row justify-end ">
+                    <View className="flex flex-row">
+                      <Text className="text-primaryBlue font-semibold">
+                        {serviceDetails.completedJobCount}
+                      </Text>
+                      <Text> completed jobs</Text>
+                    </View>
                   </View>
                 </View>
               </View>
             </View>
-            <View className="flex flex-row space-x-12 justify-center pt-5">
+            <View
+              className="flex flex-row space-x-12 justify-center pt-5"
+              style={{marginHorizontal: RPW(6)}}>
               <View className="flex flex-row justify-start">
                 <Text className="font-semibold">Ratings & Reviews</Text>
               </View>
               <View className="flex flex-row justify-end">
                 <Text>
-                  {serviceDetails.reviewCount}{' '}
-                  <Text> Ratings</Text>
+                  {serviceDetails.reviewCount} <Text> Ratings</Text>
                 </Text>
               </View>
             </View>

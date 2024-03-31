@@ -189,7 +189,7 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
                     </Text>
                   
                     {/* Invoice items */}
-                    {priceDetails.items.map(item => (
+                    {/* {priceDetails.items.map(item => (
                       <View key={item.id} className="flex flex-row space-x-10">
                         <Text>{item.itemName}</Text>
                         <Text>
@@ -197,7 +197,7 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
                         </Text>
                         <Text>{item.totalPrice}</Text>
                       </View>
-                    ))}
+                    ))} */}
                   </View>
                 </View>
                 
