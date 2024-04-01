@@ -510,7 +510,7 @@
 					"-lc++",
 					"$(inherited)",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "lk.thousandx.client";
+				PRODUCT_BUNDLE_IDENTIFIER = "lk.thousandx.tasker";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/1000X.app/1000X";
 			};
@@ -534,7 +534,7 @@
 					"-lc++",
 					"$(inherited)",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "lk.thousandx.client";
+				PRODUCT_BUNDLE_IDENTIFIER = "lk.thousandx.tasker";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/1000X.app/1000X";
 			};
@@ -560,7 +560,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "lk.thousandx.client";
+				PRODUCT_BUNDLE_IDENTIFIER = "lk.thousandx.tasker";
 				PRODUCT_NAME = "1000X";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -587,7 +587,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "lk.thousandx.client";
+				PRODUCT_BUNDLE_IDENTIFIER = "lk.thousandx.tasker";
 				PRODUCT_NAME = "1000X";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";

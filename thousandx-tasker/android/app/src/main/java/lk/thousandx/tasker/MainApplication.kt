@@ -1,4 +1,4 @@
-package lk.thousandx.client
+package lk.thousandx.tasker
 
 import android.app.Application
 import com.facebook.react.PackageList
