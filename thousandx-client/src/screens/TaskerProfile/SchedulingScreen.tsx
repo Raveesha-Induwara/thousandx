@@ -3,24 +3,31 @@ import {Dimensions, FlatList, ScrollView, TextInput, View} from 'react-native';
 import {KeyboardAvoidingView, Text} from '../../components/rneui';
 import React from 'react';
 import {useTranslation} from 'react-i18next';
-import Header from '../../components/header/HeaderJiyath';
+// import Header from '../../components/header/HeaderJiyath';
+import { Header } from '../../components/HeaderNav';
 import {Calendar, LocaleConfig} from 'react-native-calendars';
 import {useState} from 'react';
 import {Button} from '@rneui/themed';
 import {Colors} from '../../utils/Colors';
-import TimeSlots from '../TaskerProfile/Data/TimeSlots';
+import TimeSlots from '../../data/TimeSlots';
 
 // Define the SchedulingScreen component
 export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
   const navigation = useNav(); // Navigation instance
   const {t} = useTranslation(); // Translation function
+  const [loading, setLoading] = useState<boolean>(false);
 
   // Get screen dimension
   const screenWidth = Dimensions.get('window').width;
+  const screenHeight = Dimensions.get('window').height;
 
   // RPH and RPW are functions to set responsive width and height
   const RPW = (percentage: number) => {
     return (percentage / 100) * screenWidth;
+  };
+
+  const RPH = (percentage: number) => {
+    return (percentage / 100) * screenHeight;
   };
 
   // Function to navigate to BookingInitiation screen
@@ -57,15 +64,9 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
         keyboardShouldPersistTaps={'handled'}
         className="bg-white h-screen">
         <View style={{marginHorizontal: RPW(6)}}>
-          <View className="pb-5 pt-0">
-            {/* Header */}
-            <Header
-              title={'Date & Time'}
-              onPress={() => {
-                // Navigating back
-                navigation.goBack();
-              }}></Header>
-          </View>
+        <View className="mt-5">
+        <Header title={t('Date & Time')} />
+      </View>
 
           {/* Calendar component */}
           <View>
@@ -93,7 +94,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
             />
             <View>{selected && <Text></Text>}</View>
 
-            <View className="ml-5 my-5">
+            <View className="ml-5 my-5 mt-20">
               <View>
                 <Text>Available time slots</Text>
               </View>
@@ -124,7 +125,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
             </View>
 
             {/* Task description input */}
-            <ScrollView className="my-5 ml-5 mr-5">
+            <ScrollView className="my-5 ml-5 mr-5 mt-20">
               <Text>Task Description</Text>
               <TextInput
                 className="border rounded-lg mt-3"
@@ -134,23 +135,23 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
           </View>
 
           {/* Confirm booking button */}
-          <View className=" flex flex-row justify-center pt-32 pb-20 pl-12">
-            <Button
-              buttonStyle={[
-                {
-                  height: 50,
-                  width: 300,
-                  marginRight: 50,
-                  backgroundColor: Colors.PrimaryBlue,
-                },
-              ]}
-              onPress={gotoBookingScreen}>
-              Confirm Booking
-            </Button>
+          <View className="flex flex-row justify-center">
+          <View className="mb-8 mt-10">
+        <Button
+          loading={loading}
+          title={t('Confirm Booking')}
+          buttonStyle={{
+            backgroundColor: Colors.SecondaryBlue,
+            marginHorizontal: RPW(8),
+            marginVertical: RPH(6)
+          }}
+          onPress={() => {
+            navigation.navigate('BookingInitiation')
+          }}
+        />
+      </View>
           </View>
-          <View className="p-8 pb-0 pt-0 flex items-center bg-white h-full">
-            {/* Placeholder for additional content */}
-          </View>
+         
         </View>
       </ScrollView>
     </KeyboardAvoidingView>

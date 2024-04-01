@@ -16,8 +16,9 @@ import Icon from 'react-native-vector-icons/FontAwesome6';
 //import AddressForm from '../../components/form/lib/AddressForm';
 import {addressInfo} from '../../data/AddressData';
 //import RadioGroup from 'react-native-radio-buttons-group';
-import Header from '../../components/header/HeaderJiyath';
-import { Button } from '@rneui/themed';
+// import Header from '../../components/header/HeaderJiyath';
+import {Header} from '../../components/HeaderNav';
+import {Button} from '@rneui/themed';
 //import {Address} from '../../components/form/lib/AddressForm';
 
 // BookingInitiatingScreen component
@@ -44,15 +45,24 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
 
   // Get screen dimension
   const screenWidth = Dimensions.get('window').width;
+  const screenHeight = Dimensions.get('window').height;
 
   // RPH and RPW are functions to set responsive width and height
   const RPW = (percentage: number) => {
     return (percentage / 100) * screenWidth;
   };
 
+  const RPH = (percentage: number) => {
+    return (percentage / 100) * screenHeight;
+  };
+
   // Navigate to PaymentMethodScreen
   const navigateToPaymentMethodScreen = () => {
     navigation.navigate('PaymentMethod');
+  };
+
+  const navigateToAddNewLocationScreen = () => {
+    navigation.navigate('AddServiceRequiredAddress');
   };
 
   const toggleView = () => {
@@ -76,14 +86,10 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
       <ScrollView
         keyboardShouldPersistTaps={'handled'}
         className="bg-white h-screen">
-        <View style={{marginHorizontal: RPW(6)}}>
-          <Header
-            title={'Booking'}
-            onPress={() => {
-              // Navigating back
-              navigation.goBack();
-            }}
-          />
+        <View className="pb-5 pt-0" style={{marginHorizontal: RPW(6)}}>
+          <View className="mt-5">
+            <Header title={t('Booking')} />
+          </View>
           <View style={{marginHorizontal: RPW(6)}}>
             <View className="my-10 flex flex-row space-x-5">
               <Icon
@@ -94,8 +100,6 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
                 Use my current locations
               </Text>
             </View>
-
-            
 
             {/* Conditionally render the address form */}
             {isComponentVisible && <View />}
@@ -121,11 +125,13 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
                     //setSelectedRadio(item.value0)
                     toggleView();
                   }}
-                  
-                  style={[styles.touchable, selectedRadio === item.id && styles.selected]}
+                  style={[
+                    styles.touchable,
+                    selectedRadio === item.id && styles.selected,
+                  ]}
                   //onPressOut={handlePressOut}
                   //style={[styles.touchable, isPressed && styles.pressed]}
-                  >
+                >
                   {/* {selectedRadio === item.id ? (
 
 
@@ -133,26 +139,29 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
 
 
                   ) : null}  */}
-                  
 
-                  <View className="flex flex-row justify-start space-x-4 my-5 " >
-                 
+                  <View className="flex flex-row justify-start space-x-4 my-5 ">
                     {/* Radio button view */}
                     <View style={styles.radio}>
                       {/* Conditional rendering of radio button background */}
                       {selectedRadio === item.id ? (
                         <View style={styles.selectedRadio}>
                           <View style={styles.radioBg}></View>
-                          </View>
-                          
-                       
+                        </View>
                       ) : null}
                     </View>
 
                     <View className="flex flex-col divide-y divide-black ">
-                      <View >
+                      <View>
                         {/* Displaying text values */}
-                        <Text style={selectedRadio===item.id && styles.text}>
+                        <Text
+                          className="font-semibold"
+                          style={selectedRadio === item.id && styles.text}>
+                          {item.value1}
+                        </Text>
+                        <Text
+                          className="text-sm text-primaryGrey"
+                          style={selectedRadio === item.id && styles.text}>
                           {item.value2}, {item.value3}, {item.value4},
                           {item.value5}
                         </Text>
@@ -163,12 +172,19 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
               ))}
             </View>
           </View>
-          
-          <Pressable >
-          <View className="flex flex-row space-x-5 pt-10" style={{marginHorizontal: RPW(6)}}>
-            <Icon name='location-dot' size={25} color={Colors.SecondaryBlue}></Icon>
-            <Text className="text-lg font-semibold text-primaryBlue">Add different location</Text>
-          </View>
+
+          <Pressable onPress={navigateToAddNewLocationScreen}>
+            <View
+              className="flex flex-row space-x-5 pt-10"
+              style={{marginHorizontal: RPW(6)}}>
+              <Icon
+                name="location-dot"
+                size={25}
+                color={Colors.SecondaryBlue}></Icon>
+              <Text className="text-lg font-semibold text-primaryBlue">
+                Add different location
+              </Text>
+            </View>
           </Pressable>
 
           <View className=" flex flex-row justify-center pt-20 pb-20 pl-12">
@@ -179,6 +195,7 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
                   width: 300,
                   marginRight: 50,
                   backgroundColor: Colors.PrimaryBlue,
+                  marginVertical: RPH(6),
                 },
               ]}
               onPress={navigateToPaymentMethodScreen}>
@@ -201,7 +218,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  selectedRadio:{
+  selectedRadio: {
     width: 24,
     height: 24,
     borderWidth: 2,
@@ -218,19 +235,18 @@ const styles = StyleSheet.create({
   },
 
   touchable: {
-    paddingLeft:10,
-    marginBottom:5,
+    paddingLeft: 10,
+    marginBottom: 5,
     borderRadius: 10,
     backgroundColor: Colors.PrimaryWhite,
-    color:Colors.PrimaryWhite
+    color: Colors.PrimaryWhite,
   },
   selected: {
-    color:Colors.PrimaryWhite,
+    color: Colors.PrimaryWhite,
     backgroundColor: Colors.SecondaryBlue,
-    
   },
 
   text: {
-    color:Colors.PrimaryWhite
-  }
+    color: Colors.PrimaryWhite,
+  },
 });

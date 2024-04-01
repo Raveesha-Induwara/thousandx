@@ -1,31 +1,38 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {ScrollView, View, Linking, Dimensions} from 'react-native';
+import {ScrollView, View, Linking, Dimensions, Keyboard} from 'react-native';
 import {Image, KeyboardAvoidingView, Text} from '../../components/rneui';
 import React, {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Button} from '@rneui/themed';
+import {Header} from '../../components/HeaderNav';
 
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
 
-import Header from '../../components/header/HeaderJiyath';
-import TaskerDetails from './Data/TaskerDetails';
+//import Header from '../../components/header/HeaderJiyath';
+import TaskerDetails from '../../data/TaskerDetails';
 import axios from 'axios';
 
 export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
   const navigation = useNav(); // Navigation instance
   const {t} = useTranslation(); // Translation function
+  const [loading, setLoading] = useState<boolean>(false);
   const taskerDetails = new TaskerDetails(); // Tasker details data
 
   const [serviceDetails, setServiceDetails] = useState({});
 
   // Get screen dimension
   const screenWidth = Dimensions.get('window').width;
+  const screenHeight = Dimensions.get('window').height;
 
   // RPH and RPW are functions to set responsive width and height
   const RPW = (percentage: number) => {
     return (percentage / 100) * screenWidth;
+  };
+
+  const RPH = (percentage: number) => {
+    return (percentage / 100) * screenHeight;
   };
 
   const makeCall = () => {
@@ -54,11 +61,13 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
       <ScrollView
         keyboardShouldPersistTaps={'handled'}
         className=" h-screen bg-white">
-        <View className="pb-5 pt-0">
-          <Header title={'Tasker Profile'} onPress={() => {}} />
-        </View>
+        <View
+          className="my-5"
+          style={{marginHorizontal: RPW(6), marginVertical: RPH(10)}}>
+          <View className="mt-5">
+            <Header title={t('Tasker Profile')} />
+          </View>
 
-        <View className="my-5" style={{marginHorizontal: RPW(6)}}>
           {/* <AntDesign name="left" /> */}
           <View
             className="flex flex-row justify-center space-x-5"
@@ -66,7 +75,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
             <View className="border-black h-32 w-32  rounded-full">
               <Image
                 className="h-32 w-32  rounded-full "
-                source={require('../TaskerProfile/ImageComponent/tasker.jpg')}
+                source={require('../../assets/app-images/tasker.jpg')}
               />
             </View>
 
@@ -96,7 +105,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                   <Text className="mt-4">{serviceDetails.jobDescription}</Text>
                   <Text className="font-bold mt-4 text-primaryBlue">
                     {serviceDetails.price}
-                    <Text>Onwards</Text>
+                    <Text> Onwards</Text>
                   </Text>
                   <View
                     className="flex flex-row justify-center   p-8 gap-1"
@@ -205,33 +214,23 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
           </View>
 
           <View className="flex flex-row justify-center">
-            <View className="pt-32 pb-20 pl-12">
+            <View className="mb-8 mt-10">
               <Button
-                buttonStyle={[
-                  {
-                    height: 50,
-                    width: 300,
-                    marginRight: 50,
-                    backgroundColor: Colors.PrimaryBlue,
-                  },
-                ]}
+                loading={loading}
+                title={t('Book now')}
+                buttonStyle={{
+                  backgroundColor: Colors.SecondaryBlue,
+                  marginHorizontal: RPW(8),
+                  marginVertical: RPH(6)
+                }}
                 onPress={() => {
                   navigation.navigate('Scheduling');
-                }}>
-                BOOKING
-              </Button>
+                }}
+              />
             </View>
           </View>
 
           {/* <Text className="text-red-600 font-extrabold">Kavya</Text> */}
-        </View>
-
-        <View className="p-8 pb-0 pt-0 flex items-center h-full bg-yellow-300">
-          {/* <Text>Tasker Profile Screen</Text>
-          <Text className="bg-black text-white">Kavya</Text> */}
-
-          {/* <Text>{route.params.username}</Text> */}
-          {/* <Text>{route.params.password}</Text> */}
         </View>
       </ScrollView>
     </KeyboardAvoidingView>

@@ -1,5 +1,5 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {Image, Pressable, ScrollView, View} from 'react-native';
+import {Image, Dimensions, ScrollView, View} from 'react-native';
 import {
   KeyboardAvoidingView,
   Text,
@@ -7,12 +7,15 @@ import {
 } from '../../components/rneui';
 import React, {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import Header from '../../components/header/HeaderJiyath';
+import { Header } from '../../components/HeaderNav';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
 import OrdersInfo from '../../data/OrderInfo';
 import CompletedOrdersInfo from '../../data/CompletedOrderInfo';
 import {invoiceData} from '../../data/InvoiceData';
+import TimeSlots from '../../data/TimeSlots';
+import {paymentMethodInfo} from '../../data/PaymentMethods';
+import TaskerDetails from '../../data/TaskerDetails';
 import axios from 'axios';
 
 // Define the CompletedOrderScreen component
@@ -25,171 +28,161 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
   const [completedOrderDetails, setCompletedOrderDetails] = useState({});
   const [priceDetails, setPriceDetails] = useState([]);
 
-  // Function to navigate to Review screen
-  const goToReviewScreen = () => {
-    navigation.navigate('Review');
+  // Create instance of TimeSlots class
+  const timeSlots = new TimeSlots();
+
+  const taskerDetails = new TaskerDetails(); // Tasker details data
+
+  // Get screen dimension
+  const screenWidth = Dimensions.get('window').width;
+  const screenHeight = Dimensions.get('window').height;
+
+  // RPH and RPW are functions to set responsive width and height
+  const RPW = (percentage: number) => {
+    return (percentage / 100) * screenWidth;
   };
 
-  // Function to navigate to ChatScreen
-  const goToChatScreen = () => {
-    navigation.navigate('ChatScreen');
+  const RPH = (percentage: number) => {
+    return (percentage / 100) * screenHeight;
   };
-
-  // Function to navigate to OrderInvoice screen
-  const goToInvoiceScreen = () => {
-    navigation.navigate('OrderInvoice');
-  };
-
   //api call for order details
-  useEffect(() => {
-    axios
-      .get('http://10.0.2.2:4000/dev/api/v1/completedOrder/1')
-      .then(res => {
-        //console.log(res.data);
-        setCompletedOrderDetails(res.data);
-        // setLoading(false);
-      })
-      .catch(err => {
-        console.log(err);
-      });
-      //console.log(completedOrderDetails);
-  }, []);
-
+  // useEffect(() => {
+  //   axios
+  //     .get('http://10.0.2.2:4000/dev/api/v1/completedOrder/1')
+  //     .then(res => {
+  //       //console.log(res.data);
+  //       setCompletedOrderDetails(res.data);
+  //       // setLoading(false);
+  //     })
+  //     .catch(err => {
+  //       console.log(err);
+  //     });
+  //   //console.log(completedOrderDetails);
+  // }, []);
 
   //api call for price details
-  useEffect(() => {
-    axios
-      .get('http://10.0.2.2:4000/dev/api/v1/booking/invoice/invoiceId')
-      .then(res => {
-        //console.log(res.data);
-        setPriceDetails(res.data);
-        // setLoading(false);
-      })
-      .catch(err => {
-        console.log(err);
-      });
-      console.log(priceDetails);
-      console.log(priceDetails.bookingID)
-  }, []);
+  // useEffect(() => {
+  //   axios
+  //     .get('http://10.0.2.2:4000/dev/api/v1/booking/invoice/invoiceId')
+  //     .then(res => {
+  //       //console.log(res.data);
+  //       setPriceDetails(res.data);
+  //       // setLoading(false);
+  //     })
+  //     .catch(err => {
+  //       console.log(err);
+  //     });
+  //   console.log(priceDetails);
+  //   console.log(priceDetails.bookingID);
+  // }, []);
 
   return (
-
     <KeyboardAvoidingView>
+      
       <ScrollView
         keyboardShouldPersistTaps={'handled'}
         className="bg-white h-screen">
-        <View className="p-8 pb-0 pt-0 flex items-center bg-white h-full">
+        <View className="pb-5 pt-0" style={{marginHorizontal: RPW(6)}}>
           {/* Header */}
-          <Header
-            title={'Completed Order'}
-            onPress={() => {
-              // Navigating back
-              navigation.goBack();
-            }}
-          />
-          <View>
+          <View className="mt-5">
+            <Header title={t('Booking Completed')} />
+          </View>
+          
+          <View style={{marginHorizontal: RPW(6)}}>
             {/* Order details */}
-            <View className="pt-5 divide-y divide-black space-y-5">
-              <View>
-                {/* Order ID */}
-                <View className="flex flex-row justify-center ">
-                  <Text className="text-cyan-500">Order ID : {completedOrderDetails._id}</Text>
-                </View>
-                {/* Order completion message */}
-                <View className="flex flex-row justify-center">
-                  <Text className="text-lg font-bold">Order Completed!</Text>
-                </View>
-                {/* Tasker completion message */}
-                <View className="flex flex-row justify-center">
-                  <Text>
-                    <Text className="text-primaryBlue font-semibold">
-                      {completedOrderDetails.businessName}
-                    </Text>{' '}
-                    has completed your task.
-                  </Text>
-                </View>
-                {/* Thank you message */}
-                <View className="flex flex-row justify-center">
-                  <Text>Thanks for taking service from us.</Text>
-                </View>
-                {/* Order details */}
-                <View className="pt-3">
-                  <View className="flex flex-row space-x-2">
-                    {/* Tasker location */}
-                    <Icon
-                      name="location-dot"
-                      size={20}
-                      color={Colors.PrimaryGrey}></Icon>
-                    <Text className="text-sm">{completedOrderDetails.taskerLocation}</Text>
-                  </View>
-                  {/* Order date and time */}
-                  <View className="flex flex-row space-x-2 pt-2">
-                    <Icon
-                      name="calendar-week"
-                      size={15}
-                      color={Colors.PrimaryGrey}></Icon>
-                    <Text className="text-sm">
-                      {completedOrderDetails.date}, {completedOrderDetails.time}
-                    </Text>
-                  </View>
-                </View>
+            <View>
+              <View className="pt-2 pb-10 flex flex-row justify-center my-5">
+                <Icon
+                  name="circle-check"
+                  size={125}
+                  color={Colors.SecondaryBlue}></Icon>
               </View>
               {/* Action buttons */}
-              <View className="flex flex-row space-x-20 justify-center pt-5">
-                {/* Button to navigate to Review screen */}
-                <Pressable onPress={goToReviewScreen}>
-                  <View>
-                    <Icon
-                      name="star"
-                      size={35}
-                      color={Colors.PrimaryBlue}></Icon>
-                  </View>
-                </Pressable>
-                {/* Button to navigate to ChatScreen */}
-                <Pressable onPress={goToChatScreen}>
-                  <View>
-                    <Icon
-                      name="message"
-                      size={35}
-                      color={Colors.PrimaryBlue}></Icon>
-                  </View>
-                </Pressable>
-                {/* Button to navigate to OrderInvoice screen */}
-                <TouchableOpacity onPress={goToInvoiceScreen}>
-                  <View>
-                    <Icon
-                      name="file-invoice"
-                      size={35}
-                      color={Colors.PrimaryBlue}></Icon>
-                  </View>
-                </TouchableOpacity>
+
+              <View className="flex flex-row justify-center">
+                <Text className="text-lg font-semibold">
+                  Booked and Done!
+                </Text>
               </View>
-              {/* Order and price details */}
-              <View>
-                {/* Order details */}
-                <View className="flex flex-row space-x-2 pt-5">
-                  <Icon
-                    name="circle-info"
-                    size={15}
-                    color={Colors.PrimaryGrey}></Icon>
-                  <View>
-                    <Text className="text-base font-semibold">
-                      Order Details
-                    </Text>
-                    <Text className="text-sm">{completedOrderDetails.serviceType}</Text>
+              <View className="flex flex-row justify-center">
+                <Text className="text-primaryBlue">Order Id : </Text>
+              </View>
+
+              <View className="bg-primaryLightGrey my-5 pb-3 pl-3 flex flex-col divide-y">
+                <View className="divide-y divide-black">
+                  <View className="flex flex-row space-x-2 pt-5 pb-5">
+                    <Icon
+                      name="indent"
+                      size={20}
+                      color={Colors.SecondaryBlue}></Icon>
+                    <View>
+                      <Text className="text-base font-medium">
+                        {taskerDetails.taskerInfo[0].taskTitle}
+                      </Text>
+                      <Text className="text-sm text-primaryGrey">
+                        {taskerDetails.taskerInfo[0].task}
+                      </Text>
+                    </View>
+                  </View>
+
+                  <View className="pt-5 pb-5 flex flex-row justify-start space-x-5">
+                    <View>
+                      <Image
+                        className="h-10 w-10  rounded-full "
+                        source={require('../../assets/app-images/tasker.jpg')}
+                      />
+                    </View>
+                    <View className="flex flex-col align-middle">
+                      <Text className="text-base font-medium">
+                        {taskerDetails.taskerInfo[0].name}
+                      </Text>
+                      <View className="flex flex-row space-x-3">
+                        <Icon
+                          name="star"
+                          size={15}
+                          className="gap-2"
+                          color={Colors.PrimaryYellow}
+                        />
+                        <Text className=" font-semibold text-sm text-primaryBlue">{taskerDetails.taskerInfo[0].rating}</Text>
+                        <Text className=" font-semibold text-sm text-primaryBlue">( {taskerDetails.taskerInfo[0].reviewCount} reviews )</Text>
+                      </View>
+                    </View>
                   </View>
                 </View>
-                
-                {/* Price details */}
-                <View className="flex flex-row space-x-2 pt-5">
-                  <Icon name="tag" size={15} color={Colors.PrimaryGrey}></Icon>
-                  <View>
-                    <Text className="text-base font-semibold">
-                      Price Details
-                    </Text>
-                  
-                    {/* Invoice items */}
-                    {/* {priceDetails.items.map(item => (
+              </View>
+
+              <View className="mb-10">
+                {/* Order and price details */}
+                <View className="pt-3 divide-y divide-black space-y-5">
+                  {/* Order details */}
+                  <View className="flex flex-row space-x-2 pt-5">
+                    <Icon
+                      name="clock"
+                      size={20}
+                      color={Colors.SecondaryBlue}></Icon>
+                    <View>
+                      <Text className="text-base font-medium">Date & Time</Text>
+                      <Text className="text-sm text-primaryGrey">
+                        {timeSlots.timeSlotInfo[0].slotsp[0].name},{' '}
+                        {timeSlots.timeSlotInfo[0].date}
+                      </Text>
+                    </View>
+                  </View>
+
+                  {/* Price details */}
+                  <View className="flex flex-row space-x-2 pt-5">
+                    <Icon
+                      name="comments-dollar"
+                      size={20}
+                      color={Colors.SecondaryBlue}></Icon>
+                    <View>
+                      <Text className="text-base font-medium">Paid with</Text>
+                      <Text className="text-sm text-primaryGrey">
+                        {paymentMethodInfo[1].method}
+                      </Text>
+
+                      {/* Invoice items */}
+                      {/* {priceDetails.items.map(item => (
                       <View key={item.id} className="flex flex-row space-x-10">
                         <Text>{item.itemName}</Text>
                         <Text>
@@ -198,24 +191,7 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
                         <Text>{item.totalPrice}</Text>
                       </View>
                     ))} */}
-                  </View>
-                </View>
-                
-                {/* Picture of completed work */}
-                <View className="flex flex-row space-x-2 pt-5">
-                  <Icon
-                    name="image"
-                    size={15}
-                    color={Colors.PrimaryGrey}></Icon>
-                  <View>
-                    <Text className="text-base font-semibold">
-                      Picture of completed work
-                    </Text>
-                    {/* Display image of completed work */}
-                    <Image
-                      source={completedOrder.completedWorkImages}
-                      className="w-32 h-32"
-                    />
+                    </View>
                   </View>
                 </View>
               </View>

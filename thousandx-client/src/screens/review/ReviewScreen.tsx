@@ -40,32 +40,13 @@ export const ReviewScreen: Screen<'Review'> = ({route}) => {
         <View className="p-8 pb-0 pt-0 flex items-center bg-white h-full">
           {/* Header */}
           <Header
-            title={'Completed Order'}
+            title={'Card Details'}
             onPress={() => {
               // Navigating back
               navigation.goBack();
             }}
           />
-          <View
-            style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
-            <TextInput
-              style={{
-                borderWidth: 1,
-                padding: 10,
-                marginBottom: 20,
-                width: 200,
-              }}
-              placeholder="Enter text"
-              value={inputText}
-              onChangeText={setInputText}
-            />
-            <TouchableOpacity onPress={handleButtonPress}>
-              <Text
-                style={{padding: 10, backgroundColor: 'blue', color: 'white'}}>
-                Press Me
-              </Text>
-            </TouchableOpacity>
-          </View>
+          
           {/* <Text>{route.params.username}</Text> */}
           {/* <Text>{route.params.password}</Text> */}
         </View>
