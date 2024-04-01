@@ -1,0 +1,252 @@
+import {Image, StatusBar, Text, TouchableOpacity, View} from 'react-native';
+import React, {useState} from 'react';
+import {
+  NavigationProp,
+  useFocusEffect,
+  useNavigation,
+} from '@react-navigation/native';
+import {Colors} from '../../utils/Colors';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import {ScrollView} from '../../components/rneui';
+import {useTranslation} from 'react-i18next';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {RootStackParamList} from '../../navigation/RootNavigation';
+const Profile = () => {
+  StatusBar.setBackgroundColor(Colors.PrimaryBlue);
+  const navigation = useNavigation<NavigationProp<RootStackParamList>>();
+  const {t} = useTranslation();
+
+  const [selectedImage, setSelectedImage] = useState<null | string>(null); // State to store selected image
+
+  const loadSelectedImage = async () => {
+    try {
+      const storedImage = await AsyncStorage.getItem('selectedImage');
+      if (storedImage) {
+        setSelectedImage(storedImage);
+      }
+    } catch (error) {
+      console.error('Error loading selected image:', error);
+    }
+  };
+  // Use useFocusEffect to run the effect when the screen comes into focus
+  useFocusEffect(
+    React.useCallback(() => {
+      loadSelectedImage();
+    }, []),
+  );
+
+  return (
+    <>
+      <StatusBar
+        barStyle={'dark-content'}
+        backgroundColor={Colors.SecondaryBlue}
+      />
+      <ScrollView className="bg-primaryWhite">
+        {/* <HeaderMyProfile /> */}
+        <View className="bg-secondaryBlue flex-row pt-12 flex-initial items-center justify-center">
+          <Text className=" text-xl font-bold text-white  ">
+            {t('My Profile')}
+          </Text>
+        </View>
+
+        <View className="flex-1 bg-secondaryBlue">
+          <View className="items-center mb-3 pt-5">
+            <Image
+              source={{
+                uri: selectedImage || '../../assets/Images/Profile-pic.jpg', //add a default image for the start
+              }} // Replace with your profile image source
+              className="w-32 h-32 rounded-full"
+            />
+          </View>
+
+          <View className="items-center">
+            {/* Name */}
+            <Text className="text-base font-bold mb-2 text-white">
+              raveesha
+            </Text>
+
+            {/* Email */}
+            <Text className="text-base font-bold mb-2 text-purple-300">
+              RAVEESHA@GMAIL.COM
+            </Text>
+          </View>
+        </View>
+
+        <View className=" flex-1 bg-white">
+          {/*Add the tab of edit profile screen*/}
+          <TouchableOpacity
+            className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-4 border-neutral-600"
+            onPress={() => {
+              // Navigating to EditProfileScreen
+              navigation.navigate('EditProfileScreen');
+            }}>
+            <View className="w-9 items-center">
+              <AntDesign name="user" size={20} color={Colors.PrimaryBlack} />
+            </View>
+            <View className="flex-1 justify-center ">
+              <Text className="font-semibold text-black text-lg">
+                {t('Edit Profile')}
+              </Text>
+            </View>
+            <View className="w-9 items-center">
+              <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
+            </View>
+          </TouchableOpacity>
+          {/*Add the tab of manage screen*/}
+          <TouchableOpacity
+            className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
+            onPress={() => {
+              // Navigating to manage address screen
+              //add the screen name
+              navigation.navigate('AddressManage');
+            }}>
+            <View className="w-9 items-center">
+              <AntDesign
+                name="enviromento"
+                size={20}
+                color={Colors.PrimaryBlack}
+              />
+            </View>
+            <View className="flex-1 justify-center ">
+              <Text className="font-semibold text-black text-lg">
+                {t('Manage Address')}
+              </Text>
+            </View>
+            <View className="w-9 items-center">
+              <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
+            </View>
+          </TouchableOpacity>
+          {/*Add the tab of Language screen*/}
+          <TouchableOpacity
+            className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
+            onPress={() => {
+              // Navigating to Language screen
+              //add the screen name
+              navigation.navigate('LanguageSelectionScreen');
+            }}>
+            <View className="w-9 items-center">
+              <AntDesign name="earth" size={20} color={Colors.PrimaryBlack} />
+            </View>
+            <View className="flex-1 justify-center ">
+              <Text className="font-semibold text-black text-lg">
+                {t('Language')}
+              </Text>
+            </View>
+            <View className="w-9 items-center">
+              <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
+            </View>
+          </TouchableOpacity>
+          {/*Add the tab of Settings screen*/}
+          <TouchableOpacity
+            className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
+            onPress={() => {
+              // Navigating to Settings screen
+              //add the screen name
+              navigation.navigate('LanguageSelectionScreen');
+            }}>
+            <View className="w-9 items-center">
+              <AntDesign name="setting" size={24} color={Colors.PrimaryBlack} />
+            </View>
+            <View className="flex-1 justify-center ">
+              <Text className="font-semibold text-black text-lg">
+                {t('Settings')}
+              </Text>
+            </View>
+            <View className="w-9 items-center">
+              <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
+            </View>
+          </TouchableOpacity>
+          {/*Add the tab of Help & FAQ screen*/}
+          <TouchableOpacity
+            className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
+            onPress={() => {
+              // Navigating to Help & FAQ screen
+              //add the screen name
+              navigation.navigate('LanguageSelectionScreen');
+            }}>
+            <View className="w-9 items-center">
+              <AntDesign
+                name="question"
+                size={26}
+                color={Colors.PrimaryBlack}
+              />
+            </View>
+            <View className="flex-1 justify-center ">
+              <Text className="font-semibold text-black text-lg">
+                {t('Help & FAQ')}
+              </Text>
+            </View>
+            <View className="w-9 items-center">
+              <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
+            </View>
+          </TouchableOpacity>
+          {/*Add the tab of  Privacy and Policy screen*/}
+          <TouchableOpacity
+            className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
+            onPress={() => {
+              // Navigating to  Privacy and Policy screen
+              //add the screen name
+              navigation.navigate('LanguageSelectionScreen');
+            }}>
+            <View className="w-9 items-center">
+              <AntDesign
+                name="solution1"
+                size={24}
+                color={Colors.PrimaryBlack}
+              />
+            </View>
+            <View className="flex-1 justify-center ">
+              <Text className="font-semibold text-black text-lg">
+                {t('Privacy and Policy')}
+              </Text>
+            </View>
+            <View className="w-9 items-center">
+              <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
+            </View>
+          </TouchableOpacity>
+          {/*Add the tab of  Privacy and Policy screen*/}
+          <TouchableOpacity
+            className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
+            onPress={() => {
+              // Navigating to  Privacy and Policy screen
+              //add the screen name
+              navigation.navigate('LanguageSelectionScreen');
+            }}>
+            <View className="w-9 items-center">
+              <AntDesign
+                name="infocirlceo"
+                size={24}
+                color={Colors.PrimaryBlack}
+              />
+            </View>
+            <View className="flex-1 justify-center ">
+              <Text className="font-semibold text-black text-lg">
+                {t('Terms of use')}
+              </Text>
+            </View>
+            <View className="w-9 items-center">
+              <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
+            </View>
+          </TouchableOpacity>
+          {/* Logout button with icon */}
+          <TouchableOpacity
+            className="flex-row items-center bg-white p-2.5 rounded-xl mx-3 mt-2 mb-56"
+            onPress={() => {
+              // Handle logout
+            }}>
+            <View className="w-7 items-center">
+              <AntDesign name="logout" size={24} color={Colors.SecondaryRed} />
+            </View>
+            <View className="flex-1 justify-center ml-2.5 ">
+              <Text className="font-semibold text-red-500 text-base">
+                {t('Logout')}
+              </Text>
+            </View>
+          </TouchableOpacity>
+        </View>
+      </ScrollView>
+    </>
+  );
+};
+
+export default Profile;

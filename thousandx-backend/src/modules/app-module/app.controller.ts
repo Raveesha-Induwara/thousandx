@@ -1,14 +1,5 @@
 import { Controller, Get } from '@nestjs/common';
-import { AppService } from './app.service';
 // import { Public } from '../common/public-endpoint';
 
-@Controller('grrr')
-export class AppController {
-  constructor(private readonly appService: AppService) {}
-
-  // @Public()
-  @Get()
-  getHello(): string {
-    return this.appService.getHello();
-  }
-}
+@Controller('hello')
+export class AppController {}

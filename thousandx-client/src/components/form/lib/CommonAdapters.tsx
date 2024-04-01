@@ -150,16 +150,16 @@ export default class CommonAdapters {
       name: 'phone',
       message: 'Should be valid phone number',
       validator: async (_: any, value: any) => {
-        console.log('XXXXX', value);
+        //console.log('XXXXX', value);
         if (value === undefined || value === '') {
-          console.log('XXXXXY', value);
+          //console.log('XXXXXY', value);
           return;
         }
         if (!value || isValidPhoneNumber(value)) {
-          console.log('XXXXXZ', value);
+          //console.log('XXXXXZ', value);
           return;
         } else {
-          console.log('XXXXXE', value);
+          //console.log('XXXXXE', value);
           throw Error('Invalid phone number');
         }
       },

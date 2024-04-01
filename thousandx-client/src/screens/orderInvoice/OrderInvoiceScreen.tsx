@@ -1,0 +1,168 @@
+import {View, Text, StyleSheet, ActivityIndicator} from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
+import React, {useCallback, useState} from 'react';
+import {Screen} from '../../navigation/RootNavigation';
+//import {invoiceData} from '../../data/InvoiceData';
+import {ScrollView} from '../../components/rneui';
+import {Colors} from '../../utils/Colors';
+import axios from 'axios';
+import {useFocusEffect} from '@react-navigation/native';
+import {useConnection} from '@sezenta/react-native-connection';
+
+const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
+  const [invoice, setInvoice] = useState([]);
+  const [isLoading, setLoading] = useState(true);
+  const connection = useConnection();
+
+  // const fetchDataFromMongoDB = async () => {
+  //   axios
+  //     .get(
+  //       `http://10.0.2.2:3000/dev/api/v1/booking/invoice/${route.params.invoiceId}`,
+  //     )
+  //     .then(res => {
+  //       //console.log(res.data);
+  //       setInvoice(res.data);
+  //       setLoading(false);
+  //       console.log(res.data);
+  //     })
+  //     .catch(err => {
+  //       console.log(err);
+  //     });
+  // };
+
+  const fetchDataFromMongoDB = () => {
+    try {
+      const res = connection.get(`booking/invoice/${route.params.invoiceId}`);
+      res.then(res => {
+        setInvoice(res.data);
+        setLoading(false);
+      });
+    } catch (e) {
+      console.log('Error', e);
+    }
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      fetchDataFromMongoDB();
+    }, [connection]),
+  );
+
+  if (isLoading) {
+    return (
+      <View className="justify-center flex-1">
+        <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
+      </View>
+    );
+  } else {
+    return (
+      <SafeAreaView className="flex-1 bg-primaryWhite">
+        <ScrollView>
+          <View className="flex-1 px-6 pt-10 ">
+            {/* title */}
+            <View className="w-full">
+              <Text className="text-2xl font-bold text-center text-colors-PrimaryBlack">
+                Invoice
+              </Text>
+            </View>
+
+            {/* invoice info */}
+            <View className="justify-between mt-8">
+              <View className="flex-row">
+                <Text style={styles.label}>Invoice Number:</Text>
+                <Text style={styles.text}>{invoice.invoiceId}</Text>
+              </View>
+              <View className="flex-row mt-1">
+                <Text style={styles.label}>Invoice Date:</Text>
+                <Text style={styles.text}>{invoice.createdAt}</Text>
+              </View>
+            </View>
+
+            {/* Customer Info */}
+            <View className="mt-2 border-t-[1px] border-colors-PrimaryBlack" />
+            <View className="mt-5">
+              <Text style={styles.subtitle}>Customer Information</Text>
+              <View className="flex-row my-2">
+                <Text style={styles.label}>Name:</Text>
+                <Text style={styles.text}>{invoice.customerID}</Text>
+              </View>
+              <View className="flex-row my-2">
+                <Text style={styles.label}>No:</Text>
+                <Text style={styles.text}>{invoice.taskerID}</Text>
+              </View>
+              <View className="flex-row my-2">
+                <Text style={styles.label}>Address:</Text>
+                <Text style={styles.text}>{}</Text>
+              </View>
+            </View>
+
+            {/* Item info */}
+            <View className="border-t-[1px] border-colors-PrimaryBlack mt-2" />
+            <View className="mt-5">
+              <Text style={styles.subtitle}>Invoice Items</Text>
+              {invoice.items.map((item, index) => (
+                <View style={styles.item} key={index}>
+                  <Text style={styles.itemName}>{item.itemName}</Text>
+                  <Text style={styles.itemDetails}>
+                    {item.Quantity} x Rs.{item.unitPrice}
+                  </Text>
+                  <Text style={styles.itemTotal}>Rs.{item.totalPrice}</Text>
+                </View>
+              ))}
+            </View>
+
+            {/* Total Amount */}
+            <View className="border-t-[1px] border-colors-PrimaryBlack mt-2" />
+            <View style={styles.totalContainer}>
+              <Text style={styles.label}>Total:</Text>
+              <Text style={styles.total}>Rs.{}</Text>
+            </View>
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+};
+
+const styles = StyleSheet.create({
+  label: {
+    color: Colors.PrimaryBlack,
+    fontWeight: 'bold',
+  },
+  text: {
+    color: 'grey',
+    marginLeft: 5,
+    fontWeight: '600',
+  },
+
+  subtitle: {
+    color: Colors.PrimaryBlack,
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 10,
+  },
+  item: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginVertical: 5,
+  },
+  itemName: {
+    fontSize: 16,
+  },
+  itemDetails: {},
+  itemTotal: {
+    fontWeight: 'bold',
+  },
+  totalContainer: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    marginTop: 20,
+  },
+  total: {
+    color: Colors.PrimaryBlack,
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+});
+
+export default OrderInvoiceScreen;

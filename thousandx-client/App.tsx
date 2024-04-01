@@ -1,48 +1,24 @@
-import React, {FC, useEffect} from 'react';
+import React, {FC, useCallback, useEffect} from 'react';
 import {ButtonProps, createTheme, ThemeProvider} from '@rneui/themed';
-
 import {useColorScheme} from 'nativewind';
 import {RootNavigator} from './src/navigation/RootNavigator';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {ConnectionProvider} from '@sezenta/react-native-connection';
 import {Platform, StatusBar} from 'react-native';
-
 import {FormConfigProvider} from './src/components/form-components/FormConfigProvider';
 import {EventContextProvider} from './src/components/form/lib/EventContext';
-
-import {API_BASE} from '@env';
-import i18n from 'i18next';
-import {initReactI18next} from 'react-i18next';
 import './src/assets/i18n/i18n';
+import {API_BASE, LOG_NETWORK} from '@env';
 
-i18n
-  .use(initReactI18next) // passes i18n down to react-i18next
-  .init({
-    // the translations
-    // (tip move them in a JSON file and import them,
-    // or even better, manage them via a UI: https://react.i18next.com/guides/multiple-translation-files#manage-your-translations-with-a-management-gui)
-    resources: {
-      en: {
-        translation: {
-          'Welcome to React': 'Welcome to React and react-i18next',
-        },
-      },
-    },
-    lng: 'en', // if you're using a language detector, do not define the lng option
-    fallbackLng: 'en',
-
-    interpolation: {
-      escapeValue: false, // react already safes from xss => https://www.i18next.com/translation-function/interpolation#unescape
-    },
-  });
 console.log('API_URL', API_BASE);
+console.log('LOG_NETWORK', LOG_NETWORK);
 
 export const FONT_FAMILY = 'Poppins';
 
 const theme = createTheme({
   lightColors: {
-    primary: '#38A188',
-    secondary: '#EFFAF8',
+    primary: '#4169e1',
+    secondary: '#001899',
     white: '#fff',
     black: '#000',
     grey0: '#767676',
@@ -203,9 +179,14 @@ const App: FC = () => {
   //   }
   // }, []);
 
+  const userIdProvider = useCallback((u: any) => 'default', []);
   return (
     <EventContextProvider>
-      <ConnectionProvider baseUrl={API_BASE} userId={u => u?.id}>
+      <ConnectionProvider
+        baseUrl={API_BASE}
+        profile="default"
+        userId={userIdProvider}
+        logEnabled={LOG_NETWORK === 'true'}>
         <ThemeProvider theme={theme}>
           <SafeAreaProvider>
             <FormConfigProvider>
