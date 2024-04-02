@@ -84,7 +84,7 @@ const Profile = () => {
               <AntDesign name="user" size={20} color={Colors.PrimaryBlack} />
             </View>
             <View className="flex-1 justify-center ">
-              <Text className="font-semibold text-black text-lg">
+              <Text className="font-normal text-black text-lg">
                 {t('Edit Profile')}
               </Text>
             </View>
@@ -108,7 +108,7 @@ const Profile = () => {
               />
             </View>
             <View className="flex-1 justify-center ">
-              <Text className="font-semibold text-black text-lg">
+              <Text className="font-normal text-black text-lg">
                 {t('Manage Address')}
               </Text>
             </View>
@@ -128,7 +128,7 @@ const Profile = () => {
               <AntDesign name="earth" size={20} color={Colors.PrimaryBlack} />
             </View>
             <View className="flex-1 justify-center ">
-              <Text className="font-semibold text-black text-lg">
+              <Text className="font-normal text-black text-lg">
                 {t('Language')}
               </Text>
             </View>
@@ -148,7 +148,7 @@ const Profile = () => {
               <AntDesign name="setting" size={24} color={Colors.PrimaryBlack} />
             </View>
             <View className="flex-1 justify-center ">
-              <Text className="font-semibold text-black text-lg">
+              <Text className="font-normal text-black text-lg">
                 {t('Settings')}
               </Text>
             </View>
@@ -172,7 +172,7 @@ const Profile = () => {
               />
             </View>
             <View className="flex-1 justify-center ">
-              <Text className="font-semibold text-black text-lg">
+              <Text className="font-normal text-black text-lg">
                 {t('Help & FAQ')}
               </Text>
             </View>
@@ -196,7 +196,7 @@ const Profile = () => {
               />
             </View>
             <View className="flex-1 justify-center ">
-              <Text className="font-semibold text-black text-lg">
+              <Text className="font-normal text-black text-lg">
                 {t('Privacy and Policy')}
               </Text>
             </View>
@@ -220,7 +220,7 @@ const Profile = () => {
               />
             </View>
             <View className="flex-1 justify-center ">
-              <Text className="font-semibold text-black text-lg">
+              <Text className="font-normal text-black text-lg">
                 {t('Terms of use')}
               </Text>
             </View>
@@ -238,7 +238,7 @@ const Profile = () => {
               <AntDesign name="logout" size={24} color={Colors.SecondaryRed} />
             </View>
             <View className="flex-1 justify-center ml-2.5 ">
-              <Text className="font-semibold text-red-500 text-base">
+              <Text className="font-normal text-red-500 text-lg">
                 {t('Logout')}
               </Text>
             </View>

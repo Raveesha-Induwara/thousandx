@@ -108,7 +108,7 @@ export const HomeScreen = ({}) => {
           }}>
           <View
             className={classNames(
-              'w-15 py-3 px-3 items-center justify-items-center rounded-xl border-2',
+              'w-15 py-3 px-3 items-center justify-items-center rounded-xl bg-primaryLightGrey',
               {
                 'bg-primaryLightGrey border-primaryBlack':
                   item.category === category,
@@ -119,7 +119,7 @@ export const HomeScreen = ({}) => {
             )}>
             <FontAwesome6
               name={item.iconName}
-              size={35}
+              size={30}
               color={
                 item.category === category
                   ? Colors.PrimaryGrey
@@ -128,7 +128,7 @@ export const HomeScreen = ({}) => {
             />
           </View>
 
-          <Text className="mt-1 text-sm font-semibold text-primaryBlack">
+          <Text className="mt-1 text-xs font-normal text-primaryBlack">
             {item.category}
           </Text>
         </TouchableOpacity>
@@ -149,7 +149,9 @@ export const HomeScreen = ({}) => {
           backgroundColor={Colors.SecondaryBlue}
           barStyle={'light-content'}
         />
-        <ScrollView className="flex-grow bg-primaryWhite">
+        <ScrollView
+          className="flex-grow bg-primaryWhite"
+          showsVerticalScrollIndicator={false}>
           {/* Header bar */}
           <View
             className="bg-secondaryBlue flex-1 flex-row px-8 pt-10 pb-5 items-center justify-items-end"
@@ -167,7 +169,7 @@ export const HomeScreen = ({}) => {
 
                   <View>
                     <View className="flex-row items-center">
-                      <Text className="text-base text-white font-extrabold pr-2">
+                      <Text className="text-base text-white font-semibold pr-2">
                         Kottawa
                       </Text>
 
@@ -178,7 +180,7 @@ export const HomeScreen = ({}) => {
                       />
                     </View>
 
-                    <Text className="text-sm text-white font-bold">
+                    <Text className="text-sm text-white font-semibold">
                       456,Hokandara East
                     </Text>
                   </View>
@@ -203,7 +205,7 @@ export const HomeScreen = ({}) => {
           {/* Screen Title */}
 
           <Text
-            className="mt-7 text-lg font-bold text-primaryBlack"
+            className="mt-7 text-lg font-semibold text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Hello, What needs you?')}
           </Text>
@@ -229,7 +231,7 @@ export const HomeScreen = ({}) => {
           {/* Offers Scroller */}
 
           <Text
-            className="mt-10 text-lg font-bold text-primaryBlack"
+            className="mt-10 text-lg font-semibold text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Special offers')}
           </Text>
@@ -239,7 +241,7 @@ export const HomeScreen = ({}) => {
 
           {/* Categories Scroller */}
           <Text
-            className="text-lg font-bold text-primaryBlack"
+            className="text-lg font-semibold text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Categories')}
           </Text>
@@ -256,12 +258,13 @@ export const HomeScreen = ({}) => {
 
           {/* Service Card */}
           <Text
-            className="mt-8 text-lg font-bold text-primaryBlack"
+            className="mt-8 text-lg font-semibold text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Services')}
           </Text>
 
           <ScrollView
+            showsVerticalScrollIndicator={false}
             style={{marginBottom: tabBarHeight + 20, marginHorizontal: RPW(6)}}>
             {servicesCardList.map((item: any, index: number) => (
               <View className="mt-4" key={index}>

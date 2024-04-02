@@ -122,7 +122,7 @@ export const ServiceFilterScreen = () => {
             }>
             {/* Sub category name */}
             <Text
-              className="text-lg font-semibold"
+              className="text-lg font-normal"
               style={
                 item.name === subCategory
                   ? {color: Colors.PrimaryWhite}
@@ -158,7 +158,7 @@ export const ServiceFilterScreen = () => {
             {/* Left side main service category list */}
             <View
               className="py-1 bg-primaryLightGrey justify-items-center"
-              style={{width: RPW(30), height: RPH(74)}}>
+              style={{width: RPW(30), height: RPH(76)}}>
               <FlatList
                 className="mt-4"
                 style={{marginHorizontal: RPW(6)}}
@@ -173,10 +173,10 @@ export const ServiceFilterScreen = () => {
             {/* Right side sub category list */}
             <View
               className="bg-primaryWhite"
-              style={{width: RPW(70), height: RPH(74)}}>
+              style={{width: RPW(70), height: RPH(76)}}>
               {/* Category Heading */}
               <View className="py-2 bg-primaryLightGrey items-center">
-                <Text className="mt-1 text-lg font-bold text-primaryBlack">
+                <Text className="mt-1 text-lg font-normal text-primaryBlack">
                   {mainCategory} Category
                 </Text>
               </View>
@@ -222,6 +222,6 @@ export const ServiceFilterScreen = () => {
 const styles = StyleSheet.create({
   ButtonContainer: {
     paddingHorizontal: RPW(6),
-    marginTop: RPH(88),
+    marginTop: RPH(90),
   },
 });

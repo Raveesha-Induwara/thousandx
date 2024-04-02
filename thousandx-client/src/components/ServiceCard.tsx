@@ -49,23 +49,23 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
             style={styles.Image}
           />
           <View className="ml-5">
-            <Text className="mt-1 text-base text-primaryBlack font-bold">
+            <Text className="mt-1 text-base text-primaryBlack font-semibold">
               {firstName} {lastName}
             </Text>
-            <Text className="text-base font-extrabold">{subCategory}</Text>
+            <Text className="text-base font-semibold">{subCategory}</Text>
           </View>
         </View>
 
         <View className="mt-2">
           {/* Reviews & Rating */}
           <View className="mt-2 ml-5 flex-row">
-            <View className="flex-row">
+            <View className="flex-row items-center">
               <FontAwesome name="star" size={20} color={Colors.PrimaryYellow} />
               <Text className="ml-2 text-sm font-extrabold text-primaryYellow">
                 {rating}
               </Text>
             </View>
-            <Text className="ml-10 text-base font-extrabold text-SecondaryGrey">
+            <Text className="ml-10 text-base font-semibold text-SecondaryGrey">
               {noOfReviews}
               <Text> Reviews</Text>
             </Text>
@@ -74,13 +74,13 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
           {/* Location & hourly rate */}
           <View className="mt-2 ml-5 flex-row">
             {/* Hourly rate */}
-            <View className="flex-row">
+            <View className="flex-row items-center">
               <EvilIcons
                 name="credit-card"
                 size={25}
                 color={Colors.PrimaryBlack}
               />
-              <Text className="ml-2 text-base font-semibold text-primaryBlack">
+              <Text className="ml-1 text-base font-normal text-primaryBlack">
                 3000 onwards
               </Text>
             </View>
@@ -91,7 +91,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
                 size={25}
                 color={Colors.PrimaryBlack}
               />
-              <Text className="ml-2 text-base font-semibold text-primaryBlack">
+              <Text className="ml-1 text-base font-normal text-primaryBlack">
                 {homeTown}
               </Text>
             </View>

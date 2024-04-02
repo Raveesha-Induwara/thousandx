@@ -2,7 +2,7 @@ import * as React from 'react';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 
 import {Colors} from '../../utils/Colors';
-import {ActivityIndicator, FlatList, StatusBar, View} from 'react-native';
+import {ActivityIndicator, FlatList, StatusBar, Text, View} from 'react-native';
 import {useCallback, useState} from 'react';
 import OrderLabel from '../../components/orderLabel/orderLabel';
 import {Header} from '../../components/HeaderNav';
@@ -32,7 +32,7 @@ export const BookingScreen: React.FC = () => {
           <Tab.Navigator
             initialRouteName="Ongoing"
             screenOptions={{
-              tabBarActiveTintColor: Colors.PrimaryBlue,
+              tabBarActiveTintColor: Colors.PrimaryBlack,
               //tabBarContentContainerStyle: {flexBasis: 1},
               // tabBarShowLabel: false,
               tabBarLabelStyle: {
@@ -40,14 +40,14 @@ export const BookingScreen: React.FC = () => {
                 //fontFamily: FontFamily,
                 fontSize: 16,
                 letterSpacing: 0.5,
-                fontWeight: 'bold',
+                fontWeight: 'normal',
                 textTransform: 'none',
               },
-              tabBarInactiveTintColor: Colors.PrimaryBlack,
+              tabBarInactiveTintColor: Colors.PrimaryGrey,
               tabBarStyle: {
                 marginTop: 0,
                 elevation: 0,
-                backgroundColor: Colors.PrimaryLightGrey,
+                backgroundColor: Colors.PrimaryWhite,
                 shadowColor: Colors.PrimaryWhite,
                 //marginHorizontal: 20,
                 //borderRadius: 25,
@@ -55,7 +55,7 @@ export const BookingScreen: React.FC = () => {
               },
               tabBarItemStyle: {},
               //tabBarGap: 1,
-              tabBarIndicatorStyle: {height: 1},
+              tabBarIndicatorStyle: {height: 1.5},
               tabBarPressColor: Colors.PrimaryLightGrey,
               tabBarPressOpacity: 0.2,
             }}>
@@ -97,12 +97,18 @@ const OngoingList: React.FC = () => {
   //loading view when data set loading
   if (isLoading) {
     return (
-      <View className="flex-1 mt-10">
-        <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
+      <View className="flex-1 mt-10 bg-primaryLightGrey">
+        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
       </View>
     );
   } else {
-    return (
+    return bookings.length === 0 ? (
+      <View className="flex-1 justify-center bg-primaryLightGrey">
+        <Text className="text-lg self-center">
+          You don't have any ongoing services
+        </Text>
+      </View>
+    ) : (
       <View className="flex-1 pb-20 bg-primaryLightGrey">
         <FlatList
           //keyExtractor={item => item.id}
@@ -142,12 +148,18 @@ const CompletedList: React.FC = () => {
   //loading view when data set loading
   if (isLoading) {
     return (
-      <View className="flex-1 mt-10">
-        <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
+      <View className="flex-1 mt-10 bg-primaryLightGrey">
+        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
       </View>
     );
   } else {
-    return (
+    return bookings.length === 0 ? (
+      <View className="flex-1 justify-center bg-primaryLightGrey">
+        <Text className="text-lg self-center">
+          You don't have any completed services
+        </Text>
+      </View>
+    ) : (
       <View className="h-[100vh] bg-primaryLightGrey">
         <FlatList
           //keyExtractor={item => item.id}
@@ -187,12 +199,18 @@ const CancelledList: React.FC = () => {
   //loading view when data set loading
   if (isLoading) {
     return (
-      <View className="flex-1 mt-10">
-        <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
+      <View className="flex-1 mt-10 bg-primaryLightGrey">
+        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
       </View>
     );
   } else {
-    return (
+    return bookings.length === 0 ? (
+      <View className="flex-1 justify-center bg-primaryLightGrey">
+        <Text className="text-lg self-center">
+          You don't have any cancelled services
+        </Text>
+      </View>
+    ) : (
       <View className="h-[100vh] bg-primaryLightGrey">
         <FlatList
           //keyExtractor={item => item.id}

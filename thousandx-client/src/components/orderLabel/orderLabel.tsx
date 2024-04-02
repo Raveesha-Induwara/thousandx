@@ -1,4 +1,4 @@
-import {View, Text, TouchableOpacity, Image, ImageProps} from 'react-native';
+import {View, Text, TouchableOpacity, Image} from 'react-native';
 import React from 'react';
 import {useNav} from '../../navigation/RootNavigation';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -22,7 +22,6 @@ interface Booking {
 
 const orderLabel: React.FC<{item: Booking}> = ({item}) => {
   let TextColor: string;
-
   const navigation = useNav();
 
   //change color of date in details label
@@ -59,10 +58,10 @@ const orderLabel: React.FC<{item: Booking}> = ({item}) => {
               style={{width: 80, height: 80, borderRadius: 40}}
             />
           ) : (
-           
           )} */}
           <Image
             source={require('../../assets/app-images/emptyProfile.jpg')}
+            // eslint-disable-next-line react-native/no-inline-styles
             style={{width: 80, height: 80, borderRadius: 40}}
           />
         </View>
@@ -73,6 +72,7 @@ const orderLabel: React.FC<{item: Booking}> = ({item}) => {
             <AntDesign
               name="user"
               size={18}
+              // eslint-disable-next-line react-native/no-inline-styles
               style={{
                 width: 18,
                 height: 18,
@@ -80,7 +80,7 @@ const orderLabel: React.FC<{item: Booking}> = ({item}) => {
                 alignContent: 'center',
               }}
             />
-            <Text className="text-base font-bold text-primaryBlue">
+            <Text className="text-base font-normal text-primaryBlue">
               {' '}
               {item.taskerName}
             </Text>
@@ -93,6 +93,7 @@ const orderLabel: React.FC<{item: Booking}> = ({item}) => {
             <AntDesign
               name="calendar"
               size={18}
+              // eslint-disable-next-line react-native/no-inline-styles
               style={{
                 width: 18,
                 height: 18,
@@ -100,8 +101,8 @@ const orderLabel: React.FC<{item: Booking}> = ({item}) => {
                 alignContent: 'center',
               }}
             />
-            <Text style={{color: TextColor, fontWeight: '700'}}>
-              {' '}
+            <Text className="font-normal" style={{color: TextColor}}>
+              {'  '}
               {item.scheduledDate}
             </Text>
           </Text>

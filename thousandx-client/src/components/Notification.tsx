@@ -15,14 +15,14 @@ export const Notification: React.FC<NotificationProps> = ({
 }) => {
   return (
     <View
-      className="mb-5 p-5 bg-primaryLightGrey  rounded-xl drop-shadow-lg"
+      className="mb-2 px-5 py-3 bg-primaryLightGrey  rounded-xl drop-shadow-lg"
       style={(styles.boxShadow, styles.androidShadow)}>
       <View className="flex-row justify-between">
-        <Text className="text-primaryBlack text-lg font-bold">{title}</Text>
+        <Text className="text-primaryBlack text-lg font-normal">{title}</Text>
         <Text className="text-primaryBlack text-sm font-medium">{time}</Text>
       </View>
       <View className="mt-2">
-        <Text className="text-primaryBlack font-normal text-lg">{message}</Text>
+        <Text className="text-primaryGrey font-normal text-sm">{message}</Text>
       </View>
     </View>
   );

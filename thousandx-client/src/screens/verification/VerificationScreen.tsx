@@ -30,30 +30,6 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
   const [loading, setLoading] = useState<boolean>(false);
   const connection = useConnection();
 
-  // Call the api to get verification code
-  // useEffect(() => {
-  //   axios
-  //     .get(`http://10.0.2.2:3000/dev/api/v1/client/${route.params.phone}`)
-  //     .then(response => {
-  //       Alert.alert('OTP code', `Your OTP code is ${response.data.toString()}`);
-  //       setVerificationCode(response.data);
-  //     })
-  //     .catch(err => {
-  //       Alert.alert(err.response.data.toString());
-  //     });
-  // }, [resendClicked, route.params.phone]);
-
-  // Navigate to the Next screen according to previous state
-  // const goToNextScreen = () => {
-  //   const routes = navigation.getState()?.routes; // Get the previous route name
-  //   const prevRoute = routes[routes.length - 2]; // -2 because -1 is the current route
-  //   if (prevRoute.name === 'SignUp') {
-  //     navigation.navigate('SelectArea', {phone});
-  //   } else {
-  //     navigation.navigate('Tab');
-  //   }
-  // };
-
   const submit = useCallback(
     async (values: any) => {
       setLoading(true);
@@ -93,32 +69,24 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
               }}>
               <FontAwesome6
                 name="angle-left"
-                size={35}
+                size={30}
                 color={Colors.PrimaryBlack}
               />
             </TouchableOpacity>
           </View>
 
           <View className="my-10">
-            <Text className="text-2xl font-extrabold text-primaryBlack">
+            <Text className="text-2xl font-semibold text-primaryBlack">
               {t('Verification')}
             </Text>
-            <Text className="mt-3 text-lg font-bold text-SecondaryGrey">
+            <Text className="mt-3 text-lg font-normal text-SecondaryGrey">
               {t('Please enter OTP that we send to the mobile number')}
             </Text>
           </View>
 
           {/* Form */}
           <View className="-mt-5 justify-around">
-            <Form
-              form={form}
-              onFinish={submit}
-              // if (verificationCode === value.verificationCode) {
-              //   goToNextScreen();
-              // } else {
-              //   Alert.alert('Verification code is Invalid');
-              // }
-            >
+            <Form form={form} onFinish={submit}>
               <Form.Items
                 schema={[
                   {
@@ -144,7 +112,7 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
 
           {/* Resend verification code */}
           <View className="-mt-1 flex-row">
-            <Text className="text-xl font-bold text-primaryBlack">
+            <Text className="text-lg font-normal text-primaryBlack">
               {t("Didn't you get sms?")}
             </Text>
             <TouchableOpacity
@@ -153,7 +121,7 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
                   ? setResendClicked(true)
                   : setResendClicked(false)
               }>
-              <Text className="text-xl font-bold text-secondaryBlue">
+              <Text className="text-lg font-semibold text-secondaryBlue">
                 {'   '}
                 {t('Resend Code')}
               </Text>

@@ -3,7 +3,7 @@ import {Dimensions, StyleSheet} from 'react-native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Colors} from '../utils/Colors';
 import {HomeScreen} from '../screens/home-dashboard/HomeScreen';
 import {BookingScreen} from '../screens/booking/BookingScreen';
@@ -37,14 +37,16 @@ export const TabNavigator = () => {
           let iconName;
 
           if (route.name === 'Home') {
-            iconName = focused ? 'home-sharp' : 'home-outline';
+            iconName = focused ? 'home-outline' : 'home-outline';
           } else if (route.name === 'Booking') {
-            iconName = focused ? 'library-books' : 'library-books';
-            return <MaterialIcons name={iconName} size={30} color={color} />;
+            iconName = focused ? 'bars' : 'bars';
+            return <AntDesign name={iconName} size={33} color={color} />;
           } else if (route.name === 'Chat') {
-            iconName = focused ? 'chatbubbles' : 'chatbubbles-outline';
+            iconName = focused ? 'chatbubbles-outline' : 'chatbubbles-outline';
           } else if (route.name === 'Profile') {
-            iconName = focused ? 'account-circle' : 'account-circle-outline';
+            iconName = focused
+              ? 'account-circle-outline'
+              : 'account-circle-outline';
             return (
               <MaterialCommunityIcons name={iconName} size={32} color={color} />
             );
@@ -70,7 +72,7 @@ export const TabNavigator = () => {
         name="Booking"
         component={BookingScreen}
         options={{
-          tabBarLabel: 'Booking',
+          tabBarLabel: 'Activities',
         }}
       />
       <Tab.Screen
@@ -99,9 +101,9 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   tabBarLabelStyle: {
-    marginTop: -6,
+    marginTop: -8,
     marginBottom: 6,
-    fontWeight: 'bold',
+    fontWeight: 'normal',
     fontSize: 14,
     textAlign: 'center',
   },

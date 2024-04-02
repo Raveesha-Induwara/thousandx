@@ -152,7 +152,7 @@ export const SelectAreaScreen: Screen<'SelectArea'> = ({route}) => {
         style={{backgroundColor: Colors.PrimaryWhite}}>
         <View style={{marginHorizontal: RPW(8), marginVertical: RPH(10)}}>
           <View className="my-8 items-center">
-            <Text className="text-2xl font-extrabold text-primaryBlack">
+            <Text className="text-2xl font-semibold text-primaryBlack">
               {t('Select your area')}
             </Text>
           </View>

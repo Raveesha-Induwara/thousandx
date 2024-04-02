@@ -76,7 +76,7 @@ export const CardSlider = () => {
               {
                 backgroundColor:
                   index === currentIndex
-                    ? Colors.PrimaryBlack
+                    ? Colors.PrimaryBlue
                     : Colors.SecondaryGrey,
               },
             ]}

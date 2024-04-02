@@ -15,7 +15,6 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Colors} from '../../utils/Colors';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
-import axios from 'axios';
 import {useFocusEffect} from '@react-navigation/native';
 import {Button} from '@rneui/themed';
 import {useConnection} from '@sezenta/react-native-connection';
@@ -40,54 +39,23 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
   const [isLoading, setLoading] = useState(true);
   const connection = useConnection();
 
-  // const fetchDataFromMongoDB = async () => {
-  //   axios
-  //     .get(`http://10.0.2.2:3000/dev/api/v1/bookings/${route.params.bookingId}`)
-  //     .then(res => {
-  //       //console.log(res.data);
-  //       setBooking(res.data);
-  //       setLoading(false);
-  //     })
-  //     .catch(err => {
-  //       console.log(err);
-  //     });
-  // };
-
-  const fetchDataFromMongoDB = () => {
+  const fetchDataFromMongoDB = useCallback( () => {
     try {
       const res = connection.get(`bookings/${route.params.bookingId}`);
-      res.then(res => {
-        setBooking(res.data);
+      res.then(response => {
+        setBooking(response.data);
         setLoading(false);
       });
     } catch (e) {
       console.log('Error', e);
     }
-  };
+  }, [connection, route.params.bookingId]);
 
   useFocusEffect(
     useCallback(() => {
       fetchDataFromMongoDB();
-    }, [connection]),
+    }, [fetchDataFromMongoDB]),
   );
-
-  //change booking status to cancelled
-  // const canceledStatus = {
-  //   status: 'cancelled',
-  // };
-  // const cancelBooking = async () => {
-  //   axios
-  //     .patch(
-  //       `http://10.0.2.2:3000/dev/api/v1/bookings/${route.params.bookingId}`,
-  //       canceledStatus,
-  //     )
-  //     .then(res => {
-  //       console.log(res.data);
-  //     })
-  //     .catch(err => {
-  //       console.log(err);
-  //     });
-  // };
 
   const cancelBooking = async () => {
     try {
@@ -159,20 +127,20 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
         <View className="flex-1">
           {/* profile linked headerNav */}
 
-          <View className="py-10 shadow-sm rounded-b-3xl">
+          <View className="py-8 shadow-sm rounded-b-3xl">
             <View
               className="flex-row justify-between"
               style={{marginHorizontal: RPW(6)}}>
               <TouchableOpacity onPress={() => navigation.goBack()}>
                 <FontAwesome6
                   name="angle-left"
-                  size={35}
+                  size={30}
                   color={Colors.PrimaryBlack}
                 />
               </TouchableOpacity>
               <View className="">
                 <TouchableOpacity>
-                  <Text className="text-2xl font-extrabold text-primaryBlack">
+                  <Text className="text-xl font-semibold text-secondaryBlack">
                     {booking.taskerName}
                   </Text>
                 </TouchableOpacity>
@@ -188,48 +156,51 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
 
             <View className="flex-grow w-screen p-6 mb-10">
               {/* Initial details label */}
-              <View className="flex flex-row bg-white rounded-lg shadow-sm h-fit">
-                <View className="p-4 basis-1/2">
-                  <Text className="mb-0 text-sm font-bold text-primaryGrey">
-                    Service
-                  </Text>
-                  <Text className="text-base font-semibold text-primaryBlack">
-                    {booking.serviceMainCategory}
-                  </Text>
-                </View>
-
-                <View className="p-4 basis-1/2">
-                  <Text className="mb-0 text-sm font-bold text-primaryGrey">
-                    Date
-                  </Text>
-                  <Text className="text-base font-semibold text-primaryBlack">
-                    {booking.scheduledDate}
-                  </Text>
-                  <Text className="mt-3 mb-0 text-sm font-bold text-primaryGrey">
-                    Time
-                  </Text>
-                  <Text className="text-base font-semibold text-primaryBlack">
-                    {booking.timeSlot}
-                  </Text>
-
-                  {/* Reschedule booking button */}
-                  <View className="justify-center mt-3">
-                    <Button
-                      title={'Reschedule'}
-                      onPress={() => console.log('Reschedule booking!')}
-                      style={{
-                        backgroundColor: Colors.PrimaryWhite,
-                        borderColor: Colors.PrimaryBlue,
-                      }}
-                    />
+              <View className="flex-1 bg-white rounded-lg shadow-sm h-fit">
+                <View className="flex flex-row">
+                  <View className="p-4 basis-1/2">
+                    <Text className="mb-0 text-sm font-bold text-primaryGrey">
+                      Service
+                    </Text>
+                    <Text className="text-base font-normal text-primaryBlack">
+                      {booking.serviceMainCategory}
+                    </Text>
                   </View>
-                  {/* <TouchableOpacity>
+
+                  <View className="p-4 basis-1/2">
+                    <Text className="mb-0 text-sm font-bold text-primaryGrey">
+                      Date
+                    </Text>
+                    <Text className="text-base font-normal text-primaryBlack">
+                      {booking.scheduledDate}
+                    </Text>
+                    <Text className="mt-3 mb-0 text-sm font-bold text-primaryGrey">
+                      Time
+                    </Text>
+                    <Text className="text-base font-normal text-primaryBlack">
+                      {booking.timeSlot}
+                    </Text>
+
+                    {/* <TouchableOpacity>
                     <View className="justify-center p-1 mt-5 border-[1px] rounded-md border-primaryBlue">
                       <Text className="self-center text-base font-bold text-primaryBlue">
                         Reschedule
                       </Text>
                     </View>
                   </TouchableOpacity> */}
+                  </View>
+                </View>
+
+                {/* Reschedule booking button */}
+                <View className="justify-center my-3 mr-5 items-end">
+                  <Button
+                    title={'Reschedule'}
+                    onPress={() => console.log('Reschedule booking!')}
+                    style={{
+                      backgroundColor: Colors.PrimaryWhite,
+                      borderColor: Colors.PrimaryBlue,
+                    }}
+                  />
                 </View>
               </View>
 
@@ -255,7 +226,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                     />
                   </TouchableOpacity>
                 </View>
-                <Text className="mt-2 mb-0 text-base font-semibold text-primaryBlack ">
+                <Text className="mt-2 mb-0 text-base font-normal text-primaryBlack ">
                   {booking.clientAddress}
                 </Text>
               </View>
@@ -265,7 +236,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                   <Text className="mr-3 text-sm font-bold text-primaryGrey">
                     Location
                   </Text>
-                  <Text className="text-base font-semibold text-primaryBlack">
+                  <Text className="text-base font-normal text-primaryBlack">
                     {booking.Taskerlocation}
                   </Text>
                 </View>
