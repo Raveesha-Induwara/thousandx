@@ -1,5 +1,5 @@
 import {Image, StatusBar, Text, TouchableOpacity, View} from 'react-native';
-import React, {useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import {
   NavigationProp,
   useFocusEffect,
@@ -11,12 +11,18 @@ import {ScrollView} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {RootStackParamList} from '../../navigation/RootNavigation';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
+
 const Profile = () => {
   StatusBar.setBackgroundColor(Colors.PrimaryBlue);
   const navigation = useNavigation<NavigationProp<RootStackParamList>>();
   const {t} = useTranslation();
-
-  const [selectedImage, setSelectedImage] = useState<null | string>(null); // State to store selected image
+  const connection = useConnection();
+  const user = useUser();
+  const [name, setName] = useState<string>();
+  const [email, setEmail] = useState<string>();
+  // State to store selected image
+  const [selectedImage, setSelectedImage] = useState<null | string>(null);
 
   const loadSelectedImage = async () => {
     try {
@@ -33,6 +39,32 @@ const Profile = () => {
     React.useCallback(() => {
       loadSelectedImage();
     }, []),
+  );
+
+  // Get user name and email
+  const fetchDataFromDB = useCallback(() => {
+    try {
+      const res = connection.get(`client/${user._id}`);
+      res.then(response => {
+        const userName = response.data.firstName + ' ' + response.data.lastName;
+        if (response.data.firstName === undefined) {
+          setName('User Name');
+          setEmail('Email');
+        } else {
+          setName(userName);
+          setEmail(response.data.email);
+        }
+      });
+    } catch (e) {
+      console.log('Error ', e);
+    }
+  }, [connection, user._id]);
+
+  // Fetch data
+  useFocusEffect(
+    useCallback(() => {
+      fetchDataFromDB();
+    }, [fetchDataFromDB]),
   );
 
   return (
@@ -61,13 +93,11 @@ const Profile = () => {
 
           <View className="items-center">
             {/* Name */}
-            <Text className="text-base font-bold mb-2 text-white">
-              raveesha
-            </Text>
+            <Text className="text-base font-bold mb-2 text-white">{name}</Text>
 
             {/* Email */}
             <Text className="text-base font-bold mb-2 text-purple-300">
-              RAVEESHA@GMAIL.COM
+              {email}
             </Text>
           </View>
         </View>

@@ -18,7 +18,7 @@ import ImagePicker from 'react-native-image-crop-picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Form, {setValidationErrors} from '../../components/form';
 import {Button} from '@rneui/themed';
-import {useConnection} from '@sezenta/react-native-connection';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {Header} from '../../components/HeaderNav';
 import {Colors} from '../../utils/Colors';
 import {useTranslation} from 'react-i18next';
@@ -37,6 +37,7 @@ export const EditProfile = () => {
   const [selectedImage, setSelectedImage] = useState(''); // Add state to store the selected image URI
   const [loading, setLoading] = useState<boolean>(false);
   const connection = useConnection();
+  const user = useUser();
   const navigation = useNavigation();
   const {t} = useTranslation();
 
@@ -83,7 +84,7 @@ export const EditProfile = () => {
     async (values: any) => {
       setLoading(true);
       try {
-        await connection.patch('client/+94705632854', {
+        await connection.patch(`client/${user.phone}`, {
           firstName: values.firstName,
           lastName: values.lastName,
           email: values.email,
@@ -98,7 +99,7 @@ export const EditProfile = () => {
         setLoading(false);
       }
     },
-    [connection, form, navigation],
+    [connection, form, navigation, user.phone],
   );
 
   return (

@@ -36,8 +36,6 @@ export class Booking extends Document{
 
     @Prop({required:false})
     status:string;
-
-
 }
 
 export const BookingSchema = SchemaFactory.createForClass(Booking);

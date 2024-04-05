@@ -258,7 +258,7 @@ export const HomeScreen = ({}) => {
 
           {/* Service Card */}
           <Text
-            className="mt-8 text-lg font-semibold text-primaryBlack"
+            className="mt-8 mb-4 text-lg font-semibold text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Services')}
           </Text>
@@ -267,7 +267,7 @@ export const HomeScreen = ({}) => {
             showsVerticalScrollIndicator={false}
             style={{marginBottom: tabBarHeight + 20, marginHorizontal: RPW(6)}}>
             {servicesCardList.map((item: any, index: number) => (
-              <View className="mt-4" key={index}>
+              <View className="mb-4" key={index}>
                 <ServiceCard
                   firstName={item.firstName}
                   lastName={item.lastName}

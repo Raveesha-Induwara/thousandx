@@ -6,7 +6,7 @@ export type SubCategoryDocument = HydratedDocument<SubCategory>;
 
 // Nested Schema
 @Schema()
-export class SubCategory extends Document {
+class SubCategory extends Document {
   @Prop({ required: true })
   _id: string;
 

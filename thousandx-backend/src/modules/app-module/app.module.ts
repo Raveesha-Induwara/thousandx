@@ -21,10 +21,10 @@ import { BookingModule } from "../booking/booking.module";
 import { ConfigModule } from "@nestjs/config";
 import { ServiceCategoryModule } from "../service-category/service-category.module";
 import { LocationModule } from "../location/location.module";
-import { ServiceModule } from "../service/service.module";
 import {DbModule} from "../db-module/db.module";
 import {Configuration} from "../../common/Configuration";
 import { BookingInvoiceModule } from "../booking-invoice/booking-invoice.module";
+import { ReviewsModule } from "../reviews/reviews.module";
 
 @Module({
   imports: [
@@ -60,7 +60,7 @@ import { BookingInvoiceModule } from "../booking-invoice/booking-invoice.module"
     // SyncModule,
     ServiceCategoryModule,
     LocationModule,
-    ServiceModule,
+    ReviewsModule
   ],
   controllers: [AppController],
   providers: [

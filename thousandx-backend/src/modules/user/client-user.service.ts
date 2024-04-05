@@ -26,14 +26,14 @@ export class ClientService {
     return this.clientUserModel.find().exec();
   }
 
-  async findUserId(mobileNo: string): Promise<any> {
+  async getUserDetails(id: string): Promise<object> {
     const existingUser = await this.clientUserModel
-      .findOne({ mobileNo: mobileNo })
+      .findOne({ _id: id })
       .exec();
     if (!existingUser) {
       throw new BadRequestException("This mobile number is not registered.");
     }
-    return existingUser._id;
+    return {firstName: existingUser.firstName, lastName: existingUser.lastName, email: existingUser.email};
   }
 
   async getAddress(phone: string): Promise<Array<string>> {
@@ -51,11 +51,11 @@ export class ClientService {
     }
     //remove element from array
     existingUser.address.splice(index, 1);
-    let newAddressObject = { address: existingUser.address };
+    let updateAddress = { address: existingUser.address };
 
     // update address list array
     await this.clientUserModel
-      .findByIdAndUpdate(existingUser._id, newAddressObject, { new: true })
+      .findByIdAndUpdate(existingUser._id, updateAddress, { new: true })
       .exec();
     return "Address deleted";
   }

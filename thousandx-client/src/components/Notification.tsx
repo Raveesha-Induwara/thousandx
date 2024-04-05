@@ -1,6 +1,5 @@
-import {View, Text, StyleSheet} from 'react-native';
+import {View, Text} from 'react-native';
 import React from 'react';
-import {Colors} from '../utils/Colors';
 
 interface NotificationProps {
   message: string;
@@ -14,9 +13,7 @@ export const Notification: React.FC<NotificationProps> = ({
   time,
 }) => {
   return (
-    <View
-      className="mb-2 px-5 py-3 bg-primaryLightGrey  rounded-xl drop-shadow-lg"
-      style={(styles.boxShadow, styles.androidShadow)}>
+    <View className="mb-2 px-5 py-3 bg-primaryLightGrey">
       <View className="flex-row justify-between">
         <Text className="text-primaryBlack text-lg font-normal">{title}</Text>
         <Text className="text-primaryBlack text-sm font-medium">{time}</Text>
@@ -28,17 +25,17 @@ export const Notification: React.FC<NotificationProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
-  boxShadow: {
-    shadowColor: Colors.PrimaryBlack,
-    shadowOffset: {
-      width: 6,
-      height: 6,
-    },
-    shadowOpacity: 1,
-    shadowRadius: 4,
-  },
-  androidShadow: {
-    elevation: 5,
-  },
-});
+// const styles = StyleSheet.create({
+//   boxShadow: {
+//     shadowColor: Colors.PrimaryBlack,
+//     shadowOffset: {
+//       width: 6,
+//       height: 6,
+//     },
+//     shadowOpacity: 1,
+//     shadowRadius: 4,
+//   },
+//   androidShadow: {
+//     elevation: 5,
+//   },
+// });

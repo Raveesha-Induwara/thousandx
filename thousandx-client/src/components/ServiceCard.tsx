@@ -42,7 +42,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
 }) => {
   return (
     <TouchableOpacity>
-      <View className="mb-1 py-4 px-3 bg-primaryLightGrey rounded-xl shadow-lg">
+      <View className="mb-1 py-4 px-3 bg-primaryWhite border-2 border-primaryGrey">
         <View className="flex-row">
           <Image
             source={require('../assets/app-images/emptyProfile.jpg')}

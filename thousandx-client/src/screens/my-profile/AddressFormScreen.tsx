@@ -10,7 +10,7 @@ import {useNavigation} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
 import Form, {setValidationErrors} from '../../components/form';
 import {Button} from '@rneui/themed';
-import {useConnection} from '@sezenta/react-native-connection';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {Colors} from '../../utils/Colors';
 import {Header} from '../../components/HeaderNav';
 
@@ -26,6 +26,7 @@ export const AddressFormScreen = () => {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState<boolean>(false);
   const connection = useConnection();
+  const user = useUser();
   const navigation = useNavigation();
   const {t} = useTranslation();
 
@@ -42,7 +43,7 @@ export const AddressFormScreen = () => {
         values.town;
       setLoading(true);
       try {
-        await connection.patch('client/address/+94705632854', {
+        await connection.patch(`client/address/${user.phone}`, {
           address: address,
         });
         navigation.goBack();
@@ -54,7 +55,7 @@ export const AddressFormScreen = () => {
         setLoading(false);
       }
     },
-    [connection, form, navigation],
+    [connection, form, navigation, user.phone],
   );
 
   return (

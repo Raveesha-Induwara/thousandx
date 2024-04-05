@@ -11,6 +11,8 @@
     "Delete": "මකන්න",
     "Save Changes": "Save Changes",
     "Submit": "තහවුරු කරන්න",
+    "Apply": "Apply",
+    "Reset All": "Reset All",
     "Manage Address": "ලිපිනය සැකසීම ",
     "Settings": "සැකසුම්",
     "Help & FAQ": "සහය",
@@ -46,6 +48,8 @@
     "Please enter OTP that we send to the mobile number": "කරුණාකර ඔබගේ ජංගම දුරකථනයට එවන ලද කෙටි පණිවිඩ ඇතුලත් කරන්න.",
     "Didn't you get sms?": "නැවත කෙටි පණිවිඩය ඉල්ලුම් කිරිම",
     "Resend Code": "කේතය නැවත යවන්න",
-    "Enter your Recovery email": "ප්‍රතිසාධන විද්‍යුත් තැපෑල ඇතුලත් කරන්න"
+    "Enter your Recovery email": "ප්‍රතිසාධන විද්‍යුත් තැපෑල ඇතුලත් කරන්න",
+    "Filter Service": "Filter Service",
+    "All categories": "All categories"
   }
 }

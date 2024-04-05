@@ -40,7 +40,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Splash"
+        initialRouteName="Profile"
         screenOptions={{
           headerShown: false,
           headerStyle: {
@@ -79,7 +79,7 @@ export const RootNavigator: React.FC = () => {
         <Stack.Screen
           name="Service_Filter"
           component={ServiceFilterScreen}
-          options={{animation: 'slide_from_right'}}
+          options={{animation: 'slide_from_bottom'}}
         />
         <Stack.Screen
           name="OnBoarding"
