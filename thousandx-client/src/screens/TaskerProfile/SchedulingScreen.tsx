@@ -3,7 +3,6 @@ import {Dimensions, FlatList, ScrollView, TextInput, View} from 'react-native';
 import {KeyboardAvoidingView, Text} from '../../components/rneui';
 import React from 'react';
 import {useTranslation} from 'react-i18next';
-// import Header from '../../components/header/HeaderJiyath';
 import { Header } from '../../components/HeaderNav';
 import {Calendar, LocaleConfig} from 'react-native-calendars';
 import {useState} from 'react';
@@ -16,6 +15,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
   const navigation = useNav(); // Navigation instance
   const {t} = useTranslation(); // Translation function
   const [loading, setLoading] = useState<boolean>(false);
+  const [buttonColor, setButtonColor] = useState(Colors.PrimaryGrey)
 
   // Get screen dimension
   const screenWidth = Dimensions.get('window').width;
@@ -57,6 +57,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
     const resultSlots = getTimeSlotList(day.dateString, timeSlots.timeSlotInfo);
     console.log(resultSlots[0].slotsp); // Log time slots for debugging
   };
+  
 
   return (
     <KeyboardAvoidingView>
@@ -76,6 +77,8 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
                 setSlots(
                   getTimeSlotList(day.dateString, timeSlots.timeSlotInfo),
                 );
+                console.log("calander day",day);
+                console.log("day that has time slots",timeSlots.timeSlotInfo[0].date)
 
                 const resultSlots = getTimeSlotList(
                   day.dateString,
@@ -94,7 +97,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
             />
             <View>{selected && <Text></Text>}</View>
 
-            <View className="ml-5 my-5 mt-20">
+            <View className="ml-5 my-5 mt-10">
               <View>
                 <Text>Available time slots</Text>
               </View>
@@ -108,6 +111,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
                     data={slots}
                     renderItem={({item}) => (
                       <Button
+                      //onPress={}
                         buttonStyle={[
                           {
                             height: 50,
@@ -125,10 +129,10 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
             </View>
 
             {/* Task description input */}
-            <ScrollView className="my-5 ml-5 mr-5 mt-20">
+            <ScrollView className="my-5 ml-5 mr-5 mt-10">
               <Text>Task Description</Text>
               <TextInput
-                className="border rounded-lg mt-3"
+                className="border mt-3"
                 numberOfLines={10}
               />
             </ScrollView>
@@ -141,6 +145,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
           loading={loading}
           title={t('Confirm Booking')}
           buttonStyle={{
+            width:RPW(75),
             backgroundColor: Colors.SecondaryBlue,
             marginHorizontal: RPW(8),
             marginVertical: RPH(6)

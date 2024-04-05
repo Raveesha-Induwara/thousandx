@@ -1,16 +1,13 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {ScrollView, View, Linking, Dimensions, Keyboard} from 'react-native';
+import {ScrollView, View, Linking, Dimensions} from 'react-native';
 import {Image, KeyboardAvoidingView, Text} from '../../components/rneui';
 import React, {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Button} from '@rneui/themed';
 import {Header} from '../../components/HeaderNav';
-
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
-
-//import Header from '../../components/header/HeaderJiyath';
 import TaskerDetails from '../../data/TaskerDetails';
 import axios from 'axios';
 
@@ -216,11 +213,11 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
           <View className="flex flex-row justify-center">
             <View className="mb-8 mt-10">
               <Button
-                loading={loading}
                 title={t('Book now')}
                 buttonStyle={{
+                  width:RPW(75),
                   backgroundColor: Colors.SecondaryBlue,
-                  marginHorizontal: RPW(8),
+                  // marginHorizontal: RPW(8),
                   marginVertical: RPH(6)
                 }}
                 onPress={() => {

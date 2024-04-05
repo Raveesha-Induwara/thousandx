@@ -1,5 +1,5 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {Image, Dimensions, ScrollView, View} from 'react-native';
+import {Image, Dimensions, ScrollView, View, StatusBar} from 'react-native';
 import {
   KeyboardAvoidingView,
   Text,
@@ -7,7 +7,7 @@ import {
 } from '../../components/rneui';
 import React, {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import { Header } from '../../components/HeaderNav';
+import {Header} from '../../components/HeaderNav';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
 import OrdersInfo from '../../data/OrderInfo';
@@ -78,20 +78,23 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
 
   return (
     <KeyboardAvoidingView>
-      
+      <StatusBar
+        backgroundColor={Colors.PrimaryWhite}
+        barStyle={'dark-content'}
+      />
+
       <ScrollView
         keyboardShouldPersistTaps={'handled'}
         className="bg-white h-screen">
+        {/* Header */}
+        <View className="mt-0 ">
+          <Header title={t('Booking Completed')} />
+        </View>
         <View className="pb-5 pt-0" style={{marginHorizontal: RPW(6)}}>
-          {/* Header */}
-          <View className="mt-5">
-            <Header title={t('Booking Completed')} />
-          </View>
-          
           <View style={{marginHorizontal: RPW(6)}}>
             {/* Order details */}
             <View>
-              <View className="pt-2 pb-10 flex flex-row justify-center my-5">
+              <View className=" pb-8 flex flex-row justify-center my-5">
                 <Icon
                   name="circle-check"
                   size={125}
@@ -100,11 +103,9 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
               {/* Action buttons */}
 
               <View className="flex flex-row justify-center">
-                <Text className="text-lg font-semibold">
-                  Booked and Done!
-                </Text>
+                <Text className="text-lg font-semibold">Booked and Done!</Text>
               </View>
-              <View className="flex flex-row justify-center">
+              <View className="pt-2 flex flex-row justify-center">
                 <Text className="text-primaryBlue">Order Id : </Text>
               </View>
 
@@ -143,8 +144,12 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
                           className="gap-2"
                           color={Colors.PrimaryYellow}
                         />
-                        <Text className=" font-semibold text-sm text-primaryBlue">{taskerDetails.taskerInfo[0].rating}</Text>
-                        <Text className=" font-semibold text-sm text-primaryBlue">( {taskerDetails.taskerInfo[0].reviewCount} reviews )</Text>
+                        <Text className=" font-semibold text-sm text-primaryBlue">
+                          {taskerDetails.taskerInfo[0].rating}
+                        </Text>
+                        <Text className=" font-semibold text-sm text-primaryBlue">
+                          ( {taskerDetails.taskerInfo[0].reviewCount} reviews )
+                        </Text>
                       </View>
                     </View>
                   </View>

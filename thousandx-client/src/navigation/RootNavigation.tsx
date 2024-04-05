@@ -34,6 +34,7 @@ export type RootStackParamList = {
   PaymentMethod: undefined;
   CompletedOrder: undefined;
   AddServiceRequiredAddress: undefined;
+  TaskerProfile2: undefined;
 };
 
 export type NavigationHookType = NativeStackNavigationProp<RootStackParamList>;

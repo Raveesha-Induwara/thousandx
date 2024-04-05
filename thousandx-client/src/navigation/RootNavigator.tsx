@@ -32,8 +32,9 @@ import {ResetMobileScreen} from '../screens/account-recovery/ResetMobileScreen.t
 import ChatScreen from '../screens/chat/ChatScreen.tsx';
 import {AddressFormScreen} from '../screens/my-profile/AddressFormScreen.tsx';
 import {OnboardingScreen} from '../screens/splash/OnBoardingScreen.tsx';
-import { SplashScreen } from '../screens/splash/SplashScreen.tsx';
+import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
 import AddServiceRequiredAddressScreen from '../screens/booking-initiation/ServiceRequiredAddressScreen.tsx';
+import {TaskerProfileScreen2} from '../screens/TaskerProfile/TaskerProfileScreen2.tsx';
 // import {FONT_FAMILY} from '../../App.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -42,7 +43,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="TaskerProfile"
+        initialRouteName="TaskerProfile2"
         screenOptions={{
           headerShown: false,
           headerStyle: {
@@ -224,6 +225,14 @@ export const RootNavigator: React.FC = () => {
           component={AddServiceRequiredAddressScreen}
           options={{
             title: 'AddServiceRequiredAddress',
+          }}
+        />
+
+        <Stack.Screen
+          name="TaskerProfile2"
+          component={TaskerProfileScreen2}
+          options={{
+            title: 'TaskerProfile2',
           }}
         />
         <Stack.Screen name="Setting" component={Settings} />
