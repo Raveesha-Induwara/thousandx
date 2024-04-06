@@ -51,12 +51,4 @@ export class BookingController {
     ):Promise<Booking>{
          return this.bookingService.findById(id);
     }
-
-    
-
-
-
-    
-
-
 }

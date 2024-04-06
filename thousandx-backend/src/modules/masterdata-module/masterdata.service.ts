@@ -178,29 +178,6 @@ export class MasterdataService implements OnModuleInit {
     return 'data:image/jpeg;base64,' + Buffer.from(await data.arrayBuffer()).toString('base64');
   };
 
-  async getFoodData() {
-    const categoryType = await this.masterDataModel.findOne({
-      type: 1,
-      'name.en': 'Food Category',
-    });
-    const unitType = await this.masterDataModel.findOne({
-      type: 1,
-      'name.en': 'Food Unit',
-    });
-    const foodType = await this.masterDataModel.findOne({
-      type: 1,
-      'name.en': 'Food',
-    });
-    const allCategories = await this.masterDataModel.find({ type: categoryType._id });
-    const allUnits = await this.masterDataModel.find({ type: unitType._id });
-    const allFoods = await this.masterDataModel.find({ type: foodType._id });
-    return {
-      foods: allFoods.map((f) => f.toJSON()).map((f) => ({ ...f, ...f.data, data: undefined })),
-      categories: allCategories.map((f) => f.toJSON()).map((f) => ({ ...f, ...f.data, data: undefined })),
-      units: allUnits.map((f) => f.toJSON()).map((f) => ({ ...f, ...f.data, data: undefined })),
-    };
-  }
-
   async generateMasterDataFile(): Promise<void> {
     const types: MasterDataDocument[] = await this.masterDataModel
       .find({ type: '1', status: 'Active', 'data.exportable': true })
