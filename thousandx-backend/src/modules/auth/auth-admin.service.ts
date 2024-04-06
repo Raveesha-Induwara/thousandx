@@ -49,8 +49,8 @@ export class AuthAdminService implements OnModuleInit {
     }
 
     return {
-      tokens: await this.authService.createTokens(existingUser, UserType.Admin),
-      user: existingUser,
+      tokens: await this.authService.createTokens(existingUser.toJSON(), UserType.Admin),
+      user: existingUser.toJSON(),
       status: "SUCCESS",
     };
   }

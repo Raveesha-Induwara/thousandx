@@ -21,8 +21,8 @@ export const MasterDataPage: FC = () => {
       defaultSort: {column: '_id', direction: 'ASC'},
     eventConfig: {
       name: 'MASTER_DATA',
-      add: { type: parseInt(id ?? '-1') },
-      updates: ['id'],
+      add: { type: id ?? '-1' },
+      updates: ['_id'],
     },
   });
   const editModal = useRef<DataEditModalInstance>(null);
@@ -52,14 +52,31 @@ export const MasterDataPage: FC = () => {
       console.log('Failed to parse schema', masterData?.data?.schema, e);
     }
     const createSchema: any = [
-      {
-        type: 'string',
-        id: 'name',
-        name: 'Name',
-        options: {
-          rules: [{ required: true, message: 'English name is required' }],
+        {
+            id: 'name',
+            type: {
+                object: [
+                    {
+                        type: 'string',
+                        id: 'en',
+                        name: 'Name (English)',
+                        options: {
+                            rules: [{ required: true, message: 'English name is required' }],
+                        },
+                    },
+                    {
+                        type: 'string',
+                        id: 'si',
+                        name: 'Name (Sinhala)',
+                    },
+                    {
+                        type: 'string',
+                        id: 'ta',
+                        name: 'Name (Tamil)',
+                    },
+                ],
+            },
         },
-      },
     ];
     if (custom) {
       createSchema.push({
@@ -118,8 +135,8 @@ export const MasterDataPage: FC = () => {
                 editModal.current?.edit(
                   record,
                   schema.editSchema,
-                  `Edit ${masterData?.name}`,
-                  `master-data/${record.id}`
+                  `Edit ${masterData?.name.en}`,
+                  `master-data/${record._id}`
                 )
               }
             >
@@ -132,7 +149,7 @@ export const MasterDataPage: FC = () => {
                 editModal.current?.duplicate(
                   record,
                   schema.createSchema,
-                  `Duplicate ${record?.name}`,
+                  `Duplicate ${record?.name.en}`,
                   `master-data`,
                   (newRecord: any) => {
                     newRecord.type = parseInt(id ?? '-1');
@@ -161,7 +178,7 @@ export const MasterDataPage: FC = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <AdminTitle>{masterData?.name ?? ''}</AdminTitle>
+      <AdminTitle>{masterData?.name.en ?? ''}</AdminTitle>
       <div className="flex justify-end gap-4">
         <Button loading={loading} type="default" onClick={publish}>
           Publish
@@ -172,10 +189,10 @@ export const MasterDataPage: FC = () => {
           onClick={() =>
             editModal.current?.create(
               schema.createSchema,
-              `Create ${masterData?.name}`,
+              `Create ${masterData?.name.en}`,
               `master-data`,
               (record: any) => {
-                record.type = parseInt(id ?? '-1');
+                record.type = id ?? '-1';
                 return record;
               }
             )

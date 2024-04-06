@@ -52,10 +52,10 @@ export class MasterdataService implements OnModuleInit {
     await this.masterDataModel.create(mastedData);
   }
 
-  async createMasterData(type: string, request: MasterDataCreateRequestDto): Promise<MasterDataDto> {
+  async createMasterData(request: MasterDataCreateRequestDto): Promise<MasterDataDto> {
     const existingDocument = await this.masterDataModel.findOne({
       'name.en': request.name.en,
-      type,
+      type: request.type,
     });
     if (!!existingDocument) {
       throw new FormValidationException({ 'name.en': ['Name already exist'] });
@@ -72,18 +72,14 @@ export class MasterdataService implements OnModuleInit {
       ...request,
       _id: nextId,
       status: 'Active',
-      type,
+      type: request.type,
     });
     return created.toJSON<MasterDataDto>();
   }
 
-  async updateMasterData(id: string, type: string, request: MasterDataDto): Promise<MasterDataDto> {
+  async updateMasterData(id: string, request: MasterDataDto): Promise<MasterDataDto> {
     if (id !== request._id) {
       throw new ForbiddenException({ code: 'NOT_ALLOWED_TO_MODIFY_ID' });
-    }
-
-    if (type !== request.type) {
-      throw new ForbiddenException({ code: 'NOT_ALLOWED_TO_MODIFY_TYPE' });
     }
 
     const existingDocument = await this.masterDataModel.findById(id);
@@ -94,7 +90,7 @@ export class MasterdataService implements OnModuleInit {
     if (existingDocument.name.en !== request.name.en) {
       const existingOtherDocument = await this.masterDataModel.findOne({
         'name.en': request.name.en,
-        type,
+        type: {$ne: existingDocument.type},
         _id: { $ne: id },
       });
       if (!!existingOtherDocument) {
@@ -125,7 +121,7 @@ export class MasterdataService implements OnModuleInit {
     console.log('Search', search);
     const userDocs: MasterDataDocument[] = await this.masterDataModel
       .find({ type })
-      .sort({ [`${sortColumn ?? '_id'}`]: sortDirection ?? 'asc' } as any)
+      .sort({ [`${sortColumn ?? '_id'}`]: (sortDirection ?? 'asc').toLowerCase() } as any)
       .skip(Math.max(0, (page - 1) * limit))
       .limit(limit);
     const total = await this.masterDataModel.countDocuments({ type });
@@ -138,9 +134,8 @@ export class MasterdataService implements OnModuleInit {
     return { data: userDocs.map((d) => d.toJSON()), total };
   }
 
-  async getMasterData(type: string, id: string): Promise<MasterDataDto> {
+  async getMasterData(id: string): Promise<MasterDataDto> {
     const userDocs: MasterDataDocument = await this.masterDataModel.findOne({
-      type,
       _id: id,
     });
     return userDocs.toJSON<MasterDataDto>();
@@ -294,5 +289,13 @@ export class MasterdataService implements OnModuleInit {
       },
       { new: true, upsert: true },
     );
+  }
+
+  async getActiveFile(): Promise<{ filename: string }> {
+    const config = await this.configurationModel.findById('masterdata.file');
+    if (!config) {
+      throw new NotFoundException();
+    }
+    return { filename: `s3://${config.value}` };
   }
 }

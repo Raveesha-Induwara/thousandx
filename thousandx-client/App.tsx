@@ -11,6 +11,7 @@ import {FormConfigProvider} from './src/components/form-components/FormConfigPro
 import {EventContextProvider} from './src/components/form/lib/EventContext';
 import './src/assets/i18n/i18n'; //Import this for language change
 import {API_BASE, LOG_NETWORK} from '@env';
+import {MasterDataProvider} from './src/common/MasterData.tsx';
 
 console.log('API_URL', API_BASE);
 console.log('LOG_NETWORK', LOG_NETWORK);
@@ -190,9 +191,11 @@ const App: FC = () => {
         logEnabled={LOG_NETWORK === 'true'}>
         <ThemeProvider theme={theme}>
           <SafeAreaProvider>
-            <FormConfigProvider>
-              <RootNavigator />
-            </FormConfigProvider>
+            <MasterDataProvider>
+              <FormConfigProvider>
+                <RootNavigator />
+              </FormConfigProvider>
+            </MasterDataProvider>
           </SafeAreaProvider>
         </ThemeProvider>
       </ConnectionProvider>

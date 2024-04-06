@@ -17,10 +17,9 @@ export class MasterdataController {
     summary: 'Create master data',
   })
   async createMasterData(
-    @Query('type') type: string,
     @Body() request: MasterDataCreateRequestDto,
   ): Promise<MasterDataDto> {
-    return this.masterDataService.createMasterData(type, request);
+    return this.masterDataService.createMasterData(request);
   }
 
   @Public()
@@ -34,9 +33,8 @@ export class MasterdataController {
   async updateMasterData(
     @Body() request: MasterDataDto,
     @Param('id') id: string,
-    @Query('type') type: string,
   ): Promise<MasterDataDto> {
-    return this.masterDataService.updateMasterData(id, type, request);
+    return this.masterDataService.updateMasterData(id, request);
   }
 
   @Public()
@@ -70,13 +68,13 @@ export class MasterdataController {
 
   //@Roles(Role.Admin)
   @HttpCode(HttpStatus.OK)
-  @Get(':type/:id')
+  @Get(':id')
   @ApiOperation({
     description: 'Get master data',
     summary: 'Get master data',
   })
-  async getMasterDataItem(@Param('type') type: string, @Param('id') id: string): Promise<MasterDataDto> {
-    return this.masterDataService.getMasterData(type, id);
+  async getMasterDataItem( @Param('id') id: string): Promise<MasterDataDto> {
+    return this.masterDataService.getMasterData(id);
   }
 
   @Public()
@@ -101,12 +99,18 @@ export class MasterdataController {
   }
 
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Post('generate/s3/files')
+  @Post('generate/s3/file')
   @ApiOperation({
     description: 'Create master data',
     summary: 'Create master data',
   })
   async generateS3Files(): Promise<void> {
     await this.masterDataService.generateMasterDataFile();
+  }
+
+  @Get('active/file')
+  @Public()
+  getActiveFile(): Promise<{ filename: string }> {
+    return this.masterDataService.getActiveFile();
   }
 }

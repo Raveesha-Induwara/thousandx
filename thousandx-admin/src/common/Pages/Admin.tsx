@@ -20,7 +20,7 @@ export const Admin: FC = () => {
   const ctx = useAdminPanelContext();
   const connection = useConnection();
   const navigate = useNavigate();
-  const [masterData, setMasterData] = useState<{ id: number; name: string }[]>(
+  const [masterData, setMasterData] = useState<{ _id: number; name: string }[]>(
     []
   );
 
@@ -72,13 +72,6 @@ export const Admin: FC = () => {
   const menu = useMemo(() => {
     const menu: any[] = [];
     menu.push({
-      key: 'platform-matrics',
-      icon: <LineChartOutlined />,
-      label: 'Platform Metrics',
-      onClick: () => navigation('/admin/platform-matrics'),
-    });
-
-    menu.push({
       key: 'users',
       icon: <UserOutlined />,
       label: 'Users',
@@ -95,10 +88,10 @@ export const Admin: FC = () => {
       icon: <TableOutlined />,
       label: 'Master Data',
       children: masterData.map((md) => ({
-        key: `master-data-${md.id}`,
+        key: `master-data-${md._id}`,
         icon: <TableOutlined />,
         label: md.name,
-        onClick: () => navigation(`/admin/master-data/${md.id}`),
+        onClick: () => navigation(`/admin/master-data/${md._id}`),
       })),
     });
     return menu;

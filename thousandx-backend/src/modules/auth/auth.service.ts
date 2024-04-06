@@ -80,6 +80,8 @@ export class AuthService {
       throw new ForbiddenException();
     }
 
+    console.log('JWT REFRESH VERIFIED', verified)
+
     if (!verified) {
       throw new ForbiddenException();
     }
@@ -87,6 +89,7 @@ export class AuthService {
     const currentTokenDoc = await this.refreshTokenModel.findOne({_id: currentPayload.clientId}).exec();
 
     if (!currentTokenDoc) {
+      console.log('JWT REFRESH NO CURRENT TOKEN');
       throw new ForbiddenException();
     }
 
@@ -99,6 +102,7 @@ export class AuthService {
     }
 
     if (!user) {
+      console.log('JWT REFRESH NO USER');
       throw new ForbiddenException();
     }
 
@@ -116,7 +120,7 @@ export class AuthService {
 
       await this.refreshTokenModel.updateOne({_id: currentToken._id}, tokenUpdate).exec();
 
-      return await this.createTokens(user, currentToken.userType);
+      return await this.createTokens(user.toJSON(), currentToken.userType);
     } else {
       if (currentToken.created < Date.now() - 1000 * 60 * 60 * 24 * 30) {
         await this.refreshTokenModel.deleteOne({_id: currentToken._id}).exec();
@@ -128,7 +132,7 @@ export class AuthService {
       };
       await this.refreshTokenModel.updateOne({_id: currentToken._id}, tokenUpdate).exec();
 
-      return await this.createTokens(user, currentToken.userType);
+      return await this.createTokens(user.toJSON(), currentToken.userType);
     }
   }
 }

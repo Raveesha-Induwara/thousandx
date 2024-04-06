@@ -12,6 +12,13 @@ export class MasterDataCreateRequestDto {
   })
   name: MultilingualDto;
 
+  @IsNumberString()
+  @ApiProperty({
+    description: 'The master data type',
+    example: '1',
+  })
+  type: string;
+
   @IsObject()
   @IsOptional()
   @ApiProperty({
@@ -27,13 +34,6 @@ export class MasterDataDto extends MasterDataCreateRequestDto {
     example: '1',
   })
   _id: string;
-
-  @IsNumberString()
-  @ApiProperty({
-    description: 'The master data type',
-    example: '1',
-  })
-  type: string;
 
   @IsString()
   @ApiProperty({
