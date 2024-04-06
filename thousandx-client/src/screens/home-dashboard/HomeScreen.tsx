@@ -229,7 +229,6 @@ export const HomeScreen = ({}) => {
           </View>
 
           {/* Offers Scroller */}
-
           <Text
             className="mt-10 text-lg font-semibold text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>

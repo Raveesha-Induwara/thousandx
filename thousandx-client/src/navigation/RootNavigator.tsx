@@ -40,7 +40,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Profile"
+        initialRouteName="Tab"
         screenOptions={{
           headerShown: false,
           headerStyle: {

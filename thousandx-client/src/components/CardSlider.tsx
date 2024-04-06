@@ -92,8 +92,8 @@ const styles = StyleSheet.create({
   Image: {
     marginHorizontal: RPW(5),
     width: RPW(90),
-    height: RPH(25),
-    borderRadius: 12,
+    height: RPH(26),
     resizeMode: 'cover',
+    borderRadius: 12,
   },
 });
