@@ -81,7 +81,7 @@ export const MasterDataProvider: FC<PropsWithChildren> = props => {
           console.log('AMMOOOOOOOOOOOOOOOO Done', lengthStr);
         }
       }
-      const file = await connection.get('masterdata/active/file');
+      const file = await connection.get('master-data/active/file');
       const filename = `${file.data.filename}/${language}.json`;
       if (currentFilename !== filename) {
         console.log('FILE', filename);

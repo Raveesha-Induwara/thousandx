@@ -30,6 +30,7 @@ import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
 import {RecoveryAccountScreen} from '../screens/account-recovery/RecoveryAccountScreen.tsx';
 import {ResetMobileScreen} from '../screens/account-recovery/ResetMobileScreen.tsx';
 import {EmailVerificationScreen} from '../screens/account-recovery/EmailVerificationScreen.tsx';
+import {TestScreen} from "../screens/test/TestScreen.tsx";
 // import {FONT_FAMILY} from '../../App.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -38,7 +39,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Splash"
+        initialRouteName="Test"
         screenOptions={{
           headerShown: false,
           headerStyle: {
@@ -196,6 +197,7 @@ export const RootNavigator: React.FC = () => {
           }}
         />
         <Stack.Screen name="Setting" component={Settings} />
+        <Stack.Screen name="Test" component={TestScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
