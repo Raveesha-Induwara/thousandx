@@ -1,5 +1,12 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {ScrollView, View, Linking, Dimensions} from 'react-native';
+import {
+  ScrollView,
+  View,
+  Linking,
+  Dimensions,
+  FlatList,
+  Pressable,
+} from 'react-native';
 import {Image, KeyboardAvoidingView, Text} from '../../components/rneui';
 import React, {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
@@ -9,6 +16,8 @@ import {Header} from '../../components/HeaderNav';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
 import TaskerDetails from '../../data/TaskerDetails';
+import {SafeAreaView} from 'react-native-safe-area-context';
+import {ReviewDetails} from '../../data/ReviewDetails';
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -19,6 +28,12 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
   const taskerDetails = new TaskerDetails(); // Tasker details data
 
   const [serviceDetails, setServiceDetails] = useState({});
+
+  const makeCall = () => {
+    let phoneNumber = String(taskerDetails.taskerInfo[0].phoneNumber);
+    let formattedPhoneNumber = 'tel:${phoneNumber}';
+    Linking.openURL(formattedPhoneNumber);
+  };
 
   // Get screen dimension
   const screenWidth = Dimensions.get('window').width;
@@ -33,17 +48,53 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
     return (percentage / 100) * screenHeight;
   };
 
+  const AboutList = () => {
+    return (
+      <View className="flex-1 bg-white pt-5">
+        <Text className="text-sm">
+          {taskerDetails.taskerInfo[0].taskDescription}
+        </Text>
+      </View>
+    );
+  };
+
+  const Reviews = () => {
+    return (
+      <ScrollView className="h-[100vh] bg-white pt-5">
+        <FlatList
+          data={ReviewDetails}
+          renderItem={({item}) => (
+            <View className="border border-black mb-5 p-5">
+              <View className="flex flex-row space-x-2">
+                <Image
+                  className="h-6 w-6  rounded-full "
+                  source={item.profilePhoto}
+                />
+                <Text className="text-sm font-semibold">{item.clientName}</Text>
+              </View>
+              <Text className="text-sm pt-2">{item.comment}</Text>
+              <View className="flex flex-row justify-end">
+                <Pressable>
+                  <Icon
+                    name="heart"
+                    color={Colors.SecondaryRed}
+                    size={20}></Icon>
+                </Pressable>
+              </View>
+            </View>
+          )}
+        />
+      </ScrollView>
+    );
+  };
+
   return (
-    <KeyboardAvoidingView>
-      <ScrollView
-        keyboardShouldPersistTaps={'handled'}
-        className=" h-screen bg-white">
-        <View
-          className="my-5"
-          style={{marginHorizontal: RPW(6), marginVertical: RPH(10)}}>
-          <View className="mt-5">
+    <ScrollView className="bg-white">
+      <SafeAreaView className="flex-1 h-screen bg-white">
+        <View className="my-5 flex-1" style={{marginHorizontal: RPW(6)}}>
+          {/* <View className="mt-5">
             <Header title={t('Tasker Profile')} />
-          </View>
+          </View> */}
 
           <View className="flex flex-row justify-between ">
             <View className="flex flex-row justify-start space-x-3">
@@ -75,11 +126,21 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
             </View>
 
             <View className="flex flex-row space-x-5">
-              <Icon
-                name="message"
-                color={Colors.SecondaryBlue}
-                size={20}></Icon>
-              <Icon name="phone" color={Colors.SecondaryBlue} size={20}></Icon>
+              <Pressable
+                onPress={() => {
+                  navigation.navigate('ChatScreen');
+                }}>
+                <Icon
+                  name="message"
+                  color={Colors.SecondaryBlue}
+                  size={20}></Icon>
+              </Pressable>
+              <Pressable onPress={makeCall}>
+                <Icon
+                  name="phone"
+                  color={Colors.SecondaryBlue}
+                  size={20}></Icon>
+              </Pressable>
             </View>
           </View>
 
@@ -151,64 +212,88 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
                 </View>
               </View>
             </View>
-
-           
           </View>
-          
-        </View>
-         {/* Top Tab Navigator */}
-         <View className="flex-1 -mt-10 pt-20" style={{marginHorizontal: RPW(6), marginVertical: RPH(10)}}>
-              <Tab.Navigator
-                initialRouteName="About"
-                screenOptions={{
-                  tabBarActiveTintColor: Colors.SecondaryBlue,
-                  //tabBarContentContainerStyle: {flexBasis: 1},
-                  // tabBarShowLabel: false,
-                  tabBarLabelStyle: {
-                    //color: Colors.PrimaryBlack,
-                    //fontFamily: FontFamily,
-                    fontSize: 16,
-                    letterSpacing: 0.5,
-                    fontWeight: 'bold',
-                    textTransform: 'none',
-                  },
-                  tabBarInactiveTintColor: Colors.PrimaryBlack,
-                  tabBarStyle: {
-                    marginTop: 0,
-                    elevation: 0,
-                    //backgroundColor: Colors.PrimaryLightGrey,
-                    shadowColor: Colors.PrimaryWhite,
-                    //marginHorizontal: 20,
-                    //borderRadius: 25,
-                    //marginHorizontal: 10,
-                  },
-                  tabBarItemStyle: {},
-                  //tabBarGap: 1,
-                  tabBarIndicatorStyle: {height: 1},
-                  tabBarPressColor: Colors.PrimaryLightGrey,
-                  tabBarPressOpacity: 0.2,
-                }}>
-                <Tab.Screen name="About" component={About} />
-                <Tab.Screen name="Reviews" component={Reviews} />
-              </Tab.Navigator>
+
+          {/* Top Tab Navigator */}
+          <View className="flex-1 -mt-10 pt-20">
+            <Tab.Navigator
+              initialRouteName="About"
+              initialLayout={{width: RPW(100), height: RPH(50)}}
+              screenOptions={{
+                tabBarActiveTintColor: Colors.SecondaryBlue,
+                //tabBarContentContainerStyle: {flexBasis: 1},
+                // tabBarShowLabel: false,
+                tabBarLabelStyle: {
+                  //color: Colors.PrimaryBlack,
+                  //fontFamily: FontFamily,
+                  fontSize: 16,
+                  letterSpacing: 0.5,
+                  fontWeight: 'bold',
+                  textTransform: 'none',
+                },
+                tabBarInactiveTintColor: Colors.PrimaryBlack,
+                tabBarStyle: {
+                  marginTop: 0,
+                  elevation: 0,
+                  //backgroundColor: Colors.PrimaryLightGrey,
+                  shadowColor: Colors.PrimaryWhite,
+                  //marginHorizontal: 20,
+                  //borderRadius: 25,
+                  //marginHorizontal: 10,
+                },
+
+                tabBarItemStyle: {},
+                //tabBarGap: 1,
+                tabBarIndicatorStyle: {height: 1},
+                tabBarPressColor: Colors.PrimaryLightGrey,
+                tabBarPressOpacity: 0.2,
+              }}>
+              <Tab.Screen
+                name="About"
+                component={AboutList}
+                options={{
+                  tabBarLabel: 'About',
+                }}
+              />
+              <Tab.Screen name="Reviews" component={Reviews} />
+            </Tab.Navigator>
+          </View>
+
+          {/* <View className="flex flex-row justify-center">
+            <View className="mb-8 mt-10">
+              <Button
+                title={t('Book now')}
+                buttonStyle={{
+                  width: RPW(75),
+                  backgroundColor: Colors.SecondaryBlue,
+                  // marginHorizontal: RPW(8),
+                  marginVertical: RPH(6),
+                }}
+                onPress={() => {
+                  navigation.navigate('Scheduling');
+                }}
+              />
             </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+          </View> */}
+        </View>
+      </SafeAreaView>
+      <View className="flex flex-row justify-center">
+        <View className="mb-8">
+          <Button
+            title={t('Book now')}
+            buttonStyle={{
+              width: RPW(75),
+              backgroundColor: Colors.SecondaryBlue,
+              // marginHorizontal: RPW(8),
+              marginVertical: RPH(6),
+              borderRadius: 0,
+            }}
+            onPress={() => {
+              navigation.navigate('Scheduling');
+            }}
+          />
+        </View>
+      </View>
+    </ScrollView>
   );
 };
-
-const About: React.FC = () => {
-    return (
-      <View>
-        <Text>About Section Content</Text>
-      </View>
-    );
-  };
-  
-  const Reviews: React.FC = () => {
-    return (
-      <View>
-        <Text>Reviews Section Content</Text>
-      </View>
-    );
-  };

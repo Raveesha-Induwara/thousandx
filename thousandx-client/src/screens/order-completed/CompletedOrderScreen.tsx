@@ -85,12 +85,12 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
 
       <ScrollView
         keyboardShouldPersistTaps={'handled'}
-        className="bg-white h-screen">
+        className=" bg-white h-screen">
         {/* Header */}
-        <View className="mt-0 ">
+        {/* <View className="mt-0 ">
           <Header title={t('Booking Completed')} />
-        </View>
-        <View className="pb-5 pt-0" style={{marginHorizontal: RPW(6)}}>
+        </View> */}
+        <View className="pb-10 pt-0" style={{marginHorizontal: RPW(6)}}>
           <View style={{marginHorizontal: RPW(6)}}>
             {/* Order details */}
             <View>

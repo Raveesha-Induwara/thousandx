@@ -165,7 +165,9 @@ export const RootNavigator: React.FC = () => {
           name="Scheduling"
           component={SchedulingScreen}
           options={{
-            title: 'Scheduling',
+            headerShown:true,
+            title: 'Date & Time',
+            headerTitleAlign: 'center',
           }}
         />
 
@@ -187,14 +189,18 @@ export const RootNavigator: React.FC = () => {
           name="PaymentMethod"
           component={PaymentMethodScreen}
           options={{
-            title: 'PaymentMethod',
+            headerShown:true,
+            title: 'Payment Method',
+            headerTitleAlign: 'center',
           }}
         />
         <Stack.Screen
           name="CompletedOrder"
           component={CompletedOrderScreen}
           options={{
-            title: 'PaymentMethod',
+            headerShown:true,
+            title: 'Booking Completed',
+            headerTitleAlign: 'center',
           }}
         />
 
@@ -209,7 +215,9 @@ export const RootNavigator: React.FC = () => {
           name="BookingInitiation"
           component={BookingInitiatingScreen}
           options={{
-            title: 'BookingInitiation',
+            headerShown:true,
+            title: 'Booking',
+            headerTitleAlign: 'center',
           }}
         />
         <Stack.Screen
@@ -232,7 +240,9 @@ export const RootNavigator: React.FC = () => {
           name="TaskerProfile2"
           component={TaskerProfileScreen2}
           options={{
-            title: 'TaskerProfile2',
+            headerShown:true,
+            title: 'Tasker Profile',
+            headerTitleAlign: 'center',
           }}
         />
         <Stack.Screen name="Setting" component={Settings} />

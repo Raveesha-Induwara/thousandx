@@ -1,4 +1,4 @@
-import {Screen, useNav} from '../../navigation/RootNavigation';
+import {RootStackParamList, Screen, useNav} from '../../navigation/RootNavigation';
 import {
   Dimensions,
   ScrollView,
@@ -8,7 +8,7 @@ import {
   View,
   Pressable,
 } from 'react-native';
-import {KeyboardAvoidingView, Text} from '../../components/rneui';
+import {KeyboardAvoidingView, Text, Button} from '../../components/rneui';
 import React, {useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Colors} from '../../utils/Colors';
@@ -17,8 +17,10 @@ import Icon from 'react-native-vector-icons/FontAwesome6';
 import {paymentMethodInfo} from '../../data/PaymentMethods';
 //import RadioGroup from 'react-native-radio-buttons-group';
 import { Header } from '../../components/HeaderNav';
-import {Button} from '@rneui/themed';
+
+
 //import {Address} from '../../components/form/lib/AddressForm';
+
 
 // BookingInitiatingScreen component
 export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
@@ -84,9 +86,10 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
         keyboardShouldPersistTaps={'handled'}
         className="bg-white h-screen">
         <View className="pb-5 pt-0" style={{marginHorizontal: RPW(6)}}>
-        <View className="mt-5">
+          
+        {/* <View className="mt-5">
             <Header title={t('Payment')} />
-          </View>
+          </View> */}
           <View style={{marginHorizontal: RPW(6)}}>
             <View className="my-10 flex flex-row space-x-5">
               <Icon
@@ -187,16 +190,7 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
           ) : (
             <View className=" flex flex-row justify-center pt-20 pb-20 pl-12">
             <Button
-              buttonStyle={[
-                {
-                  height: 50,
-                  width: 300,
-                  marginRight: 50,
-                  backgroundColor: Colors.PrimaryBlue,
-                  //marginHorizontal: RPW(8),
-                  marginVertical: RPH(6),
-                },
-              ]}
+              
               onPress={gotoCompletedOrderScreen}>
               Confirm Booking
             </Button>
@@ -239,7 +233,7 @@ const styles = StyleSheet.create({
   touchable: {
     paddingLeft: 10,
     marginBottom: 50,
-    borderRadius: 10,
+    borderRadius: 0,
     borderWidth:2,
     borderBlockColor: Colors.PrimaryGrey,
     backgroundColor: Colors.PrimaryWhite,

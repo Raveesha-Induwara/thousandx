@@ -88,9 +88,9 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
         keyboardShouldPersistTaps={'handled'}
         className="bg-white h-screen">
         <View className="pb-5 pt-0" style={{marginHorizontal: RPW(6)}}>
-          <View className="mt-5">
+          {/* <View className="mt-5">
             <Header title={t('Booking')} />
-          </View>
+          </View> */}
           <View style={{marginHorizontal: RPW(6)}}>
             <View className="my-10 flex flex-row space-x-5">
               <Icon
@@ -197,6 +197,7 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
                   marginRight: 50,
                   backgroundColor: Colors.PrimaryBlue,
                   marginVertical: RPH(6),
+                  borderRadius:0
                 },
               ]}
               onPress={navigateToPaymentMethodScreen}>
@@ -238,7 +239,7 @@ const styles = StyleSheet.create({
   touchable: {
     paddingLeft: 10,
     marginBottom: 5,
-    borderRadius: 10,
+    borderRadius: 0,
     backgroundColor: Colors.PrimaryWhite,
     color: Colors.PrimaryWhite,
   },

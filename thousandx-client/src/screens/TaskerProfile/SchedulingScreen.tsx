@@ -63,11 +63,11 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
     <KeyboardAvoidingView>
       <ScrollView
         keyboardShouldPersistTaps={'handled'}
-        className="bg-white h-screen">
-        <View style={{marginHorizontal: RPW(6)}}>
-        <View className="mt-5">
+        className=" bg-white h-screen">
+        <View className="my-5 pb-10 flex-1" style={{marginHorizontal: RPW(6)}}>
+        {/* <View className="mt-5">
         <Header title={t('Date & Time')} />
-      </View>
+      </View> */}
 
           {/* Calendar component */}
           <View>
@@ -118,6 +118,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
                             width: 70,
                             marginRight: 20,
                             backgroundColor: Colors.PrimaryGrey,
+                            borderRadius:0
                           },
                         ]}>
                         {item.name}
@@ -148,7 +149,8 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
             width:RPW(75),
             backgroundColor: Colors.SecondaryBlue,
             marginHorizontal: RPW(8),
-            marginVertical: RPH(6)
+            marginVertical: RPH(6),
+            borderRadius: 0
           }}
           onPress={() => {
             navigation.navigate('BookingInitiation')
