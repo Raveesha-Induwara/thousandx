@@ -6,8 +6,8 @@ import {
 import { Model } from "mongoose";
 import { InjectModel } from "@nestjs/mongoose";
 import {
-  ClientUserDocument,
-  ClientUser,
+  ClientDocument,
+  Client,
 } from "../db-module/schemas/client-user.schema";
 import { UpdateClientAddressDto, UpdateClientDto } from "./dto/update-user.dto";
 import { IsEmailOptions } from "validator";
@@ -16,13 +16,13 @@ import { Otp, OtpDocument } from "../db-module/schemas/otp.schema";
 @Injectable()
 export class ClientService {
   constructor(
-    @InjectModel(ClientUser.name)
-    private readonly clientUserModel: Model<ClientUserDocument>,
+    @InjectModel(Client.name)
+    private readonly clientUserModel: Model<ClientDocument>,
     @InjectModel(Otp.name)
     private readonly otpModel: Model<OtpDocument>,
   ) {}
 
-  async findUsers(): Promise<ClientUser[]> {
+  async findUsers(): Promise<Client[]> {
     return this.clientUserModel.find().exec();
   }
 
@@ -133,7 +133,7 @@ export class ClientService {
     return "SUCCESS";
   }
 
-  async deleteUser(id: string): Promise<ClientUser> {
+  async deleteUser(id: string): Promise<Client> {
     const deletedUser = await this.clientUserModel
       .findByIdAndDelete({ _id: id })
       .exec();

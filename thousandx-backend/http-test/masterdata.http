@@ -1,0 +1,4 @@
+GET {{baseUrl}}/master-data/active/file
+Accept: application/json
+
+###

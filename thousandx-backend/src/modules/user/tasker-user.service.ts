@@ -2,20 +2,20 @@ import { BadRequestException, Injectable } from "@nestjs/common";
 import { v4 as uuid } from "uuid";
 import { Model } from "mongoose";
 import { InjectModel } from "@nestjs/mongoose";
-import { TaskerUser } from "../db-module/schemas/tasker-user.schema";
-import { TaskerUserDocument } from "../db-module/schemas/tasker-user.schema";
+import { Tasker } from "../db-module/schemas/tasker-user.schema";
+import { TaskerDocument } from "../db-module/schemas/tasker-user.schema";
 import { CreateServiceProviderDto } from "./dto/create-user.dto";
 import { UpdateServiceProviderDto } from "./dto/update-user.dto";
 
 @Injectable()
 export class ServiceProviderService {
   constructor(
-    @InjectModel(TaskerUser.name)
-    private readonly userModel: Model<TaskerUserDocument>,
+    @InjectModel(Tasker.name)
+    private readonly userModel: Model<TaskerDocument>,
   ) {}
 
   // Get specific data from all service providers
-  async findUsers(): Promise<TaskerUser[]> {
+  async findUsers(): Promise<Tasker[]> {
     return this.userModel
       .find(
         {},
@@ -52,7 +52,7 @@ export class ServiceProviderService {
   //   return user.verificationCode;
   // }
 
-  async createUser(request: CreateServiceProviderDto): Promise<TaskerUser> {
+  async createUser(request: CreateServiceProviderDto): Promise<Tasker> {
     const user = await this.userModel.findOne({
       mobileNo: request.phone,
     });
@@ -64,7 +64,7 @@ export class ServiceProviderService {
     // let verifyCode: string = Math.floor(1000 + Math.random() * 9000).toString();
     // createServiceProviderDto.verificationCode = verifyCode;
 
-    const tasker: TaskerUser = {
+    const tasker: Tasker = {
       _id: uuid(),
       phone: request.phone,
       status: "Active",
@@ -85,14 +85,14 @@ export class ServiceProviderService {
   async updateUser(
     id: string,
     updateServiceProviderDto: UpdateServiceProviderDto,
-  ): Promise<TaskerUser> {
+  ): Promise<Tasker> {
     const updatedUser = await this.userModel
       .findByIdAndUpdate(id, updateServiceProviderDto, { new: true })
       .exec();
     return updatedUser;
   }
 
-  async deleteUser(id: string): Promise<TaskerUser> {
+  async deleteUser(id: string): Promise<Tasker> {
     const deletedUser = await this.userModel
       .findByIdAndDelete({ _id: id })
       .exec();

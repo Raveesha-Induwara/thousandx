@@ -1,10 +1,10 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { HydratedDocument } from "mongoose";
 
-export type ClientUserDocument = HydratedDocument<ClientUser>;
+export type ClientDocument = HydratedDocument<Client>;
 
 @Schema({ collection: "clientuser" })
-export class ClientUser {
+export class Client {
   @Prop({ required: true })
   _id: string;
 
@@ -39,9 +39,9 @@ export class ClientUser {
   dob?: Date;
 }
 
-export const ClientUserSchema = SchemaFactory.createForClass(ClientUser);
+export const ClientSchema = SchemaFactory.createForClass(Client);
 
-export const ClientUserModel = {
-  name: ClientUser.name,
-  schema: ClientUserSchema,
+export const ClientModel = {
+  name: Client.name,
+  schema: ClientSchema,
 };

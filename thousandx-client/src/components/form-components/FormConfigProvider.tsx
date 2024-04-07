@@ -8,6 +8,10 @@ import {FormArrayAddButton, FormArrayRemoveButton} from './FormArrayButtons';
 import Switch from '../Switch';
 import {GrayFieldWrapper} from './GrayFieldWrapper';
 import {DefaultFieldWrapper} from './DefaultFieldWrapper.tsx';
+import {
+  MasterDataDropdown,
+  MasterDataDropdownAdapter,
+} from './MasterDataDropdown.tsx';
 
 const adapters = {
   string: {
@@ -43,6 +47,9 @@ const adapters = {
   radio: {
     component: Switch,
     trigger: 'onValueChange',
+  },
+  enum: {
+    component: MasterDataDropdownAdapter,
   },
 };
 export const FormConfigProvider: FC<PropsWithChildren> = props => {

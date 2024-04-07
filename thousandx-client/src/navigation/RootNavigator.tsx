@@ -33,6 +33,7 @@ import ChatScreen from '../screens/chat/ChatScreen.tsx';
 import {AddressFormScreen} from '../screens/my-profile/AddressFormScreen.tsx';
 import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
 import {OnboardingScreen} from '../screens/splash/OnBoardingScreen.tsx';
+import {TestScreen} from '../screens/test/TestScreen.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -40,7 +41,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Tab"
+        initialRouteName="Test"
         screenOptions={{
           headerShown: false,
           headerStyle: {
@@ -214,6 +215,13 @@ export const RootNavigator: React.FC = () => {
           component={ChatScreen}
           options={{
             title: 'ChatScreen',
+          }}
+        />
+        <Stack.Screen
+          name="Test"
+          component={TestScreen}
+          options={{
+            title: 'TestScreen',
           }}
         />
         <Stack.Screen name="Setting" component={Settings} />

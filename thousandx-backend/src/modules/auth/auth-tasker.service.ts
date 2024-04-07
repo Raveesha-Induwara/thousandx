@@ -15,14 +15,14 @@ import Utils from "../../common/Utils";
 import { UserType } from "../../enums/user-type.enum";
 import { OtpType } from "../../enums/otp-type.enum";
 import { AuthService } from "./auth.service";
-import { TaskerUser, TaskerUserDocument } from "../db-module/schemas/tasker-user.schema";
+import { Tasker, TaskerDocument } from "../db-module/schemas/tasker-user.schema";
 
 @Injectable()
 export class AuthTaskerService {
   constructor(
     private readonly authService: AuthService,
-    @InjectModel(TaskerUser.name)
-    private taskerUserModel: Model<TaskerUserDocument>,
+    @InjectModel(Tasker.name)
+    private taskerUserModel: Model<TaskerDocument>,
     @InjectModel(Otp.name) private otpModel: Model<OtpDocument>,
   ) {}
 
@@ -102,7 +102,7 @@ export class AuthTaskerService {
       });
     }
 
-    const newUser: TaskerUser = {
+    const newUser: Tasker = {
       _id: uuid(),
       phone,
       status: ActiveStatus.Active,
@@ -141,7 +141,7 @@ export class AuthTaskerService {
       });
     }
 
-    const user: TaskerUser = existingUser.toJSON();
+    const user: Tasker = existingUser.toJSON();
 
     await this.otpModel.deleteOne({ _id: otpDocument._id }).exec();
     return {

@@ -1,27 +1,35 @@
 import {Module} from '@nestjs/common';
 import {MongooseModule} from '@nestjs/mongoose';
-import {ClientUserModel} from "./schemas/client-user.schema";
+import {ClientModel} from "./schemas/client-user.schema";
 import {OtpModel} from "./schemas/otp.schema";
 import {RefreshTokenModel} from "./schemas/refresh-token.schema";
-import { AdminUserModel } from './schemas/admin-user.schema';
-import { TaskerUserModel } from './schemas/tasker-user.schema';
+import { TaskerModel } from './schemas/tasker-user.schema';
 import { ServiceCategoryModel } from './schemas/service-category.schema';
 import { TownModel } from './schemas/town.schema';
 import { DistrictModel } from './schemas/district.schema';
 import {BookingModel} from './schemas/booking.schema'
 import { ReviewsModel } from './schemas/reviews.schema';
+import {MasterDataModel} from "./schemas/masterdata.schema";
+import {ConfigurationModel} from "./schemas/configuration.schema";
+import {CounterModel} from "./schemas/counter.schema";
+import {AdminModel} from "./schemas/admin-user.schema";
+import {AdminPasswordModel} from "./schemas/admin-password.schema";
 
 const models = MongooseModule.forFeature([
-  ClientUserModel,
-  TaskerUserModel,
-  AdminUserModel,
+  ClientModel,
+  TaskerModel,
+  AdminModel,
   OtpModel,
   RefreshTokenModel,
   ServiceCategoryModel,
   TownModel,
   DistrictModel,
   BookingModel,
-  ReviewsModel
+  ReviewsModel,
+  MasterDataModel,
+  ConfigurationModel,
+  CounterModel,
+  AdminPasswordModel
 ]);
 
 @Module({

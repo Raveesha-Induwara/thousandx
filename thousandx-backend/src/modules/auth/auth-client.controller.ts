@@ -1,6 +1,7 @@
 import {Body, Controller, HttpCode, HttpStatus, Post,} from "@nestjs/common";
 import {AuthService} from "./auth.service";
 import {
+  AdminLoginRequestDto,
   LoginOtpRequestDto,
   LoginOtpResponseDto,
   LoginRequestDto,
@@ -10,13 +11,15 @@ import {
 import {ApiBody, ApiOperation, ApiTags} from "@nestjs/swagger";
 import {Public} from "./decorators/public.decorator";
 import {AuthClientService} from "./auth-client.service";
+import {AuthAdminService} from "./auth-admin.service";
 
 @ApiTags("Client Authentication")
 @Controller("auth")
 export class AuthClientController {
   constructor(
     private readonly authService: AuthService,
-    private readonly authClientService: AuthClientService) {}
+    private readonly authClientService: AuthClientService,
+    private readonly authAdminService: AuthAdminService) {}
 
   @Public()
   @Post("/login/client/create-otp")
@@ -68,5 +71,21 @@ export class AuthClientController {
     @Body() request: RefreshTokenRequestDto,
   ): Promise<LoginResponseDto> {
     return this.authService.refreshToken(request);
+  }
+
+  @Public()
+  @HttpCode(HttpStatus.CREATED)
+  @ApiBody({type: LoginRequestDto})
+  @ApiOperation({
+    description: "Login user",
+    summary: "Login user",
+  })
+
+  @Public()
+  @Post("/login/admin")
+  async handlerAdminLogin(
+    @Body() request: AdminLoginRequestDto,
+  ): Promise<LoginResponseDto> {
+    return this.authAdminService.login(request);
   }
 }
