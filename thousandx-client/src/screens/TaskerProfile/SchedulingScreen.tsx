@@ -41,10 +41,20 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
   // Define state variables
   const [selected, setSelected] = useState(''); // State for selected date
   const [slots, setSlots] = useState(timeSlots.timeSlotInfo[0].slotsp); // State for time slots
+  const [error, setError] = useState(false)
 
   // Function to get time slot list for a given date
   const getTimeSlotList = (date: string, data: any) => {
-    let timeslots = data.filter((item: any) => item.date === date);
+    let timeslots
+    try {
+      timeslots = data.filter((item: any) => item.date === date);
+      
+    } catch (error) {
+      setError(true);
+      console.log('no timeslot found')
+      
+    }
+    
     return timeslots;
   };
 
@@ -52,10 +62,23 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
   const handleDatePress = (day: any) => {
     const date = day.dateString;
     setSelected(date);
-    setSlots(getTimeSlotList(day.dateString, timeSlots.timeSlotInfo)[0].slotsp);
+    
+      setSlots(getTimeSlotList(day.dateString, timeSlots.timeSlotInfo)[0].slotsp);
+      
+    
+      setError(true);
+    
+    
 
-    const resultSlots = getTimeSlotList(day.dateString, timeSlots.timeSlotInfo);
-    console.log(resultSlots[0].slotsp); // Log time slots for debugging
+
+    
+      const resultSlots = getTimeSlotList(day.dateString, timeSlots.timeSlotInfo);
+      
+   
+      console.log('no timeslot found')
+    
+    
+    //console.log(resultSlots[0].slotsp); // Log time slots for debugging
   };
   
 
@@ -102,7 +125,12 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
                 <Text>Available time slots</Text>
               </View>
 
-              <View className="mt-3">
+              {(error === true) ? (
+                <View>
+                  <Text>No slots available!</Text>
+                </View>
+              ) : (
+                <View className="mt-3">
                 {/* Render time slots */}
                 {slots && (
                   <FlatList
@@ -127,6 +155,8 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
                   />
                 )}
               </View>
+              )}
+              
             </View>
 
             {/* Task description input */}

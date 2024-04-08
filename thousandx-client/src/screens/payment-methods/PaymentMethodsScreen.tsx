@@ -32,7 +32,7 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
     number | null
   >(null); // State to manage selected address index
   const [isAddingAddress, setAddingAddress] = useState(false); // State to manage adding address
-  const [selectedRadio, setSelectedRadio] = useState(paymentMethodInfo);
+  const [selectedRadio, setSelectedRadio] = useState(paymentMethodInfo[0].id);
   const [showSelectedOptionView, setShowSelectedOptionView] = useState(false);
   const [backgroundColor, setBackgroundColor] = useState(Colors.PrimaryWhite);
   // const [selectedAddressId, setSelectedAddressId] = useState(addressInfo);

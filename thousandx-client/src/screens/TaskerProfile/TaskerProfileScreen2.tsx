@@ -64,24 +64,31 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
         <FlatList
           data={ReviewDetails}
           renderItem={({item}) => (
-            <View className="border border-black mb-5 p-5">
-              <View className="flex flex-row space-x-2">
-                <Image
-                  className="h-6 w-6  rounded-full "
-                  source={item.profilePhoto}
-                />
-                <Text className="text-sm font-semibold">{item.clientName}</Text>
-              </View>
-              <Text className="text-sm pt-2">{item.comment}</Text>
-              <View className="flex flex-row justify-end">
-                <Pressable>
-                  <Icon
-                    name="heart"
-                    color={Colors.SecondaryRed}
-                    size={20}></Icon>
-                </Pressable>
-              </View>
-            </View>
+            
+             
+                <View className="border-b border-black mb-5 p-5">
+                  <View className="flex flex-row space-x-2">
+                    <Image
+                      className="h-6 w-6  rounded-full "
+                      source={item.profilePhoto}
+                    />
+                    <Text className="text-sm font-semibold">
+                      {item.clientName}
+                    </Text>
+                  </View>
+                  <Text className="text-sm pt-2">{item.comment}</Text>
+                  <View className="flex flex-row justify-between pt-2">
+                    <Text className="text-primaryGrey text-xs">{item.time}</Text>
+                    <Pressable>
+                      <Icon
+                        name="heart"
+                        color={Colors.SecondaryRed}
+                        size={20}></Icon>
+                    </Pressable>
+                  </View>
+                </View>
+             
+            
           )}
         />
       </ScrollView>
