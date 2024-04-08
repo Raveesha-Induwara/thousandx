@@ -8,6 +8,7 @@ import { WelcomeScreen } from '../screens/welcome/WelcomeScreen';
 import { SignUpScreen } from '../screens/signup/SignUpScreen';
 import {SignInScreen} from '../screens/signin/SignInScreen';
 import DetailedFormScreen from '../screens/detailedform/DetailedFormScreen';
+import { OnboardingScreen } from '../screens/splash/OnBoardingScreen';
 
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -16,7 +17,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Welcome"
+        initialRouteName="OnBoarding"
         screenOptions={{
           headerShown: false,
           headerStyle: {
@@ -57,13 +58,13 @@ export const RootNavigator: React.FC = () => {
           component={ServiceFilterScreen}
           options={{animation: 'slide_from_right'}}
         /> */}
-        {/* <Stack.Screen
+        <Stack.Screen
           name="OnBoarding"
           component={OnboardingScreen}
           options={{
             title: 'On Board Screen',
           }}
-        /> */}
+        />
         <Stack.Screen
           name="SignIn"
           component={SignInScreen}
