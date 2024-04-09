@@ -1,46 +1,24 @@
-import {RootStackParamList, Screen, useNav} from '../../navigation/RootNavigation';
+import {Screen, useNav} from '../../navigation/RootNavigation';
 import {
   Dimensions,
   ScrollView,
+  StatusBar,
   StyleSheet,
   TouchableOpacity,
-  TouchableHighlight,
   View,
-  Pressable,
 } from 'react-native';
 import {KeyboardAvoidingView, Text, Button} from '../../components/rneui';
 import React, {useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Colors} from '../../utils/Colors';
 import Icon from 'react-native-vector-icons/FontAwesome6';
-//import AddressForm from '../../components/form/lib/AddressForm';
 import {paymentMethodInfo} from '../../data/PaymentMethods';
-//import RadioGroup from 'react-native-radio-buttons-group';
-import { Header } from '../../components/HeaderNav';
 
-
-//import {Address} from '../../components/form/lib/AddressForm';
-
-
-// BookingInitiatingScreen component
 export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
   const navigation = useNav(); // Navigation instance
   const {t} = useTranslation(); // Translation function
-  const [isComponentVisible, setIsComponentVisible] = useState(false); // State to manage component visibility
-  //const [addresses, setAddresses] = useState<Address[]>([]); // State to manage addresses
-  const [selectedAddressIndex, setSelectedAddressIndex] = useState<
-    number | null
-  >(null); // State to manage selected address index
-  const [isAddingAddress, setAddingAddress] = useState(false); // State to manage adding address
   const [selectedRadio, setSelectedRadio] = useState(paymentMethodInfo[0].id);
   const [showSelectedOptionView, setShowSelectedOptionView] = useState(false);
-  const [backgroundColor, setBackgroundColor] = useState(Colors.PrimaryWhite);
-  // const [selectedAddressId, setSelectedAddressId] = useState(addressInfo);
-  const [isPressed, setIsPressed] = useState(false);
-  const [value2, setValue2] = useState('');
-  const [value3, setValue3] = useState('');
-  const [value4, setValue4] = useState('');
-  const [value5, setValue5] = useState('');
 
   // Get screen dimension
   const screenWidth = Dimensions.get('window').width;
@@ -68,28 +46,16 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
     setShowSelectedOptionView(!showSelectedOptionView);
   };
   console.log(selectedRadio);
-  console.log(value2);
-
-  const handlePress = () => {
-    setIsPressed(true);
-    // You can perform any other actions here when TouchableOpacity is pressed
-  };
-
-  const handlePressOut = () => {
-    setIsPressed(false);
-    // You can perform any other actions here when TouchableOpacity press is released
-  };
-
   return (
     <KeyboardAvoidingView>
+      <StatusBar
+        backgroundColor={Colors.PrimaryWhite}
+        barStyle={'dark-content'}
+      />
       <ScrollView
         keyboardShouldPersistTaps={'handled'}
         className="bg-white h-screen">
         <View className="pb-5 pt-0" style={{marginHorizontal: RPW(6)}}>
-          
-        {/* <View className="mt-5">
-            <Header title={t('Payment')} />
-          </View> */}
           <View style={{marginHorizontal: RPW(6)}}>
             <View className="my-10 flex flex-row space-x-5">
               <Icon
@@ -101,40 +67,19 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
               </Text>
             </View>
 
-            {/* Conditionally render the address form */}
-            {isComponentVisible && <View />}
-
-            {/* Render radio buttons */}
-            {/* <RadioButton data={addressInfo}></RadioButton> */}
-
             <View>
               {/* Mapping through data to render radio buttons */}
               {paymentMethodInfo.map(item => (
                 <TouchableOpacity
-                  //className="bg-primaryYellow text-black mb-5"
-                  //  style={styles.bg}
-
                   key={item.id}
                   onPress={() => {
-                    // {handlePress}
                     setSelectedRadio(item.id);
-                    //setSelectedRadio(item.value0)
                     toggleView();
                   }}
                   style={[
                     styles.touchable,
                     selectedRadio === item.id && styles.selected,
-                  ]}
-                  //onPressOut={handlePressOut}
-                  //style={[styles.touchable, isPressed && styles.pressed]}
-                >
-                  {/* {selectedRadio === item.id ? (
-
-
-
-
-
-                  ) : null}  */}
+                  ]}>
                   <View className="flex flex-row justify-between ">
                     <View className="flex flex-row justify-start space-x-4 my-5 ">
                       {/* Radio button view */}
@@ -148,20 +93,22 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
                       </View>
 
                       <View>
-                        {/* Displaying text values */}
-                        {/* <Text className="font-semibold" style={selectedRadio===item.id && styles.text}>{item.id}</Text> */}
                         <Text
                           className=" text-primaryGrey"
                           style={selectedRadio === item.id && styles.text}>
                           {item.method}
                         </Text>
-                        {/* <View className="flex flex-row justify-between">
-                        <Icon name='money-check-dollar' size={25}></Icon>
-                        </View> */}
                       </View>
                     </View>
                     <View className="flex flex-col align-middle my-5 pr-3">
-                    <Icon name={item.id === 1 ? 'credit-card' : 'sack-dollar'} size={25} color={selectedRadio === item.id ? Colors.SecondaryBlue : Colors.PrimaryGrey}></Icon>
+                      <Icon
+                        name={item.id === 1 ? 'credit-card' : 'sack-dollar'}
+                        size={25}
+                        color={
+                          selectedRadio === item.id
+                            ? Colors.SecondaryBlue
+                            : Colors.PrimaryGrey
+                        }></Icon>
                     </View>
                   </View>
                 </TouchableOpacity>
@@ -169,35 +116,57 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
             </View>
           </View>
 
-
           {selectedRadio === 1 ? (
             <View className=" flex flex-row justify-center pt-20 pb-20 pl-12">
-            <Button
+              {/* <Button
               buttonStyle={[
                 {
                   height: 50,
                   width: 300,
                   marginRight: 50,
-                  backgroundColor: Colors.PrimaryBlue,
+                  borderRadius:0,
+                  backgroundColor: Colors.SecondaryBlue,
                   marginVertical: RPH(6),
                 },
               ]}
               onPress={gotoCardDetailsScreen}>
               Confirm & Continue
-            </Button>
-          </View>
-
+            </Button> */}
+              <Button
+                buttonStyle={[
+                  {
+                    height: 50,
+                    width: 300,
+                    marginRight: 50,
+                    borderRadius: 0,
+                    marginVertical: RPH(6),
+                  },
+                ]}
+                title={'Confirm & Continue'}
+                onPress={gotoCardDetailsScreen}
+                secondary
+                secondaryTextColor="white"
+              />
+            </View>
           ) : (
             <View className=" flex flex-row justify-center pt-20 pb-20 pl-12">
-            <Button
-              
-              onPress={gotoCompletedOrderScreen}>
-              Confirm Booking
-            </Button>
-          </View>
+              <Button
+                buttonStyle={[
+                  {
+                    height: 50,
+                    width: 300,
+                    marginRight: 50,
+                    borderRadius: 0,
+                    marginVertical: RPH(6),
+                  },
+                ]}
+                title={'Confirm Booking'}
+                onPress={gotoCompletedOrderScreen}
+                secondary
+                secondaryTextColor="white"
+              />
+            </View>
           )}
-
-          
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -234,13 +203,13 @@ const styles = StyleSheet.create({
     paddingLeft: 10,
     marginBottom: 50,
     borderRadius: 0,
-    borderWidth:2,
+    borderWidth: 2,
     borderBlockColor: Colors.PrimaryGrey,
     backgroundColor: Colors.PrimaryWhite,
     color: Colors.PrimaryWhite,
   },
   selected: {
-    borderWidth:2,
+    borderWidth: 2,
     borderColor: Colors.SecondaryBlue,
     backgroundColor: Colors.PrimaryWhite,
   },

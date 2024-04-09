@@ -7,18 +7,15 @@ import {
   TouchableHighlight,
   View,
   Pressable,
+  StatusBar,
 } from 'react-native';
-import {KeyboardAvoidingView, Text} from '../../components/rneui';
+import {KeyboardAvoidingView, Text, Button} from '../../components/rneui';
 import React, {useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Colors} from '../../utils/Colors';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 //import AddressForm from '../../components/form/lib/AddressForm';
 import {addressInfo} from '../../data/AddressData';
-//import RadioGroup from 'react-native-radio-buttons-group';
-// import Header from '../../components/header/HeaderJiyath';
-import {Header} from '../../components/HeaderNav';
-import {Button} from '@rneui/themed';
 //import {Address} from '../../components/form/lib/AddressForm';
 
 
@@ -34,7 +31,7 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
     number | null
   >(null); // State to manage selected address index
   const [isAddingAddress, setAddingAddress] = useState(false); // State to manage adding address
-  const [selectedRadio, setSelectedRadio] = useState(addressInfo);
+  const [selectedRadio, setSelectedRadio] = useState(addressInfo[0].id);
   const [showSelectedOptionView, setShowSelectedOptionView] = useState(false);
   const [backgroundColor, setBackgroundColor] = useState(Colors.PrimaryWhite);
   // const [selectedAddressId, setSelectedAddressId] = useState(addressInfo);
@@ -84,6 +81,10 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
 
   return (
     <KeyboardAvoidingView>
+      <StatusBar
+        backgroundColor={Colors.PrimaryWhite}
+        barStyle={'dark-content'}
+      />
       <ScrollView
         keyboardShouldPersistTaps={'handled'}
         className="bg-white h-screen">
@@ -190,19 +191,20 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
 
           <View className=" flex flex-row justify-center pt-20 pb-20 pl-12">
             <Button
-              buttonStyle={[
-                {
-                  height: 50,
-                  width: 300,
-                  marginRight: 50,
-                  backgroundColor: Colors.PrimaryBlue,
-                  marginVertical: RPH(6),
-                  borderRadius:0
-                },
-              ]}
-              onPress={navigateToPaymentMethodScreen}>
-              Confirm Location
-            </Button>
+                buttonStyle={[
+                  {
+                    height: 50,
+                    width: 300,
+                    marginRight: 50,
+                    borderRadius: 0,
+                    marginVertical: RPH(6),
+                  },
+                ]}
+                title={'Confirm Location'}
+                onPress={navigateToPaymentMethodScreen}
+                secondary
+                secondaryTextColor="white"
+              />
           </View>
         </View>
       </ScrollView>

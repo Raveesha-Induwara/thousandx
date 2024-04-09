@@ -6,12 +6,12 @@ import {
   Dimensions,
   FlatList,
   Pressable,
+  StatusBar,
 } from 'react-native';
-import {Image, KeyboardAvoidingView, Text} from '../../components/rneui';
+import {Image, KeyboardAvoidingView, Text, Button} from '../../components/rneui';
 import React, {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
-import {Button} from '@rneui/themed';
 import {Header} from '../../components/HeaderNav';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
@@ -28,6 +28,10 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
   const taskerDetails = new TaskerDetails(); // Tasker details data
 
   const [serviceDetails, setServiceDetails] = useState({});
+
+  const gotoSchedulingScreen = () => {
+    navigation.navigate('Scheduling');
+  };
 
   const makeCall = () => {
     let phoneNumber = String(taskerDetails.taskerInfo[0].phoneNumber);
@@ -96,7 +100,12 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
   };
 
   return (
+    
     <ScrollView className="bg-white">
+      <StatusBar
+        backgroundColor={Colors.PrimaryWhite}
+        barStyle={'dark-content'}
+      />
       <SafeAreaView className="flex-1 h-screen bg-white">
         <View className="my-5 flex-1" style={{marginHorizontal: RPW(6)}}>
           {/* <View className="mt-5">
@@ -287,18 +296,19 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
       <View className="flex flex-row justify-center">
         <View className="mb-8">
           <Button
-            title={t('Book now')}
-            buttonStyle={{
-              width: RPW(75),
-              backgroundColor: Colors.SecondaryBlue,
-              // marginHorizontal: RPW(8),
-              marginVertical: RPH(6),
-              borderRadius: 0,
-            }}
-            onPress={() => {
-              navigation.navigate('Scheduling');
-            }}
-          />
+                buttonStyle={[
+                  {
+                    height: 50,
+                    width: 300,
+                    borderRadius: 0,
+                    marginVertical: RPH(6),
+                  },
+                ]}
+                title={'Book Now'}
+                onPress={gotoSchedulingScreen}
+                secondary
+                secondaryTextColor="white"
+              />
         </View>
       </View>
     </ScrollView>
