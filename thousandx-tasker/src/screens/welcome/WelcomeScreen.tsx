@@ -61,11 +61,22 @@ export const WelcomeScreen: React.FC = () => {
               buttonStyle={{
                 backgroundColor: Colors.SecondaryBlue,
               }}
-              // onPress={() => {
-              //   navigation.navigate('SignUp');
-              // }}
+              onPress={() => {
+                navigation.navigate('SignUp');
+              }}
             />
           </View>
+
+            <Button
+              loading={false}
+              title={t('Login')}
+              buttonStyle={{
+                backgroundColor: Colors.SecondaryBlue,
+              }}
+              onPress={() => {
+                navigation.navigate('SignIn');
+              }}
+            />
         </View>
 
         <View className="flex-row mx-1 my-5 justify-between">
@@ -81,23 +92,6 @@ export const WelcomeScreen: React.FC = () => {
           </TouchableOpacity>
         </View>
 
-        <View
-          className="relative mx-auto flex-row items-center"
-          style={{marginTop: RPH(8)}}>
-          <Text className="text-base font-normal text-secondaryBlack">
-            {t('Already have an account?')}
-          </Text>
-          <TouchableOpacity
-            onPress={() => { 
-              navigation.navigate('SignIn');
-            }}
-            >
-            <Text className="text-base font-semibold text-secondaryBlue">
-              {'   '}
-              {t('Login')}
-            </Text>
-          </TouchableOpacity>
-        </View>
       </View>
     </ScrollView>
   );

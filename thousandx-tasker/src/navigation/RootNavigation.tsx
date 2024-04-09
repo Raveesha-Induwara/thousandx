@@ -19,17 +19,16 @@ export type RootStackParamList = {
   Welcome: undefined;
   SignUp: undefined;
   SignIn: undefined;
-  DetailedForm: undefined;
-  // Verification: {phone: string; mode: 'login' | 'signup'};
+  SignInVerification:undefined;
+  //  {
+  //   phone: string;
+  //   mode: 'login' | 'signup'
+  // };
   // RecoverAccount: undefined;
   // EmailVerification: {mail: string};
   // ResetMobile: undefined;
-  // SelectArea: {phone: string};
-//   Service_Filter: undefined;
-//   Setting: undefined;
-//   AddressFormScreen: undefined;
-//   Review: undefined;
-//   BookingInitiation: undefined;
+  // Review: undefined;
+  // BookingInitiation: undefined;
   //ServiceCard: {id:string, category:string, image_link:ImageProps, average_rating:string, no_of_reviews:string};
 //   ChatScreen: undefined;
 //   PaymentMethod: undefined;
