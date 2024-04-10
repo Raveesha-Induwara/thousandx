@@ -113,7 +113,7 @@ export const SignInScreen = () => {
         <TouchableOpacity
           className="-mt-2 mb-6 flex-row justify-end"
           onPress={() => navigation.navigate('RecoverAccount')}>
-          <Text className="text-lg font-semibold text-secondaryBlue">
+          <Text className="text-base font-semibold text-secondaryBlue">
             {t('Recover Account')}
           </Text>
         </TouchableOpacity>

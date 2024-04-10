@@ -41,7 +41,7 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
         const {tokens} = resp.data;
         await connection.login(tokens.accessToken, tokens.refreshToken);
         if (mode === 'signup') {
-          navigation.navigate('SelectArea', {phone: phone});
+          navigation.navigate('SelectArea');
         } else {
           navigation.navigate('Tab');
         }
@@ -79,7 +79,7 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
             <Text className="text-2xl font-semibold text-primaryBlack">
               {t('Verification')}
             </Text>
-            <Text className="mt-3 text-lg font-normal text-SecondaryGrey">
+            <Text className="mt-3 text-base font-normal text-SecondaryGrey">
               {t('Please enter OTP that we send to the mobile number')}
             </Text>
           </View>
@@ -111,18 +111,19 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
           </View>
 
           {/* Resend verification code */}
-          <View className="-mt-1 flex-row">
-            <Text className="text-lg font-normal text-primaryBlack">
+          <View className="-mt-1 flex-row flex-wrap">
+            <Text className="text-base font-normal text-primaryBlack">
               {t("Didn't you get sms?")}
             </Text>
             <TouchableOpacity
+              className="items-start"
               onPress={() =>
                 resendClicked === false
                   ? setResendClicked(true)
                   : setResendClicked(false)
               }>
-              <Text className="text-lg font-semibold text-secondaryBlue">
-                {'   '}
+              <Text className="text-base font-semibold text-secondaryBlue">
+                {' '}
                 {t('Resend Code')}
               </Text>
             </TouchableOpacity>
@@ -142,7 +143,7 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
           <TouchableOpacity
             className="-mt-3 flex-row justify-end"
             onPress={() => navigation.navigate('RecoverAccount')}>
-            <Text className="text-lg font-semibold text-secondaryBlue">
+            <Text className="text-base font-semibold text-secondaryBlue">
               {t('Recover Account')}
             </Text>
           </TouchableOpacity>

@@ -23,13 +23,12 @@ export type RootStackParamList = {
   RecoverAccount: undefined;
   EmailVerification: {mail: string};
   ResetMobile: undefined;
-  SelectArea: {phone: string};
+  SelectArea: undefined;
   Service_Filter: undefined;
   Setting: undefined;
   AddressFormScreen: undefined;
   Review: undefined;
   BookingInitiation: undefined;
-  //ServiceCard: {id:string, category:string, image_link:ImageProps, average_rating:string, no_of_reviews:string};
   ChatScreen: undefined;
   PaymentMethod: undefined;
   CompletedOrder: undefined;

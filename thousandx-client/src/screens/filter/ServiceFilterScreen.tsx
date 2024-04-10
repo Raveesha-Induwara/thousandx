@@ -17,6 +17,7 @@ import {Header} from '../../components/HeaderNav';
 import {Button, CheckBox} from '../../components/rneui';
 import {useConnection} from '@sezenta/react-native-connection';
 import classNames from 'classnames';
+import {useMasterData} from '../../common/MasterData.tsx';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -38,21 +39,20 @@ export const ServiceFilterScreen = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [mainCategory, setMainCategory] = useState('Technicians');
   const [subCategory, setSubCategory] = useState('All');
-  const [categoryData, setCategoryData] = useState(null);
+  const [categoryData, setCategoryData] = useState<Array<Object>>();
   const [subCategoryData, setSubCategoryData] = useState(null);
   const [selected, setSelected] = useState<boolean>(false);
+  const {getMasterDataType} = useMasterData();
 
-  // Get main categories from DB through api call
+  // Get main category list from master data
   useEffect(() => {
-    try {
-      const res = connection.get('service-category');
-      res.then(response => {
-        setCategoryData(response.data);
-      });
-    } catch (e) {
-      console.log('Error ', e);
-    }
-  }, [connection]);
+    const data = getMasterDataType('Main Service Category');
+    const array: Array<Object> = [];
+    Object.values(data).forEach(values => {
+      array.push(values);
+    });
+    setCategoryData(array);
+  }, [getMasterDataType]);
 
   // Get sub categories from DB through api call
   useEffect(() => {
@@ -73,19 +73,19 @@ export const ServiceFilterScreen = () => {
       <View className="mb-5">
         <TouchableOpacity
           onPress={() => {
-            setMainCategory(item.category);
+            setMainCategory(item.name);
           }}>
           <View
             className={classNames(
               'py-2 px-2 items-center justify-items-center bg-primaryLightGrey rounded-md',
-              {'bg-secondaryBlue': item.category === mainCategory},
+              {'bg-secondaryBlue': item.name === mainCategory},
             )}>
             {/* Main category name */}
             <Text
               className={classNames('text-lg font-semibold text-primaryGrey', {
-                'text-primaryWhite': item.category === mainCategory,
+                'text-primaryWhite': item.name === mainCategory,
               })}>
-              {item.category}
+              {item.name}
             </Text>
           </View>
         </TouchableOpacity>
@@ -111,9 +111,12 @@ export const ServiceFilterScreen = () => {
           />
           {/* Sub category name */}
           <Text
-            className={classNames('text-lg font-normal text-primaryGrey', {
-              'text-primaryBlack': item.name === subCategory,
-            })}>
+            className={classNames(
+              'basis-4/6 text-lg font-normal text-primaryGrey',
+              {
+                'text-primaryBlack': item.name === subCategory,
+              },
+            )}>
             {item.name}
           </Text>
         </View>
@@ -165,22 +168,22 @@ export const ServiceFilterScreen = () => {
           {!selected ? (
             <View className="flex-row" style={{marginHorizontal: RPW(6)}}>
               {/* Left side main service category list */}
-              <View className="flex-0.4 py-1 bg-white justify-items-center">
+              <View className="basis-2/6 py-1 bg-white justify-items-center">
                 <FlatList
-                  className="mt-4 mr-8"
+                  className="mt-4"
                   showsVerticalScrollIndicator={false}
                   horizontal={false}
-                  data={categoryData} // use data set from DB
-                  keyExtractor={item => item.category_id}
+                  data={categoryData}
+                  keyExtractor={(item: any) => item._id}
                   renderItem={_renderMainCategories}
                 />
               </View>
 
               {/* Right side sub category list */}
-              <View className="flex-0.6 bg-white">
+              <View className="basis-4/6 ml-5">
                 {/* Category Heading */}
-                <View className="mt-4">
-                  <Text className="mt-1 text-lg font-semibold text-primaryBlack">
+                <View className="mt-5">
+                  <Text className="text-lg font-semibold text-primaryBlack">
                     {mainCategory} Category
                   </Text>
                 </View>
