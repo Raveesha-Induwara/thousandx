@@ -1,13 +1,15 @@
 import React, {FC, useCallback, useEffect} from 'react';
 import {ButtonProps, createTheme, ThemeProvider} from '@rneui/themed';
+
 import {useColorScheme} from 'nativewind';
 import {RootNavigator} from './src/navigation/RootNavigator';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {ConnectionProvider} from '@sezenta/react-native-connection';
 import {Platform, StatusBar} from 'react-native';
+
 import {FormConfigProvider} from './src/components/form-components/FormConfigProvider';
 import {EventContextProvider} from './src/components/form/lib/EventContext';
-import './src/assets/i18n/i18n';
+import './src/assets/i18n/i18n'; //Import this for language change
 import {API_BASE, LOG_NETWORK} from '@env';
 
 console.log('API_URL', API_BASE);
@@ -17,8 +19,8 @@ export const FONT_FAMILY = 'Poppins';
 
 const theme = createTheme({
   lightColors: {
-    primary: '#4169e1',
-    secondary: '#001899',
+    primary: '#001899',
+    secondary: '#4169e1',
     white: '#fff',
     black: '#000',
     grey0: '#767676',
@@ -40,10 +42,11 @@ const theme = createTheme({
   components: {
     Button: (
       props: ButtonProps & {
-        default?: boolean;
+        primary?: boolean;
         white?: boolean;
         error?: boolean;
         secondary?: boolean;
+        default?: boolean;
         secondaryTextColor?: string;
       },
       themeColor,
@@ -52,25 +55,39 @@ const theme = createTheme({
         fontFamily: FONT_FAMILY,
         fontWeight: '500',
         lineHeight: 25,
-        color: props.secondary
-          ? props.secondaryTextColor || themeColor.colors.primary
+        color: props.primary
+          ? themeColor.colors.white
+          : props.secondary
+          ? props.secondaryTextColor || themeColor.colors.white
           : props.white
-          ? themeColor.colors.black
-          : themeColor.colors.white,
+          ? themeColor.colors.secondary
+          : props.error
+          ? themeColor.colors.white
+          : themeColor.colors.secondary,
         fontSize: props.size === 'sm' ? 14 : 18,
         marginTop: Platform.OS === 'ios' ? 3 : 0,
       },
       buttonStyle: {
-        borderRadius: 8,
-        backgroundColor: props.secondary
+        borderRadius: 0,
+        borderWidth: props.primary
+          ? 0
+          : props.secondary
+          ? 0
+          : props.white
+          ? 0
+          : props.error
+          ? 0
+          : 1,
+        borderColor: themeColor.colors.secondary,
+        backgroundColor: props.primary
+          ? themeColor.colors.primary
+          : props.secondary
           ? themeColor.colors.secondary
-          : props.default
-          ? themeColor.colors.grey5
           : props.error
           ? themeColor.colors.error
           : props.white
           ? themeColor.colors.white
-          : themeColor.colors.primary,
+          : themeColor.colors.white,
       },
     }),
     ButtonGroup: {
@@ -178,7 +195,6 @@ const App: FC = () => {
   //     await AsyncStorage.removeItem('@auth-session');
   //   }
   // }, []);
-
   const userIdProvider = useCallback((u: any) => 'default', []);
   return (
     <EventContextProvider>

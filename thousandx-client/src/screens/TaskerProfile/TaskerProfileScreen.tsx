@@ -243,30 +243,18 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = () => {
                 tabBarPressColor: Colors.PrimaryLightGrey,
                 tabBarPressOpacity: 0.2,
               }}>
-              <Tab.Screen
-                name={t('About')}
-                component={AboutList}
-              />
+              <Tab.Screen name={t('About')} component={AboutList} />
               <Tab.Screen name={t('Reviews')} component={Reviews} />
             </Tab.Navigator>
           </View>
         </View>
       </SafeAreaView>
       <View className="flex flex-row justify-center">
-        <View className="mb-8">
+        <View className="flex-1 mx-2 mb-8 bg-white">
           <Button
-            buttonStyle={[
-              {
-                height: 50,
-                width: 300,
-                borderRadius: 0,
-                marginVertical: RPH(6),
-              },
-            ]}
-            title={'Book Now'}
+            title={t('Book Now')}
             onPress={gotoSchedulingScreen}
             secondary
-            secondaryTextColor="white"
           />
         </View>
       </View>

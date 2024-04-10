@@ -117,40 +117,24 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
           </View>
 
           {selectedRadio === 1 ? (
-            <View className=" flex flex-row justify-center pt-20 pb-20 pl-12">
-              <Button
-                buttonStyle={[
-                  {
-                    height: 50,
-                    width: 300,
-                    marginRight: 50,
-                    borderRadius: 0,
-                    marginVertical: RPH(6),
-                  },
-                ]}
-                title={'Confirm & Continue'}
-                onPress={gotoCardDetailsScreen}
-                secondary
-                secondaryTextColor="white"
-              />
+            <View className=" flex flex-row justify-center pt-20 pb-20">
+              <View className="flex-1 mx-2 mb-16 mt-10 bg-white">
+                <Button
+                  title={t('Confirm & Continue')}
+                  onPress={gotoCardDetailsScreen}
+                  secondary
+                />
+              </View>
             </View>
           ) : (
-            <View className=" flex flex-row justify-center pt-20 pb-20 pl-12">
-              <Button
-                buttonStyle={[
-                  {
-                    height: 50,
-                    width: 300,
-                    marginRight: 50,
-                    borderRadius: 0,
-                    marginVertical: RPH(6),
-                  },
-                ]}
-                title={'Confirm Booking'}
-                onPress={gotoCompletedOrderScreen}
-                secondary
-                secondaryTextColor="white"
-              />
+            <View className=" flex flex-row justify-center pt-20 pb-20">
+              <View className="flex-1 mx-2 mb-16 mt-10 bg-white">
+                <Button
+                  title={t('Confirm Booking')}
+                  onPress={gotoCompletedOrderScreen}
+                  secondary
+                />
+              </View>
             </View>
           )}
         </View>

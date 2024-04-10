@@ -135,6 +135,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
                       renderItem={({item}) => (
                         <Button
                           //onPress={}
+                          secondary
                           buttonStyle={[
                             {
                               height: 50,
@@ -162,20 +163,11 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
 
           {/* Confirm booking button */}
           <View className="flex flex-row justify-center">
-            <View className="mb-8 mt-10">
+            <View className="flex-1 mx-2 mb-16 mt-10 bg-white">
               <Button
-                buttonStyle={[
-                  {
-                    height: 50,
-                    width: 300,
-                    borderRadius: 0,
-                    marginVertical: RPH(6),
-                  },
-                ]}
-                title={'Confirm Booking'}
+                title={t('Confirm Booking')}
                 onPress={gotoBookingScreen}
                 secondary
-                secondaryTextColor="white"
               />
             </View>
           </View>
