@@ -23,17 +23,20 @@ export class ClientService {
   ) {}
 
   async findUsers(): Promise<Client[]> {
-    return this.clientUserModel.find().exec();
+    const userList = this.clientUserModel.find().exec();
+    return userList;
   }
 
   async getUserDetails(id: string): Promise<object> {
-    const existingUser = await this.clientUserModel
-      .findOne({ _id: id })
-      .exec();
+    const existingUser = await this.clientUserModel.findOne({ _id: id }).exec();
     if (!existingUser) {
       throw new BadRequestException("This mobile number is not registered.");
     }
-    return {firstName: existingUser.firstName, lastName: existingUser.lastName, email: existingUser.email};
+    return {
+      firstName: existingUser.firstName,
+      lastName: existingUser.lastName,
+      email: existingUser.email,
+    };
   }
 
   async getAddress(phone: string): Promise<Array<string>> {
@@ -41,7 +44,7 @@ export class ClientService {
     if (!existingUser) {
       throw new BadRequestException("This mobile number is not registered.");
     }
-    return existingUser.address;
+    return existingUser.toJSON().address;
   }
 
   async deleteAddress(phone: string, index: number): Promise<string> {

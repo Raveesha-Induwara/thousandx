@@ -14,9 +14,9 @@ export class ServiceProviderService {
     private readonly userModel: Model<TaskerDocument>,
   ) {}
 
-  // Get specific data from all service providers
-  async findUsers(): Promise<Tasker[]> {
-    return this.userModel
+  // Get details of all service providers
+  async findAllTasker(): Promise<Tasker[]> {
+    const taskerDoc: TaskerDocument[] = await this.userModel
       .find(
         {},
         {
@@ -31,17 +31,20 @@ export class ServiceProviderService {
         },
       )
       .exec();
+    return taskerDoc.map((d) => d.toJSON());
   }
 
-  async findUserId(category: string): Promise<any> {
-    if(category == 'All'){
-      return this.userModel.find().exec();
+  async findTasker(category: string): Promise<any> {
+    if (category == "All") {
+      return this.findAllTasker();
     }
-    const user = this.userModel.find({ serviceCategory: category }).exec();
-    if (!user) {
-      return ("No available service providers");
+    const taskerDoc: TaskerDocument[] = await this.userModel
+      .find({ serviceCategory: category })
+      .exec();
+    if (!taskerDoc) {
+      return "No available service providers";
     }
-    return (await user);
+    return taskerDoc.map((d) => d.toJSON());
   }
 
   // async findOTPCode(mobileNo: string): Promise<string> {
@@ -75,7 +78,7 @@ export class ServiceProviderService {
       serviceCategory: request.serviceCategory,
       subServiceCategory: request.subServiceCategory,
       rating: request.rating,
-      noOfReviews: request.noOfReviews
+      noOfReviews: request.noOfReviews,
     };
 
     const createdUser = await this.userModel.create(tasker);

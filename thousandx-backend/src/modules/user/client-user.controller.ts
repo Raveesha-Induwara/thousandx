@@ -2,7 +2,7 @@ import { Body, Controller, Delete, Get, Param, Patch } from "@nestjs/common";
 import { ClientService } from "./client-user.service";
 import { ApiOperation, ApiTags } from "@nestjs/swagger";
 import { UpdateClientAddressDto, UpdateClientDto } from "./dto/update-user.dto";
-import { ClientUser } from "../db-module/schemas/client-user.schema";
+import { Client } from "../db-module/schemas/client-user.schema";
 import { IsEmailOptions } from "validator";
 
 @ApiTags("Client")
@@ -12,7 +12,7 @@ export class ClientController {
 
   @Get()
   @ApiOperation({ summary: "Get all client users" })
-  async findUsers(): Promise<ClientUser[]> {
+  async findUsers(): Promise<Client[]> {
     return this.usersService.findUsers();
   }
 

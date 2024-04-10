@@ -8,7 +8,7 @@ import {
 import { ServiceProviderService } from "./tasker-user.service";
 import { CreateServiceProviderDto } from "./dto/create-user.dto";
 import { UpdateServiceProviderDto } from "./dto/update-user.dto";
-import { TaskerUser } from "../db-module/schemas/tasker-user.schema";
+import { Tasker } from "../db-module/schemas/tasker-user.schema";
 import { Public } from "../auth/decorators/public.decorator";
 
 @ApiTags("Service Provider")
@@ -18,8 +18,8 @@ export class ServiceProviderController {
 
   @Get()
   @ApiOperation({ summary: "Get all service providers" })
-  async findUsers(): Promise<TaskerUser[]> {
-    return this.usersService.findUsers();
+  async findAllTasker(): Promise<Tasker[]> {
+    return this.usersService.findAllTasker();
   }
 
   @Public()
@@ -27,8 +27,8 @@ export class ServiceProviderController {
   @ApiOperation({
     summary: "Get service provider profiles under relevant category",
   })
-  async findUserId(@Param("category") category: string): Promise<TaskerUser[]> {
-    return this.usersService.findUserId(category);
+  async findTasker(@Param("category") category: string): Promise<Tasker[]> {
+    return this.usersService.findTasker(category);
   }
 
   // @Get(":mobileNo")
