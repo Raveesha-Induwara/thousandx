@@ -7,13 +7,15 @@ import {
   Dimensions,
   ActivityIndicator,
   ScrollView,
+  StyleSheet,
 } from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import {Colors} from '../../utils/Colors';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import {SearchBarComponent} from '../../components/Searchbar';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import {SearchBar} from '@rneui/themed';
 import {ServiceCard} from '../../components/ServiceCard';
 import {useConnection} from '@sezenta/react-native-connection';
 
@@ -29,22 +31,28 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
   const navigation = useNav();
   const connection = useConnection();
   const [isLoading, setLoading] = useState(true);
-  const [serviceProviderData, setServiceProviderData] = useState<any>([]);
-  const [mainCategory, setMainCategory] = useState('All');
-  //const [subCategory, setSubCategory] = useState('All');
+  const [taskerData, setTaskerData] = useState<any>([]);
+  const [mainCategory, setMainCategory] = useState(route.params.mainCategory);
+  //const [subCategory, setSubCategory] = useState(route.params.subCategory);
+  const [searchText, setSearchText] = useState(route.params.mainCategory);
 
-  // Get selected category from the filter screen
-  useEffect(() => {
-    setMainCategory(route.params.mainCategory);
-    //setSubCategory(route.params.subCategory);
-  }, [route.params.mainCategory, route.params.subCategory]);
+  // update input text
+  const updateSearch = (text: string) => {
+    setSearchText(text);
+    setMainCategory(text);
+  };
+
+  const searchIcon = (
+    <AntDesign name="search1" size={20} color={Colors.PrimaryBlack} />
+  );
 
   // Get service providers profile data from DB
   useEffect(() => {
     try {
       const res = connection.get(`service_provider/${mainCategory}`);
       res.then(response => {
-        setServiceProviderData(response.data);
+        setTaskerData(response.data);
+        console.log(response.data);
         setLoading(false);
       });
     } catch (e) {
@@ -96,25 +104,48 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
 
             {/* Search bar */}
             <View className="mt-5 flex-grow">
-              {/* Call the search bar component */}
-              <SearchBarComponent />
+              <SearchBar
+                placeholder="Search"
+                placeholderTextColor={Colors.SecondaryGrey}
+                value={searchText}
+                onChangeText={updateSearch}
+                inputMode="text"
+                round={true}
+                lightTheme={true}
+                searchIcon={searchIcon}
+                containerStyle={styles.SearchBarContainerStyle}
+                inputStyle={styles.SearchInputText}
+                leftIconContainerStyle={styles.SearchIcon}
+              />
+              <View className="items-end mr-6 -mt-11">
+                <TouchableOpacity
+                  onPress={() => {
+                    navigation.navigate('Service_Filter');
+                  }}>
+                  <FontAwesome6
+                    name="sliders"
+                    size={25}
+                    color={Colors.PrimaryGrey}
+                  />
+                </TouchableOpacity>
+              </View>
             </View>
 
             <View className="flex-row mt-8 mb-5 justify-between items-center">
               <Text className="text-primaryBlack font-normal text-base">
-                Result for{'  '}
+                Result for{' '}
                 <Text className="text-primaryBlue font-semibold">
-                  {mainCategory}
+                  {mainCategory === '' ? 'All' : mainCategory}
                 </Text>
               </Text>
               <Text className="text-primaryBlue font-normal text-base">
-                {serviceProviderData.length} Founds
+                {taskerData.length} Founds
               </Text>
             </View>
 
-            <View>
-              <ScrollView showsVerticalScrollIndicator={false}>
-                {serviceProviderData.map((item: any) => (
+            <ScrollView showsVerticalScrollIndicator={false}>
+              {taskerData.length !== 0 ? (
+                taskerData.map((item: any) => (
                   <View className="my-2">
                     <ServiceCard
                       firstName={item.firstName}
@@ -125,12 +156,33 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
                       noOfReviews={item.noOfReviews}
                     />
                   </View>
-                ))}
-              </ScrollView>
-            </View>
+                ))
+              ) : (
+                <View className="mt-5 justify-center">
+                  <Text className="text-lg text-primaryGrey self-center">
+                    No available service providers
+                  </Text>
+                </View>
+              )}
+            </ScrollView>
           </View>
         </ScrollView>
       </SafeAreaView>
     );
   }
 };
+
+const styles = StyleSheet.create({
+  SearchBarContainerStyle: {
+    backgroundColor: Colors.PrimaryWhite,
+    borderBottomColor: 'transparent',
+    borderTopColor: 'transparent',
+  },
+  SearchInputText: {
+    color: Colors.PrimaryBlack,
+    fontSize: 18,
+  },
+  SearchIcon: {
+    marginLeft: 15,
+  },
+});

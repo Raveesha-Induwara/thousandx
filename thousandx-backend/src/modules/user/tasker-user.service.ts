@@ -41,9 +41,9 @@ export class ServiceProviderService {
     const taskerDoc: TaskerDocument[] = await this.userModel
       .find({ serviceCategory: category })
       .exec();
-    if (!taskerDoc) {
-      return "No available service providers";
-    }
+    // if (taskerDoc.length == 0) {
+    //   return "No available service providers";
+    // }
     return taskerDoc.map((d) => d.toJSON());
   }
 

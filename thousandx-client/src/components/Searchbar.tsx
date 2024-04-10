@@ -8,9 +8,8 @@ import {useNav} from '../navigation/RootNavigation';
 
 export const SearchBarComponent = () => {
   const navigation = useNav();
-
-  // update input text
   const [searchText, setSearchText] = useState('');
+  // update input text
   const updateSearch = (text: string) => {
     setSearchText(text);
   };
@@ -37,6 +36,13 @@ export const SearchBarComponent = () => {
         containerStyle={styles.SearchBarContainerStyle}
         inputStyle={styles.SearchInputText}
         leftIconContainerStyle={styles.SearchIcon}
+        onSubmitEditing={() => {
+          navigation.navigate('Explore', {
+            mainCategory: searchText,
+            subCategory: searchText,
+          });
+        }}
+        returnKeyType="search"
       />
       <View className="items-end mr-6 -mt-11">
         <TouchableOpacity

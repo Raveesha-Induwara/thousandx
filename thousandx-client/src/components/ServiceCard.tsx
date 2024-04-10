@@ -52,7 +52,9 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
             <Text className="mt-1 text-base text-primaryBlack font-semibold">
               {firstName} {lastName}
             </Text>
-            <Text className="text-base font-semibold">{subCategory}</Text>
+            <Text className="text-base text-secondaryBlue font-semibold">
+              {subCategory}
+            </Text>
           </View>
         </View>
 

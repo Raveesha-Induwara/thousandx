@@ -13,7 +13,7 @@ export type RootStackParamList = {
   LanguageSelectionScreen: undefined;
   Tab: undefined;
   Notification: undefined;
-  Explore: {mainCategory: string; subCategory: string};
+  Explore: {mainCategory?: string; subCategory?: string};
   Splash: undefined;
   OnBoarding: undefined;
   Welcome: undefined;

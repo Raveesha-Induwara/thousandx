@@ -18,7 +18,7 @@ export class ServiceCategoryController {
   }
 
   @Get(":category")
-  @ApiOperation({ summary: "Get sub service categories" })
+  @ApiOperation({ summary: "Get sub service categories under main category" })
   async findSubCategory(@Param("category") request: string) {
     return this.serviceCategoryService.findSubCategory(request);
   }
