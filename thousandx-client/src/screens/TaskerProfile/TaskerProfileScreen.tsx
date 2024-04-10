@@ -20,7 +20,7 @@ import {ReviewDetails} from '../../data/ReviewDetails';
 
 const Tab = createMaterialTopTabNavigator();
 
-export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
+export const TaskerProfileScreen: Screen<'TaskerProfile'> = () => {
   const navigation = useNav(); // Navigation instance
   const {t} = useTranslation(); // Translation function
   const [loading, setLoading] = useState<boolean>(false);

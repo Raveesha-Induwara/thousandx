@@ -30,6 +30,11 @@ const screenWidth = Dimensions.get('window').width;
 const RPW = (percentage: number) => {
   return (percentage / 100) * screenWidth;
 };
+//const navigation = useNav();
+
+// const navigateToTaskerProfile = () => {
+//   navigation.navigate('TaskerProfile2')
+// }
 
 export const ServiceCard: React.FC<ServiceCardProps> = ({
   firstName,
