@@ -9,9 +9,8 @@ import {
 import {useNavigation} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
 import Form, {setValidationErrors} from '../../components/form';
-import {Button} from '@rneui/themed';
+import {Button} from '../../components/rneui';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
-import {Colors} from '../../utils/Colors';
 import {Header} from '../../components/HeaderNav';
 
 // Get screen dimension
@@ -125,14 +124,11 @@ export const AddressFormScreen = () => {
       </ScrollView>
 
       {/* Button */}
-      <View className="mb-8">
+      <View className="mb-8" style={{marginHorizontal: RPW(8)}}>
         <Button
           loading={loading}
           title={t('Submit')}
-          buttonStyle={{
-            backgroundColor: Colors.SecondaryBlue,
-            marginHorizontal: RPW(8),
-          }}
+          secondary
           onPress={() => {
             Keyboard.dismiss();
             form.submit();

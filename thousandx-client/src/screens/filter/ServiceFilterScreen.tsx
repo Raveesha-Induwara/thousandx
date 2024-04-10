@@ -211,9 +211,7 @@ export const ServiceFilterScreen = () => {
               <Button
                 loading={loading}
                 title={t('Reset All')}
-                buttonStyle={{
-                  backgroundColor: Colors.SecondaryBlue,
-                }}
+                secondary
                 onPress={() => {
                   setSubCategory('All');
                   setMainCategory('Technicians');
@@ -226,9 +224,7 @@ export const ServiceFilterScreen = () => {
               <Button
                 loading={loading}
                 title={t('Apply')}
-                buttonStyle={{
-                  backgroundColor: Colors.SecondaryBlue,
-                }}
+                secondary
                 onPress={() => {
                   setLoading(true);
                   navigation.navigate('Explore', {

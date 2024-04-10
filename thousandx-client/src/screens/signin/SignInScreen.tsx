@@ -6,10 +6,11 @@ import {
   View,
   Keyboard,
   Image,
+  Text,
+  ScrollView,
+  TouchableOpacity,
 } from 'react-native';
-import {Button, Text} from '../../components/rneui';
-import {Colors} from '../../utils/Colors';
-import {ScrollView, TouchableOpacity} from '../../components/rneui';
+import {Button} from '../../components/rneui';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import Form from '../../components/form';
@@ -96,11 +97,11 @@ export const SignInScreen = () => {
                   rules: [
                     {
                       required: true,
-                      message: 'Mobile number is required',
+                      message: t('Mobile number is required'),
                     },
                     {
                       validator: 'phone',
-                      message: 'Invalid phone number',
+                      message: t('Invalid phone number'),
                     },
                   ],
                 },
@@ -119,14 +120,11 @@ export const SignInScreen = () => {
         </TouchableOpacity>
       </ScrollView>
       {/* Button */}
-      <View className="mb-8">
+      <View className="mb-8" style={{marginHorizontal: RPW(8)}}>
         <Button
           loading={loading}
           title={t('Request OTP')}
-          buttonStyle={{
-            marginHorizontal: RPW(8),
-            backgroundColor: Colors.SecondaryBlue,
-          }}
+          secondary
           onPress={() => {
             Keyboard.dismiss();
             form.submit();

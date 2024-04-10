@@ -49,7 +49,19 @@
     "Didn't you get sms?": "නැවත කෙටි පණිවිඩය ඉල්ලුම් කිරිම",
     "Resend Code": "කේතය නැවත යවන්න",
     "Enter your Recovery email": "ප්‍රතිසාධන විද්‍යුත් තැපෑල ඇතුලත් කරන්න",
-    "Filter Service": "Filter Service",
-    "All categories": "All categories"
+    "Filter Service": "සේවාව තෝරන්න",
+    "All categories": "සියලුම සේවා කාණ්ඩ",
+    "Recovery Email Verification": "ප්‍රතිසාධන විද්‍යුත් තැපෑල සත්‍යාපනය",
+    "A verification code has been send to": "සත්‍යාපන කේතයක් ඔබගේ විද්‍යුත් තැපෑල වෙත යවා ඇත",
+    "verification code": "සත්යාපන කේතය",
+    "Resend": "නැවත යවන්න",
+    "Verify": "තහවුරු කරන්න",
+    "Mobile number is required": "ජංගම දුරකථන අංකය අවශ්‍යයි",
+    "Invalid phone number": "දුරකථන අංකය වලංගු නොවේ",
+    "Verification code is required": "සත්‍යාපන කේතය අවශ්‍ය වේ",
+    "Verification code is only 6 digit number": "සත්‍යාපන කේතය ඉලක්කම් 6ක අංකයකි",
+    "Email address": "විද්යුත් තැපැල් ලිපිනය",
+    "Recovery email is required": "ප්‍රතිසාධන විද්යුත් තැපැල් ලිපිනය අවශ්‍යයි",
+    "Please enter a valid email": "කරුණාකර වලංගු විද්‍යුත් තැපැල් ලිපිනයක් ඇතුළු කරන්න"
   }
 }

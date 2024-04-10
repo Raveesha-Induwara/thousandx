@@ -6,9 +6,10 @@ import {
   View,
   KeyboardAvoidingView,
   Image,
+  ScrollView,
+  Text,
 } from 'react-native';
-import {Button, ScrollView, Text} from '../../components/rneui';
-import {Colors} from '../../utils/Colors';
+import {Button} from '../../components/rneui';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import Form from '../../components/form';
@@ -93,10 +94,10 @@ export const SignUpScreen: React.FC = () => {
                 },
                 options: {
                   rules: [
-                    {required: true, message: 'Mobile number is required'},
+                    {required: true, message: t('Mobile number is required')},
                     {
                       validator: 'phone',
-                      message: 'Invalid phone number',
+                      message: t('Invalid phone number'),
                     },
                   ],
                 },
@@ -106,14 +107,11 @@ export const SignUpScreen: React.FC = () => {
         </Form>
       </ScrollView>
       {/* Button */}
-      <View className="mb-8">
+      <View className="mb-8" style={{marginHorizontal: RPW(8)}}>
         <Button
           loading={loading}
           title={t('Request OTP')}
-          buttonStyle={{
-            backgroundColor: Colors.SecondaryBlue,
-            marginHorizontal: RPW(8),
-          }}
+          secondary
           onPress={() => {
             Keyboard.dismiss();
             form.submit();

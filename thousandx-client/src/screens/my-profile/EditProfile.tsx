@@ -17,11 +17,11 @@ import {useNavigation} from '@react-navigation/native';
 import ImagePicker from 'react-native-image-crop-picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Form, {setValidationErrors} from '../../components/form';
-import {Button} from '@rneui/themed';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {Header} from '../../components/HeaderNav';
 import {Colors} from '../../utils/Colors';
 import {useTranslation} from 'react-i18next';
+import {Button} from '../../components/rneui';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -193,14 +193,11 @@ export const EditProfile = () => {
         </View>
       </ScrollView>
       {/* Button */}
-      <View className="mb-8">
+      <View className="mb-8" style={{marginHorizontal: RPW(8)}}>
         <Button
           loading={loading}
           title={t('Save changes')}
-          buttonStyle={{
-            backgroundColor: Colors.SecondaryBlue,
-            marginHorizontal: RPW(8),
-          }}
+          secondary
           onPress={() => {
             Keyboard.dismiss();
             form.submit();

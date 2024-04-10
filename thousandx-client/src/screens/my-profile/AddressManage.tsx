@@ -14,10 +14,9 @@ import {
 } from '@react-navigation/native';
 import {RootStackParamList} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
-import {Button} from '@rneui/themed';
 import {Header} from '../../components/HeaderNav';
 import {useConnection} from '@sezenta/react-native-connection';
-import {Colors} from '../../utils/Colors';
+import {Button} from '../../components/rneui';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -96,6 +95,7 @@ const AddressDisplayScreen = () => {
         <View className="mb-8">
           <Button
             title={t('Add Address')}
+            secondary
             onPress={() => {
               navigation.navigate('AddressFormScreen');
             }}
@@ -117,7 +117,7 @@ const AddressDisplayScreen = () => {
                 {/* Delete button */}
                 <Button
                   title={t('Delete')}
-                  buttonStyle={{backgroundColor: Colors.SecondaryRed}}
+                  error
                   onPress={() => handleDeleteAddress(indexNo)}
                 />
               </TouchableOpacity>

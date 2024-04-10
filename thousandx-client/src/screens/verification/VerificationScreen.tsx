@@ -1,6 +1,15 @@
 import React, {useCallback, useState} from 'react';
-import {Dimensions, SafeAreaView, StatusBar, Text, View} from 'react-native';
-import {Button, ScrollView, TouchableOpacity} from '../../components/rneui';
+import {
+  Dimensions,
+  SafeAreaView,
+  StatusBar,
+  Text,
+  View,
+  ScrollView,
+  TouchableOpacity,
+  Keyboard,
+} from 'react-native';
+import {Button} from '../../components/rneui';
 import {Colors} from '../../utils/Colors';
 import {useTranslation} from 'react-i18next';
 import {Screen, useNav} from '../../navigation/RootNavigation';
@@ -133,9 +142,12 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
           <View className="my-8">
             <Button
               title="Verify"
-              buttonStyle={{backgroundColor: Colors.SecondaryBlue}}
+              secondary
               loading={loading}
-              onPress={form.submit}
+              onPress={() => {
+                Keyboard.dismiss();
+                form.submit();
+              }}
             />
           </View>
 

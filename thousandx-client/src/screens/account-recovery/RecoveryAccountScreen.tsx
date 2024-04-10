@@ -7,9 +7,9 @@ import {
   Text,
   View,
   Keyboard,
+  ScrollView,
 } from 'react-native';
-import {Colors} from '../../utils/Colors';
-import {ScrollView, Button} from '../../components/rneui';
+import {Button} from '../../components/rneui';
 import Form from '../../components/form';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
@@ -91,16 +91,16 @@ export const RecoveryAccountScreen = () => {
                     id: 'mail',
                     type: 'email',
                     name: t('Enter your Recovery email'),
-                    props: {placeholder: 'Email address'},
+                    props: {placeholder: t('Email address')},
                     options: {
                       rules: [
                         {
                           required: true,
-                          message: 'Recovery email is required',
+                          message: t('Recovery email is required'),
                         },
                         {
                           type: 'email',
-                          message: 'Please enter a valid email',
+                          message: t('Please enter a valid email'),
                         },
                       ],
                     },
@@ -117,7 +117,7 @@ export const RecoveryAccountScreen = () => {
         <Button
           loading={loading}
           title={t('Continue')}
-          buttonStyle={{backgroundColor: Colors.SecondaryBlue}}
+          secondary
           onPress={() => {
             Keyboard.dismiss();
             form.submit;
