@@ -63,7 +63,7 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
                 size={25}
                 color={Colors.PrimaryBlack}></Icon>
               <Text className="text-lg font-semibold">
-                Choose payment method
+                {t('Choose payment method')}
               </Text>
             </View>
 

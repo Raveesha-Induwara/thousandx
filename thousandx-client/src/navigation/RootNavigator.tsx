@@ -33,7 +33,7 @@ import {AddressFormScreen} from '../screens/my-profile/AddressFormScreen.tsx';
 import {OnboardingScreen} from '../screens/splash/OnBoardingScreen.tsx';
 import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
 import AddServiceRequiredAddressScreen from '../screens/booking-initiation/ServiceRequiredAddressScreen.tsx';
-import {TaskerProfileScreen2} from '../screens/TaskerProfile/TaskerProfileScreen2.tsx';
+import {TaskerProfileScreen} from '../screens/TaskerProfile/TaskerProfileScreen.tsx';
 // import {FONT_FAMILY} from '../../App.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -42,7 +42,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="TaskerProfile2"
+        initialRouteName="TaskerProfile"
         screenOptions={{
           headerShown: true,
           headerStyle: {
@@ -233,8 +233,8 @@ export const RootNavigator: React.FC = () => {
         />
 
         <Stack.Screen
-          name="TaskerProfile2"
-          component={TaskerProfileScreen2}
+          name="TaskerProfile"
+          component={TaskerProfileScreen}
           options={{
             //headerShown:true,
             title: 'Tasker Profile',

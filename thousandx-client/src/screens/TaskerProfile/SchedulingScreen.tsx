@@ -117,12 +117,12 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
 
             <View className="ml-5 my-5 mt-10">
               <View>
-                <Text>Available time slots</Text>
+                <Text>{t('Available time slots')}</Text>
               </View>
 
               {error === true ? (
                 <View>
-                  <Text>No slots available!</Text>
+                  <Text>{t('No slots available!')}</Text>
                 </View>
               ) : (
                 <View className="mt-3">
@@ -155,7 +155,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
 
             {/* Task description input */}
             <ScrollView className="my-5 ml-5 mr-5 mt-10">
-              <Text>Task Description</Text>
+              <Text>{t('Task Description')}</Text>
               <TextInput className="border mt-3" numberOfLines={10} />
             </ScrollView>
           </View>

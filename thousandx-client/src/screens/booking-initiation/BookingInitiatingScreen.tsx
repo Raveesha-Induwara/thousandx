@@ -55,7 +55,7 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
   };
 
   const navigateToAddNewLocationScreen = () => {
-    navigation.navigate('AddServiceRequiredAddress');
+    navigation.navigate('AddressFormScreen');
   };
 
   const toggleView = () => {
@@ -94,7 +94,7 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
                 size={25}
                 color={Colors.PrimaryBlack}></Icon>
               <Text className="text-lg font-semibold">
-                Use my current locations
+                {t('Use my current locations')}
               </Text>
             </View>
 
@@ -157,7 +157,7 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
                 size={25}
                 color={Colors.SecondaryBlue}></Icon>
               <Text className="text-lg font-semibold text-primaryBlue">
-                Add different location
+                {t('Add different location')}
               </Text>
             </View>
           </Pressable>

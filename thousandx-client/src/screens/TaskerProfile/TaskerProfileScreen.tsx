@@ -20,7 +20,7 @@ import {ReviewDetails} from '../../data/ReviewDetails';
 
 const Tab = createMaterialTopTabNavigator();
 
-export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
+export const TaskerProfileScreen: Screen<'TaskerProfile'> = () => {
   const navigation = useNav(); // Navigation instance
   const {t} = useTranslation(); // Translation function
   const [loading, setLoading] = useState<boolean>(false);
@@ -158,7 +158,7 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
                     color={Colors.SecondaryBlue}></Icon>
                 </View>
                 <View className="flex flex-col">
-                  <Text className="text-sm">location</Text>
+                  <Text className="text-sm">{t('location')}</Text>
                   <Text className="text-sm font-semibold">
                     {taskerDetails.taskerInfo[0].location}
                   </Text>
@@ -174,7 +174,7 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
                       color={Colors.SecondaryBlue}></Icon>
                   </View>
                   <View className="flex flex-col">
-                    <Text className="text-sm">service</Text>
+                    <Text className="text-sm">{t('service')}</Text>
                     <Text className="text-sm font-semibold">
                       {taskerDetails.taskerInfo[0].taskTitle}
                     </Text>
@@ -192,7 +192,7 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
                     color={Colors.SecondaryBlue}></Icon>
                 </View>
                 <View className="flex flex-col">
-                  <Text className="text-sm">price</Text>
+                  <Text className="text-sm">{t('price')}</Text>
                   <Text className="text-sm font-semibold">
                     {taskerDetails.taskerInfo[0].price}
                   </Text>
@@ -208,7 +208,7 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
                       color={Colors.SecondaryBlue}></Icon>
                   </View>
                   <View className="flex flex-col">
-                    <Text className="text-sm">jobs done</Text>
+                    <Text className="text-sm">{t('jobs done')}</Text>
                     <Text className="text-sm font-semibold">
                       {taskerDetails.taskerInfo[0].completedJobCount}
                     </Text>
@@ -221,7 +221,7 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
           {/* Top Tab Navigator */}
           <View className="flex-1 -mt-10 pt-20">
             <Tab.Navigator
-              initialRouteName="About"
+              initialRouteName={t('About')}
               initialLayout={{width: RPW(100), height: RPH(50)}}
               screenOptions={{
                 tabBarActiveTintColor: Colors.SecondaryBlue,
@@ -244,13 +244,10 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
                 tabBarPressOpacity: 0.2,
               }}>
               <Tab.Screen
-                name="About"
+                name={t('About')}
                 component={AboutList}
-                options={{
-                  tabBarLabel: 'About',
-                }}
               />
-              <Tab.Screen name="Reviews" component={Reviews} />
+              <Tab.Screen name={t('Reviews')} component={Reviews} />
             </Tab.Navigator>
           </View>
         </View>
