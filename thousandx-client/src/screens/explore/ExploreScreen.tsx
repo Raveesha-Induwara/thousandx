@@ -5,8 +5,8 @@ import {
   StatusBar,
   TouchableOpacity,
   Dimensions,
-  FlatList,
   ActivityIndicator,
+  ScrollView,
 } from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {Screen, useNav} from '../../navigation/RootNavigation';
@@ -62,12 +62,14 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
     return (
       <SafeAreaView className="flex-1">
         <StatusBar backgroundColor={Colors.PrimaryWhite} />
-        <View className="flex-grow bg-primaryWhite">
+        <ScrollView
+          className="flex-grow bg-primaryWhite"
+          showsVerticalScrollIndicator={false}>
           <View className="my-5" style={{marginHorizontal: RPW(6)}}>
             <View className="flex-row pt-10 items-center justify-between">
               <TouchableOpacity
                 onPress={() => {
-                  navigation.goBack();
+                  navigation.navigate('Tab');
                 }}>
                 <FontAwesome6
                   name="angle-left"
@@ -110,30 +112,24 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
               </Text>
             </View>
 
-            <View className="mb-72">
-              <FlatList
-                style={{marginBottom: RPW(90)}}
-                showsVerticalScrollIndicator={false}
-                data={serviceProviderData}
-                keyExtractor={item => item._id}
-                renderItem={({item}) => {
-                  return (
-                    <View className="my-2">
-                      <ServiceCard
-                        firstName={item.firstName}
-                        lastName={item.lastName}
-                        subCategory={item.subServiceCategory}
-                        homeTown={item.homeTown}
-                        rating={item.rating}
-                        noOfReviews={item.noOfReviews}
-                      />
-                    </View>
-                  );
-                }}
-              />
+            <View>
+              <ScrollView showsVerticalScrollIndicator={false}>
+                {serviceProviderData.map((item: any) => (
+                  <View className="my-2">
+                    <ServiceCard
+                      firstName={item.firstName}
+                      lastName={item.lastName}
+                      subCategory={item.subServiceCategory}
+                      homeTown={item.homeTown}
+                      rating={item.rating}
+                      noOfReviews={item.noOfReviews}
+                    />
+                  </View>
+                ))}
+              </ScrollView>
             </View>
           </View>
-        </View>
+        </ScrollView>
       </SafeAreaView>
     );
   }

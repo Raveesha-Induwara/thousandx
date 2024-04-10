@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import {SearchBar} from '@rneui/themed';
 import {StyleSheet, TouchableOpacity, View} from 'react-native';
 import {Colors} from '../utils/Colors';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import {useNav} from '../navigation/RootNavigation';
 
@@ -16,8 +16,8 @@ export const SearchBarComponent = () => {
   };
 
   const searchIcon = (
-    <FontAwesome
-      name="search"
+    <AntDesign
+      name="search1"
       size={20}
       color={searchText.length > 0 ? Colors.PrimaryBlue : Colors.PrimaryBlack}
     />
@@ -43,7 +43,7 @@ export const SearchBarComponent = () => {
           onPress={() => {
             navigation.navigate('Service_Filter');
           }}>
-          <FontAwesome6 name="sliders" size={25} color={Colors.PrimaryBlack} />
+          <FontAwesome6 name="sliders" size={25} color={Colors.PrimaryGrey} />
         </TouchableOpacity>
       </View>
     </View>
