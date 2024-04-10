@@ -1,10 +1,6 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import {Image, Dimensions, ScrollView, View, StatusBar} from 'react-native';
-import {
-  KeyboardAvoidingView,
-  Text,
-  TouchableOpacity,
-} from '../../components/rneui';
+import {KeyboardAvoidingView, Text} from '../../components/rneui';
 import React, {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Header} from '../../components/HeaderNav';
@@ -185,26 +181,12 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
                       <Text className="text-sm text-primaryGrey">
                         {paymentMethodInfo[1].method}
                       </Text>
-
-                      {/* Invoice items */}
-                      {/* {priceDetails.items.map(item => (
-                      <View key={item.id} className="flex flex-row space-x-10">
-                        <Text>{item.itemName}</Text>
-                        <Text>
-                          {item.Quantity} x {item.unitPrice}
-                        </Text>
-                        <Text>{item.totalPrice}</Text>
-                      </View>
-                    ))} */}
                     </View>
                   </View>
                 </View>
               </View>
             </View>
           </View>
-          {/* Placeholder */}
-          {/* <Text>{route.params.username}</Text> */}
-          {/* <Text>{route.params.password}</Text> */}
         </View>
       </ScrollView>
     </KeyboardAvoidingView>

@@ -118,20 +118,6 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
 
           {selectedRadio === 1 ? (
             <View className=" flex flex-row justify-center pt-20 pb-20 pl-12">
-              {/* <Button
-              buttonStyle={[
-                {
-                  height: 50,
-                  width: 300,
-                  marginRight: 50,
-                  borderRadius:0,
-                  backgroundColor: Colors.SecondaryBlue,
-                  marginVertical: RPH(6),
-                },
-              ]}
-              onPress={gotoCardDetailsScreen}>
-              Confirm & Continue
-            </Button> */}
               <Button
                 buttonStyle={[
                   {

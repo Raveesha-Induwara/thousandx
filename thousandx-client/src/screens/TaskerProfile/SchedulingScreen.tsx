@@ -1,5 +1,12 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {Dimensions, FlatList, ScrollView, StatusBar, TextInput, View} from 'react-native';
+import {
+  Dimensions,
+  FlatList,
+  ScrollView,
+  StatusBar,
+  TextInput,
+  View,
+} from 'react-native';
 import {KeyboardAvoidingView, Text, Button} from '../../components/rneui';
 import React from 'react';
 import {useTranslation} from 'react-i18next';
@@ -65,10 +72,6 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
     setError(false);
 
     const resultSlots = getTimeSlotList(day.dateString, timeSlots.timeSlotInfo);
-
-    //console.log('no timeslot found')
-
-    //console.log(resultSlots[0].slotsp); // Log time slots for debugging
   };
 
   return (
@@ -81,10 +84,6 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
         keyboardShouldPersistTaps={'handled'}
         className=" bg-white h-screen">
         <View className="my-5 pb-10 flex-1" style={{marginHorizontal: RPW(6)}}>
-          {/* <View className="mt-5">
-        <Header title={t('Date & Time')} />
-      </View> */}
-
           {/* Calendar component */}
           <View>
             <Calendar
@@ -164,21 +163,6 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
           {/* Confirm booking button */}
           <View className="flex flex-row justify-center">
             <View className="mb-8 mt-10">
-              {/* <Button
-          loading={loading}
-          title={t('Confirm Booking')}
-          buttonStyle={{
-            width:RPW(75),
-            backgroundColor: Colors.SecondaryBlue,
-            marginHorizontal: RPW(8),
-            marginVertical: RPH(6),
-            borderRadius: 0
-          }}
-          onPress={() => {
-            navigation.navigate('BookingInitiation')
-          }}
-        /> */}
-
               <Button
                 buttonStyle={[
                   {

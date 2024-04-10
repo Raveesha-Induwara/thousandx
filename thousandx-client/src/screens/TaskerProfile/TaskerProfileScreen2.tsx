@@ -8,11 +8,10 @@ import {
   Pressable,
   StatusBar,
 } from 'react-native';
-import {Image, KeyboardAvoidingView, Text, Button} from '../../components/rneui';
-import React, {useEffect, useState} from 'react';
+import {Image, Text, Button} from '../../components/rneui';
+import React, {useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
-import {Header} from '../../components/HeaderNav';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
 import TaskerDetails from '../../data/TaskerDetails';
@@ -68,31 +67,25 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
         <FlatList
           data={ReviewDetails}
           renderItem={({item}) => (
-            
-             
-                <View className="border-b border-black mb-5 p-5">
-                  <View className="flex flex-row space-x-2">
-                    <Image
-                      className="h-6 w-6  rounded-full "
-                      source={item.profilePhoto}
-                    />
-                    <Text className="text-sm font-semibold">
-                      {item.clientName}
-                    </Text>
-                  </View>
-                  <Text className="text-sm pt-2">{item.comment}</Text>
-                  <View className="flex flex-row justify-between pt-2">
-                    <Text className="text-primaryGrey text-xs">{item.time}</Text>
-                    <Pressable>
-                      <Icon
-                        name="heart"
-                        color={Colors.SecondaryRed}
-                        size={20}></Icon>
-                    </Pressable>
-                  </View>
-                </View>
-             
-            
+            <View className="border-b border-black mb-5 p-5">
+              <View className="flex flex-row space-x-2">
+                <Image
+                  className="h-6 w-6  rounded-full "
+                  source={item.profilePhoto}
+                />
+                <Text className="text-sm font-semibold">{item.clientName}</Text>
+              </View>
+              <Text className="text-sm pt-2">{item.comment}</Text>
+              <View className="flex flex-row justify-between pt-2">
+                <Text className="text-primaryGrey text-xs">{item.time}</Text>
+                <Pressable>
+                  <Icon
+                    name="heart"
+                    color={Colors.SecondaryRed}
+                    size={20}></Icon>
+                </Pressable>
+              </View>
+            </View>
           )}
         />
       </ScrollView>
@@ -100,7 +93,6 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
   };
 
   return (
-    
     <ScrollView className="bg-white">
       <StatusBar
         backgroundColor={Colors.PrimaryWhite}
@@ -108,10 +100,6 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
       />
       <SafeAreaView className="flex-1 h-screen bg-white">
         <View className="my-5 flex-1" style={{marginHorizontal: RPW(6)}}>
-          {/* <View className="mt-5">
-            <Header title={t('Tasker Profile')} />
-          </View> */}
-
           <View className="flex flex-row justify-between ">
             <View className="flex flex-row justify-start space-x-3">
               <View>
@@ -237,11 +225,7 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
               initialLayout={{width: RPW(100), height: RPH(50)}}
               screenOptions={{
                 tabBarActiveTintColor: Colors.SecondaryBlue,
-                //tabBarContentContainerStyle: {flexBasis: 1},
-                // tabBarShowLabel: false,
                 tabBarLabelStyle: {
-                  //color: Colors.PrimaryBlack,
-                  //fontFamily: FontFamily,
                   fontSize: 16,
                   letterSpacing: 0.5,
                   fontWeight: 'bold',
@@ -251,15 +235,10 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
                 tabBarStyle: {
                   marginTop: 0,
                   elevation: 0,
-                  //backgroundColor: Colors.PrimaryLightGrey,
                   shadowColor: Colors.PrimaryWhite,
-                  //marginHorizontal: 20,
-                  //borderRadius: 25,
-                  //marginHorizontal: 10,
                 },
 
                 tabBarItemStyle: {},
-                //tabBarGap: 1,
                 tabBarIndicatorStyle: {height: 1},
                 tabBarPressColor: Colors.PrimaryLightGrey,
                 tabBarPressOpacity: 0.2,
@@ -274,41 +253,24 @@ export const TaskerProfileScreen2: Screen<'TaskerProfile2'> = () => {
               <Tab.Screen name="Reviews" component={Reviews} />
             </Tab.Navigator>
           </View>
-
-          {/* <View className="flex flex-row justify-center">
-            <View className="mb-8 mt-10">
-              <Button
-                title={t('Book now')}
-                buttonStyle={{
-                  width: RPW(75),
-                  backgroundColor: Colors.SecondaryBlue,
-                  // marginHorizontal: RPW(8),
-                  marginVertical: RPH(6),
-                }}
-                onPress={() => {
-                  navigation.navigate('Scheduling');
-                }}
-              />
-            </View>
-          </View> */}
         </View>
       </SafeAreaView>
       <View className="flex flex-row justify-center">
         <View className="mb-8">
           <Button
-                buttonStyle={[
-                  {
-                    height: 50,
-                    width: 300,
-                    borderRadius: 0,
-                    marginVertical: RPH(6),
-                  },
-                ]}
-                title={'Book Now'}
-                onPress={gotoSchedulingScreen}
-                secondary
-                secondaryTextColor="white"
-              />
+            buttonStyle={[
+              {
+                height: 50,
+                width: 300,
+                borderRadius: 0,
+                marginVertical: RPH(6),
+              },
+            ]}
+            title={'Book Now'}
+            onPress={gotoSchedulingScreen}
+            secondary
+            secondaryTextColor="white"
+          />
         </View>
       </View>
     </ScrollView>

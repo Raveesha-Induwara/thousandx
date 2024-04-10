@@ -19,7 +19,6 @@ import {VerificationScreen} from '../screens/verification/VerificationScreen.tsx
 import {SignInScreen} from '../screens/signin/SignInScreen.tsx';
 import {ServiceFilterScreen} from '../screens/filter/ServiceFilterScreen.tsx';
 import {Colors} from '../utils/Colors.ts';
-import {TaskerProfileScreen} from '../screens/TaskerProfile/TaskerProfileScreen.tsx';
 import {SchedulingScreen} from '../screens/TaskerProfile/SchedulingScreen.tsx';
 import Settings from '../screens/my-profile/Settings.tsx';
 import {PaymentMethodScreen} from '../screens/payment-methods/PaymentMethodsScreen.tsx';
@@ -45,14 +44,16 @@ export const RootNavigator: React.FC = () => {
       <Stack.Navigator
         initialRouteName="TaskerProfile2"
         screenOptions={{
-          headerShown: false,
+          headerShown: true,
           headerStyle: {
-            backgroundColor: Colors.PrimaryBlue,
+            backgroundColor: Colors.PrimaryWhite,
+            
           },
-          headerShadowVisible: false,
-          headerTintColor: Colors.PrimaryWhite,
+          headerShadowVisible: true,
+          headerTintColor: Colors.PrimaryBlack,
           headerTitleStyle: {
             fontWeight: 'bold',
+            color: Colors.PrimaryBlack
           },
           //statusBarColor: Colors.PrimaryBlue,
         }}>
@@ -155,17 +156,10 @@ export const RootNavigator: React.FC = () => {
           }}
         />
         <Stack.Screen
-          name="TaskerProfile"
-          component={TaskerProfileScreen}
-          options={{
-            title: 'TaskerProfile',
-          }}
-        />
-        <Stack.Screen
           name="Scheduling"
           component={SchedulingScreen}
           options={{
-            headerShown:true,
+            //headerShown:true,
             title: 'Date & Time',
             headerTitleAlign: 'center',
           }}
@@ -189,7 +183,7 @@ export const RootNavigator: React.FC = () => {
           name="PaymentMethod"
           component={PaymentMethodScreen}
           options={{
-            headerShown:true,
+            //headerShown:true,
             title: 'Payment Method',
             headerTitleAlign: 'center',
           }}
@@ -198,7 +192,7 @@ export const RootNavigator: React.FC = () => {
           name="CompletedOrder"
           component={CompletedOrderScreen}
           options={{
-            headerShown:true,
+            //headerShown:true,
             title: 'Booking Completed',
             headerTitleAlign: 'center',
           }}
@@ -208,14 +202,16 @@ export const RootNavigator: React.FC = () => {
           name="Review"
           component={ReviewScreen}
           options={{
-            title: 'Review',
+            //headerShown:true,
+            title: 'Card Details',
+            headerTitleAlign: 'center',
           }}
         />
         <Stack.Screen
           name="BookingInitiation"
           component={BookingInitiatingScreen}
           options={{
-            headerShown:true,
+            //headerShown:true,
             title: 'Booking',
             headerTitleAlign: 'center',
           }}
@@ -240,7 +236,7 @@ export const RootNavigator: React.FC = () => {
           name="TaskerProfile2"
           component={TaskerProfileScreen2}
           options={{
-            headerShown:true,
+            //headerShown:true,
             title: 'Tasker Profile',
             headerTitleAlign: 'center',
           }}
