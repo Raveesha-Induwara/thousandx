@@ -86,14 +86,14 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
         {/* <View className="mt-0 ">
           <Header title={t('Booking Completed')} />
         </View> */}
-        <View className="pb-10 pt-0" style={{marginHorizontal: RPW(6)}}>
-          <View style={{marginHorizontal: RPW(6)}}>
+        <View className="pb-10 pt-0" style={{marginHorizontal: RPW(6), marginVertical: RPH(20)}}>
+          <View style={{marginHorizontal: RPW(6)}} className="flex-1 flex-col ">
             {/* Order details */}
             <View>
               <View className=" pb-8 flex flex-row justify-center my-5">
                 <Icon
                   name="circle-check"
-                  size={125}
+                  size={175}
                   color={Colors.SecondaryBlue}></Icon>
               </View>
               {/* Action buttons */}
@@ -105,7 +105,7 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
                 <Text className="text-primaryBlue">Order Id : </Text>
               </View>
 
-              <View className="bg-primaryLightGrey my-5 pb-3 pl-3 flex flex-col divide-y">
+              {/* <View className="bg-primaryLightGrey my-5 pb-3 pl-3 flex flex-col divide-y">
                 <View className="divide-y divide-black">
                   <View className="flex flex-row space-x-2 pt-5 pb-5">
                     <Icon
@@ -150,12 +150,10 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
                     </View>
                   </View>
                 </View>
-              </View>
+              </View> */}
 
-              <View className="mb-10">
-                {/* Order and price details */}
+              {/* <View className="mb-10">
                 <View className="pt-3 divide-y divide-black space-y-5">
-                  {/* Order details */}
                   <View className="flex flex-row space-x-2 pt-5">
                     <Icon
                       name="clock"
@@ -170,7 +168,6 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
                     </View>
                   </View>
 
-                  {/* Price details */}
                   <View className="flex flex-row space-x-2 pt-5">
                     <Icon
                       name="comments-dollar"
@@ -184,7 +181,7 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
                     </View>
                   </View>
                 </View>
-              </View>
+              </View> */}
             </View>
           </View>
         </View>
