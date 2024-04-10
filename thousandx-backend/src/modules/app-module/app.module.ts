@@ -20,7 +20,6 @@ import * as path from "path";
 import { BookingModule } from "../booking/booking.module";
 import {ConfigModule, ConfigService} from "@nestjs/config";
 import { ServiceCategoryModule } from "../service-category/service-category.module";
-import { LocationModule } from "../location/location.module";
 import {DbModule} from "../db-module/db.module";
 import {Configuration} from "../../common/Configuration";
 import { BookingInvoiceModule } from "../booking-invoice/booking-invoice.module";
@@ -72,7 +71,6 @@ import {MasterdataModule} from "../masterdata-module/masterdata.module";
     // FileModule,
     // SyncModule,
     ServiceCategoryModule,
-    LocationModule,
     ReviewsModule
   ],
   controllers: [AppController],
