@@ -49,7 +49,7 @@ const orderLabel: React.FC<{item: Booking}> = ({item}) => {
 
   return (
     <TouchableOpacity onPress={goToBookingDetailsScreen}>
-      <View className="flex-row p-5 my-3 mx-5 rounded-[5px] bg-primaryWhite shadow-sm">
+      <View className="flex-row p-5 mx-5 my-3 bg-white border border-secondaryBlue">
         {/* tasker profile photo container */}
 
         <View className="bg-center bg-contain basis-1/3">
@@ -80,7 +80,7 @@ const orderLabel: React.FC<{item: Booking}> = ({item}) => {
                 alignContent: 'center',
               }}
             />
-            <Text className="text-base font-bold text-primaryBlue">
+            <Text className="text-base font-bold text-secondaryBlue">
               {' '}
               {item.taskerName}
             </Text>

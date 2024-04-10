@@ -19,8 +19,8 @@ export const FONT_FAMILY = 'Poppins';
 
 const theme = createTheme({
   lightColors: {
-    primary: '#38A188',
-    secondary: '#EFFAF8',
+    primary: '#001899',
+    secondary: '#4169e1',
     white: '#fff',
     black: '#000',
     grey0: '#767676',
@@ -42,10 +42,11 @@ const theme = createTheme({
   components: {
     Button: (
       props: ButtonProps & {
-        default?: boolean;
+        primary?: boolean;
         white?: boolean;
         error?: boolean;
         secondary?: boolean;
+        default?: boolean;
         secondaryTextColor?: string;
       },
       themeColor,
@@ -54,25 +55,39 @@ const theme = createTheme({
         fontFamily: FONT_FAMILY,
         fontWeight: '500',
         lineHeight: 25,
-        color: props.secondary
-          ? props.secondaryTextColor || themeColor.colors.primary
+        color: props.primary
+          ? themeColor.colors.white
+          : props.secondary
+          ? props.secondaryTextColor || themeColor.colors.white
           : props.white
-          ? themeColor.colors.black
-          : themeColor.colors.white,
+          ? themeColor.colors.secondary
+          : props.error
+          ? themeColor.colors.white
+          : themeColor.colors.secondary,
         fontSize: props.size === 'sm' ? 14 : 18,
         marginTop: Platform.OS === 'ios' ? 3 : 0,
       },
       buttonStyle: {
-        borderRadius: 8,
-        backgroundColor: props.secondary
+        borderRadius: 0,
+        borderWidth: props.primary
+          ? 0
+          : props.secondary
+          ? 0
+          : props.white
+          ? 0
+          : props.error
+          ? 0
+          : 1,
+        borderColor: themeColor.colors.secondary,
+        backgroundColor: props.primary
+          ? themeColor.colors.primary
+          : props.secondary
           ? themeColor.colors.secondary
-          : props.default
-          ? themeColor.colors.grey5
           : props.error
           ? themeColor.colors.error
           : props.white
           ? themeColor.colors.white
-          : themeColor.colors.primary,
+          : themeColor.colors.white,
       },
     }),
     ButtonGroup: {

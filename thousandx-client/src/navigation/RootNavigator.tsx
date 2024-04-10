@@ -40,21 +40,23 @@ export const RootNavigator: React.FC = () => {
       <Stack.Navigator
         initialRouteName="Tab"
         screenOptions={{
-          headerShown: false,
+          headerShown: true,
           headerStyle: {
-            backgroundColor: Colors.PrimaryBlue,
+            backgroundColor: 'white',
           },
           headerShadowVisible: false,
-          headerTintColor: Colors.PrimaryWhite,
+          headerTintColor: Colors.PrimaryBlack,
+          headerTitleAlign: 'center',
           headerTitleStyle: {
             fontWeight: 'bold',
+            fontSize: 24,
           },
           //statusBarColor: Colors.PrimaryBlue,
         }}>
         <Stack.Screen
           name="Tab"
           component={TabNavigator}
-          options={{animation: 'slide_from_bottom'}}
+          options={{animation: 'slide_from_bottom', headerShown: false}}
         />
         <Stack.Screen name="Profile" component={ProfileScreen} />
         {/*Screen Added */}
@@ -185,7 +187,7 @@ export const RootNavigator: React.FC = () => {
           name="OrderInvoice"
           component={OrderInvoiceScreen}
           options={{
-            title: 'OrderInvoice',
+            title: 'Invoice',
           }}
         />
         <Stack.Screen
