@@ -3,7 +3,7 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import React, {useCallback, useState} from 'react';
 import {Screen} from '../../navigation/RootNavigation';
 //import {invoiceData} from '../../data/InvoiceData';
-import {ScrollView} from '../../components/rneui';
+import {Button, ScrollView} from '../../components/rneui';
 import {Colors} from '../../utils/Colors';
 import axios from 'axios';
 import {useFocusEffect} from '@react-navigation/native';
@@ -50,7 +50,7 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
 
   if (isLoading) {
     return (
-      <View className="justify-center flex-1">
+      <View className="justify-center flex-1 bg-white">
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
       </View>
     );
@@ -58,14 +58,7 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
     return (
       <SafeAreaView className="flex-1 bg-primaryWhite">
         <ScrollView>
-          <View className="flex-1 px-6 pt-10 ">
-            {/* title */}
-            <View className="w-full">
-              <Text className="text-2xl font-bold text-center text-colors-PrimaryBlack">
-                Invoice
-              </Text>
-            </View>
-
+          <View className="flex-1 px-6 -mt-5">
             {/* invoice info */}
             <View className="justify-between mt-8">
               <View className="flex-row">
@@ -114,11 +107,18 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
             {/* Total Amount */}
             <View className="border-t-[1px] border-colors-PrimaryBlack mt-2" />
             <View style={styles.totalContainer}>
-              <Text style={styles.label}>Total:</Text>
-              <Text style={styles.total}>Rs.{}</Text>
+              <Text style={styles.total}>Total :</Text>
+              <Text style={styles.total}>Rs.{invoice.totalPrice}</Text>
             </View>
           </View>
         </ScrollView>
+        <View className="px-5 mb-5">
+          <Button
+            title={'Make Payement'}
+            onPress={console.log('Proceed Payement process')}
+            secondary
+          />
+        </View>
       </SafeAreaView>
     );
   }
