@@ -10,16 +10,19 @@ import {
 } from 'react-native';
 import {getDatabase, ref, onValue, remove} from 'firebase/database';
 import {useNavigation} from '@react-navigation/native';
+import {Colors} from '../../utils/Colors';
+import {useUser} from '@sezenta/react-native-connection';
 
 const ChatDisplayScreen = () => {
   const [chats, setChats] = useState([]);
   const navigation = useNavigation();
   const [loading, setLoading] = useState(true); // Loading state
-
+  const user = useUser();
+  console.log(user, '-----------------------------');
   useEffect(() => {
     // Fetch chats for the current user from Firebase
-    const currentUser = 'user2'; // Replace 'user2' with the current user's ID
-    const chatsRef = ref(getDatabase(), `messages/${currentUser}`);
+    const currentUser = 'user1'; // Replace 'user1' with the current user's ID
+    const chatsRef = ref(getDatabase(), 'messages');
     onValue(chatsRef, snapshot => {
       if (snapshot.val()) {
         const chatsData = snapshot.val();
@@ -27,7 +30,13 @@ const ChatDisplayScreen = () => {
           id: otherUserId,
           messages: chatsData[otherUserId],
         }));
-        setChats(chatsArray);
+        // Check if the current user is present in any of the chats
+        const userChats = chatsArray.filter(
+          chat =>
+            chat.id === currentUser ||
+            Object.keys(chat.messages).includes(currentUser),
+        );
+        setChats(userChats);
       } else {
         setChats([]);
       }
@@ -37,7 +46,7 @@ const ChatDisplayScreen = () => {
 
   const navigateToChat = otherUserId => {
     navigation.navigate('ChatScreen', {
-      // currentUser: 'user2',
+      currentUser: 'user1',
       otherUser: otherUserId,
     });
   };
@@ -56,7 +65,7 @@ const ChatDisplayScreen = () => {
           text: 'Delete',
           onPress: () => {
             // Delete chat from Firebase Realtime Database
-            const currentUser = 'user2'; // Replace 'user2' with the current user's ID
+            const currentUser = 'user1'; // Replace 'user1' with the current user's ID
             const chatRef = ref(
               getDatabase(),
               `messages/${currentUser}/${otherUserId}`,
@@ -88,10 +97,11 @@ const ChatDisplayScreen = () => {
       </View>
     </TouchableOpacity>
   );
+
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#0000ff" />
+        <ActivityIndicator size="large" color={Colors.PrimaryBlack} />
       </View>
     );
   }

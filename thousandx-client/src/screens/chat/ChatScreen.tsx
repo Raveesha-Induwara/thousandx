@@ -23,33 +23,36 @@ interface Message {
   receiverId: string; // Unique identifier for the receiver
 }
 
+interface Props {
+  currentUser: string; // Current user ID
+  otherUser: string; // ID of the user to chat with
+}
+
 // Firebase configuration
 const firebaseConfig = {
-  apiKey: 'AIzaSyD0Hx2Jdq2rwJPNTmqj-peYA5eq1Vgoj14',
-  authDomain: 'x-79e48.firebaseapp.com',
-  projectId: 'x-79e48',
-  storageBucket: 'https://x-79e48-default-rtdb.firebaseio.com/',
-  messagingSenderId: '1011387127027',
-  appId: '1:1018711180026:android:5cf1fa11cdb18746b5bf43',
+  apiKey: 'AIzaSyDfttiQTc478T37h97t56Hj79o8f-qjyNA',
+  authDomain: 'https://x-client-5bd1a-default-rtdb.firebaseio.com',
+  projectId: 'x-client-5bd1a',
+  storageBucket: 'x-client-5bd1a.appspot.com',
+  messagingSenderId: '246395275175',
+  appId: '1:246395275175:android:0a615e828852f4cd529882',
   measurementId: 'G-MZQPK0DW8R', // Optional
 };
 
+// Initialize Firebase
 const firebaseApp = initializeApp(firebaseConfig);
 
-const ChatScreen = ({route}) => {
+const ChatScreen = ({currentUser = 'user1', otherUser = 'user4'}: Props) => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [messageInput, setMessageInput] = useState('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const currentUser = 'user2'; // Replace 'user1' with the current user's ID
-    const otherUser = route.params.otherUser; // Replace 'user3' with the other user's ID
-
     const chatId1 = `${currentUser}/${otherUser}`;
     const chatId2 = `${otherUser}/${currentUser}`;
 
     const messagesRef1 = ref(getDatabase(firebaseApp), `messages/${chatId1}`);
-    const messagesRef2 = ref(getDatabase(firebaseApp), ` messages/${chatId2}`);
+    const messagesRef2 = ref(getDatabase(firebaseApp), `messages/${chatId2}`);
 
     const onMessage = (snapshot: any) => {
       if (snapshot.val()) {
@@ -66,13 +69,10 @@ const ChatScreen = ({route}) => {
       off(messagesRef1, 'value');
       off(messagesRef2, 'value');
     };
-  }, [route.params.otherUser]);
+  }, [currentUser, otherUser]);
 
   const sendMessage = () => {
     if (messageInput.trim() !== '') {
-      const currentUser = 'user2'; // Replace 'user2' with the current user's ID
-      const otherUser = route.params.otherUser; // Replace 'user1' with the other user's ID
-
       const newMessage: Message = {
         text: messageInput,
         timestamp: new Date().getTime(),
@@ -119,17 +119,18 @@ const ChatScreen = ({route}) => {
   };
 
   const renderMessage = ({item}: {item: Message}) => {
-    const isSentByCurrentUser = item.senderId === 'user2'; // Replace 'user1' with the current user's ID
+    const isSentByCurrentUser = item.senderId === currentUser;
     const messageContainerStyle = isSentByCurrentUser
       ? styles.sentMessage
       : styles.receivedMessage;
 
     return (
       <View style={[styles.messageContainer, messageContainerStyle]}>
-        <Text className="text-primaryWhite">{item.text}</Text>
+        <Text style={styles.messageText}>{item.text}</Text>
       </View>
     );
   };
+
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
@@ -139,7 +140,7 @@ const ChatScreen = ({route}) => {
   }
 
   return (
-    <View className="flex-1 bg-primaryWhite">
+    <View style={styles.container}>
       <StatusBar
         backgroundColor={Colors.PrimaryWhite}
         barStyle={'dark-content'}
@@ -147,27 +148,21 @@ const ChatScreen = ({route}) => {
       <FlatList
         data={messages.slice().reverse()}
         renderItem={renderMessage}
-        keyExtractor={(item, index) => index.toString()}
-        className="pb-4 px-4"
-        inverted={true}
+        keyExtractor={(_, index) => index.toString()}
+        contentContainerStyle={styles.messageList}
+        inverted
       />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        className="flex-row items-center justify-between bg-primaryWhite p-2 mb-0 border-slate-300 border-t-2">
+        style={styles.inputContainer}>
         <TextInput
-          className="flex-1 h-10 rounded-3xl border-2 px-4 bg-primaryLightGrey"
+          style={styles.input}
           placeholder="Type your message"
           value={messageInput}
           onChangeText={text => setMessageInput(text)}
         />
         <TouchableOpacity onPress={sendMessage}>
-          <View className="w-9 items-center">
-            <EvilIcons
-              name="sc-telegram"
-              size={35}
-              color={Colors.PrimaryBlack}
-            />
-          </View>
+          <EvilIcons name="sc-telegram" size={35} color={Colors.PrimaryBlack} />
         </TouchableOpacity>
       </KeyboardAvoidingView>
     </View>
@@ -175,11 +170,21 @@ const ChatScreen = ({route}) => {
 };
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: Colors.PrimaryWhite,
+  },
+  messageList: {
+    paddingBottom: 10,
+  },
   messageContainer: {
     borderRadius: 8,
     padding: 8,
     marginVertical: 4,
     maxWidth: '80%',
+  },
+  messageText: {
+    color: Colors.PrimaryWhite,
   },
   sentMessage: {
     alignSelf: 'flex-end',
@@ -189,14 +194,29 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     backgroundColor: '#001899',
   },
-
-  // inputContainer: {
-  //   elevation: 5,
-  // },
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.PrimaryWhite,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderTopWidth: 1,
+    borderTopColor: '#CCCCCC',
+  },
+  input: {
+    flex: 1,
+    height: 40,
+    borderWidth: 1,
+    borderColor: '#CCCCCC',
+    borderRadius: 20,
+    paddingHorizontal: 16,
+    marginRight: 8,
+  },
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: Colors.PrimaryWhite,
   },
 });
 
