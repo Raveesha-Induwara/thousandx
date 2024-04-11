@@ -1,14 +1,26 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {ScrollView, StyleSheet, TouchableOpacity, View} from 'react-native';
-import {KeyboardAvoidingView, Text} from '../../components/rneui';
+import {
+  Dimensions,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+  Pressable,
+  StatusBar,
+} from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Text,
+  Button,
+  ListItem,
+  ListItemContent,
+  ListItemTitle,
+} from '../../components/rneui';
 import React, {useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Colors} from '../../utils/Colors';
-//import AddressForm from '../../components/form/lib/AddressForm';
+import Icon from 'react-native-vector-icons/FontAwesome6';
 import {addressInfo} from '../../data/AddressData';
-//import RadioGroup from 'react-native-radio-buttons-group';
-import Header from '../../components/header/HeaderJiyath';
-//import {Address} from '../../components/form/lib/AddressForm';
 
 // BookingInitiatingScreen component
 export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
@@ -16,127 +28,117 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
 }) => {
   const navigation = useNav(); // Navigation instance
   const {t} = useTranslation(); // Translation function
-  const [isComponentVisible, setIsComponentVisible] = useState(false); // State to manage component visibility
-  const [addresses, setAddresses] = useState<Address[]>([]); // State to manage addresses
-  const [selectedAddressIndex, setSelectedAddressIndex] = useState<
-    number | null
-  >(null); // State to manage selected address index
+  const [isComponentVisible, setIsComponentVisible] = useState(false);
   const [isAddingAddress, setAddingAddress] = useState(false); // State to manage adding address
-  const [selectedRadio, setSelectedRadio] = useState(addressInfo);
+  const [selectedRadio, setSelectedRadio] = useState(addressInfo[0].id);
+  const [showSelectedOptionView, setShowSelectedOptionView] = useState(false);
+  // const [selectedAddressId, setSelectedAddressId] = useState(addressInfo);
+  const [isPressed, setIsPressed] = useState(false);
+  const [value2, setValue2] = useState('');
+
+  // Get screen dimension
+  const screenWidth = Dimensions.get('window').width;
+  const screenHeight = Dimensions.get('window').height;
+
+  // RPH and RPW are functions to set responsive width and height
+  const RPW = (percentage: number) => {
+    return (percentage / 100) * screenWidth;
+  };
+
+  const RPH = (percentage: number) => {
+    return (percentage / 100) * screenHeight;
+  };
 
   // Navigate to PaymentMethodScreen
   const navigateToPaymentMethodScreen = () => {
     navigation.navigate('PaymentMethod');
   };
 
-  // // Handle address submission
-  // const handleAddressSubmit = (newAddress: Address) => {
-  //   // Create a copy of the existing addresses array
-  //   let updatedAddresses = [...addresses];
-  //   // Check if an address is being edited (selectedAddressIndex is not null)
-  //   if (selectedAddressIndex !== null) {
-  //     // Update the existing address at the selected index
-  //     updatedAddresses[selectedAddressIndex] = newAddress;
-  //   } else {
-  //     // Add the new address to the end of the array
-  //     updatedAddresses = [...addresses, newAddress];
-  //   }
-
-  //   // Function to save addresses to local storage
-  //   const saveAddressesToLocal = async (newAddresses: Address[]) => {
-  //     try {
-  //       const addressesString = JSON.stringify(newAddresses);
-  //       await AsyncStorage.setItem('addresses', addressesString);
-  //     } catch (error) {
-  //       console.error('Error saving addresses to local storage:', error);
-  //     }
-  //   };
-
-  //   // Update the state with the modified addresses
-  //   setAddresses(updatedAddresses);
-  //   // Save the updated addresses to local storage
-  //   saveAddressesToLocal(updatedAddresses);
-  //   // Reset the selected address index and stop adding/editing addresses
-  //   setSelectedAddressIndex(null);
-  //   setAddingAddress(false);
-  // };
-
-  // // Handle address form close
-  // const handleAddressClose = () => {
-  //   setSelectedAddressIndex(null);
-  //   setAddingAddress(false);
-  // };
-
-  const [selectedId, setSelectedId] = useState(); // State to manage selected radio button id
-
-  // Dynamically loaded component
-  const MyDynamicComponent = () => {
-    return (
-      <View>
-        <Text className="text-black text-lg">
-          This component loaded dynamically!
-        </Text>
-      </View>
-    );
+  const navigateToAddNewLocationScreen = () => {
+    navigation.navigate('AddServiceRequiredAddress');
   };
 
-  // Toggle component visibility
-  const toggleComponentVisibility = () => {
-    setIsComponentVisible(!isComponentVisible); // Toggle the state variable when the button is pressed
+  const toggleView = () => {
+    setShowSelectedOptionView(!showSelectedOptionView);
+  };
+  console.log(selectedRadio);
+  console.log(value2);
+
+  const handlePress = () => {
+    setIsPressed(true);
+    // You can perform any other actions here when TouchableOpacity is pressed
+  };
+
+  const handlePressOut = () => {
+    setIsPressed(false);
+    // You can perform any other actions here when TouchableOpacity press is released
   };
 
   return (
     <KeyboardAvoidingView>
+      <StatusBar
+        backgroundColor={Colors.PrimaryWhite}
+        barStyle={'dark-content'}
+      />
       <ScrollView
         keyboardShouldPersistTaps={'handled'}
         className="bg-white h-screen">
-        <View className="p-8 pb-0 pt-0 flex justify-start bg-white h-full">
-          <Header
-            title={'Booking'}
-            onPress={() => {
-              // Navigating back
-              navigation.goBack();
-            }}
-          />
-          <View className="pb-5 pt-5">
-            <Text className="text-lg font-semibold">Select Address</Text>
-          </View>
+        <View className="pb-5 pt-0" style={{marginHorizontal: RPW(6)}}>
+          {/* <View className="mt-5">
+            <Header title={t('Booking')} />
+          </View> */}
+          <View style={{marginHorizontal: RPW(6)}}>
+            <View className="my-10 flex flex-row space-x-5">
+              <Icon
+                name="location-crosshairs"
+                size={25}
+                color={Colors.PrimaryBlack}></Icon>
+              <Text className="text-lg font-semibold">
+                Use my current locations
+              </Text>
+            </View>
 
-          <View className="pb-7">
-            {/* <PrimaryButton
-              text="Add New Address"
-              action={toggleComponentVisibility}
-              flag={false}
-            /> */}
-          </View>
-
-          {/* Conditionally render the address form */}
-          {isComponentVisible && <View />}
-
-          <View>
-            {/* Render radio buttons */}
-            {/* <RadioButton data={addressInfo}></RadioButton> */}
+            {/* Conditionally render the address form */}
+            {isComponentVisible && <View />}
 
             <View>
               {/* Mapping through data to render radio buttons */}
               {addressInfo.map(item => (
                 <TouchableOpacity
                   key={item.id}
-                  onPress={() => setSelectedRadio(item.id)}>
-                  <View className="flex flex-row justify-start space-x-4">
+                  onPress={() => {
+                    setSelectedRadio(item.id);
+                    setValue2(item.value2);
+                    toggleView();
+                  }}
+                  style={[
+                    styles.touchable,
+                    //selectedRadio === item.id && styles.selected,
+                  ]}>
+                  <View className="flex flex-row justify-start space-x-4 my-5 ">
                     {/* Radio button view */}
                     <View style={styles.radio}>
                       {/* Conditional rendering of radio button background */}
-                      {selectedRadio == item.id ? (
-                        <View style={styles.radioBg} />
+                      {selectedRadio === item.id ? (
+                        <View style={styles.selectedRadio}>
+                          <View style={styles.radioBg}></View>
+                        </View>
                       ) : null}
                     </View>
-                    <View className="flex flex-col divide-y divide-black">
-                      <View className="pb-5 ">
+
+                    <View className="flex flex-col divide-y divide-black ">
+                      <View>
                         {/* Displaying text values */}
-                        <Text className="text-lg text-black">
-                          {item.value1},{item.value2},{item.value3},
-                          {item.value4},{item.value5}
+                        <Text
+                          className="font-semibold"
+                          style={selectedRadio === item.id && styles.text}>
+                          {item.value1}
+                        </Text>
+                        <Text
+                          className="text-sm text-primaryGrey"
+                          style={selectedRadio === item.id && styles.text}>
+                          {item.value2}, {item.value3}, {item.value4},
+                          {item.value5}
                         </Text>
                       </View>
                     </View>
@@ -146,15 +148,40 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
             </View>
           </View>
 
-          <View className="flex-0.2 bg-white pt-8 px-12 ">
-            {/* Next button */}
-            <TouchableOpacity
-              className="bg-primaryBlue rounded-full p-3 items-center"
-              onPress={navigateToPaymentMethodScreen}>
-              <Text className="text-white font-bold text-base">Next</Text>
-            </TouchableOpacity>
+          <Pressable onPress={navigateToAddNewLocationScreen}>
+            <View
+              className="flex flex-row space-x-5 pt-10"
+              style={{marginHorizontal: RPW(6)}}>
+              <Icon
+                name="location-dot"
+                size={25}
+                color={Colors.SecondaryBlue}></Icon>
+              <Text className="text-lg font-semibold text-primaryBlue">
+                Add different location
+              </Text>
+            </View>
+          </Pressable>
+
+          <View className=" flex flex-row justify-center pt-20 pb-20 pl-12">
+            <Button
+              buttonStyle={[
+                {
+                  height: 50,
+                  width: 300,
+                  marginRight: 50,
+                  borderRadius: 0,
+                  marginVertical: RPH(6),
+                },
+              ]}
+              title={'Confirm Location'}
+              onPress={navigateToPaymentMethodScreen}
+              secondary
+              secondaryTextColor="white"
+            />
           </View>
         </View>
+
+        
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -162,6 +189,15 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
 
 const styles = StyleSheet.create({
   radio: {
+    width: 24,
+    height: 24,
+    borderWidth: 2,
+    borderColor: Colors.PrimaryBlack, // Using PrimaryBlue color from Colors
+    borderRadius: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  selectedRadio: {
     width: 24,
     height: 24,
     borderWidth: 2,
@@ -175,5 +211,21 @@ const styles = StyleSheet.create({
     width: 14,
     height: 14,
     borderRadius: 20,
+  },
+
+  touchable: {
+    paddingLeft: 10,
+    marginBottom: 5,
+    borderRadius: 0,
+    backgroundColor: Colors.PrimaryWhite,
+    color: Colors.PrimaryWhite,
+  },
+  selected: {
+    color: Colors.PrimaryWhite,
+    backgroundColor: Colors.SecondaryBlue,
+  },
+
+  text: {
+    color: Colors.PrimaryBlack,
   },
 });

@@ -8,7 +8,7 @@ import AddressManage from '../screens/my-profile/AddressManage.tsx';
 import LanguageSelectionScreen from '../screens/my-profile/LanguageSelectionScreen.tsx';
 import {BookingDetailsScreen} from '../screens/bookingDetails/BookingDetailsScreen.tsx';
 import OrderInvoiceScreen from '../screens/orderInvoice/OrderInvoiceScreen.tsx';
-import TrackServiceScreen from '../screens/trackServiceStatus/TrackServiceScreen.tsx';
+import TrackServiceScreen from '../screens/track-service-tatus/TrackServiceScreen.tsx';
 import {TabNavigator} from '../navigation/TabNavigator.tsx';
 import {NotificationScreen} from '../screens/notification/NotificationScreen.tsx';
 import {ExploreScreen} from '../screens/explore/ExploreScreen.tsx';
@@ -19,8 +19,7 @@ import {VerificationScreen} from '../screens/verification/VerificationScreen.tsx
 import {SignInScreen} from '../screens/signin/SignInScreen.tsx';
 import {ServiceFilterScreen} from '../screens/filter/ServiceFilterScreen.tsx';
 import {Colors} from '../utils/Colors.ts';
-import {TaskerProfileScreen} from '../screens/TaskerProfile/TaskerProfileScreen.tsx';
-import {SchedulingScreen} from '../screens/TaskerProfile/SchedulingScreen.tsx';
+import {SchedulingScreen} from '../screens/tasker-profile/SchedulingScreen.tsx';
 import Settings from '../screens/my-profile/Settings.tsx';
 import {PaymentMethodScreen} from '../screens/payment-methods/PaymentMethodsScreen.tsx';
 import {CompletedOrderScreen} from '../screens/order-completed/CompletedOrderScreen.tsx';
@@ -31,8 +30,11 @@ import {EmailVerificationScreen} from '../screens/account-recovery/EmailVerifica
 import {ResetMobileScreen} from '../screens/account-recovery/ResetMobileScreen.tsx';
 import ChatScreen from '../screens/chat/ChatScreen.tsx';
 import {AddressFormScreen} from '../screens/my-profile/AddressFormScreen.tsx';
-import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
 import {OnboardingScreen} from '../screens/splash/OnBoardingScreen.tsx';
+import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
+import AddServiceRequiredAddressScreen from '../screens/booking-initiation/ServiceRequiredAddressScreen.tsx';
+import {TaskerProfileScreen} from '../screens/tasker-profile/TaskerProfileScreen.tsx';
+// import {FONT_FAMILY} from '../../App.tsx';
 import {TestScreen} from '../screens/test/TestScreen.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -43,21 +45,22 @@ export const RootNavigator: React.FC = () => {
       <Stack.Navigator
         initialRouteName="Tab"
         screenOptions={{
-          headerShown: false,
+          headerShown: true,
           headerStyle: {
-            backgroundColor: Colors.PrimaryBlue,
+            backgroundColor: Colors.PrimaryWhite,
           },
-          headerShadowVisible: false,
-          headerTintColor: Colors.PrimaryWhite,
+          headerShadowVisible: true,
+          headerTintColor: Colors.PrimaryBlack,
           headerTitleStyle: {
             fontWeight: 'bold',
+            color: Colors.PrimaryBlack,
           },
           //statusBarColor: Colors.PrimaryBlue,
         }}>
         <Stack.Screen
           name="Tab"
           component={TabNavigator}
-          options={{animation: 'slide_from_bottom'}}
+          options={{animation: 'slide_from_bottom', headerShown: false}}
         />
         <Stack.Screen name="Profile" component={ProfileScreen} />
         <Stack.Screen name="EditProfileScreen" component={EditProfile} />
@@ -153,17 +156,12 @@ export const RootNavigator: React.FC = () => {
           }}
         />
         <Stack.Screen
-          name="TaskerProfile"
-          component={TaskerProfileScreen}
-          options={{
-            title: 'TaskerProfile',
-          }}
-        />
-        <Stack.Screen
           name="Scheduling"
           component={SchedulingScreen}
           options={{
-            title: 'Scheduling',
+            //headerShown:true,
+            title: 'Date & Time',
+            headerTitleAlign: 'center',
           }}
         />
 
@@ -185,14 +183,18 @@ export const RootNavigator: React.FC = () => {
           name="PaymentMethod"
           component={PaymentMethodScreen}
           options={{
-            title: 'PaymentMethod',
+            //headerShown:true,
+            title: 'Payment Method',
+            headerTitleAlign: 'center',
           }}
         />
         <Stack.Screen
           name="CompletedOrder"
           component={CompletedOrderScreen}
           options={{
-            title: 'PaymentMethod',
+            //headerShown:true,
+            title: 'Booking Completed',
+            headerTitleAlign: 'center',
           }}
         />
 
@@ -200,14 +202,18 @@ export const RootNavigator: React.FC = () => {
           name="Review"
           component={ReviewScreen}
           options={{
-            title: 'Review',
+            //headerShown:true,
+            title: 'Card Details',
+            headerTitleAlign: 'center',
           }}
         />
         <Stack.Screen
           name="BookingInitiation"
           component={BookingInitiatingScreen}
           options={{
-            title: 'BookingInitiation',
+            //headerShown:true,
+            title: 'Booking',
+            headerTitleAlign: 'center',
           }}
         />
         <Stack.Screen
@@ -215,6 +221,24 @@ export const RootNavigator: React.FC = () => {
           component={ChatScreen}
           options={{
             title: 'ChatScreen',
+          }}
+        />
+
+        <Stack.Screen
+          name="AddServiceRequiredAddress"
+          component={AddServiceRequiredAddressScreen}
+          options={{
+            title: 'AddServiceRequiredAddress',
+          }}
+        />
+
+        <Stack.Screen
+          name="TaskerProfile"
+          component={TaskerProfileScreen}
+          options={{
+            //headerShown:true,
+            title: 'Tasker Profile',
+            headerTitleAlign: 'center',
           }}
         />
         <Stack.Screen

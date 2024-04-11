@@ -1,21 +1,9 @@
-import {useState} from 'react';
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {
-  StatusBar,
-  StyleSheet,
-  Text,
-  View,
-  Dimensions,
-  TouchableOpacity,
-} from 'react-native';
-import StepIndicator from 'react-native-step-indicator';
+import {StatusBar, View, Dimensions} from 'react-native';
 //import {statusData} from '../../data/oderStatus';
 import {Colors} from '../../utils/Colors';
-import AntDesign from 'react-native-vector-icons/AntDesign';
 import Timeline from 'react-native-timeline-flatlist';
 import {Header} from '../../components/HeaderNav';
-import {ScrollView} from '../../components/rneui';
-import {color} from '@rneui/base';
 import {SafeAreaView} from 'react-native-safe-area-context';
 
 const {width, height} = Dimensions.get('window');
@@ -62,7 +50,7 @@ const TrackServiceScreen: Screen<'TrackService'> = ({route}) => {
       {/* Whole Container */}
       <View className="flex-1 ">
         {/* Header component */}
-        <Header title="Service status"></Header>
+        <Header title="Service status" />
 
         {/* Timeline Indicator */}
         <View className="h-screen px-5 pt-5 -mt-10 bg-primaryLightGrey">
@@ -84,7 +72,5 @@ const TrackServiceScreen: Screen<'TrackService'> = ({route}) => {
     </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({});
 
 export default TrackServiceScreen;
