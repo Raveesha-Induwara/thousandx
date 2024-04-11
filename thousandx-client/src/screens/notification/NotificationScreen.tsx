@@ -1,8 +1,6 @@
 import {Dimensions, StatusBar, Text, View} from 'react-native';
 import React from 'react';
-import {SafeAreaView} from 'react-native-safe-area-context';
 import {Colors} from '../../utils/Colors';
-import {Header} from '../../components/HeaderNav';
 import {Notification} from '../../components/Notification';
 import NotificationData from '../../data/notificationData';
 import {ScrollView} from '../../components/rneui';
@@ -47,18 +45,15 @@ export const NotificationScreen = () => {
   };
 
   return (
-    <SafeAreaView className="flex-1">
+    <View className="flex-1">
       <StatusBar
         backgroundColor={Colors.PrimaryWhite}
         barStyle={'dark-content'}
       />
       <ScrollView className="flex-grow bg-primaryWhite">
-        {/* Call the Header component */}
-        <Header title="Notifications" />
-
         {/* Display notification list */}
         <View style={{marginHorizontal: RPW(6)}}>
-          <ScrollView showsVerticalScrollIndicator={false}>
+          <ScrollView className="mt-8" showsVerticalScrollIndicator={false}>
             {NotificationData.map(item => (
               <View className="mb-5">
                 <View className="mb-5 place-self-center">
@@ -76,6 +71,6 @@ export const NotificationScreen = () => {
           </ScrollView>
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 };

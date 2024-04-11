@@ -1,4 +1,8 @@
-import {RootStackParamList, Screen, useNav} from '../../navigation/RootNavigation';
+import {
+  RootStackParamList,
+  Screen,
+  useNav,
+} from '../../navigation/RootNavigation';
 import {
   Dimensions,
   Keyboard,
@@ -8,18 +12,23 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import {KeyboardAvoidingView, Text, ListItem, ListItemContent, ListItemTitle } from '../../components/rneui';
+import {
+  KeyboardAvoidingView,
+  Text,
+  ListItem,
+  ListItemContent,
+  ListItemTitle,
+} from '../../components/rneui';
 import React, {useState} from 'react';
 import {useTranslation} from 'react-i18next';
-// import Header from '../../components/header/HeaderJiyath';
-import { Header } from '@rneui/themed';
+import {Header} from '@rneui/themed';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
 import OrdersInfo from '../../data/OrderInfo';
 import {invoiceData} from '../../data/InvoiceData';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome6';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 
 const Tab = createMaterialTopTabNavigator();
@@ -43,27 +52,25 @@ export const ReviewScreen: Screen<'Review'> = ({route}) => {
   return (
     <KeyboardAvoidingView>
       <ScrollView
-      keyboardShouldPersistTaps={'handled'}
-      className="bg-white h-screen">
-      </ScrollView>
+        keyboardShouldPersistTaps={'handled'}
+        className="bg-white h-screen"
+      />
     </KeyboardAvoidingView>
-      
   );
 };
 
-
 const About = () => {
   return (
-    <View >
-        <Text>About</Text>
-      </View>
+    <View>
+      <Text>About</Text>
+    </View>
   );
 };
 
 const Reviews = () => {
   return (
     <View>
-        <Text>Review</Text>
-      </View>
+      <Text>Review</Text>
+    </View>
   );
 };

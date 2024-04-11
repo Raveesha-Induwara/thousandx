@@ -8,7 +8,6 @@ import {
   Image,
 } from 'react-native';
 import {Button, ScrollView, Text} from '../../components/rneui';
-import {Colors} from '../../utils/Colors';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import Form from '../../components/form';
@@ -106,14 +105,11 @@ export const SignUpScreen: React.FC = () => {
         </Form>
       </ScrollView>
       {/* Button */}
-      <View className="mb-8">
+      <View className="mb-8" style={{marginHorizontal: RPW(8)}}>
         <Button
           loading={loading}
           title={t('Request OTP')}
-          buttonStyle={{
-            backgroundColor: Colors.SecondaryBlue,
-            marginHorizontal: RPW(8),
-          }}
+          secondary
           onPress={() => {
             Keyboard.dismiss();
             form.submit();

@@ -8,7 +8,7 @@
     "target": "esnext",
     //"types": ["jest"],
     "module": "commonjs",
-    "lib": ["ESNext"],
+    //"lib": ["ESNext"],
   }
 }
 

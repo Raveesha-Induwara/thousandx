@@ -12,7 +12,6 @@ import Form, {setValidationErrors} from '../../components/form';
 import {Button} from '@rneui/themed';
 import {useConnection} from '@sezenta/react-native-connection';
 import {Colors} from '../../utils/Colors';
-import {Header} from '../../components/HeaderNav';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -59,10 +58,6 @@ export const AddressFormScreen = () => {
 
   return (
     <KeyboardAvoidingView className="flex-grow bg-primaryWhite">
-      {/* Header component */}
-      <View className="mt-5">
-        <Header title={t('Add Address')} />
-      </View>
       <ScrollView
         keyboardShouldPersistTaps={'handled'}
         showsVerticalScrollIndicator={false}
@@ -70,7 +65,7 @@ export const AddressFormScreen = () => {
         style={{marginHorizontal: RPW(2)}}>
         {/* User input fields */}
 
-        <View className="flex-1  content-center px-7">
+        <View className="mt-12 flex-1  content-center px-7">
           <Form form={form} onFinish={submit}>
             <Form.Items
               className="bg-primaryYellow"

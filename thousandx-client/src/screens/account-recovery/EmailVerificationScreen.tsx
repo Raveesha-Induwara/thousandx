@@ -122,7 +122,7 @@ export const EmailVerificationScreen: Screen<'EmailVerification'> = ({
             <Button
               loading={false}
               title={'Verify'}
-              buttonStyle={{backgroundColor: Colors.SecondaryBlue}}
+              secondary
               onPress={form.submit}
             />
           </View>

@@ -132,7 +132,7 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
           <View className="my-8">
             <Button
               title="Verify"
-              buttonStyle={{backgroundColor: Colors.SecondaryBlue}}
+              secondary
               loading={loading}
               onPress={form.submit}
             />

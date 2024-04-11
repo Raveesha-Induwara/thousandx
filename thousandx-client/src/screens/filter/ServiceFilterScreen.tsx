@@ -14,7 +14,6 @@ import {Colors} from '../../utils/Colors';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import {useNav} from '../../navigation/RootNavigation';
 //import {useTranslation} from 'react-i18next';
-import {Header} from '../../components/HeaderNav';
 import {Button} from '../../components/rneui';
 import {useConnection} from '@sezenta/react-native-connection';
 import classNames from 'classnames';
@@ -151,9 +150,6 @@ export const ServiceFilterScreen = () => {
           barStyle={'dark-content'}
         />
         <View className="flex-grow mt-6 bg-primaryWhite">
-          {/* Call the custom Header component */}
-          <Header title="Search Services" />
-
           <View className="flex-row -mt-5">
             {/* Left side main service category list */}
             <View
@@ -200,9 +196,7 @@ export const ServiceFilterScreen = () => {
             <Button
               loading={loading}
               title={'Continue'}
-              buttonStyle={{
-                backgroundColor: Colors.SecondaryBlue,
-              }}
+              secondary
               onPress={() => {
                 setLoading(true);
                 navigation.navigate('Explore', {

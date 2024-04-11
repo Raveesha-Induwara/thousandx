@@ -57,9 +57,7 @@ export const WelcomeScreen: React.FC = () => {
             <Button
               loading={false}
               title={t('Explore Now')}
-              buttonStyle={{
-                backgroundColor: Colors.SecondaryBlue,
-              }}
+              secondary
               onPress={() => {
                 navigation.navigate('Explore', {
                   mainCategory: 'All',
@@ -72,9 +70,7 @@ export const WelcomeScreen: React.FC = () => {
             <Button
               loading={false}
               title={t('Sign Up')}
-              buttonStyle={{
-                backgroundColor: Colors.SecondaryBlue,
-              }}
+              secondary
               onPress={() => {
                 navigation.navigate('SignUp');
               }}

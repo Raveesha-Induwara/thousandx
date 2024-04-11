@@ -12,6 +12,7 @@ import {Colors} from '../utils/Colors';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import {Double} from 'react-native/Libraries/Types/CodegenTypes';
+import {useNav} from '../navigation/RootNavigation';
 
 interface ServiceCardProps {
   firstName: string;
@@ -30,11 +31,6 @@ const screenWidth = Dimensions.get('window').width;
 const RPW = (percentage: number) => {
   return (percentage / 100) * screenWidth;
 };
-//const navigation = useNav();
-
-// const navigateToTaskerProfile = () => {
-//   navigation.navigate('TaskerProfile2')
-// }
 
 export const ServiceCard: React.FC<ServiceCardProps> = ({
   firstName,
@@ -45,8 +41,10 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
   rating,
   noOfReviews,
 }) => {
+  const navigation = useNav();
+
   return (
-    <TouchableOpacity>
+    <TouchableOpacity onPress={() => navigation.navigate('TaskerProfile')}>
       <View className="mb-1 py-4 px-3 bg-primaryLightGrey rounded-xl shadow-lg">
         <View className="flex-row">
           <Image

@@ -99,10 +99,10 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
               {/* Action buttons */}
 
               <View className="flex flex-row justify-center">
-                <Text className="text-lg font-semibold">Booked and Done!</Text>
+                <Text className="text-lg font-semibold">{t('Booked and Done!')}</Text>
               </View>
               <View className="pt-2 flex flex-row justify-center">
-                <Text className="text-primaryBlue">Order Id : </Text>
+                <Text className="text-primaryBlue">{t('Order Id : ')}</Text>
               </View>
 
               {/* <View className="bg-primaryLightGrey my-5 pb-3 pl-3 flex flex-col divide-y">

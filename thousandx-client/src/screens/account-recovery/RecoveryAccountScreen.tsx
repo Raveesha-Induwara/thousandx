@@ -8,7 +8,6 @@ import {
   View,
   Keyboard,
 } from 'react-native';
-import {Colors} from '../../utils/Colors';
 import {ScrollView, Button} from '../../components/rneui';
 import Form from '../../components/form';
 import {useNav} from '../../navigation/RootNavigation';
@@ -117,7 +116,7 @@ export const RecoveryAccountScreen = () => {
         <Button
           loading={loading}
           title={t('Continue')}
-          buttonStyle={{backgroundColor: Colors.SecondaryBlue}}
+          secondary
           onPress={() => {
             Keyboard.dismiss();
             form.submit;

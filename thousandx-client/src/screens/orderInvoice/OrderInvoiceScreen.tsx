@@ -3,32 +3,36 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import React, {useCallback, useState} from 'react';
 import {Screen} from '../../navigation/RootNavigation';
 //import {invoiceData} from '../../data/InvoiceData';
-import {ScrollView} from '../../components/rneui';
+import {Button, ScrollView} from '../../components/rneui';
 import {Colors} from '../../utils/Colors';
 import axios from 'axios';
 import {useFocusEffect} from '@react-navigation/native';
 import {useConnection} from '@sezenta/react-native-connection';
+import {useTranslation} from 'react-i18next';
+
+const invoiceInit = {
+  invoiceId: null,
+  bookingID: null,
+  customerID: null,
+  taskerID: null,
+  totalPrice: 0,
+  items: [
+    {
+      itemName: null,
+      Quantity: 0,
+      unitPrice: 0,
+      totalPrice: 0,
+    },
+  ],
+  createdAt: null,
+  updatedAt: null,
+};
 
 const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
-  const [invoice, setInvoice] = useState([]);
+  const [invoice, setInvoice] = useState(invoiceInit);
   const [isLoading, setLoading] = useState(true);
   const connection = useConnection();
-
-  // const fetchDataFromMongoDB = async () => {
-  //   axios
-  //     .get(
-  //       `http://10.0.2.2:3000/dev/api/v1/booking/invoice/${route.params.invoiceId}`,
-  //     )
-  //     .then(res => {
-  //       //console.log(res.data);
-  //       setInvoice(res.data);
-  //       setLoading(false);
-  //       console.log(res.data);
-  //     })
-  //     .catch(err => {
-  //       console.log(err);
-  //     });
-  // };
+  const {t} = useTranslation();
 
   const fetchDataFromMongoDB = () => {
     try {
@@ -50,7 +54,7 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
 
   if (isLoading) {
     return (
-      <View className="justify-center flex-1">
+      <View className="justify-center flex-1 bg-primaryWhite">
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
       </View>
     );
@@ -58,22 +62,15 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
     return (
       <SafeAreaView className="flex-1 bg-primaryWhite">
         <ScrollView>
-          <View className="flex-1 px-6 pt-10 ">
-            {/* title */}
-            <View className="w-full">
-              <Text className="text-2xl font-bold text-center text-colors-PrimaryBlack">
-                Invoice
-              </Text>
-            </View>
-
+          <View className="flex-1 px-6 -mt-5">
             {/* invoice info */}
             <View className="justify-between mt-8">
               <View className="flex-row">
-                <Text style={styles.label}>Invoice Number:</Text>
+                <Text style={styles.label}>{'Invoice Number'}:</Text>
                 <Text style={styles.text}>{invoice.invoiceId}</Text>
               </View>
               <View className="flex-row mt-1">
-                <Text style={styles.label}>Invoice Date:</Text>
+                <Text style={styles.label}>{t('Date')}:</Text>
                 <Text style={styles.text}>{invoice.createdAt}</Text>
               </View>
             </View>
@@ -81,17 +78,35 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
             {/* Customer Info */}
             <View className="mt-2 border-t-[1px] border-colors-PrimaryBlack" />
             <View className="mt-5">
-              <Text style={styles.subtitle}>Customer Information</Text>
+              <Text style={styles.subtitle}>{t('Customer Information')}</Text>
               <View className="flex-row my-2">
-                <Text style={styles.label}>Name:</Text>
+                <Text style={styles.label}>{t('Name')}:</Text>
                 <Text style={styles.text}>{invoice.customerID}</Text>
               </View>
               <View className="flex-row my-2">
                 <Text style={styles.label}>No:</Text>
+                <Text style={styles.text}>{}</Text>
+              </View>
+              <View className="flex-row my-2">
+                <Text style={styles.label}>{t('Address')}:</Text>
+                <Text style={styles.text}>{}</Text>
+              </View>
+            </View>
+
+            {/* Tasker Info */}
+            <View className="mt-2 border-t-[1px] border-colors-PrimaryBlack" />
+            <View className="mt-5">
+              <Text style={styles.subtitle}>{t('Tasker Information')}</Text>
+              <View className="flex-row my-2">
+                <Text style={styles.label}>{t('Name')}:</Text>
                 <Text style={styles.text}>{invoice.taskerID}</Text>
               </View>
               <View className="flex-row my-2">
-                <Text style={styles.label}>Address:</Text>
+                <Text style={styles.label}>No:</Text>
+                <Text style={styles.text}>{}</Text>
+              </View>
+              <View className="flex-row my-2">
+                <Text style={styles.label}>{t('Address')}:</Text>
                 <Text style={styles.text}>{}</Text>
               </View>
             </View>
@@ -99,7 +114,7 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
             {/* Item info */}
             <View className="border-t-[1px] border-colors-PrimaryBlack mt-2" />
             <View className="mt-5">
-              <Text style={styles.subtitle}>Invoice Items</Text>
+              <Text style={styles.subtitle}>{t('Invoice Items')}</Text>
               {invoice.items.map((item, index) => (
                 <View style={styles.item} key={index}>
                   <Text style={styles.itemName}>{item.itemName}</Text>
@@ -114,11 +129,18 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
             {/* Total Amount */}
             <View className="border-t-[1px] border-colors-PrimaryBlack mt-2" />
             <View style={styles.totalContainer}>
-              <Text style={styles.label}>Total:</Text>
-              <Text style={styles.total}>Rs.{}</Text>
+              <Text style={styles.total}>{t('Total')}:</Text>
+              <Text style={styles.total}>Rs.{invoice.totalPrice}</Text>
             </View>
           </View>
         </ScrollView>
+        <View className="px-5 mb-5">
+          <Button
+            title={'Make Payement'}
+            onPress={() => console.log('Proceed Payement process')}
+            secondary
+          />
+        </View>
       </SafeAreaView>
     );
   }

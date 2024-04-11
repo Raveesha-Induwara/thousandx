@@ -8,7 +8,6 @@ import {
 } from 'react-native';
 import React, {useCallback, useState} from 'react';
 import Form from '../../components/form';
-import {Colors} from '../../utils/Colors';
 import {Button} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
 import {useNav} from '../../navigation/RootNavigation';
@@ -106,7 +105,7 @@ export const ResetMobileScreen = () => {
         <Button
           loading={loading}
           title={t('Request OTP')}
-          buttonStyle={{backgroundColor: Colors.SecondaryBlue}}
+          secondary
           onPress={() => {
             Keyboard.dismiss();
             form.submit;
