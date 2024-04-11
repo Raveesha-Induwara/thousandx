@@ -19,7 +19,7 @@ import {VerificationScreen} from '../screens/verification/VerificationScreen.tsx
 import {SignInScreen} from '../screens/signin/SignInScreen.tsx';
 import {ServiceFilterScreen} from '../screens/filter/ServiceFilterScreen.tsx';
 import {Colors} from '../utils/Colors.ts';
-import {SchedulingScreen} from '../screens/TaskerProfile/SchedulingScreen.tsx';
+import {SchedulingScreen} from '../screens/tasker-profile/SchedulingScreen.tsx';
 import Settings from '../screens/my-profile/Settings.tsx';
 import {PaymentMethodScreen} from '../screens/payment-methods/PaymentMethodsScreen.tsx';
 import {CompletedOrderScreen} from '../screens/order-completed/CompletedOrderScreen.tsx';
@@ -33,7 +33,7 @@ import {AddressFormScreen} from '../screens/my-profile/AddressFormScreen.tsx';
 import {OnboardingScreen} from '../screens/splash/OnBoardingScreen.tsx';
 import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
 import AddServiceRequiredAddressScreen from '../screens/booking-initiation/ServiceRequiredAddressScreen.tsx';
-import {TaskerProfileScreen} from '../screens/TaskerProfile/TaskerProfileScreen.tsx';
+import {TaskerProfileScreen} from '../screens/tasker-profile/TaskerProfileScreen.tsx';
 // import {FONT_FAMILY} from '../../App.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
