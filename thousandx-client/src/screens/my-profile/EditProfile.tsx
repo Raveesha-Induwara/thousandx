@@ -17,7 +17,7 @@ import {useNavigation} from '@react-navigation/native';
 import ImagePicker from 'react-native-image-crop-picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Form, {setValidationErrors} from '../../components/form';
-import {Button} from '@rneui/themed';
+import {Button} from '../../components/rneui';
 import {useConnection} from '@sezenta/react-native-connection';
 import {Header} from '../../components/HeaderNav';
 import {Colors} from '../../utils/Colors';
@@ -107,22 +107,18 @@ export const EditProfile = () => {
         barStyle={'dark-content'}
         backgroundColor={Colors.PrimaryWhite}
       />
-      {/* Call the Header component */}
-      <View className="mt-5">
-        <Header title={t('Edit Profile')} />
-      </View>
       <ScrollView
         keyboardShouldPersistTaps={'handled'}
         showsVerticalScrollIndicator={false}
         style={{marginHorizontal: RPW(2)}}>
-        <View className=" items-center justify-center flex-1 ">
+        <View className="items-center justify-center flex-1 ">
           {/* Profile picture section */}
           <TouchableOpacity className="items-center justify-center">
             <Image
               source={{
                 uri: selectedImage || '../../assets/Images/Profile-pic.jpg', //need to set default pic this not work
               }} // Replace with the profile image source
-              className="w-36 h-36 rounded-full "
+              className="rounded-full w-36 h-36 "
             />
             <TouchableOpacity
               className="absolute bottom-0 right-0 p-2.5 bg-secondaryBlue rounded-lg"
@@ -192,18 +188,15 @@ export const EditProfile = () => {
         </View>
       </ScrollView>
       {/* Button */}
-      <View className="mb-8">
+      <View className="mx-6 mb-8">
         <Button
           loading={loading}
           title={t('Save changes')}
-          buttonStyle={{
-            backgroundColor: Colors.SecondaryBlue,
-            marginHorizontal: RPW(8),
-          }}
           onPress={() => {
             Keyboard.dismiss();
             form.submit();
           }}
+          secondary
         />
       </View>
     </KeyboardAvoidingView>

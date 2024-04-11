@@ -42,10 +42,10 @@ const theme = createTheme({
   components: {
     Button: (
       props: ButtonProps & {
-        primary?: boolean;
         white?: boolean;
         error?: boolean;
         secondary?: boolean;
+        primary?: boolean;
         default?: boolean;
         secondaryTextColor?: string;
       },

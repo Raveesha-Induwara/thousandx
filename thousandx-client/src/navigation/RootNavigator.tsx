@@ -34,42 +34,47 @@ import {OnboardingScreen} from '../screens/splash/OnBoardingScreen.tsx';
 import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
 import AddServiceRequiredAddressScreen from '../screens/booking-initiation/ServiceRequiredAddressScreen.tsx';
 import {TaskerProfileScreen} from '../screens/tasker-profile/TaskerProfileScreen.tsx';
+import {useTranslation} from 'react-i18next';
 // import {FONT_FAMILY} from '../../App.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export const RootNavigator: React.FC = () => {
+  const {t} = useTranslation();
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="TaskerProfile"
+        initialRouteName="Tab"
         screenOptions={{
           headerShown: true,
           headerStyle: {
             backgroundColor: Colors.PrimaryWhite,
-            
           },
           headerShadowVisible: true,
           headerTintColor: Colors.PrimaryBlack,
+          headerTitleAlign: 'center',
           headerTitleStyle: {
             fontWeight: 'bold',
-            color: Colors.PrimaryBlack
+            color: Colors.PrimaryBlack,
           },
           //statusBarColor: Colors.PrimaryBlue,
         }}>
         <Stack.Screen
           name="Tab"
           component={TabNavigator}
-          options={{animation: 'slide_from_bottom',
-            headerShown:false
-          }}
+          options={{animation: 'slide_from_bottom', headerShown: false}}
         />
         <Stack.Screen name="Profile" component={ProfileScreen} />
         <Stack.Screen name="EditProfileScreen" component={EditProfile} />
-        <Stack.Screen name="AddressManage" component={AddressManage} />
+        <Stack.Screen
+          name="AddressManage"
+          component={AddressManage}
+          options={{title: t('Manage Address')}}
+        />
         <Stack.Screen
           name="LanguageSelectionScreen"
           component={LanguageSelectionScreen}
+          options={{title: t('Language')}}
         />
         <Stack.Screen name="Splash" component={SplashScreen} />
         <Stack.Screen
@@ -154,7 +159,7 @@ export const RootNavigator: React.FC = () => {
           name="BookingDetails"
           component={BookingDetailsScreen}
           options={{
-            title: 'BookingDetails',
+            title: t('Booking Details'),
           }}
         />
         <Stack.Screen

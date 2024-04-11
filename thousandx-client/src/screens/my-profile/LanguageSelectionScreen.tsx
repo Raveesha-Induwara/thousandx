@@ -33,27 +33,22 @@ const LanguageSelectionScreen = () => {
         backgroundColor={Colors.PrimaryWhite}
       />
 
-      {/* Call the Header component */}
-      <View className="mt-5">
-        <Header title={t('Language')} />
-      </View>
-
       {/* Language selection button */}
       <View className="items-center bg-white" style={{marginTop: RPH(20)}}>
         <TouchableOpacity
           onPress={() => changeLanguage('en')}
-          className="bg-secondaryBlue w-4/5 p-5 rounded-xl my-3">
-          <Text className="text-white text-center">{t('English')}</Text>
+          className="w-4/5 p-5 my-3 bg-secondaryBlue rounded-xl">
+          <Text className="text-center text-white">{t('English')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => changeLanguage('si')}
-          className="bg-secondaryBlue w-4/5 p-5 rounded-xl my-3">
-          <Text className="text-white text-center">{t('Sinhala')}</Text>
+          className="w-4/5 p-5 my-3 bg-secondaryBlue rounded-xl">
+          <Text className="text-center text-white">{t('Sinhala')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => changeLanguage('ta')}
-          className="bg-secondaryBlue w-4/5 p-5 rounded-xl my-3">
-          <Text className="text-white text-center">{t('Tamil')}</Text>
+          className="w-4/5 p-5 my-3 bg-secondaryBlue rounded-xl">
+          <Text className="text-center text-white">{t('Tamil')}</Text>
         </TouchableOpacity>
       </View>
     </View>

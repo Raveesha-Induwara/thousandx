@@ -6,9 +6,10 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Colors} from '../utils/Colors';
 import {HomeScreen} from '../screens/home-dashboard/HomeScreen';
-import { BookingScreen } from '../screens/Booking/BookingScreen';
+import {BookingsScreen} from '../screens/bookings/BookingsScreen';
 import ChatScreen from '../screens/chat/ChatScreen';
 import ProfileScreen from '../screens/my-profile/ProfileScreen';
+import {useTranslation} from 'react-i18next';
 
 // Get screen dimension
 const screenHeight = Dimensions.get('window').height;
@@ -21,6 +22,7 @@ const RPH = (percentage: number) => {
 const Tab = createBottomTabNavigator();
 
 export const TabNavigator = () => {
+  const {t} = useTranslation();
   return (
     <Tab.Navigator
       initialRouteName="Home"
@@ -38,7 +40,7 @@ export const TabNavigator = () => {
 
           if (route.name === 'Home') {
             iconName = focused ? 'home-outline' : 'home-outline';
-          } else if (route.name === 'Booking') {
+          } else if (route.name === 'Bookings' || route.name === 'සේවාවන්') {
             iconName = focused ? 'bars' : 'bars';
             return <AntDesign name={iconName} size={33} color={color} />;
           } else if (route.name === 'Chat') {
@@ -69,10 +71,14 @@ export const TabNavigator = () => {
         }}
       />
       <Tab.Screen
-        name="Booking"
-        component={BookingScreen}
+        name={t('Bookings')}
+        component={BookingsScreen}
         options={{
-          tabBarLabel: 'Activities',
+          headerShown: true,
+          headerShadowVisible: true,
+          tabBarLabel: t('Bookings'),
+          headerTitleAlign: 'center',
+          headerTitleStyle: {fontSize: 22, fontWeight: 'bold'},
         }}
       />
       <Tab.Screen
