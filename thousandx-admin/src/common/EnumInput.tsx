@@ -15,7 +15,7 @@ export const EnumInput: FC<Props> = (props) => {
   useEffect(() => {
     setLoading(true);
     connection
-      .get(props.url ?? `master-data/${props.type}/for/select`)
+      .get(props.url ?? `master-data/enums/${props.type}`)
       .then((value) =>
         value.data.sort((a: any, b: any) => a.label.localeCompare(b.label))
       )

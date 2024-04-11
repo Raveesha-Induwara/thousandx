@@ -30,6 +30,7 @@
     "jwt-decode": "^3.1.2",
     "libphonenumber-js": "^1.10.53",
     "nativewind": "^2.0.11",
+    "querystring": "^0.2.1",
     "radash": "^11.0.0",
     "rc-field-form": "1.41.0",
     "react": "18.2.0",
