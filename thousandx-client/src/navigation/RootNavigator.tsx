@@ -30,11 +30,13 @@ import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
 import {RecoveryAccountScreen} from '../screens/account-recovery/RecoveryAccountScreen.tsx';
 import {ResetMobileScreen} from '../screens/account-recovery/ResetMobileScreen.tsx';
 import {EmailVerificationScreen} from '../screens/account-recovery/EmailVerificationScreen.tsx';
+import {useTranslation} from 'react-i18next';
 // import {FONT_FAMILY} from '../../App.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export const RootNavigator: React.FC = () => {
+  const {t} = useTranslation();
   return (
     <NavigationContainer>
       <Stack.Navigator
@@ -165,7 +167,7 @@ export const RootNavigator: React.FC = () => {
           name="BookingDetails"
           component={BookingDetailsScreen}
           options={{
-            title: 'BookingDetails',
+            title: t('Booking Details'),
           }}
         />
         <Stack.Screen
@@ -194,7 +196,7 @@ export const RootNavigator: React.FC = () => {
           name="TrackService"
           component={TrackServiceScreen}
           options={{
-            title: 'TrackService',
+            title: t('Track Service'),
           }}
         />
         <Stack.Screen name="Setting" component={Settings} />

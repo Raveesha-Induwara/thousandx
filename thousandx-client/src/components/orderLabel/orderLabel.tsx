@@ -3,6 +3,7 @@ import React from 'react';
 import {useNav} from '../../navigation/RootNavigation';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Colors} from '../../utils/Colors';
+import {useTranslation} from 'react-i18next';
 
 // interface for bookings' data set
 interface Booking {
@@ -24,6 +25,7 @@ const orderLabel: React.FC<{item: Booking}> = ({item}) => {
   let TextColor: string;
 
   const navigation = useNav();
+  const {t} = useTranslation();
 
   //change color of date in details label
   switch (item.status) {
@@ -86,9 +88,11 @@ const orderLabel: React.FC<{item: Booking}> = ({item}) => {
             </Text>
           </Text>
           <Text className="mb-[2px] text-sm ">
-            Service Type: {item.serviceMainCategory}
+            {t('Service Type')}: {item.serviceMainCategory}
           </Text>
-          <Text className="mb-[2px] text-sm ">Status: {item.status}</Text>
+          <Text className="mb-[2px] text-sm ">
+            {t('Status')}:{item.status}
+          </Text>
           <Text className="mb-[2px] text-sm">
             <AntDesign
               name="calendar"

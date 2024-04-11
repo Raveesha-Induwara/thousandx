@@ -14,14 +14,14 @@ export class BookingInvoiceService {
 
     //create booking invoice
     async create(createInvoiceDto:CreateInvoiceDto):Promise<BookingInvoice>{
-    const createdInvoice = this.bookingInvoiceModel.create(createInvoiceDto);
-    return createdInvoice;
+    const createdInvoice = await this.bookingInvoiceModel.create(createInvoiceDto);
+    return createdInvoice.toJSON();
     }
 
     //get booking invoice by id
     async findById(id:string):Promise<BookingInvoice>{
-        const Booking = this.bookingInvoiceModel.findById(id);
-        return Booking;
+        const Invoice = await this.bookingInvoiceModel.findById(id);
+        return Invoice.toJSON();
     }
 
 }

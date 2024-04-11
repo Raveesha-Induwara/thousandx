@@ -19,12 +19,14 @@ import axios from 'axios';
 import {useFocusEffect} from '@react-navigation/native';
 import {useConnection} from '@sezenta/react-native-connection';
 import {Button} from '../../components/rneui';
+import { useTranslation } from 'react-i18next';
 
 export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
   const navigation = useNav();
   const [booking, setBooking] = useState<any>([]);
   const [isLoading, setLoading] = useState(true);
   const connection = useConnection();
+  const {t} =useTranslation();
 
   //fetch Data From MongoDB
   useFocusEffect(
@@ -86,15 +88,15 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
 
   // Alert function
   const alertBeforeCancel = () => {
-    Alert.alert('Cancel?', 'Do you want to cancell this service', [
+    Alert.alert(t('Cancel?'), t('Do you want to cancell this service'), [
       {
-        text: 'No',
+        text:t('No'),
         onPress: () => {
           console.log('No');
         },
       },
       {
-        text: 'Yes',
+        text: t('Yes'),
         onPress: () => {
           cancelBooking();
           navigation.goBack();
@@ -128,7 +130,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
               <View className="flex-row h-fit">
                 <View className="p-4 basis-1/2">
                   <Text className="mb-0 text-sm font-bold text-primaryGrey">
-                    Service
+                    {t('Service')}
                   </Text>
                   <Text className="text-base font-semibold text-primaryBlack">
                     {booking.serviceMainCategory}
@@ -137,13 +139,13 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
 
                 <View className="p-4 basis-1/2">
                   <Text className="mb-0 text-sm font-bold text-primaryGrey">
-                    Date
+                    {t('Date')}
                   </Text>
                   <Text className="text-base font-semibold text-primaryBlack">
                     {booking.scheduledDate}
                   </Text>
                   <Text className="mt-3 mb-0 text-sm font-bold text-primaryGrey">
-                    Time
+                    {t('Time')}
                   </Text>
                   <Text className="text-base font-semibold text-primaryBlack">
                     {booking.timeSlot}
@@ -154,7 +156,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
               {booking.status=="ongoing"?( <View className="flex-row justify-end mx-2 mt-3 ">
                 <View className="flex-0.5">
                   <Button
-                    title={'Reschedule'}
+                    title={t('Reschedule')}
                     onPress={() => console.log('Rescheduled booking')}
                   />
                 </View>
@@ -167,7 +169,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
             <View className="flex w-full p-4 mt-4 bg-white border rounded-lg h-fit">
               <View className="flex flex-row justify-between pr-3">
                 <Text className="text-sm font-bold text-primaryGrey">
-                  Address
+                  {t("Address")}
                 </Text>
 
                 <TouchableOpacity onPress={goToEditAddressScreen}>
@@ -192,7 +194,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
             <View className="flex w-full p-4 mt-4 bg-white border rounded-lg h-fit">
               <View className="flex-row items-baseline mb-3">
                 <Text className="mr-3 text-sm font-bold text-primaryGrey">
-                  Location
+                  {t('Location')}
                 </Text>
                 <Text className="text-base font-semibold text-primaryBlack">
                   {booking.Taskerlocation}
@@ -222,21 +224,16 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                 {/* Need Help? button */}
                 <View className="flex-1 bg-white">
                   <Button
-                    title={'Need Help?'}
+                    title={t('Need Help?')}
                     onPress={goToNeedHelpScreen}
                     white
                   />
-                  {/* <CustomButton
-                      text="Need Help?"
-                      action={goToNeedHelpScreen}
-                      flag={false}
-                    /> */}
                 </View>
 
                 {/* Track service button */}
-                <View className="flex-1 mx-2 bg-white ">
+                <View className="flex-1 mx-2 bg-white">
                   <Button
-                    title={'TrackService'}
+                    title={t('TrackService')}
                     onPress={goToTrackSericeScreen}
                     white
                   />
@@ -251,7 +248,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
             <View className="flex-1 m-1">
               {booking.status == 'completed' ? (
                 <Button
-                  title={'Add Review'}
+                  title={t('Add Review')}
                   onPress={console.log('Reviews')}
                   primary
                 />
@@ -262,7 +259,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
               {/*Cancell Booking button */}
               {booking.status == 'ongoing' ? (
                 <Button
-                  title={'Cancel Booking'}
+                  title={t('Cancel Booking')}
                   onPress={alertBeforeCancel}
                   error
                 />
@@ -273,7 +270,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
               {/* View invoice button */}
               <View className="flex-1 mt-2">
                 <Button
-                  title={'View Invoice'}
+                  title={t('View Invoice')}
                   onPress={goToOrderInvoiceScreen}
                   secondary
                 />

@@ -11,6 +11,41 @@
     "Privacy and Policy": "ප්‍රතිපත්ති",
     "My Profile": "මාගේ ගිණුම ",
     "Terms of use": "රෙගුලාසි ",
-    "Logout": "ඉවත්වෙන්න "
+    "Bookings":"සේවාවන්",
+    "Booking Details":"සේවා විස්තර",
+    "Logout": "ඉවත්වෙන්න ",
+    "Ongoing":"ආරම්භ කල",
+    "Completed":"සම්පූර්ණ",
+    "Cancelled":"අවලංගු කල",
+    "Empty Bookings":"වෙන් කිරීම් නැත",
+    "no any ongoing booking..":"ආරම්භ කල වෙන් කිරීම් කිසිවක් නැතග",
+    "no any completed booking..":"සම්පූර්ණ කල වෙන් කිරීම් කිසිවක් නැත",
+    "no any cancelled booking..":"අවලංගු කල වෙන් කිරීම් කිසිවක් නැත",
+    "Service Type":"සේවා වර්ගය",
+    "Status":"තත්ත්වය",
+    "Service":"සේවය",
+    "Date":"දිනය",
+    "Time":"කාලය",
+    "Reschedule":"වෙනස් කරන්න",
+    "Add Review":"සේවාව සම්බන්දව අදහස්",
+    "Cancel Booking":"සේවාව අවලංගු කරන්න",
+    "No":"නැත",
+    "Yes":"ඔව්",
+    "Cancel?":"අවලංගු කරන්න?",
+    "Do you want to cancell this service":"ඔබට මෙම සේවාව අවලංගු කිරීමට අවශ්‍යද?",
+    "View Invoice":"ඉන්වොයිසිය බලන්න",
+    "Need Help?":"උදව් අවශ්යයි?",
+    "TrackService":"සේවා තත්ත්වය",
+    "Address":"ලිපිනය",
+    "Location":"ස්ථානය",
+    "Invoice Number":"ඉන්වොයිස් අංකය",
+    "Customer Information":"පාරිභෝගික තොරතුරු",
+    "Tasker Information":"සේවා සපයන්නාගේ තොරතුරු",
+    "Name":"නම",
+    "Invoice Items":"ඉන්වොයිස් අයිතම",
+    "Total":"මුළු මුදල"
+
+
+
   }
 }

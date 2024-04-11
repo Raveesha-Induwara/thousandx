@@ -9,6 +9,7 @@ import {HomeScreen} from '../screens/home-dashboard/HomeScreen';
 import {BookingsScreen} from '../screens/bookings/BookingsScreen';
 import ChatScreen from '../screens/chat/ChatScreen';
 import ProfileScreen from '../screens/my-profile/ProfileScreen';
+import { useTranslation } from 'react-i18next';
 
 // Get screen dimension
 const screenHeight = Dimensions.get('window').height;
@@ -21,6 +22,7 @@ const RPH = (percentage: number) => {
 const Tab = createBottomTabNavigator();
 
 export const TabNavigator = () => {
+  const {t} =useTranslation();
   return (
     <Tab.Navigator
       initialRouteName="Home"
@@ -38,7 +40,7 @@ export const TabNavigator = () => {
 
           if (route.name === 'Home') {
             iconName = focused ? 'home-sharp' : 'home-outline';
-          } else if (route.name === 'Bookings') {
+          } else if (route.name === 'Bookings' || route.name === 'සේවාවන්' ) {
             iconName = focused ? 'library-books' : 'library-books';
             return <MaterialIcons name={iconName} size={30} color={color} />;
           } else if (route.name === 'Chat') {
@@ -67,11 +69,11 @@ export const TabNavigator = () => {
         }}
       />
       <Tab.Screen
-        name="Bookings"
+        name={t("Bookings")}
         component={BookingsScreen}
         options={{
           headerShown: true,
-          tabBarLabel: 'Bookings',
+          tabBarLabel: t('Bookings'),
           headerTitleAlign: 'center',
           headerTitleStyle: {fontSize: 22, fontWeight: 'bold'},
         }}

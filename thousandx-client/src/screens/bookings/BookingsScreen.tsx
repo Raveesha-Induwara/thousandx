@@ -18,12 +18,14 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import {useFocusEffect} from '@react-navigation/native';
 import {use} from 'i18next';
 import {Connection, useConnection} from '@sezenta/react-native-connection';
+import { useTranslation } from 'react-i18next';
 // import {useTranslation} from 'react-i18next';
 const Tab = createMaterialTopTabNavigator();
 
 //-------------------------------------------top navigation bar
 
 export const BookingsScreen: React.FC = () => {
+  const {t} =useTranslation();
   return (
     <SafeAreaView className="flex-1 bg-white">
       <StatusBar
@@ -62,9 +64,9 @@ export const BookingsScreen: React.FC = () => {
             tabBarPressColor: Colors.PrimaryLightGrey,
             tabBarPressOpacity: 0.2,
           }}>
-          <Tab.Screen name="Ongoing" component={OngoingList} />
-          <Tab.Screen name="Completed" component={CompletedList} />
-          <Tab.Screen name="Cancelled" component={CancelledList} />
+          <Tab.Screen name={t('Ongoing')} component={OngoingList} />
+          <Tab.Screen name={t('Completed')} component={CompletedList} />
+          <Tab.Screen name={t('Cancelled')} component={CancelledList} />
         </Tab.Navigator>
       </View>
     </SafeAreaView>
@@ -77,6 +79,7 @@ const OngoingList: React.FC = () => {
   const [bookings, setBookings] = useState([]);
   const connection = useConnection();
   const [isLoading, setLoading] = useState<boolean>(false);
+  const {t} =useTranslation();
 
   //fetch Data From MongoDB
   useFocusEffect(
@@ -106,8 +109,8 @@ const OngoingList: React.FC = () => {
   } else if (bookings.length == 0) {
     return (
       <View className="justify-center flex-1 -mt-10 bg-white">
-        <Text className="font-bold text-center text-l">Empty Bookings</Text>
-        <Text className="text-sm text-center">no any ongoing booking..</Text>
+        <Text className="font-bold text-center text-l">{t('Empty Bookings')}</Text>
+        <Text className="text-sm text-center">{t('no any ongoing booking..')}</Text>
       </View>
     );
   } else
@@ -128,6 +131,7 @@ const CompletedList: React.FC = () => {
   const [bookings, setBookings] = useState([]);
   const [isLoading, setLoading] = useState(true);
   const connection = useConnection();
+  const {t} =useTranslation();
 
   //fetch Data From MongoDB
   useFocusEffect(
@@ -157,8 +161,8 @@ const CompletedList: React.FC = () => {
   } else if (bookings.length == 0) {
     return (
       <View className="justify-center flex-1 -mt-10 bg-white">
-        <Text className="font-bold text-center text-l">Empty Bookings</Text>
-        <Text className="text-sm text-center">no any completed booking..</Text>
+        <Text className="font-bold text-center text-l">{t('Empty Bookings')}</Text>
+        <Text className="text-sm text-center">{t('no any completed booking..')}</Text>
       </View>
     );
   } else
@@ -179,6 +183,7 @@ const CancelledList: React.FC = () => {
   const [bookings, setBookings] = useState([]);
   const [isLoading, setLoading] = useState(true);
   const connection = useConnection();
+  const {t} =useTranslation();
 
   //fetch Data From MongoDB
   useFocusEffect(
@@ -208,8 +213,8 @@ const CancelledList: React.FC = () => {
   } else if (bookings.length == 0) {
     return (
       <View className="justify-center flex-1 -mt-10 bg-white">
-        <Text className="font-bold text-center text-l">Empty Bookings</Text>
-        <Text className="text-sm text-center">no any cancelled booking..</Text>
+        <Text className="font-bold text-center text-l">{t('Empty Bookings')}</Text>
+        <Text className="text-sm text-center">{t('no any cancelled booking..')}</Text>
       </View>
     );
   } else

@@ -16,39 +16,39 @@ export class BookingService {
      //get all listed bookings
     async findAll(): Promise<Booking[]>{
         const bookings = await this.bookingModel.find().exec()
-        return bookings
+        return bookings.map((d)=>d.toJSON());
     }
      //get all listed ongoing bookings
     async findAllOngoing(): Promise<Booking[]>{
         const bookings = await this.bookingModel.find({status:'ongoing'}).exec()
-        return bookings
+        return bookings.map((d)=>d.toJSON());
     }
 
      //get all listed completed bookings
      async findAllCompleted(): Promise<Booking[]>{
         const bookings = await this.bookingModel.find({status:'completed'}).exec()
-        return bookings
+        return bookings.map((d)=>d.toJSON());
     }
 
        //get all listed cancelled bookings
        async findAllCancelled(): Promise<Booking[]>{
         const bookings = await this.bookingModel.find({status:'cancelled'}).exec()
-        return bookings
+        return bookings.map((d)=>d.toJSON());
     }
 
     async create(createBookingDto:CreateBookingDto):Promise<Booking>{
-        const createdBooking = this.bookingModel.create(createBookingDto);
-        return createdBooking;
+        const createdBooking = await this.bookingModel.create(createBookingDto);
+        return createdBooking.toJSON();
     }
 
     async findById(id:string):Promise<Booking>{
-        const Booking = this.bookingModel.findById(id);
-        return Booking;
+        const Booking = await this.bookingModel.findById(id);
+        return Booking.toJSON();
     }
 
     async updateById(userid:string,updateBookingDto:UpdateBookingDto):Promise<Booking>{
      const updatedBooking = await this.bookingModel.findByIdAndUpdate(userid,updateBookingDto,{new:true}).exec();
-     return updatedBooking;
+     return updatedBooking.toJSON();
     }
 
 }

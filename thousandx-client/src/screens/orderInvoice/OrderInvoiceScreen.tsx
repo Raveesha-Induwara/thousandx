@@ -8,11 +8,14 @@ import {Colors} from '../../utils/Colors';
 import axios from 'axios';
 import {useFocusEffect} from '@react-navigation/native';
 import {useConnection} from '@sezenta/react-native-connection';
+import {useTranslation} from 'react-i18next';
+
 
 const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
   const [invoice, setInvoice] = useState([]);
   const [isLoading, setLoading] = useState(true);
   const connection = useConnection();
+  const {t} = useTranslation();
 
   // const fetchDataFromMongoDB = async () => {
   //   axios
@@ -62,11 +65,11 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
             {/* invoice info */}
             <View className="justify-between mt-8">
               <View className="flex-row">
-                <Text style={styles.label}>Invoice Number:</Text>
+                <Text style={styles.label}>{'Invoice Number'}:</Text>
                 <Text style={styles.text}>{invoice.invoiceId}</Text>
               </View>
               <View className="flex-row mt-1">
-                <Text style={styles.label}>Invoice Date:</Text>
+                <Text style={styles.label}>{t('Date')}:</Text>
                 <Text style={styles.text}>{invoice.createdAt}</Text>
               </View>
             </View>
@@ -74,17 +77,35 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
             {/* Customer Info */}
             <View className="mt-2 border-t-[1px] border-colors-PrimaryBlack" />
             <View className="mt-5">
-              <Text style={styles.subtitle}>Customer Information</Text>
+              <Text style={styles.subtitle}>{t('Customer Information')}</Text>
               <View className="flex-row my-2">
-                <Text style={styles.label}>Name:</Text>
+                <Text style={styles.label}>{t('Name')}:</Text>
                 <Text style={styles.text}>{invoice.customerID}</Text>
               </View>
               <View className="flex-row my-2">
                 <Text style={styles.label}>No:</Text>
+                <Text style={styles.text}>{}</Text>
+              </View>
+              <View className="flex-row my-2">
+                <Text style={styles.label}>{t('Address')}:</Text>
+                <Text style={styles.text}>{}</Text>
+              </View>
+            </View>
+
+            {/* Tasker Info */}
+            <View className="mt-2 border-t-[1px] border-colors-PrimaryBlack" />
+            <View className="mt-5">
+              <Text style={styles.subtitle}>{t('Tasker Information')}</Text>
+              <View className="flex-row my-2">
+                <Text style={styles.label}>{t('Name')}:</Text>
                 <Text style={styles.text}>{invoice.taskerID}</Text>
               </View>
               <View className="flex-row my-2">
-                <Text style={styles.label}>Address:</Text>
+                <Text style={styles.label}>No:</Text>
+                <Text style={styles.text}>{}</Text>
+              </View>
+              <View className="flex-row my-2">
+                <Text style={styles.label}>{t('Address')}:</Text>
                 <Text style={styles.text}>{}</Text>
               </View>
             </View>
@@ -92,7 +113,7 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
             {/* Item info */}
             <View className="border-t-[1px] border-colors-PrimaryBlack mt-2" />
             <View className="mt-5">
-              <Text style={styles.subtitle}>Invoice Items</Text>
+              <Text style={styles.subtitle}>{t("Invoice Items")}</Text>
               {invoice.items.map((item, index) => (
                 <View style={styles.item} key={index}>
                   <Text style={styles.itemName}>{item.itemName}</Text>
@@ -107,7 +128,7 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
             {/* Total Amount */}
             <View className="border-t-[1px] border-colors-PrimaryBlack mt-2" />
             <View style={styles.totalContainer}>
-              <Text style={styles.total}>Total :</Text>
+              <Text style={styles.total}>{t('Total')}:</Text>
               <Text style={styles.total}>Rs.{invoice.totalPrice}</Text>
             </View>
           </View>
