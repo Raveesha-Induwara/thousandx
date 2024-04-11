@@ -53,53 +53,53 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = () => {
 
   const AboutList = () => {
     return (
-      <View className="flex-1 bg-white pt-5">
+      <ScrollView className="flex-1 bg-white pt-5">
         <Text className="text-sm">
           {taskerDetails.taskerInfo[0].taskDescription}
         </Text>
-      </View>
+      </ScrollView>
     );
   };
 
   const Reviews = () => {
     return (
-      <ScrollView className="h-[100vh] bg-white pt-5">
-        <FlatList
-          data={ReviewDetails}
-          renderItem={({item}) => (
-            <View className="border-b border-black mb-5 p-5">
-              <View className="flex flex-row space-x-2">
-                <Image
-                  className="h-6 w-6  rounded-full "
-                  source={item.profilePhoto}
-                />
-                <Text className="text-sm font-semibold">{item.clientName}</Text>
+      <ScrollView className="h-[100vh] bg-white pt-5 ">
+        <View className="flex-1">
+          <FlatList
+            data={ReviewDetails}
+            renderItem={({item}) => (
+              <View className="border-b border-black mb-5 p-5">
+                <View className="flex flex-row space-x-2">
+                  <Image
+                    className="h-6 w-6  rounded-full "
+                    source={item.profilePhoto}
+                  />
+                  <Text className="text-sm font-semibold">
+                    {item.clientName}
+                  </Text>
+                </View>
+                <Text className="text-sm pt-2">{item.comment}</Text>
+                <View className="flex flex-row justify-between pt-2">
+                  <Text className="text-primaryGrey text-xs">{item.time}</Text>
+                  <Pressable>
+                    <Icon
+                      name="heart"
+                      color={Colors.SecondaryRed}
+                      size={20}></Icon>
+                  </Pressable>
+                </View>
               </View>
-              <Text className="text-sm pt-2">{item.comment}</Text>
-              <View className="flex flex-row justify-between pt-2">
-                <Text className="text-primaryGrey text-xs">{item.time}</Text>
-                <Pressable>
-                  <Icon
-                    name="heart"
-                    color={Colors.SecondaryRed}
-                    size={20}></Icon>
-                </Pressable>
-              </View>
-            </View>
-          )}
-        />
+            )}
+          />
+        </View>
       </ScrollView>
     );
   };
 
   return (
-    <ScrollView className="bg-white">
-      <StatusBar
-        backgroundColor={Colors.PrimaryWhite}
-        barStyle={'dark-content'}
-      />
+    
       <SafeAreaView className="flex-1 h-screen bg-white">
-        <View className="my-5 flex-1" style={{marginHorizontal: RPW(6)}}>
+        <View className="my-5 flex-1 pb-2" style={{marginHorizontal: RPW(6)}}>
           <View className="flex flex-row justify-between ">
             <View className="flex flex-row justify-start space-x-3">
               <View>
@@ -158,7 +158,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = () => {
                     color={Colors.SecondaryBlue}></Icon>
                 </View>
                 <View className="flex flex-col">
-                  <Text className="text-sm">location</Text>
+                  <Text className="text-sm">{t('location')}</Text>
                   <Text className="text-sm font-semibold">
                     {taskerDetails.taskerInfo[0].location}
                   </Text>
@@ -174,7 +174,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = () => {
                       color={Colors.SecondaryBlue}></Icon>
                   </View>
                   <View className="flex flex-col">
-                    <Text className="text-sm">service</Text>
+                    <Text className="text-sm">{t('service')}</Text>
                     <Text className="text-sm font-semibold">
                       {taskerDetails.taskerInfo[0].taskTitle}
                     </Text>
@@ -192,7 +192,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = () => {
                     color={Colors.SecondaryBlue}></Icon>
                 </View>
                 <View className="flex flex-col">
-                  <Text className="text-sm">price</Text>
+                  <Text className="text-sm">{t('price')}</Text>
                   <Text className="text-sm font-semibold">
                     {taskerDetails.taskerInfo[0].price}
                   </Text>
@@ -208,7 +208,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = () => {
                       color={Colors.SecondaryBlue}></Icon>
                   </View>
                   <View className="flex flex-col">
-                    <Text className="text-sm">jobs done</Text>
+                    <Text className="text-sm">{t('jobs done')}</Text>
                     <Text className="text-sm font-semibold">
                       {taskerDetails.taskerInfo[0].completedJobCount}
                     </Text>
@@ -221,7 +221,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = () => {
           {/* Top Tab Navigator */}
           <View className="flex-1 -mt-10 pt-20">
             <Tab.Navigator
-              initialRouteName="About"
+              initialRouteName={t('About')}
               initialLayout={{width: RPW(100), height: RPH(50)}}
               screenOptions={{
                 tabBarActiveTintColor: Colors.SecondaryBlue,
@@ -243,36 +243,21 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = () => {
                 tabBarPressColor: Colors.PrimaryLightGrey,
                 tabBarPressOpacity: 0.2,
               }}>
-              <Tab.Screen
-                name="About"
-                component={AboutList}
-                options={{
-                  tabBarLabel: 'About',
-                }}
-              />
-              <Tab.Screen name="Reviews" component={Reviews} />
+              <Tab.Screen name={t('About')} component={AboutList} />
+              <Tab.Screen name={t('Reviews')} component={Reviews} />
             </Tab.Navigator>
+          </View>
+          <View className="flex flex-row justify-center">
+            <View className="flex-1 mx-2  bg-white static">
+              <Button
+                title={t('Book Now')}
+                onPress={gotoSchedulingScreen}
+                secondary
+              />
+            </View>
           </View>
         </View>
       </SafeAreaView>
-      <View className="flex flex-row justify-center">
-        <View className="mb-8">
-          <Button
-            buttonStyle={[
-              {
-                height: 50,
-                width: 300,
-                borderRadius: 0,
-                marginVertical: RPH(6),
-              },
-            ]}
-            title={'Book Now'}
-            onPress={gotoSchedulingScreen}
-            secondary
-            secondaryTextColor="white"
-          />
-        </View>
-      </View>
-    </ScrollView>
+    
   );
 };

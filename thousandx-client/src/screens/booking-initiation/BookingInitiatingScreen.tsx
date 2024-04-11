@@ -55,7 +55,7 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
   };
 
   const navigateToAddNewLocationScreen = () => {
-    navigation.navigate('AddServiceRequiredAddress');
+    navigation.navigate('AddressFormScreen');
   };
 
   const toggleView = () => {
@@ -94,7 +94,7 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
                 size={25}
                 color={Colors.PrimaryBlack}></Icon>
               <Text className="text-lg font-semibold">
-                Use my current locations
+                {t('Use my current locations')}
               </Text>
             </View>
 
@@ -157,12 +157,12 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
                 size={25}
                 color={Colors.SecondaryBlue}></Icon>
               <Text className="text-lg font-semibold text-primaryBlue">
-                Add different location
+                {t('Add different location')}
               </Text>
             </View>
           </Pressable>
 
-          <View className=" flex flex-row justify-center pt-20 pb-20 pl-12">
+          {/* <View className=" flex flex-row justify-center pt-20 pb-20 pl-12">
             <Button
               buttonStyle={[
                 {
@@ -178,10 +178,18 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
               secondary
               secondaryTextColor="white"
             />
+          </View> */}
+
+          <View className="flex flex-row justify-center pt-20 pb-20">
+            <View className="flex-1 mx-2 mb-16 mt-10 bg-white">
+              <Button
+                title={t('Confirm Location')}
+                onPress={navigateToPaymentMethodScreen}
+                secondary
+              />
+            </View>
           </View>
         </View>
-
-        
       </ScrollView>
     </KeyboardAvoidingView>
   );

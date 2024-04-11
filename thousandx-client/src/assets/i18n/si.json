@@ -46,6 +46,24 @@
     "Please enter OTP that we send to the mobile number": "කරුණාකර ඔබගේ ජංගම දුරකථනයට එවන ලද කෙටි පණිවිඩ ඇතුලත් කරන්න.",
     "Didn't you get sms?": "නැවත කෙටි පණිවිඩය ඉල්ලුම් කිරිම",
     "Resend Code": "කේතය නැවත යවන්න",
-    "Enter your Recovery email": "ප්‍රතිසාධන විද්‍යුත් තැපෑල ඇතුලත් කරන්න"
+    "Enter your Recovery email": "ප්‍රතිසාධන විද්‍යුත් තැපෑල ඇතුලත් කරන්න",
+    "location": "ස්ථානය",
+    "service": "සේවය",
+    "price": "මිල",
+    "jobs done": " ",
+    "About" : " ",
+    "Reviews": "සමාලෝචන",
+    "Available time slots": " ",
+    "No slots available!": " ",
+    "Task Description": "කාර්යය විස්තරය",
+    "Use my current locations": "මගේ වත්මන් ස්ථාන භාවිතා කරන්න",
+    "Add different location": "විවිධ ස්ථානය එකතු කරන්න",
+    "Choose payment method": "ගෙවීම් ක්‍රමය තෝරන්න",
+    "Booked and Done!": "වෙන් කරවා අවසන්!",
+    "Order Id : ": "ඕඩර අංකය : ",
+    "Book Now": "දැන්ම වෙන්කරගන්න",
+    "Confirm Booking": "වෙන්කරවා ගැනීම තහවුරු කරන්න",
+    "Confirm Location": "ස්ථානය තහවුරු කරන්න",
+    "Confirm & Continue": "තහවුරු කර ඉදිරියට යන්න"
   }
 }
