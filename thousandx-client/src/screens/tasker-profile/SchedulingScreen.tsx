@@ -117,12 +117,12 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
 
             <View className="ml-5 my-5 mt-10">
               <View>
-                <Text>Available time slots</Text>
+                <Text>{t('Available time slots')}</Text>
               </View>
 
               {error === true ? (
                 <View>
-                  <Text>No slots available!</Text>
+                  <Text>{t('No slots available!')}</Text>
                 </View>
               ) : (
                 <View className="mt-3">
@@ -135,6 +135,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
                       renderItem={({item}) => (
                         <Button
                           //onPress={}
+                          secondary
                           buttonStyle={[
                             {
                               height: 50,
@@ -155,27 +156,18 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
 
             {/* Task description input */}
             <ScrollView className="my-5 ml-5 mr-5 mt-10">
-              <Text>Task Description</Text>
+              <Text>{t('Task Description')}</Text>
               <TextInput className="border mt-3" numberOfLines={10} />
             </ScrollView>
           </View>
 
           {/* Confirm booking button */}
           <View className="flex flex-row justify-center">
-            <View className="mb-8 mt-10">
+            <View className="flex-1 mx-2 mb-16 mt-10 bg-white">
               <Button
-                buttonStyle={[
-                  {
-                    height: 50,
-                    width: 300,
-                    borderRadius: 0,
-                    marginVertical: RPH(6),
-                  },
-                ]}
-                title={'Confirm Booking'}
+                title={t('Confirm Booking')}
                 onPress={gotoBookingScreen}
                 secondary
-                secondaryTextColor="white"
               />
             </View>
           </View>

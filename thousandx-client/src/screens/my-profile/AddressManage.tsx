@@ -14,9 +14,9 @@ import {
 } from '@react-navigation/native';
 import {RootStackParamList} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
-import {Header} from '../../components/HeaderNav';
-import {useConnection} from '@sezenta/react-native-connection';
 import {Button} from '../../components/rneui';
+import {useConnection} from '@sezenta/react-native-connection';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -81,25 +81,44 @@ const AddressDisplayScreen = () => {
   };
 
   return (
-    <View className="flex-1 bg-primaryWhite">
-      {/* Header component */}
+    <SafeAreaView className="flex-1 bg-primaryWhite">
       <View className="mt-5">
-        <Header title={t('Manage Address')} />
-      </View>
-
-      <View
-        style={{
-          marginHorizontal: RPW(8),
-        }}>
-        {/* Save Changes Button */}
-        <View className="mb-8">
-          <Button
-            title={t('Add Address')}
-            secondary
-            onPress={() => {
-              navigation.navigate('AddressFormScreen');
-            }}
-          />
+        <View
+          style={{
+            marginHorizontal: RPW(8),
+          }}>
+          {/* Save Changes Button */}
+          <View className="mb-8">
+            <Button
+              title={t('Add Address')}
+              onPress={() => {
+                navigation.navigate('AddressFormScreen');
+              }}
+            />
+          </View>
+          {/* Display address list */}
+          <ScrollView showsVerticalScrollIndicator={false}>
+            {addresses.length === 0 ? (
+              <Text className="self-center text-lg">No address added</Text>
+            ) : (
+              addresses.map((address, indexNo) => (
+                <TouchableOpacity
+                  className="flex-row items-center justify-between px-2 py-2 mb-2 rounded-lg bg-primaryLightGrey"
+                  key={index}>
+                  {/* Address */}
+                  <Text className="flex-0.7 text-base text-primaryGrey">
+                    {address}
+                  </Text>
+                  {/* Delete button */}
+                  <Button
+                    title={t('Delete')}
+                    onPress={() => handleDeleteAddress(indexNo)}
+                    error
+                  />
+                </TouchableOpacity>
+              ))
+            )}
+          </ScrollView>
         </View>
         {/* Display address list */}
         <ScrollView showsVerticalScrollIndicator={false}>
@@ -125,7 +144,7 @@ const AddressDisplayScreen = () => {
           )}
         </ScrollView>
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 

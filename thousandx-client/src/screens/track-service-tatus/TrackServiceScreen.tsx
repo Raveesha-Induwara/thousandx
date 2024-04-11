@@ -1,76 +1,97 @@
+import {useState} from 'react';
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {StatusBar, View, Dimensions} from 'react-native';
-//import {statusData} from '../../data/oderStatus';
+import {
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
+  Dimensions,
+  FlatList,
+} from 'react-native';
 import {Colors} from '../../utils/Colors';
-import Timeline from 'react-native-timeline-flatlist';
-import {Header} from '../../components/HeaderNav';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import FontAwesome6Icon from 'react-native-vector-icons/FontAwesome6';
 
 const {width, height} = Dimensions.get('window');
 
-const TrackServiceScreen: Screen<'TrackService'> = ({route}) => {
-  const navigation = useNav();
-  //const [bookingStatus, setBookingStatus] = useState(statusData); // to store retrieve data
+interface StatusItem {
+  date: String;
+  time: String;
+  description: String;
+}
 
+const TrackServiceScreen: Screen<'TrackService'> = ({route}) => {
   const data = [
     {
       time: '09:00',
+      date: '2024.01.5',
       title: 'Service Booked',
       description: 'Service has been successfuly booked',
     },
     {
       time: '10:45',
+      date: '2024.01.13',
       title: 'Booking is accepted',
       description: 'Event 2 Description',
     },
     {
       time: '12:00',
+      date: '2024.01.18',
       title: 'Payment method selected',
       description: 'Event 3 Description',
     },
     {
       time: '14:00',
+      date: '2024.01.20',
       title: 'Process is ongoing',
       description: 'Event 4 Description',
     },
     {
       time: '16:30',
+      date: '2024.01.21',
       title: 'Process completed',
       description: 'Event 5 Description',
     },
-    {time: '16:30', title: 'Reviewed', description: 'Event 5 Description'},
   ];
 
   return (
-    <SafeAreaView className="flex-1">
+    <SafeAreaView className="flex-1 bg-primaryWhite">
       <StatusBar
         backgroundColor={Colors.PrimaryWhite}
         barStyle={'dark-content'}
       />
-      {/* Whole Container */}
-      <View className="flex-1 ">
-        {/* Header component */}
-        <Header title="Service status" />
 
-        {/* Timeline Indicator */}
-        <View className="h-screen px-5 pt-5 -mt-10 bg-primaryLightGrey">
-          <Timeline
-            data={data}
-            circleSize={20}
-            separator={true}
-            circleColor={Colors.PrimaryYellow}
-            //lineColor=''
-            //timeStyle={}
-            //descriptionStyle={}
-            innerCircle="dot"
-            titleStyle={{
-              color: Colors.PrimaryBlack,
-            }}
-          />
-        </View>
+      {/* Whole Container */}
+      <View className="flex-1 px-10">
+        <FlatList data={data} renderItem={({item}) => <Status item={item} />} />
       </View>
     </SafeAreaView>
   );
 };
+
+const Status: React.FC<{item: StatusItem}> = ({item}) => {
+  return (
+    <View className="flex-row my-4 ">
+      <View className="justify-center">
+        <FontAwesome6Icon
+          name="check-circle"
+          size={22}
+          style={{
+            color: Colors.SecondaryBlue,
+          }}
+        />
+      </View>
+      <View className="flex-col ml-3">
+        <Text className="font-sans text-base">{item.description}</Text>
+        <View className="flex-row mt-1">
+          <Text className="text-sm">{item.date}</Text>
+          <Text className="ml-2 text-sm">{item.time}</Text>
+        </View>
+      </View>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({});
 
 export default TrackServiceScreen;

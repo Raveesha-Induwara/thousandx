@@ -32,14 +32,14 @@ import ChatScreen from '../screens/chat/ChatScreen.tsx';
 import {AddressFormScreen} from '../screens/my-profile/AddressFormScreen.tsx';
 import {OnboardingScreen} from '../screens/splash/OnBoardingScreen.tsx';
 import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
-import AddServiceRequiredAddressScreen from '../screens/booking-initiation/ServiceRequiredAddressScreen.tsx';
 import {TaskerProfileScreen} from '../screens/tasker-profile/TaskerProfileScreen.tsx';
-// import {FONT_FAMILY} from '../../App.tsx';
+import {useTranslation} from 'react-i18next';
 import {TestScreen} from '../screens/test/TestScreen.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export const RootNavigator: React.FC = () => {
+  const {t} = useTranslation();
   return (
     <NavigationContainer>
       <Stack.Navigator
@@ -51,6 +51,7 @@ export const RootNavigator: React.FC = () => {
           },
           headerShadowVisible: true,
           headerTintColor: Colors.PrimaryBlack,
+          headerTitleAlign: 'center',
           headerTitleStyle: {
             fontWeight: 'bold',
             color: Colors.PrimaryBlack,
@@ -64,10 +65,15 @@ export const RootNavigator: React.FC = () => {
         />
         <Stack.Screen name="Profile" component={ProfileScreen} />
         <Stack.Screen name="EditProfileScreen" component={EditProfile} />
-        <Stack.Screen name="AddressManage" component={AddressManage} />
+        <Stack.Screen
+          name="AddressManage"
+          component={AddressManage}
+          options={{title: t('Manage Address')}}
+        />
         <Stack.Screen
           name="LanguageSelectionScreen"
           component={LanguageSelectionScreen}
+          options={{title: t('Language')}}
         />
         <Stack.Screen name="Splash" component={SplashScreen} />
         <Stack.Screen
@@ -78,81 +84,81 @@ export const RootNavigator: React.FC = () => {
         <Stack.Screen
           name="Explore"
           component={ExploreScreen}
-          options={{animation: 'fade_from_bottom'}}
+          options={{headerShown: false, animation: 'fade_from_bottom'}}
         />
         <Stack.Screen
           name="Service_Filter"
           component={ServiceFilterScreen}
-          options={{animation: 'slide_from_bottom'}}
+          options={{headerShown: true, animation: 'slide_from_bottom'}}
         />
         <Stack.Screen
           name="OnBoarding"
           component={OnboardingScreen}
           options={{
-            title: 'On Board Screen',
+            headerShown: false,
           }}
         />
         <Stack.Screen
           name="SignIn"
           component={SignInScreen}
           options={{
-            title: 'SignIn',
+            headerShown: false,
           }}
         />
         <Stack.Screen
           name="SignUp"
           component={SignUpScreen}
           options={{
-            title: 'SignUp',
+            headerShown: false,
           }}
         />
         <Stack.Screen
           name="RecoverAccount"
           component={RecoveryAccountScreen}
           options={{
-            title: 'Recovery Account',
+            headerShown: false,
           }}
         />
         <Stack.Screen
           name="EmailVerification"
           component={EmailVerificationScreen}
           options={{
-            title: 'Email verification',
+            headerShown: false,
           }}
         />
         <Stack.Screen
           name="ResetMobile"
           component={ResetMobileScreen}
           options={{
-            title: 'SignIn',
+            headerShown: false,
           }}
         />
         <Stack.Screen
           name="SelectArea"
           component={SelectAreaScreen}
           options={{
-            title: 'Select Area',
+            headerShown: false,
           }}
         />
         <Stack.Screen
           name="Welcome"
           component={WelcomeScreen}
           options={{
-            title: 'Welcome',
+            headerShown: false,
           }}
         />
         <Stack.Screen
           name="Verification"
           component={VerificationScreen}
           options={{
-            title: 'Verification Screen',
+            headerShown: false,
           }}
         />
         <Stack.Screen
           name="BookingDetails"
           component={BookingDetailsScreen}
           options={{
-            title: 'BookingDetails',
+            title: t('Booking Details'),
           }}
         />
         <Stack.Screen
@@ -223,15 +229,6 @@ export const RootNavigator: React.FC = () => {
             title: 'ChatScreen',
           }}
         />
-
-        <Stack.Screen
-          name="AddServiceRequiredAddress"
-          component={AddServiceRequiredAddressScreen}
-          options={{
-            title: 'AddServiceRequiredAddress',
-          }}
-        />
-
         <Stack.Screen
           name="TaskerProfile"
           component={TaskerProfileScreen}

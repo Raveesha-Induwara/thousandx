@@ -143,9 +143,7 @@ export const SelectAreaScreen: Screen<'SelectArea'> = () => {
             <Button
               title={t('Continue')}
               loading={loading}
-              buttonStyle={{
-                backgroundColor: Colors.SecondaryBlue,
-              }}
+              secondary
               onPress={() => form.submit()}
             />
           </View>

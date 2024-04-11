@@ -13,7 +13,6 @@ import React, {useEffect, useState} from 'react';
 import {Colors} from '../../utils/Colors';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
-import {Header} from '../../components/HeaderNav';
 import {Button, CheckBox} from '../../components/rneui';
 import {useConnection} from '@sezenta/react-native-connection';
 import classNames from 'classnames';
@@ -139,8 +138,6 @@ export const ServiceFilterScreen = () => {
           barStyle={'dark-content'}
         />
         <View className="flex-grow mt-6 bg-primaryWhite">
-          {/* Call the custom Header component */}
-          <Header title={t('Filter Service')} />
 
           {/* All categories select checkbox */}
           <TouchableOpacity

@@ -32,7 +32,6 @@ export type RootStackParamList = {
   PaymentMethod: undefined;
   CompletedOrder: undefined;
   TaskerProfile: undefined;
-  AddServiceRequiredAddress: undefined;
   Test: undefined;
 };
 
