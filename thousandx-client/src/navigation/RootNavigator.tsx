@@ -42,27 +42,24 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Tab"
+        initialRouteName="TaskerProfile"
         screenOptions={{
           headerShown: true,
           headerStyle: {
             backgroundColor: Colors.PrimaryWhite,
-            
           },
           headerShadowVisible: true,
           headerTintColor: Colors.PrimaryBlack,
           headerTitleStyle: {
             fontWeight: 'bold',
-            color: Colors.PrimaryBlack
+            color: Colors.PrimaryBlack,
           },
           //statusBarColor: Colors.PrimaryBlue,
         }}>
         <Stack.Screen
           name="Tab"
           component={TabNavigator}
-          options={{animation: 'slide_from_bottom',
-            headerShown:false
-          }}
+          options={{animation: 'slide_from_bottom', headerShown: false}}
         />
         <Stack.Screen name="Profile" component={ProfileScreen} />
         <Stack.Screen name="EditProfileScreen" component={EditProfile} />
