@@ -14,7 +14,7 @@ import {
 } from '@react-navigation/native';
 import {RootStackParamList} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
-import {useConnection} from '@sezenta/react-native-connection';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {Button} from '../../components/rneui';
 
 // Get screen dimension
@@ -30,19 +30,20 @@ const AddressDisplayScreen = () => {
   const [addresses, setAddresses] = useState<Array<any>>([]);
   const [index, setIndex] = useState<number>(0);
   const {t} = useTranslation();
+  const user = useUser();
   const connection = useConnection();
 
   // Get user addresses as an array
   const fetchDataFromDB = useCallback(() => {
     try {
-      const res = connection.get('client/address/+94705632854');
+      const res = connection.get(`client/address/${user.phone}`);
       res.then(response => {
         setAddresses(response.data);
       });
     } catch (e) {
       console.log('Error ', e);
     }
-  }, [connection]);
+  }, [connection, user.phone]);
 
   // Fetch data
   useFocusEffect(
@@ -54,13 +55,13 @@ const AddressDisplayScreen = () => {
   // Delete address
   const deleteAddress = useCallback(async () => {
     try {
-      await connection.delete(`client/address/+94705632854/${index}`);
+      await connection.delete(`client/address/${user.phone}/${index}`);
     } catch (e) {
       console.log('Error ', e);
     } finally {
       fetchDataFromDB();
     }
-  }, [connection, fetchDataFromDB, index]);
+  }, [connection, fetchDataFromDB, index, user.phone]);
 
   // Delete address function
   const handleDeleteAddress = (indexNo: number) => {

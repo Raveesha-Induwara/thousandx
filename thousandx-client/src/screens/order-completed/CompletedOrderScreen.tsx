@@ -1,45 +1,28 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {Image, Dimensions, ScrollView, View, StatusBar} from 'react-native';
-import {KeyboardAvoidingView, Text} from '../../components/rneui';
-import React, {useEffect, useState} from 'react';
+import {Dimensions, View, StatusBar} from 'react-native';
+import {Button, Text} from '../../components/rneui';
+import React from 'react';
 import {useTranslation} from 'react-i18next';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
-import OrdersInfo from '../../data/OrderInfo';
-import CompletedOrdersInfo from '../../data/CompletedOrderInfo';
-import {invoiceData} from '../../data/InvoiceData';
-import TimeSlots from '../../data/TimeSlots';
-import {paymentMethodInfo} from '../../data/PaymentMethods';
-import TaskerDetails from '../../data/TaskerDetails';
-import axios from 'axios';
 
-// Define the CompletedOrderScreen component
-export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
-  const navigation = useNav(); // Navigation instance
-  const [order, setOrder] = useState(OrdersInfo); // State for current order information
-  const [invoice, setInvoice] = useState(invoiceData); // State for invoice data
-  const [completedOrder, setCompletedOrder] = useState(CompletedOrdersInfo); // State for completed order information
+// Get screen dimension
+const screenWidth = Dimensions.get('window').width;
+const screenHeight = Dimensions.get('window').height;
+
+// RPH and RPW are functions to set responsive width and height
+const RPW = (percentage: number) => {
+  return (percentage / 100) * screenWidth;
+};
+
+const RPH = (percentage: number) => {
+  return (percentage / 100) * screenHeight;
+};
+
+export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({}) => {
+  const navigation = useNav();
   const {t} = useTranslation(); // Translation function
-  const [completedOrderDetails, setCompletedOrderDetails] = useState({});
-  const [priceDetails, setPriceDetails] = useState([]);
 
-  // Create instance of TimeSlots class
-  const timeSlots = new TimeSlots();
-
-  const taskerDetails = new TaskerDetails(); // Tasker details data
-
-  // Get screen dimension
-  const screenWidth = Dimensions.get('window').width;
-  const screenHeight = Dimensions.get('window').height;
-
-  // RPH and RPW are functions to set responsive width and height
-  const RPW = (percentage: number) => {
-    return (percentage / 100) * screenWidth;
-  };
-
-  const RPH = (percentage: number) => {
-    return (percentage / 100) * screenHeight;
-  };
   //api call for order details
   // useEffect(() => {
   //   axios
@@ -72,115 +55,39 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
   // }, []);
 
   return (
-    <KeyboardAvoidingView>
+    <View className="flex-1 bg-white">
       <StatusBar
         backgroundColor={Colors.PrimaryWhite}
         barStyle={'dark-content'}
       />
+      <View
+        className="flex-grow"
+        style={{marginHorizontal: RPW(6), marginVertical: RPH(20)}}>
+        {/* Order details */}
+        <View>
+          <View className="pb-8 flex-row justify-center">
+            <Icon name="circle-check" size={175} color={Colors.SecondaryBlue} />
+          </View>
 
-      <ScrollView
-        keyboardShouldPersistTaps={'handled'}
-        className=" bg-white h-screen">
-        <View className="pb-10 pt-0" style={{marginHorizontal: RPW(6), marginVertical: RPH(20)}}>
-          <View style={{marginHorizontal: RPW(6)}} className="flex-1 flex-col ">
-            {/* Order details */}
-            <View>
-              <View className=" pb-8 flex flex-row justify-center my-5">
-                <Icon
-                  name="circle-check"
-                  size={175}
-                  color={Colors.SecondaryBlue}></Icon>
-              </View>
-              {/* Action buttons */}
-
-              <View className="flex flex-row justify-center">
-                <Text className="text-lg font-semibold">{t('Booked and Done!')}</Text>
-              </View>
-              <View className="pt-2 flex flex-row justify-center">
-                <Text className="text-primaryBlue">{t('Order Id : ')}</Text>
-              </View>
-
-              {/* <View className="bg-primaryLightGrey my-5 pb-3 pl-3 flex flex-col divide-y">
-                <View className="divide-y divide-black">
-                  <View className="flex flex-row space-x-2 pt-5 pb-5">
-                    <Icon
-                      name="indent"
-                      size={20}
-                      color={Colors.SecondaryBlue}></Icon>
-                    <View>
-                      <Text className="text-base font-medium">
-                        {taskerDetails.taskerInfo[0].taskTitle}
-                      </Text>
-                      <Text className="text-sm text-primaryGrey">
-                        {taskerDetails.taskerInfo[0].task}
-                      </Text>
-                    </View>
-                  </View>
-
-                  <View className="pt-5 pb-5 flex flex-row justify-start space-x-5">
-                    <View>
-                      <Image
-                        className="h-10 w-10  rounded-full "
-                        source={require('../../assets/app-images/tasker.jpg')}
-                      />
-                    </View>
-                    <View className="flex flex-col align-middle">
-                      <Text className="text-base font-medium">
-                        {taskerDetails.taskerInfo[0].name}
-                      </Text>
-                      <View className="flex flex-row space-x-3">
-                        <Icon
-                          name="star"
-                          size={15}
-                          className="gap-2"
-                          color={Colors.PrimaryYellow}
-                        />
-                        <Text className=" font-semibold text-sm text-primaryBlue">
-                          {taskerDetails.taskerInfo[0].rating}
-                        </Text>
-                        <Text className=" font-semibold text-sm text-primaryBlue">
-                          ( {taskerDetails.taskerInfo[0].reviewCount} reviews )
-                        </Text>
-                      </View>
-                    </View>
-                  </View>
-                </View>
-              </View> */}
-
-              {/* <View className="mb-10">
-                <View className="pt-3 divide-y divide-black space-y-5">
-                  <View className="flex flex-row space-x-2 pt-5">
-                    <Icon
-                      name="clock"
-                      size={20}
-                      color={Colors.SecondaryBlue}></Icon>
-                    <View>
-                      <Text className="text-base font-medium">Date & Time</Text>
-                      <Text className="text-sm text-primaryGrey">
-                        {timeSlots.timeSlotInfo[0].slotsp[0].name},{' '}
-                        {timeSlots.timeSlotInfo[0].date}
-                      </Text>
-                    </View>
-                  </View>
-
-                  <View className="flex flex-row space-x-2 pt-5">
-                    <Icon
-                      name="comments-dollar"
-                      size={20}
-                      color={Colors.SecondaryBlue}></Icon>
-                    <View>
-                      <Text className="text-base font-medium">Paid with</Text>
-                      <Text className="text-sm text-primaryGrey">
-                        {paymentMethodInfo[1].method}
-                      </Text>
-                    </View>
-                  </View>
-                </View>
-              </View> */}
-            </View>
+          <View className="flex-row justify-center">
+            <Text className="text-lg font-semibold">
+              {t('Booked and Done!')}
+            </Text>
+          </View>
+          <View className="mb-5 flex-row justify-center">
+            <Text className="my-3 text-primaryBlue">{t('Order Id : ')}</Text>
           </View>
         </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+
+        {/* Apply button */}
+        <Button
+          title={t('Done')}
+          secondary
+          onPress={() => {
+            navigation.navigate('Tab');
+          }}
+        />
+      </View>
+    </View>
   );
 };

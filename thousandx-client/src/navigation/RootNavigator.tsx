@@ -43,7 +43,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Tab"
+        initialRouteName="Splash"
         screenOptions={{
           headerShown: true,
           headerStyle: {
@@ -197,7 +197,6 @@ export const RootNavigator: React.FC = () => {
             title: t('Booking Completed'),
           }}
         />
-
         <Stack.Screen
           name="Review"
           component={ReviewScreen}

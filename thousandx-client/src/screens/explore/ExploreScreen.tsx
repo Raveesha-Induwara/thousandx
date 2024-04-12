@@ -49,7 +49,7 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
   // Get service providers profile data from DB
   useEffect(() => {
     try {
-      const res = connection.get(`service_provider/${mainCategory}`);
+      const res = connection.get(`tasker/details/${mainCategory}`);
       res.then(response => {
         setTaskerData(response.data);
         console.log(response.data);
@@ -148,6 +148,7 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
                 taskerData.map((item: any) => (
                   <View className="my-2">
                     <ServiceCard
+                      taskerID={item._id}
                       firstName={item.firstName}
                       lastName={item.lastName}
                       subCategory={item.subServiceCategory}

@@ -2,21 +2,12 @@ import * as React from 'react';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 
 import {Colors} from '../../utils/Colors';
-import {
-  ActivityIndicator,
-  FlatList,
-  Image,
-  StatusBar,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import {useCallback, useEffect, useState} from 'react';
+import {ActivityIndicator, FlatList, StatusBar, Text, View} from 'react-native';
+import {useCallback, useState} from 'react';
 import OrderLabel from '../../components/orderLabel/orderLabel';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useFocusEffect} from '@react-navigation/native';
-import {use} from 'i18next';
-import {Connection, useConnection} from '@sezenta/react-native-connection';
+import {useConnection} from '@sezenta/react-native-connection';
 import {useTranslation} from 'react-i18next';
 // import {useTranslation} from 'react-i18next';
 const Tab = createMaterialTopTabNavigator();
@@ -116,7 +107,7 @@ const OngoingList: React.FC = () => {
         </Text>
       </View>
     );
-  } else
+  } else {
     return (
       <View className="flex-1 pb-20 bg-primaryWhite">
         <FlatList
@@ -126,6 +117,7 @@ const OngoingList: React.FC = () => {
         />
       </View>
     );
+  }
 };
 
 //-------------------------------------------Completed orders screen
@@ -172,7 +164,7 @@ const CompletedList: React.FC = () => {
         </Text>
       </View>
     );
-  } else
+  } else {
     return (
       <View className="h-[100vh] bg-primaryWhite">
         <FlatList
@@ -182,6 +174,7 @@ const CompletedList: React.FC = () => {
         />
       </View>
     );
+  }
 };
 
 //-------------------------------------------Cancelled orders screen
@@ -228,7 +221,7 @@ const CancelledList: React.FC = () => {
         </Text>
       </View>
     );
-  } else
+  } else {
     return (
       <View className="h-[100vh] bg-primaryWhite">
         <FlatList
@@ -238,4 +231,5 @@ const CancelledList: React.FC = () => {
         />
       </View>
     );
+  }
 };

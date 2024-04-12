@@ -74,7 +74,7 @@ export const HomeScreen = ({}) => {
   // Get service providers profile data from DB
   useEffect(() => {
     try {
-      const res = connection.get('service_provider');
+      const res = connection.get('tasker');
       res.then(response => {
         setServiceProviderData(response.data);
       });
@@ -215,7 +215,7 @@ export const HomeScreen = ({}) => {
             <TouchableOpacity
               onPress={() => {
                 navigation.navigate('Explore', {
-                  mainCategory: '',
+                  mainCategory: 'All',
                 });
               }}>
               {/* Call the search bar component */}
@@ -263,6 +263,7 @@ export const HomeScreen = ({}) => {
             {servicesCardList.map((item: any, index: number) => (
               <View className="mb-4" key={index}>
                 <ServiceCard
+                  taskerID={item._id}
                   firstName={item.firstName}
                   lastName={item.lastName}
                   homeTown={item.homeTown}

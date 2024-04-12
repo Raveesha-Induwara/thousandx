@@ -1,190 +1,120 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {
-  Dimensions,
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import {KeyboardAvoidingView, Text, Button} from '../../components/rneui';
+import {Dimensions, StatusBar, TouchableOpacity, View} from 'react-native';
+import {Text, Button} from '../../components/rneui';
 import React, {useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Colors} from '../../utils/Colors';
 import Icon from 'react-native-vector-icons/FontAwesome6';
-import {paymentMethodInfo} from '../../data/PaymentMethods';
+import classNames from 'classnames';
 
-export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
-  const navigation = useNav(); // Navigation instance
-  const {t} = useTranslation(); // Translation function
+// Get screen dimension
+const screenWidth = Dimensions.get('window').width;
+// RPW is a function to set responsive width and height
+const RPW = (percentage: number) => {
+  return (percentage / 100) * screenWidth;
+};
+
+const paymentMethodInfo = [
+  {
+    id: 1,
+    method: 'Credit card / Debit card',
+  },
+  {
+    id: 2,
+    method: 'Cash Payment',
+  },
+];
+
+export const PaymentMethodScreen: Screen<'PaymentMethod'> = () => {
+  const navigation = useNav();
+  const {t} = useTranslation();
   const [selectedRadio, setSelectedRadio] = useState(paymentMethodInfo[0].id);
   const [showSelectedOptionView, setShowSelectedOptionView] = useState(false);
-
-  // Get screen dimension
-  const screenWidth = Dimensions.get('window').width;
-  const screenHeight = Dimensions.get('window').height;
-
-  // RPH and RPW are functions to set responsive width and height
-  const RPW = (percentage: number) => {
-    return (percentage / 100) * screenWidth;
-  };
-
-  const RPH = (percentage: number) => {
-    return (percentage / 100) * screenHeight;
-  };
-
-  // Navigate to PaymentMethodScreen
-  const gotoCompletedOrderScreen = () => {
-    navigation.navigate('CompletedOrder');
-  };
-
-  const gotoCardDetailsScreen = () => {
-    navigation.navigate('Review');
-  };
 
   const toggleView = () => {
     setShowSelectedOptionView(!showSelectedOptionView);
   };
-  console.log(selectedRadio);
+
+  // Button handler method
+  const submit = () => {
+    return selectedRadio === 1
+      ? navigation.navigate('Review')
+      : navigation.navigate('CompletedOrder');
+  };
+
   return (
-    <KeyboardAvoidingView>
+    <View className="flex-1 bg-white">
       <StatusBar
         backgroundColor={Colors.PrimaryWhite}
         barStyle={'dark-content'}
       />
-      <ScrollView
-        keyboardShouldPersistTaps={'handled'}
-        className="bg-white h-screen">
-        <View className="pb-5 pt-0" style={{marginHorizontal: RPW(6)}}>
-          <View style={{marginHorizontal: RPW(6)}}>
-            <View className="my-10 flex flex-row space-x-5">
-              <Icon
-                name="money-check-dollar"
-                size={25}
-                color={Colors.PrimaryBlack}></Icon>
-              <Text className="text-lg font-semibold">
-                {t('Choose payment method')}
-              </Text>
-            </View>
-
-            <View>
-              {/* Mapping through data to render radio buttons */}
-              {paymentMethodInfo.map(item => (
-                <TouchableOpacity
-                  key={item.id}
-                  onPress={() => {
-                    setSelectedRadio(item.id);
-                    toggleView();
-                  }}
-                  style={[
-                    styles.touchable,
-                    selectedRadio === item.id && styles.selected,
-                  ]}>
-                  <View className="flex flex-row justify-between ">
-                    <View className="flex flex-row justify-start space-x-4 my-5 ">
-                      {/* Radio button view */}
-                      <View style={styles.radio}>
-                        {/* Conditional rendering of radio button background */}
-                        {selectedRadio === item.id ? (
-                          <View style={styles.selectedRadio}>
-                            <View style={styles.radioBg}></View>
-                          </View>
-                        ) : null}
-                      </View>
-
-                      <View>
-                        <Text
-                          className=" text-primaryGrey"
-                          style={selectedRadio === item.id && styles.text}>
-                          {item.method}
-                        </Text>
-                      </View>
-                    </View>
-                    <View className="flex flex-col align-middle my-5 pr-3">
-                      <Icon
-                        name={item.id === 1 ? 'credit-card' : 'sack-dollar'}
-                        size={25}
-                        color={
-                          selectedRadio === item.id
-                            ? Colors.SecondaryBlue
-                            : Colors.PrimaryGrey
-                        }></Icon>
-                    </View>
-                  </View>
-                </TouchableOpacity>
-              ))}
-            </View>
+      <View className="pb-5" style={{marginHorizontal: RPW(6)}}>
+        <View>
+          <View className="my-10 flex-row space-x-5 items-center">
+            {/* <Icon
+              name="money-check-dollar"
+              size={25}
+              color={Colors.PrimaryBlack}
+            /> */}
+            <Text className="text-lg font-normal">
+              {t('Choose payment method')}
+            </Text>
           </View>
 
-          {selectedRadio === 1 ? (
-            <View className=" flex flex-row justify-center pt-20 pb-20">
-              <View className="flex-1 mx-2 mb-16 mt-10 bg-white">
-                <Button
-                  title={t('Confirm & Continue')}
-                  onPress={gotoCardDetailsScreen}
-                  secondary
-                />
-              </View>
-            </View>
-          ) : (
-            <View className=" flex flex-row justify-center pt-20 pb-20">
-              <View className="flex-1 mx-2 mb-16 mt-10 bg-white">
-                <Button
-                  title={t('Confirm Booking')}
-                  onPress={gotoCompletedOrderScreen}
-                  secondary
-                />
-              </View>
-            </View>
-          )}
+          <View>
+            {/* Mapping through data to render radio buttons */}
+            {paymentMethodInfo.map(item => (
+              <TouchableOpacity
+                className={classNames('px-3 mb-8 border border-primaryGrey', {
+                  'border-secondaryBlue': selectedRadio === item.id,
+                })}
+                key={item.id}
+                onPress={() => {
+                  setSelectedRadio(item.id);
+                  toggleView();
+                }}>
+                <View className="flex flex-row my-3 justify-between items-center">
+                  <View className="flex-row space-x-4 ">
+                    {/* Radio button view */}
+                    <View className="w-6 h-6 border-2 rounded-full items-center justify-center">
+                      <View
+                        className={classNames('w-4 h-4 rounded-full', {
+                          'bg-primaryBlue': selectedRadio === item.id,
+                        })}
+                      />
+                    </View>
+
+                    <Text className="text-base text-primaryGrey">
+                      {item.method}
+                    </Text>
+                  </View>
+
+                  <Icon
+                    name={item.id === 1 ? 'credit-card' : 'sack-dollar'}
+                    size={25}
+                    color={
+                      selectedRadio === item.id
+                        ? Colors.SecondaryBlue
+                        : Colors.PrimaryGrey
+                    }
+                  />
+                </View>
+              </TouchableOpacity>
+            ))}
+          </View>
         </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+
+        {/* Button */}
+        <View className="mt-10">
+          <Button
+            title={t('Continue')}
+            onPress={() => {
+              submit();
+            }}
+            secondary
+          />
+        </View>
+      </View>
+    </View>
   );
 };
-
-const styles = StyleSheet.create({
-  radio: {
-    width: 24,
-    height: 24,
-    borderWidth: 2,
-    borderColor: Colors.PrimaryBlack, // Using PrimaryBlue color from Colors
-    borderRadius: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  selectedRadio: {
-    width: 24,
-    height: 24,
-    borderWidth: 2,
-    borderColor: Colors.SecondaryBlue, // Using PrimaryBlue color from Colors
-    borderRadius: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  radioBg: {
-    backgroundColor: Colors.SecondaryBlue, // Using PrimaryBlue color from Colors
-    width: 14,
-    height: 14,
-    borderRadius: 20,
-  },
-
-  touchable: {
-    paddingLeft: 10,
-    marginBottom: 50,
-    borderRadius: 0,
-    borderWidth: 2,
-    borderBlockColor: Colors.PrimaryGrey,
-    backgroundColor: Colors.PrimaryWhite,
-    color: Colors.PrimaryWhite,
-  },
-  selected: {
-    borderWidth: 2,
-    borderColor: Colors.SecondaryBlue,
-    backgroundColor: Colors.PrimaryWhite,
-  },
-
-  text: {
-    color: Colors.SecondaryBlue,
-  },
-});

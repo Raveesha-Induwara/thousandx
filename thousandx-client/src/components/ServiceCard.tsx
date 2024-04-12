@@ -15,6 +15,7 @@ import {Double} from 'react-native/Libraries/Types/CodegenTypes';
 import {useNav} from '../navigation/RootNavigation';
 
 interface ServiceCardProps {
+  taskerID: string;
   firstName: string;
   lastName: string;
   subCategory: string;
@@ -33,6 +34,7 @@ const RPW = (percentage: number) => {
 };
 
 export const ServiceCard: React.FC<ServiceCardProps> = ({
+  taskerID,
   firstName,
   lastName,
   subCategory,
@@ -44,8 +46,9 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
   const navigation = useNav();
 
   return (
-    <TouchableOpacity onPress={() => navigation.navigate('TaskerProfile')}>
-      <View className="mb-1 py-4 px-3 bg-primaryWhite border-2 border-primaryGrey">
+    <TouchableOpacity
+      onPress={() => navigation.navigate('TaskerProfile', {taskerID})}>
+      <View className="mb-1 py-4 px-3 bg-primaryWhite border border-primaryGrey">
         <View className="flex-row">
           <Image
             source={require('../assets/app-images/emptyProfile.jpg')}

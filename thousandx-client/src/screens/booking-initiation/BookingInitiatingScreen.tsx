@@ -1,239 +1,205 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import {
   Dimensions,
-  ScrollView,
-  StyleSheet,
   TouchableOpacity,
   View,
-  Pressable,
   StatusBar,
+  StyleSheet,
+  ActivityIndicator,
 } from 'react-native';
-import {
-  KeyboardAvoidingView,
-  Text,
-  Button,
-  ListItem,
-  ListItemContent,
-  ListItemTitle,
-} from '../../components/rneui';
-import React, {useState} from 'react';
+import {Text, Button} from '../../components/rneui';
+import React, {useCallback, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Colors} from '../../utils/Colors';
 import Icon from 'react-native-vector-icons/FontAwesome6';
-import {addressInfo} from '../../data/AddressData';
+import classNames from 'classnames';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
+import {useFocusEffect} from '@react-navigation/native';
 
-// BookingInitiatingScreen component
-export const BookingInitiatingScreen: Screen<'BookingInitiation'> = ({
-  route,
-}) => {
-  const navigation = useNav(); // Navigation instance
-  const {t} = useTranslation(); // Translation function
-  const [isComponentVisible, setIsComponentVisible] = useState(false);
-  const [isAddingAddress, setAddingAddress] = useState(false); // State to manage adding address
-  const [selectedRadio, setSelectedRadio] = useState(addressInfo[0].id);
-  const [showSelectedOptionView, setShowSelectedOptionView] = useState(false);
-  // const [selectedAddressId, setSelectedAddressId] = useState(addressInfo);
-  const [isPressed, setIsPressed] = useState(false);
-  const [value2, setValue2] = useState('');
+// Get screen dimension
+const screenWidth = Dimensions.get('window').width;
+const screenHeight = Dimensions.get('window').height;
 
-  // Get screen dimension
-  const screenWidth = Dimensions.get('window').width;
-  const screenHeight = Dimensions.get('window').height;
+// RPW and RPH are functions to set responsive width and height
+const RPW = (percentage: number) => {
+  return (percentage / 100) * screenWidth;
+};
+const RPH = (percentage: number) => {
+  return (percentage / 100) * screenHeight;
+};
 
-  // RPH and RPW are functions to set responsive width and height
-  const RPW = (percentage: number) => {
-    return (percentage / 100) * screenWidth;
+export const BookingInitiatingScreen: Screen<'BookingInitiation'> = () => {
+  const navigation = useNav();
+  const user = useUser();
+  const connection = useConnection();
+  const {t} = useTranslation();
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [addressList, setAddressList] = useState([]);
+  const [selectedAddress, setSelectedAddress] = useState<number>();
+  const [error, setError] = useState<boolean>(false);
+
+  // Get user addresses as an array
+  const fetchDataFromDB = useCallback(() => {
+    try {
+      const res = connection.get(`client/address/${user.phone}`);
+      res.then(response => {
+        console.log(response.data);
+        setAddressList(response.data);
+        setIsLoading(false);
+      });
+    } catch (e) {
+      console.log('Error ', e);
+    }
+  }, [connection, user.phone]);
+
+  // Fetch data
+  useFocusEffect(
+    useCallback(() => {
+      fetchDataFromDB();
+    }, [fetchDataFromDB]),
+  );
+
+  // Confirm button handler method
+  const submit = () => {
+    return selectedAddress === undefined
+      ? setError(true)
+      : (setError(false),
+        setLoading(true),
+        navigation.navigate('PaymentMethod'),
+        console.log(selectedAddress));
   };
 
-  const RPH = (percentage: number) => {
-    return (percentage / 100) * screenHeight;
-  };
+  if (isLoading) {
+    return (
+      <View className="flex-1 justify-center">
+        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
+      </View>
+    );
+  } else {
+    return (
+      <View className="flex-1 bg-white">
+        <StatusBar
+          backgroundColor={Colors.PrimaryWhite}
+          barStyle={'dark-content'}
+        />
+        <View className="flex-1" style={{marginHorizontal: RPW(6)}}>
+          <View className="my-10 flex-row justify-center">
+            <Icon
+              name="location-crosshairs"
+              size={25}
+              color={Colors.PrimaryBlack}
+            />
+            <Text className=" ml-3 text-lg font-semibold">
+              {t('Use my current locations')}
+            </Text>
+          </View>
 
-  // Navigate to PaymentMethodScreen
-  const navigateToPaymentMethodScreen = () => {
-    navigation.navigate('PaymentMethod');
-  };
-
-  const navigateToAddNewLocationScreen = () => {
-    navigation.navigate('AddressFormScreen');
-  };
-
-  const toggleView = () => {
-    setShowSelectedOptionView(!showSelectedOptionView);
-  };
-  console.log(selectedRadio);
-  console.log(value2);
-
-  const handlePress = () => {
-    setIsPressed(true);
-    // You can perform any other actions here when TouchableOpacity is pressed
-  };
-
-  const handlePressOut = () => {
-    setIsPressed(false);
-    // You can perform any other actions here when TouchableOpacity press is released
-  };
-
-  return (
-    <KeyboardAvoidingView>
-      <StatusBar
-        backgroundColor={Colors.PrimaryWhite}
-        barStyle={'dark-content'}
-      />
-      <ScrollView
-        keyboardShouldPersistTaps={'handled'}
-        className="bg-white h-screen">
-        <View className="pb-5 pt-0" style={{marginHorizontal: RPW(6)}}>
-          {/* <View className="mt-5">
-            <Header title={t('Booking')} />
-          </View> */}
-          <View style={{marginHorizontal: RPW(6)}}>
-            <View className="my-10 flex flex-row space-x-5">
-              <Icon
-                name="location-crosshairs"
-                size={25}
-                color={Colors.PrimaryBlack}></Icon>
-              <Text className="text-lg font-semibold">
-                {t('Use my current locations')}
-              </Text>
-            </View>
-
-            {/* Conditionally render the address form */}
-            {isComponentVisible && <View />}
-
-            <View>
-              {/* Mapping through data to render radio buttons */}
-              {addressInfo.map(item => (
+          {/* Render Address List */}
+          <View>
+            {addressList.length === 0 ? (
+              <Text className="text-lg self-center">No address added</Text>
+            ) : (
+              addressList.map((address, indexNo) => (
                 <TouchableOpacity
-                  key={item.id}
+                  key={indexNo}
                   onPress={() => {
-                    setSelectedRadio(item.id);
-                    setValue2(item.value2);
-                    toggleView();
-                  }}
-                  style={[
-                    styles.touchable,
-                    //selectedRadio === item.id && styles.selected,
-                  ]}>
-                  <View className="flex flex-row justify-start space-x-4 my-5 ">
+                    setSelectedAddress(indexNo);
+                    setError(false);
+                  }}>
+                  <View className="flex-row my-5 ">
                     {/* Radio button view */}
-                    <View style={styles.radio}>
-                      {/* Conditional rendering of radio button background */}
-                      {selectedRadio === item.id ? (
-                        <View style={styles.selectedRadio}>
-                          <View style={styles.radioBg}></View>
-                        </View>
-                      ) : null}
+                    <View className="basis-1/6 items-center">
+                      <View className="w-6 h-6 border-2 rounded-full items-center justify-center">
+                        <View
+                          className={classNames('w-4 h-4 rounded-full', {
+                            'bg-primaryBlue': selectedAddress === indexNo,
+                          })}
+                        />
+                      </View>
                     </View>
 
-                    <View className="flex flex-col divide-y divide-black ">
-                      <View>
-                        {/* Displaying text values */}
-                        <Text
-                          className="font-semibold"
-                          style={selectedRadio === item.id && styles.text}>
-                          {item.value1}
-                        </Text>
-                        <Text
-                          className="text-sm text-primaryGrey"
-                          style={selectedRadio === item.id && styles.text}>
-                          {item.value2}, {item.value3}, {item.value4},
-                          {item.value5}
-                        </Text>
-                      </View>
+                    {/* Displaying text values */}
+                    <View className="basis-5/6">
+                      {/* <Text className="font-semibold">{item.value1}</Text> */}
+                      <Text className="text-base text-primaryGrey">
+                        {address}
+                      </Text>
                     </View>
                   </View>
                 </TouchableOpacity>
-              ))}
-            </View>
+              ))
+            )}
           </View>
 
-          <Pressable onPress={navigateToAddNewLocationScreen}>
-            <View
-              className="flex flex-row space-x-5 pt-10"
-              style={{marginHorizontal: RPW(6)}}>
+          {/* Display error message */}
+          {error ? (
+            <View>
+              <Text className="text-red-500">
+                {t('Address selection is required')}
+              </Text>
+            </View>
+          ) : null}
+
+          {/* Add address */}
+          <TouchableOpacity
+            style={{marginHorizontal: RPW(6)}}
+            onPress={() => {
+              navigation.navigate('AddressFormScreen');
+            }}>
+            <View className="flex flex-row space-x-5 pt-10">
               <Icon
                 name="location-dot"
-                size={25}
-                color={Colors.SecondaryBlue}></Icon>
-              <Text className="text-lg font-semibold text-primaryBlue">
+                size={20}
+                color={Colors.SecondaryBlue}
+              />
+              <Text className="text-base font-semibold text-secondaryBlue">
                 {t('Add different location')}
               </Text>
             </View>
-          </Pressable>
+          </TouchableOpacity>
 
-          {/* <View className=" flex flex-row justify-center pt-20 pb-20 pl-12">
-            <Button
-              buttonStyle={[
-                {
-                  height: 50,
-                  width: 300,
-                  marginRight: 50,
-                  borderRadius: 0,
-                  marginVertical: RPH(6),
-                },
-              ]}
-              title={'Confirm Location'}
-              onPress={navigateToPaymentMethodScreen}
-              secondary
-              secondaryTextColor="white"
-            />
-          </View> */}
-
-          <View className="flex flex-row justify-center pt-20 pb-20">
-            <View className="flex-1 mx-2 mb-16 mt-10 bg-white">
+          {/* Button Container*/}
+          <View
+            className="absolute flex-row w-full"
+            style={styles.ButtonContainer}>
+            {/* Reset button */}
+            <View className="flex-0.5">
               <Button
-                title={t('Confirm Location')}
-                onPress={navigateToPaymentMethodScreen}
+                loading={loading}
+                title={t('Confirm')}
                 secondary
+                onPress={() => {
+                  submit();
+                  setLoading(false);
+                }}
+              />
+            </View>
+            {/* Apply button */}
+            <View className="flex-0.5 ml-4">
+              <Button
+                loading={loading}
+                title={t('Skip')}
+                secondary
+                onPress={() => {
+                  navigation.navigate('PaymentMethod');
+                }}
               />
             </View>
           </View>
         </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
-  );
+      </View>
+    );
+  }
 };
 
 const styles = StyleSheet.create({
-  radio: {
-    width: 24,
-    height: 24,
-    borderWidth: 2,
-    borderColor: Colors.PrimaryBlack, // Using PrimaryBlue color from Colors
-    borderRadius: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
+  ButtonContainer: {
+    height: RPH(10),
+    marginTop: RPH(82),
   },
-  selectedRadio: {
-    width: 24,
-    height: 24,
-    borderWidth: 2,
-    borderColor: Colors.PrimaryBlue, // Using PrimaryBlue color from Colors
-    borderRadius: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  radioBg: {
-    backgroundColor: Colors.PrimaryBlue, // Using PrimaryBlue color from Colors
-    width: 14,
-    height: 14,
-    borderRadius: 20,
-  },
-
-  touchable: {
-    paddingLeft: 10,
-    marginBottom: 5,
-    borderRadius: 0,
-    backgroundColor: Colors.PrimaryWhite,
-    color: Colors.PrimaryWhite,
-  },
-  selected: {
-    color: Colors.PrimaryWhite,
-    backgroundColor: Colors.SecondaryBlue,
-  },
-
-  text: {
-    color: Colors.PrimaryBlack,
+  checkboxContainer: {
+    marginLeft: -10,
+    marginVertical: 0,
   },
 });

@@ -26,9 +26,9 @@ export class UpdateClientDto {
   @IsString()
   email?: string;
 
-  // @IsOptional()
-  // @IsString()
-  // address?: string;
+  @IsOptional()
+  @IsString()
+  description?: string;
 
   @IsOptional()
   @IsString()
@@ -41,7 +41,7 @@ export class UpdateClientAddressDto {
   address: string;
 }
 
-export class UpdateServiceProviderDto {
+export class UpdateTaskerDto {
   @IsOptional()
   @IsString()
   name?: string;
@@ -79,7 +79,7 @@ export class UpdateServiceProviderDto {
   hourlyRate?: number;
 
   @IsOptional()
-  @IsNumber()
+  @IsString()
   description?: string;
 
   @IsOptional()

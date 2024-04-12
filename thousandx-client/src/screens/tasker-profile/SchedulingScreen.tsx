@@ -2,165 +2,136 @@ import {Screen, useNav} from '../../navigation/RootNavigation';
 import {
   Dimensions,
   FlatList,
+  Keyboard,
   ScrollView,
   StatusBar,
   TextInput,
   View,
+  Text,
+  KeyboardAvoidingView,
 } from 'react-native';
-import {KeyboardAvoidingView, Text, Button} from '../../components/rneui';
+import {Button} from '../../components/rneui';
 import React from 'react';
 import {useTranslation} from 'react-i18next';
-import {Calendar, LocaleConfig} from 'react-native-calendars';
+import {Calendar} from 'react-native-calendars';
 import {useState} from 'react';
 import {Colors} from '../../utils/Colors';
 import TimeSlots from '../../data/TimeSlots';
 
+// Get screen dimension
+const screenWidth = Dimensions.get('window').width;
+// RPW is a function to set responsive width
+const RPW = (percentage: number) => {
+  return (percentage / 100) * screenWidth;
+};
+
 // Define the SchedulingScreen component
-export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
-  const navigation = useNav(); // Navigation instance
-  const {t} = useTranslation(); // Translation function
+export const SchedulingScreen: Screen<'Scheduling'> = ({}) => {
+  // Find today date
+  var today = new Date();
+  const todayDate = today.toISOString().split('T')[0];
+  const navigation = useNav();
+  const {t} = useTranslation();
   const [loading, setLoading] = useState<boolean>(false);
-  const [buttonColor, setButtonColor] = useState(Colors.PrimaryGrey);
+  const [selectDate, setSelectDate] = useState<string>(todayDate);
+  //const [selectTimeSlot, setSelectTimeSlot] = useState<string>('');
+  const [slots, setSlots] = useState([]);
 
-  // Get screen dimension
-  const screenWidth = Dimensions.get('window').width;
-  const screenHeight = Dimensions.get('window').height;
-
-  // RPH and RPW are functions to set responsive width and height
-  const RPW = (percentage: number) => {
-    return (percentage / 100) * screenWidth;
+  // Get time slot list for a given date
+  const getTimeSlotList = () => {
+    TimeSlots.forEach((element: any) => {
+      element.date === selectDate ? setSlots(element.slotsp) : setSlots([]);
+    });
+    //console.log('==========', slots);
   };
 
-  const RPH = (percentage: number) => {
-    return (percentage / 100) * screenHeight;
-  };
-
-  // Function to navigate to BookingInitiation screen
-  const gotoBookingScreen = () => {
-    navigation.navigate('BookingInitiation');
-  };
-
-  // Create instance of TimeSlots class
-  const timeSlots = new TimeSlots();
-
-  // Define state variables
-  const [selected, setSelected] = useState(''); // State for selected date
-  const [slots, setSlots] = useState(timeSlots.timeSlotInfo[0].slotsp); // State for time slots
-  const [error, setError] = useState(false);
-
-  // Function to get time slot list for a given date
-  const getTimeSlotList = (date: string, data: any) => {
-    let timeslots = data.filter((item: any) => item.date === date);
-
-    return timeslots;
-  };
-
-  // Event handler for date press in calendar
-  const handleDatePress = (day: any) => {
-    const date = day.dateString;
-    setSelected(date);
-    try {
-      setSlots(
-        getTimeSlotList(day.dateString, timeSlots.timeSlotInfo)[0].slotsp,
-      );
-    } catch (error) {
-      console.log('no timeslot found');
-      setError(true);
-    }
-
-    setError(false);
-
-    const resultSlots = getTimeSlotList(day.dateString, timeSlots.timeSlotInfo);
+  // Time slots render method
+  const renderTimeSlots = ({item}: any) => {
+    return slots.length === 0 ? (
+      <Text className="text-base text-primaryGrey">
+        {t('No Time slots available!')}
+      </Text>
+    ) : (
+      <View className="mr-3">
+        <Button default title={item.name} />
+      </View>
+    );
   };
 
   return (
-    <KeyboardAvoidingView>
+    <KeyboardAvoidingView className="flex-1 bg-primaryWhite">
       <StatusBar
         backgroundColor={Colors.PrimaryWhite}
         barStyle={'dark-content'}
       />
-      <ScrollView
-        keyboardShouldPersistTaps={'handled'}
-        className=" bg-white h-screen">
-        <View className="my-5 pb-10 flex-1" style={{marginHorizontal: RPW(6)}}>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <View className="my-5 pb-10" style={{marginHorizontal: RPW(6)}}>
           {/* Calendar component */}
           <View>
             <Calendar
               onDayPress={day => {
-                setSelected(day.dateString);
-                setSlots(
-                  getTimeSlotList(day.dateString, timeSlots.timeSlotInfo),
-                );
-                console.log('calander day', day);
-                console.log(
-                  'day that has time slots',
-                  timeSlots.timeSlotInfo[0].date,
-                );
-
-                const resultSlots = getTimeSlotList(
-                  day.dateString,
-                  timeSlots.timeSlotInfo,
-                );
-
-                handleDatePress(day);
+                //console.log('calander day', day);
+                setSelectDate(day.dateString);
+                getTimeSlotList();
               }}
               markedDates={{
-                [selected]: {
+                [selectDate]: {
                   selected: true,
                   disableTouchEvent: true,
                   selectedColor: 'orange',
                 },
               }}
             />
-            <View>{selected && <Text></Text>}</View>
 
-            <View className="ml-5 my-5 mt-10">
-              <View>
-                <Text>{t('Available time slots')}</Text>
+            {/* Time Slots */}
+            <View className="ml-5 my-5 ">
+              <Text className="text-base font-semibold text-primaryBlack">
+                {t('Available time slots')}
+              </Text>
+
+              {/* Render time slots */}
+              <View className="mt-5">
+                <FlatList
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  data={slots}
+                  renderItem={renderTimeSlots}
+                />
               </View>
-
-              {error === true ? (
-                <View>
-                  <Text>{t('No slots available!')}</Text>
-                </View>
-              ) : (
-                <View className="mt-3">
-                  {/* Render time slots */}
-                  {slots && (
-                    <FlatList
-                      horizontal
-                      showsHorizontalScrollIndicator={false}
-                      data={slots}
-                      renderItem={({item}) => (
-                        <View className="mr-3">
-                          <Button default>{item.name}</Button>
-                        </View>
-                      )}
-                    />
-                  )}
-                </View>
-              )}
             </View>
 
             {/* Task description input */}
-            <ScrollView className="my-5 ml-5 mr-5 mt-10">
-              <Text>{t('Task Description')}</Text>
-              <TextInput className="border mt-3" numberOfLines={10} />
-            </ScrollView>
-          </View>
-
-          {/* Confirm booking button */}
-          <View className="flex flex-row justify-center">
-            <View className="flex-1 mx-2 mb-16 mt-10 bg-white">
-              <Button
-                title={t('Confirm Booking')}
-                onPress={gotoBookingScreen}
-                secondary
+            <View className="mx-5 mt-5">
+              <Text className="text-base font-semibold text-primaryBlack">
+                {t('Task Description')}
+              </Text>
+              <TextInput
+                className="mt-3 p-2 text-base text-primaryBlack border rounded-md"
+                inputMode="text"
+                placeholder={t('Enter your job details')}
+                numberOfLines={8}
+                multiline={true}
+                maxLength={200}
               />
             </View>
           </View>
         </View>
       </ScrollView>
+
+      {/* Confirm booking button */}
+      <View className="mb-5" style={{marginHorizontal: RPW(8)}}>
+        <Button
+          title={t('Confirm Booking')}
+          loading={loading}
+          secondary
+          onPress={() => {
+            setLoading(true);
+            Keyboard.dismiss();
+            navigation.navigate('BookingInitiation');
+            setLoading(false);
+          }}
+        />
+      </View>
     </KeyboardAvoidingView>
   );
 };
