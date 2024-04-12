@@ -17,7 +17,6 @@
     "Privacy and Policy": "ප්‍රතිපත්ති",
     "My Profile": "මාගේ ගිණුම ",
     "Terms of use": "රෙගුලාසි ",
-
     "Logout": "ඉවත්වෙන්න ",
     "Login": "ඇතුල් වන්න",
     "Welcome back": "සාදරයෙන් පිළිගනිමු",
@@ -51,14 +50,21 @@
     "location": "ස්ථානය",
     "service": "සේවය",
     "price": "මිල",
-    "jobs done": " ",
-    "About" : " ",
+    "jobs done": "සේවා ගණන",
+    "Tasker Profile": "සේවා සපයන්නාගේ ගිණුම",
+    "Date & Time": "දිනය සහ වේලාව",
+    "OrderInvoice": "ඇණවුම් කුවිතාන්සිය",
+    "Payment Method": "ගෙවීමේ ක්‍රමය",
+    "Booking Completed": "ඇණවුම සම්පූර්ණයි",
+    "About" : "මම ගැන",
     "Reviews": "සමාලෝචන",
-    "Available time slots": " ",
-    "No slots available!": " ",
+    "Available time slots": "සේවය ලබාගත හැකි වේලාවන්",
+    "No slots available!": "සේවය ලබාගත හැකි වේලාවන් නොමැත",
     "Task Description": "කාර්යය විස්තරය",
     "Use my current locations": "මගේ වත්මන් ස්ථාන භාවිතා කරන්න",
     "Add different location": "විවිධ ස්ථානය එකතු කරන්න",
+    "Select Address": "ලිපිනය තෝරන්න",
+    "Card Details": "බැංකු කාඩ්පත් විස්තර",
     "Choose payment method": "ගෙවීම් ක්‍රමය තෝරන්න",
     "Booked and Done!": "වෙන් කරවා අවසන්!",
     "Order Id : ": "ඕඩර අංකය : ",
@@ -72,7 +78,7 @@
     "Completed":"සම්පූර්ණ",
     "Cancelled":"අවලංගු කල",
     "Empty Bookings":"වෙන් කිරීම් නැත",
-    "no any ongoing booking..":"ආරම්භ කල වෙන් කිරීම් කිසිවක් නැතග",
+    "no any ongoing booking..":"ආරම්භ කල වෙන් කිරීම් කිසිවක් නැත",
     "no any completed booking..":"සම්පූර්ණ කල වෙන් කිරීම් කිසිවක් නැත",
     "no any cancelled booking..":"අවලංගු කල වෙන් කිරීම් කිසිවක් නැත",
     "Service Type":"සේවා වර්ගය",
@@ -98,8 +104,5 @@
     "Name":"නම",
     "Invoice Items":"ඉන්වොයිස් අයිතම",
     "Total":"මුළු මුදල"
-
-
-
   }
 }

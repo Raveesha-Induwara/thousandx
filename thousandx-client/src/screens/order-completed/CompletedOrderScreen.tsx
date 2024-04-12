@@ -3,7 +3,6 @@ import {Image, Dimensions, ScrollView, View, StatusBar} from 'react-native';
 import {KeyboardAvoidingView, Text} from '../../components/rneui';
 import React, {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import {Header} from '../../components/HeaderNav';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
 import OrdersInfo from '../../data/OrderInfo';
@@ -82,10 +81,6 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
       <ScrollView
         keyboardShouldPersistTaps={'handled'}
         className=" bg-white h-screen">
-        {/* Header */}
-        {/* <View className="mt-0 ">
-          <Header title={t('Booking Completed')} />
-        </View> */}
         <View className="pb-10 pt-0" style={{marginHorizontal: RPW(6), marginVertical: RPH(20)}}>
           <View style={{marginHorizontal: RPW(6)}} className="flex-1 flex-col ">
             {/* Order details */}

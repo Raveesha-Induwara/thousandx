@@ -10,7 +10,6 @@ import {
 import {KeyboardAvoidingView, Text, Button} from '../../components/rneui';
 import React from 'react';
 import {useTranslation} from 'react-i18next';
-import {Header} from '../../components/HeaderNav';
 import {Calendar, LocaleConfig} from 'react-native-calendars';
 import {useState} from 'react';
 import {Colors} from '../../utils/Colors';
@@ -133,20 +132,9 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
                       showsHorizontalScrollIndicator={false}
                       data={slots}
                       renderItem={({item}) => (
-                        <Button
-                          //onPress={}
-                          secondary
-                          buttonStyle={[
-                            {
-                              height: 50,
-                              width: 70,
-                              marginRight: 20,
-                              backgroundColor: Colors.PrimaryGrey,
-                              borderRadius: 0,
-                            },
-                          ]}>
-                          {item.name}
-                        </Button>
+                        <View className="mr-3">
+                          <Button default>{item.name}</Button>
+                        </View>
                       )}
                     />
                   )}

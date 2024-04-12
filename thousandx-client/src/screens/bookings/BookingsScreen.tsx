@@ -13,7 +13,6 @@ import {
 } from 'react-native';
 import {useCallback, useEffect, useState} from 'react';
 import OrderLabel from '../../components/orderLabel/orderLabel';
-import {Header} from '../../components/HeaderNav';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useFocusEffect} from '@react-navigation/native';
 import {use} from 'i18next';

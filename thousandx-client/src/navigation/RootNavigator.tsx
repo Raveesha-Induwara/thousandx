@@ -165,9 +165,7 @@ export const RootNavigator: React.FC = () => {
           name="Scheduling"
           component={SchedulingScreen}
           options={{
-            //headerShown:true,
-            title: 'Date & Time',
-            headerTitleAlign: 'center',
+            title: t('Date & Time'),
           }}
         />
 
@@ -175,32 +173,28 @@ export const RootNavigator: React.FC = () => {
           name="OrderInvoice"
           component={OrderInvoiceScreen}
           options={{
-            title: 'OrderInvoice',
+            title: t('OrderInvoice'),
           }}
         />
         <Stack.Screen
           name="TrackService"
           component={TrackServiceScreen}
           options={{
-            title: 'TrackService',
+            title: t('TrackService'),
           }}
         />
         <Stack.Screen
           name="PaymentMethod"
           component={PaymentMethodScreen}
           options={{
-            //headerShown:true,
-            title: 'Payment Method',
-            headerTitleAlign: 'center',
+            title: t('Payment Method'),
           }}
         />
         <Stack.Screen
           name="CompletedOrder"
           component={CompletedOrderScreen}
           options={{
-            //headerShown:true,
-            title: 'Booking Completed',
-            headerTitleAlign: 'center',
+            title: t('Booking Completed'),
           }}
         />
 
@@ -208,34 +202,28 @@ export const RootNavigator: React.FC = () => {
           name="Review"
           component={ReviewScreen}
           options={{
-            //headerShown:true,
-            title: 'Card Details',
-            headerTitleAlign: 'center',
+            title: t('Card Details'),
           }}
         />
         <Stack.Screen
           name="BookingInitiation"
           component={BookingInitiatingScreen}
           options={{
-            //headerShown:true,
-            title: 'Booking',
-            headerTitleAlign: 'center',
+            title: t('Select Address'),
           }}
         />
         <Stack.Screen
           name="ChatScreen"
           component={ChatScreen}
           options={{
-            title: 'ChatScreen',
+            title: t('ChatScreen'),
           }}
         />
         <Stack.Screen
           name="TaskerProfile"
           component={TaskerProfileScreen}
           options={{
-            //headerShown:true,
-            title: 'Tasker Profile',
-            headerTitleAlign: 'center',
+            title: t('Tasker Profile'),
           }}
         />
         <Stack.Screen

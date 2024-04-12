@@ -8,7 +8,6 @@ import {
 } from 'react-native';
 import {useTranslation} from 'react-i18next';
 import i18next from 'i18next';
-import {Header} from '../../components/HeaderNav';
 import {Colors} from '../../utils/Colors';
 
 // Get screen dimension

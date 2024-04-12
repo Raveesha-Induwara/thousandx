@@ -137,11 +137,10 @@ export const ServiceFilterScreen = () => {
           backgroundColor={Colors.PrimaryWhite}
           barStyle={'dark-content'}
         />
-        <View className="flex-grow mt-6 bg-primaryWhite">
-
+        <View className="flex-grow bg-primaryWhite">
           {/* All categories select checkbox */}
           <TouchableOpacity
-            className="items-start"
+            className="mt-8 items-start"
             style={{marginHorizontal: RPW(6)}}
             onPress={() => {
               selected ? setSelected(false) : setSelected(true);
@@ -243,7 +242,7 @@ const styles = StyleSheet.create({
   ButtonContainer: {
     paddingHorizontal: RPW(6),
     height: RPH(10),
-    marginTop: RPH(90),
+    marginTop: RPH(82),
   },
   checkboxContainer: {
     marginLeft: -10,

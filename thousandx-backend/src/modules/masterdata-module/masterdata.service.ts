@@ -32,7 +32,6 @@ export class MasterdataService implements OnModuleInit {
   ) {}
 
   async onModuleInit() {
-    console.log('MODULEEEEEEEEEEEEEEEEEEEEEEEEEE INITTTTTTTTTTTTT');
     const masterDataDoc = await this.masterDataModel.findOne({_id: '1'}).exec();
     if (masterDataDoc) {
       return;
