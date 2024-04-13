@@ -3,13 +3,12 @@ import {
   Dimensions,
   SafeAreaView,
   StatusBar,
-  Text,
   View,
   ScrollView,
   TouchableOpacity,
   Keyboard,
 } from 'react-native';
-import {Button} from '../../components/rneui';
+import {Text, Button} from '../../components/rneui';
 import {Colors} from '../../utils/Colors';
 import {useTranslation} from 'react-i18next';
 import {Screen, useNav} from '../../navigation/RootNavigation';

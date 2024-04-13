@@ -131,7 +131,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                 />
               </View>
               <View className="flex flex-col">
-                <Text className="font-bold text-sm">
+                <Text className="font-semibold text-sm">
                   {taskerDetails.firstName} {taskerDetails.lastName}
                 </Text>
                 <View className="flex flex-row space-x-2">
@@ -142,10 +142,12 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                     {taskerDetails.rating}
                   </Text>
                   <Text className="text-primaryBlue text-sm">
-                    {taskerDetails.noOfReviews} reviews
+                    {taskerDetails.noOfReviews} Reviews
                   </Text>
                 </View>
-                <Text className="text-sm">{taskerDetails.serviceCategory}</Text>
+                <Text className="text-sm font-medium">
+                  {taskerDetails.serviceCategory}
+                </Text>
               </View>
             </View>
 
@@ -174,7 +176,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                 </View>
                 <View className="flex flex-col">
                   <Text className="text-sm">{t('location')}</Text>
-                  <Text className="text-sm font-semibold">
+                  <Text className="text-sm font-medium">
                     {taskerDetails.homeTown}
                   </Text>
                 </View>
@@ -191,7 +193,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                   </View>
                   <View className="flex flex-col">
                     <Text className="text-sm">{t('service')}</Text>
-                    <Text className="text-sm font-semibold">
+                    <Text className="text-sm font-medium">
                       {taskerDetails.subServiceCategory}
                     </Text>
                   </View>
@@ -206,7 +208,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                 </View>
                 <View className="flex flex-col">
                   <Text className="text-sm">{t('price')}</Text>
-                  <Text className="text-sm font-semibold">
+                  <Text className="text-sm font-medium">
                     can be negotiable{' '}
                     {/* {taskerDetails.taskerInfo[0].price} */}
                   </Text>
@@ -224,7 +226,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                   </View>
                   <View className="flex flex-col">
                     <Text className="text-sm">{t('jobs done')}</Text>
-                    <Text className="text-sm font-semibold">
+                    <Text className="text-sm font-medium">
                       10 {/* {taskerDetails.taskerInfo[0].completedJobCount} */}
                     </Text>
                   </View>

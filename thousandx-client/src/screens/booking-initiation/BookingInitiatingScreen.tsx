@@ -90,7 +90,7 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = () => {
               size={25}
               color={Colors.PrimaryBlack}
             />
-            <Text className=" ml-3 text-lg font-semibold">
+            <Text className=" ml-3 text-lg font-medium">
               {t('Use my current locations')}
             </Text>
           </View>
@@ -98,7 +98,9 @@ export const BookingInitiatingScreen: Screen<'BookingInitiation'> = () => {
           {/* Render Address List */}
           <View>
             {addressList.length === 0 ? (
-              <Text className="text-lg self-center">No address added</Text>
+              <Text className="text-lg self-center font-normal">
+                No address added
+              </Text>
             ) : (
               addressList.map((address, indexNo) => (
                 <TouchableOpacity

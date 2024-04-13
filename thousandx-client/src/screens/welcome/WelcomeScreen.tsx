@@ -3,7 +3,6 @@ import {
   Image,
   StatusBar,
   Dimensions,
-  Text,
   StyleSheet,
   View,
   ScrollView,
@@ -12,7 +11,7 @@ import {
 import {Colors} from '../../utils/Colors';
 import {useTranslation} from 'react-i18next';
 import {useNav} from '../../navigation/RootNavigation';
-import {Button} from '../../components/rneui';
+import {Text, Button} from '../../components/rneui';
 import i18next from 'i18next';
 
 // Get screen dimension
@@ -96,16 +95,16 @@ export const WelcomeScreen: React.FC = () => {
         </View>
 
         <View
-          className="relative mx-auto flex-row items-center"
+          className="relative mx-auto flex-row flex-wrap justify-center"
           style={{marginTop: RPH(8)}}>
-          <Text className="text-lg font-normal text-secondaryBlack">
+          <Text className="basis-9/12 text-lg font-normal text-secondaryBlack">
             {t('Already have an account?')}
           </Text>
           <TouchableOpacity
             onPress={() => {
               navigation.navigate('SignIn');
             }}>
-            <Text className="text-lg font-semibold text-secondaryBlue">
+            <Text className="basis-4/12 text-lg font-semibold text-secondaryBlue">
               {'   '}
               {t('Login')}
             </Text>

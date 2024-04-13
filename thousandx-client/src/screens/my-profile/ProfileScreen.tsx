@@ -1,4 +1,5 @@
-import {Image, StatusBar, Text, TouchableOpacity, View} from 'react-native';
+import {Image, StatusBar, TouchableOpacity, View} from 'react-native';
+import {Text} from '../../components/rneui';
 import React, {useCallback, useState} from 'react';
 import {
   NavigationProp,
@@ -93,10 +94,12 @@ const Profile = () => {
 
           <View className="items-center">
             {/* Name */}
-            <Text className="text-base font-bold mb-2 text-white">{name}</Text>
+            <Text className="text-base font-semibold mb-2 text-white">
+              {name}
+            </Text>
 
             {/* Email */}
-            <Text className="text-base font-bold mb-2 text-purple-300">
+            <Text className="text-base font-semibold mb-2 text-purple-300">
               {email}
             </Text>
           </View>

@@ -41,6 +41,7 @@ export const SearchBarComponent = () => {
             mainCategory: searchText,
             subCategory: searchText,
           });
+          setSearchText('');
         }}
         returnKeyType="search"
       />

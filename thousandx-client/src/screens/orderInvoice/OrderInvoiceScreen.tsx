@@ -2,10 +2,8 @@ import {View, Text, StyleSheet, ActivityIndicator} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import React, {useCallback, useState} from 'react';
 import {Screen} from '../../navigation/RootNavigation';
-//import {invoiceData} from '../../data/InvoiceData';
 import {Button, ScrollView} from '../../components/rneui';
 import {Colors} from '../../utils/Colors';
-import axios from 'axios';
 import {useFocusEffect} from '@react-navigation/native';
 import {useConnection} from '@sezenta/react-native-connection';
 import {useTranslation} from 'react-i18next';
@@ -34,7 +32,7 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
   const connection = useConnection();
   const {t} = useTranslation();
 
-  const fetchDataFromMongoDB = () => {
+  const fetchDataFromMongoDB = useCallback(() => {
     try {
       const res = connection.get(`booking/invoice/${route.params.invoiceId}`);
       res.then(res => {
@@ -44,12 +42,12 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
     } catch (e) {
       console.log('Error', e);
     }
-  };
+  });
 
   useFocusEffect(
     useCallback(() => {
       fetchDataFromMongoDB();
-    }, [connection]),
+    }, [fetchDataFromMongoDB]),
   );
 
   if (isLoading) {

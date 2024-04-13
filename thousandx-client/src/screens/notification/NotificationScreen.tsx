@@ -57,7 +57,7 @@ export const NotificationScreen = () => {
             {NotificationData.map(item => (
               <View className="mb-5">
                 <View className="mb-5 place-self-center">
-                  <Text className="text-primaryGrey text-sm font-bold ">
+                  <Text className="text-primaryGrey text-sm font-semibold ">
                     {getDate(item.date)}
                   </Text>
                 </View>

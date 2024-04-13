@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   SafeAreaView,
   StatusBar,
   TouchableOpacity,
@@ -9,7 +8,8 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
-import React, {useEffect, useState} from 'react';
+import {Text} from '../../components/rneui';
+import React, {useCallback, useState} from 'react';
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import {Colors} from '../../utils/Colors';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
@@ -18,6 +18,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import {SearchBar} from '@rneui/themed';
 import {ServiceCard} from '../../components/ServiceCard';
 import {useConnection} from '@sezenta/react-native-connection';
+import {useFocusEffect} from '@react-navigation/native';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -47,7 +48,7 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
   );
 
   // Get service providers profile data from DB
-  useEffect(() => {
+  const fetchDataFromDB = useCallback(() => {
     try {
       const res = connection.get(`tasker/details/${mainCategory}`);
       res.then(response => {
@@ -59,6 +60,15 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
       console.log('Error ', e);
     }
   }, [mainCategory, connection]);
+
+  // Fetch data
+  useFocusEffect(
+    useCallback(() => {
+      setMainCategory(route.params.mainCategory);
+      setSearchText(route.params.mainCategory);
+      fetchDataFromDB();
+    }, [fetchDataFromDB, route.params.mainCategory]),
+  );
 
   if (isLoading) {
     return (
@@ -160,7 +170,7 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
                 ))
               ) : (
                 <View className="mt-5 justify-center">
-                  <Text className="text-lg text-primaryGrey self-center">
+                  <Text className="text-base text-primaryGrey self-center">
                     No available service providers
                   </Text>
                 </View>

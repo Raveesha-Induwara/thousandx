@@ -1,5 +1,4 @@
 import {
-  Text,
   View,
   Image,
   TouchableOpacity,
@@ -19,7 +18,7 @@ import Form, {setValidationErrors} from '../../components/form';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {Colors} from '../../utils/Colors';
 import {useTranslation} from 'react-i18next';
-import {Button} from '../../components/rneui';
+import {Text, Button} from '../../components/rneui';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;

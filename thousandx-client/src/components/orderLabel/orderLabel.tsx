@@ -1,4 +1,4 @@
-import {View, Text, TouchableOpacity, Image, ImageProps} from 'react-native';
+import {View, Text, TouchableOpacity, Image} from 'react-native';
 import React from 'react';
 import {useNav} from '../../navigation/RootNavigation';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -21,9 +21,8 @@ interface Booking {
 
 //orderLabel component
 
-const orderLabel: React.FC<{item: Booking}> = ({item}) => {
+export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
   let TextColor: string;
-
   const navigation = useNav();
   const {t} = useTranslation();
 
@@ -43,14 +42,11 @@ const orderLabel: React.FC<{item: Booking}> = ({item}) => {
       break;
   }
 
-  //navigation function
-
-  const goToBookingDetailsScreen = () => {
-    navigation.navigate('BookingDetails', {bookingId: item._id});
-  };
-
   return (
-    <TouchableOpacity onPress={goToBookingDetailsScreen}>
+    <TouchableOpacity
+      onPress={() => {
+        navigation.navigate('BookingDetails', {bookingId: item._id});
+      }}>
       <View className="flex-row p-5 mx-5 my-3 border bg-primaryWhite border-secondaryBlue">
         {/* tasker profile photo container */}
 
@@ -61,7 +57,6 @@ const orderLabel: React.FC<{item: Booking}> = ({item}) => {
               style={{width: 80, height: 80, borderRadius: 40}}
             />
           ) : (
-           
           )} */}
           <Image
             source={require('../../assets/app-images/emptyProfile.jpg')}
@@ -114,5 +109,3 @@ const orderLabel: React.FC<{item: Booking}> = ({item}) => {
     </TouchableOpacity>
   );
 };
-
-export default orderLabel;

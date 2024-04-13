@@ -1,12 +1,12 @@
 import {
   View,
-  Text,
   TouchableOpacity,
   Image,
   //ImageProps,
   StyleSheet,
   Dimensions,
 } from 'react-native';
+import {Text} from './rneui';
 import React from 'react';
 import {Colors} from '../utils/Colors';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
@@ -55,10 +55,10 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
             style={styles.Image}
           />
           <View className="ml-5">
-            <Text className="mt-1 text-base text-primaryBlack font-semibold">
+            <Text className="mt-1 text-base text-primaryBlack font-medium">
               {firstName} {lastName}
             </Text>
-            <Text className="text-base text-secondaryBlue font-semibold">
+            <Text className="text-base text-secondaryBlue font-normal">
               {subCategory}
             </Text>
           </View>

@@ -7,10 +7,9 @@ import {
   StatusBar,
   TextInput,
   View,
-  Text,
   KeyboardAvoidingView,
 } from 'react-native';
-import {Button} from '../../components/rneui';
+import {Text, Button} from '../../components/rneui';
 import React from 'react';
 import {useTranslation} from 'react-i18next';
 import {Calendar} from 'react-native-calendars';
@@ -85,7 +84,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({}) => {
 
             {/* Time Slots */}
             <View className="ml-5 my-5 ">
-              <Text className="text-base font-semibold text-primaryBlack">
+              <Text className="text-base font-medium text-primaryBlack">
                 {t('Available time slots')}
               </Text>
 
@@ -102,7 +101,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({}) => {
 
             {/* Task description input */}
             <View className="mx-5 mt-5">
-              <Text className="text-base font-semibold text-primaryBlack">
+              <Text className="text-base font-medium text-primaryBlack">
                 {t('Task Description')}
               </Text>
               <TextInput

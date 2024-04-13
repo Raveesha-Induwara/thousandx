@@ -4,6 +4,7 @@ import { Booking, BookingDocument } from '../db-module/schemas/booking.schema';
 import * as mongoose from 'mongoose';
 import { CreateBookingDto } from './dto/create-booking.dto';
 import { UpdateBookingDto } from './dto/update-booking.dto';
+import { v4 as uuid } from "uuid";
 
 @Injectable()
 export class BookingService {
@@ -36,8 +37,20 @@ export class BookingService {
         return bookings.map((d)=>d.toJSON());
     }
 
-    async create(createBookingDto:CreateBookingDto):Promise<Booking>{
-        const createdBooking = await this.bookingModel.create(createBookingDto);
+    async create(request:CreateBookingDto):Promise<Booking>{
+        const newBooking: Booking = {
+            _id: uuid(),
+            clientName:request.clientName,
+            taskerName:request.taskerName,
+            serviceMainCategory: request.serviceMainCategory,
+            serviceSubCategory: request.serviceSubCategory,
+            jobDescription: request.scheduledDate,
+            scheduledDate: request.scheduledDate,
+            timeSlot: request.timeSlot,
+            clientAddress: request.clientAddress,
+            status: request.status
+        };
+        const createdBooking = await this.bookingModel.create(newBooking);
         return createdBooking.toJSON();
     }
 

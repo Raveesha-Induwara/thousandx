@@ -1,11 +1,6 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StatusBar,
-  Dimensions,
-} from 'react-native';
+import {View, TouchableOpacity, StatusBar, Dimensions} from 'react-native';
+import {Text} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
 import i18next from 'i18next';
 import {Colors} from '../../utils/Colors';

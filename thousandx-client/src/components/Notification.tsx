@@ -1,4 +1,5 @@
-import {View, Text} from 'react-native';
+import {View} from 'react-native';
+import {Text} from './rneui';
 import React from 'react';
 
 interface NotificationProps {
@@ -15,7 +16,7 @@ export const Notification: React.FC<NotificationProps> = ({
   return (
     <View className="mb-2 px-5 py-3 bg-primaryLightGrey">
       <View className="flex-row justify-between">
-        <Text className="text-primaryBlack text-lg font-normal">{title}</Text>
+        <Text className="text-primaryBlack text-base font-normal">{title}</Text>
         <Text className="text-primaryBlack text-sm font-medium">{time}</Text>
       </View>
       <View className="mt-2">

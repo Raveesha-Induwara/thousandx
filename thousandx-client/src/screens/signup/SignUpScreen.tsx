@@ -7,9 +7,8 @@ import {
   KeyboardAvoidingView,
   Image,
   ScrollView,
-  Text,
 } from 'react-native';
-import {Button} from '../../components/rneui';
+import {Text, Button} from '../../components/rneui';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import Form from '../../components/form';

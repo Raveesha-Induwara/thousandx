@@ -1,10 +1,7 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { IsOptional, IsString } from "class-validator";
 
-
-
 export class CreateBookingDto {
-
     @IsOptional()
     status='ongoing';
 
@@ -40,8 +37,8 @@ export class CreateBookingDto {
     @IsString()
     clientAddress:string;
 
-    @ApiProperty()
-    @IsOptional()
-    @IsString()
-    invoiceId:string;
+    // @ApiProperty()
+    // @IsOptional()
+    // @IsString()
+    // invoiceId?:string;
 }

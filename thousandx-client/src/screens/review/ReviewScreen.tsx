@@ -24,8 +24,6 @@ import {useTranslation} from 'react-i18next';
 import {Header} from '@rneui/themed';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
-import OrdersInfo from '../../data/OrderInfo';
-import {invoiceData} from '../../data/InvoiceData';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome6';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import {SafeAreaView} from 'react-native-safe-area-context';
@@ -36,8 +34,6 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export const ReviewScreen: Screen<'Review'> = ({route}) => {
   const navigation = useNav();
-  const [order, setOrder] = useState(OrdersInfo);
-  const [invoice, setInvoice] = useState(invoiceData);
   const {t} = useTranslation();
 
   const [inputText, setInputText] = useState('');

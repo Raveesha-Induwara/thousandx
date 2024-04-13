@@ -70,9 +70,7 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({}) => {
           </View>
 
           <View className="flex-row justify-center">
-            <Text className="text-lg font-semibold">
-              {t('Booked and Done!')}
-            </Text>
+            <Text className="text-lg font-medium">{t('Booked and Done!')}</Text>
           </View>
           <View className="mb-5 flex-row justify-center">
             <Text className="my-3 text-primaryBlue">{t('Order Id : ')}</Text>

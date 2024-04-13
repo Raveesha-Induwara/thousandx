@@ -1,18 +1,13 @@
-import {useState} from 'react';
-import {Screen, useNav} from '../../navigation/RootNavigation';
-import {
-  StatusBar,
-  StyleSheet,
-  Text,
-  View,
-  Dimensions,
-  FlatList,
-} from 'react-native';
+// import {useState} from 'react';
+// import {Screen, useNav} from '../../navigation/RootNavigation';
+import {StatusBar, View, FlatList} from 'react-native';
 import {Colors} from '../../utils/Colors';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import FontAwesome6Icon from 'react-native-vector-icons/FontAwesome6';
+import {Text} from '../../components/rneui';
+import {Screen} from '../../navigation/RootNavigation';
 
-const {width, height} = Dimensions.get('window');
+// const {width, height} = Dimensions.get('window');
 
 interface StatusItem {
   date: String;
@@ -20,7 +15,7 @@ interface StatusItem {
   description: String;
 }
 
-const TrackServiceScreen: Screen<'TrackService'> = ({route}) => {
+const TrackServiceScreen: Screen<'TrackService'> = ({}) => {
   const data = [
     {
       time: '09:00',
@@ -91,7 +86,5 @@ const Status: React.FC<{item: StatusItem}> = ({item}) => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({});
 
 export default TrackServiceScreen;

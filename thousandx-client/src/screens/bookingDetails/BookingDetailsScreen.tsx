@@ -1,20 +1,18 @@
 import {
   View,
-  Text,
   ScrollView,
   TouchableOpacity,
   Alert,
-  Dimensions,
   StatusBar,
   ImageBackground,
   ActivityIndicator,
 } from 'react-native';
+import {Text} from '../../components/rneui';
 import React, {useCallback, useState} from 'react';
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Colors} from '../../utils/Colors';
-
 import {useFocusEffect} from '@react-navigation/native';
 import {useConnection} from '@sezenta/react-native-connection';
 import {Button} from '../../components/rneui';
@@ -26,6 +24,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
   const [isLoading, setLoading] = useState(true);
   const connection = useConnection();
   const {t} = useTranslation();
+  console.log('================', route.params.bookingId);
 
   //fetch Data From MongoDB
   useFocusEffect(
@@ -44,7 +43,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
         }
       };
       fetchData();
-    }, [connection]),
+    }, [connection, route.params.bookingId]),
   );
 
   const cancelBooking = async () => {
@@ -78,14 +77,6 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
   };
   const goToEditAddressScreen = () => {
     navigation.navigate('AddressManage');
-  };
-
-  // Get screen dimension
-  const screenWidth = Dimensions.get('window').width;
-
-  // RPW is a function to set responsive width
-  const RPW = (percentage: number) => {
-    return (percentage / 100) * screenWidth;
   };
 
   // Alert function

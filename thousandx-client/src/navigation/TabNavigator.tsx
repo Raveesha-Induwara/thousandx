@@ -67,7 +67,7 @@ export const TabNavigator = () => {
         name="Home"
         component={HomeScreen}
         options={{
-          tabBarLabel: 'Home',
+          tabBarLabel: t('Home'),
         }}
       />
       <Tab.Screen
@@ -85,14 +85,14 @@ export const TabNavigator = () => {
         name="Chat"
         component={ChatScreen}
         options={{
-          tabBarLabel: 'Chat',
+          tabBarLabel: t('Chat'),
         }}
       />
       <Tab.Screen
         name="Profile"
         component={ProfileScreen}
         options={{
-          tabBarLabel: 'Profile',
+          tabBarLabel: t('Profile'),
         }}
       />
     </Tab.Navigator>

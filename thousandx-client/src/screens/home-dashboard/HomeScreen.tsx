@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   TouchableOpacity,
   StatusBar,
   Dimensions,
@@ -23,6 +22,7 @@ import {CardSlider} from '../../components/CardSlider';
 import {useFocusEffect} from '@react-navigation/native';
 import {useConnection} from '@sezenta/react-native-connection';
 import classNames from 'classnames';
+import {Text} from '../../components/rneui';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -47,7 +47,7 @@ export const HomeScreen = ({}) => {
   const {t} = useTranslation();
   const connection = useConnection();
   const tabBarHeight = useBottomTabBarHeight();
-  const [isLoading, setLoading] = useState(true);
+  const [isLoading, setLoading] = useState<boolean>(true);
   const [category, setCategory] = useState('All');
   const [categoryData, setCategoryData] = useState<any>([]);
   const [servicesCardList, setServicesCardList] = useState<any>([]);
@@ -169,7 +169,7 @@ export const HomeScreen = ({}) => {
 
                   <View>
                     <View className="flex-row items-center">
-                      <Text className="text-base text-white font-semibold pr-2">
+                      <Text className="text-base text-white font-medium pr-2">
                         Kottawa
                       </Text>
 
@@ -180,7 +180,7 @@ export const HomeScreen = ({}) => {
                       />
                     </View>
 
-                    <Text className="text-sm text-white font-semibold">
+                    <Text className="text-sm text-white font-medium">
                       456,Hokandara East
                     </Text>
                   </View>
@@ -204,7 +204,7 @@ export const HomeScreen = ({}) => {
 
           {/* Screen Title */}
           <Text
-            className="mt-7 text-lg font-semibold text-primaryBlack"
+            className="mt-7 text-lg font-medium text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Hello, What needs you?')}
           </Text>
@@ -225,7 +225,7 @@ export const HomeScreen = ({}) => {
 
           {/* Offers Scroller */}
           <Text
-            className="mt-10 text-lg font-semibold text-primaryBlack"
+            className="mt-10 text-lg font-medium text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Special offers')}
           </Text>
@@ -235,7 +235,7 @@ export const HomeScreen = ({}) => {
 
           {/* Categories Scroller */}
           <Text
-            className="text-lg font-semibold text-primaryBlack"
+            className="text-lg font-medium text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Categories')}
           </Text>
@@ -252,7 +252,7 @@ export const HomeScreen = ({}) => {
 
           {/* Service Card */}
           <Text
-            className="mt-8 mb-4 text-lg font-semibold text-primaryBlack"
+            className="mt-8 mb-4 text-lg font-medium text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Services')}
           </Text>

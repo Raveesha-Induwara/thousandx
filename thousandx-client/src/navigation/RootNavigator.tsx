@@ -56,7 +56,7 @@ export const RootNavigator: React.FC = () => {
             fontWeight: 'bold',
             color: Colors.PrimaryBlack,
           },
-          //statusBarColor: Colors.PrimaryBlue,
+          //statusBarColor: Colors.PrimaryWhite,
         }}>
         <Stack.Screen
           name="Tab"

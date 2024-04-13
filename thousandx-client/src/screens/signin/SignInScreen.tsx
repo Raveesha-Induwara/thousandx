@@ -6,11 +6,10 @@ import {
   View,
   Keyboard,
   Image,
-  Text,
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
-import {Button} from '../../components/rneui';
+import {Text, Button} from '../../components/rneui';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import Form from '../../components/form';
