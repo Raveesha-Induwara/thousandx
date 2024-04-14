@@ -96,7 +96,7 @@ export const AddressFormScreen = () => {
                   id: 'lane_2',
                   type: 'string',
                   name: t('Lane 02'),
-                  props: {placeholder: t('Lane 01')},
+                  props: {placeholder: t('Lane 02')},
                   options: {
                     rules: [
                       {required: false, message: t('Lane 02 is required')},

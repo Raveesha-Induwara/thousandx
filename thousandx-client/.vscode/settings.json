@@ -1,5 +1,18 @@
 {
   "java.compile.nullAnalysis.mode": "automatic",
   "java.configuration.updateBuildConfiguration": "automatic",
-  "cSpell.words": ["nativewind", "tailwindcss"]
+  "cSpell.words": [
+    "nativewind",
+    "tailwindcss",
+    "අවශ්",
+    "අවසන්",
+    "තහවුරු",
+    "මකන්න",
+    "මුල්",
+    "ලිපිනය",
+    "වලංගු",
+    "විද්",
+    "සැකසීම",
+    "සුරකින්න"
+  ]
 }
