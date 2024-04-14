@@ -9,7 +9,7 @@ import {
   StyleSheet,
 } from 'react-native';
 import {Text} from '../../components/rneui';
-import React, {useCallback, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import {Colors} from '../../utils/Colors';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
@@ -37,15 +37,20 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
   //const [subCategory, setSubCategory] = useState(route.params.subCategory);
   const [searchText, setSearchText] = useState(route.params.mainCategory);
 
+  const searchIcon = (
+    <AntDesign name="search1" size={20} color={Colors.PrimaryBlack} />
+  );
+
   // update input text
-  const updateSearch = (text: string) => {
+  const updateSearch = (text: any) => {
     setSearchText(text);
     setMainCategory(text);
   };
 
-  const searchIcon = (
-    <AntDesign name="search1" size={20} color={Colors.PrimaryBlack} />
-  );
+  useEffect(() => {
+    setMainCategory(route.params.mainCategory);
+    setSearchText(route.params.mainCategory);
+  }, [route.params.mainCategory]);
 
   // Get service providers profile data from DB
   const fetchDataFromDB = useCallback(() => {
@@ -59,15 +64,14 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
     } catch (e) {
       console.log('Error ', e);
     }
-  }, [mainCategory, connection]);
+  }, [connection, mainCategory]);
 
   // Fetch data
   useFocusEffect(
     useCallback(() => {
-      setMainCategory(route.params.mainCategory);
-      setSearchText(route.params.mainCategory);
+      // setMainCategory(route.params.mainCategory);
       fetchDataFromDB();
-    }, [fetchDataFromDB, route.params.mainCategory]),
+    }, [fetchDataFromDB]),
   );
 
   if (isLoading) {
@@ -145,7 +149,7 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
               <Text className="text-primaryBlack font-normal text-base">
                 Result for{' '}
                 <Text className="text-primaryBlue font-semibold">
-                  {mainCategory === '' ? 'All' : mainCategory}
+                  {mainCategory}
                 </Text>
               </Text>
               <Text className="text-primaryBlue font-normal text-base">

@@ -23,7 +23,6 @@ import {SchedulingScreen} from '../screens/tasker-profile/SchedulingScreen.tsx';
 import Settings from '../screens/my-profile/Settings.tsx';
 import {PaymentMethodScreen} from '../screens/payment-methods/PaymentMethodsScreen.tsx';
 import {CompletedOrderScreen} from '../screens/order-completed/CompletedOrderScreen.tsx';
-import {ReviewScreen} from '../screens/review/ReviewScreen.tsx';
 import {BookingInitiatingScreen} from '../screens/booking-initiation/BookingInitiatingScreen.tsx';
 import {RecoveryAccountScreen} from '../screens/account-recovery/RecoveryAccountScreen.tsx';
 import {EmailVerificationScreen} from '../screens/account-recovery/EmailVerificationScreen.tsx';
@@ -43,7 +42,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Splash"
+        initialRouteName="Tab"
         screenOptions={{
           headerShown: true,
           headerStyle: {
@@ -195,13 +194,6 @@ export const RootNavigator: React.FC = () => {
           component={CompletedOrderScreen}
           options={{
             title: t('Booking Completed'),
-          }}
-        />
-        <Stack.Screen
-          name="Review"
-          component={ReviewScreen}
-          options={{
-            title: t('Card Details'),
           }}
         />
         <Stack.Screen

@@ -140,7 +140,7 @@ export const ServiceFilterScreen = () => {
         <ScrollView className="flex-grow bg-primaryWhite">
           {/* All categories select checkbox */}
           <TouchableOpacity
-            className="mt-8 items-start"
+            className="mt-6 items-start"
             style={{marginHorizontal: RPW(6)}}
             onPress={() => {
               selected ? setSelected(false) : setSelected(true);

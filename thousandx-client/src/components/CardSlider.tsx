@@ -53,7 +53,7 @@ export const CardSlider = () => {
           index: currentIndex + 1,
         });
       }
-    }, 3000);
+    }, 4000);
 
     return () => clearInterval(interval);
   });
