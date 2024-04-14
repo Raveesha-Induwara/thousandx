@@ -15,7 +15,6 @@ import {
 import {RootStackParamList} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import {Button} from '@rneui/themed';
-import {Header} from '../../components/HeaderNav';
 import {useConnection} from '@sezenta/react-native-connection';
 import {Colors} from '../../utils/Colors';
 
@@ -82,12 +81,7 @@ const AddressDisplayScreen = () => {
   };
 
   return (
-    <View className="flex-1 bg-primaryWhite">
-      {/* Header component */}
-      <View className="mt-5">
-        <Header title={t('Manage Address')} />
-      </View>
-
+    <View className="flex-1 bg-primaryWhite mt-5">
       <View
         style={{
           marginHorizontal: RPW(8),

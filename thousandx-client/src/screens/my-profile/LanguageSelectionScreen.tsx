@@ -8,7 +8,6 @@ import {
 } from 'react-native';
 import {useTranslation} from 'react-i18next';
 import i18next from 'i18next';
-import {Header} from '../../components/HeaderNav';
 import {Colors} from '../../utils/Colors';
 
 // Get screen dimension
@@ -32,12 +31,6 @@ const LanguageSelectionScreen = () => {
         barStyle={'dark-content'}
         backgroundColor={Colors.PrimaryWhite}
       />
-
-      {/* Call the Header component */}
-      <View className="mt-5">
-        <Header title={t('Language')} />
-      </View>
-
       {/* Language selection button */}
       <View className="items-center bg-white" style={{marginTop: RPH(20)}}>
         <TouchableOpacity

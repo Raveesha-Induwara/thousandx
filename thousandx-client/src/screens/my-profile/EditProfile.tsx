@@ -1,5 +1,4 @@
 import {
-  Text,
   View,
   Image,
   TouchableOpacity,
@@ -11,15 +10,14 @@ import {
   StatusBar,
 } from 'react-native';
 import React, {useCallback, useEffect, useState} from 'react';
+import {Text, Button} from '../../components/rneui';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 //import Header from '../../components/header/HeaderNav';
 import {useNavigation} from '@react-navigation/native';
 import ImagePicker from 'react-native-image-crop-picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Form, {setValidationErrors} from '../../components/form';
-import {Button} from '@rneui/themed';
 import {useConnection} from '@sezenta/react-native-connection';
-import {Header} from '../../components/HeaderNav';
 import {Colors} from '../../utils/Colors';
 import {useTranslation} from 'react-i18next';
 
@@ -107,10 +105,6 @@ export const EditProfile = () => {
         barStyle={'dark-content'}
         backgroundColor={Colors.PrimaryWhite}
       />
-      {/* Call the Header component */}
-      <View className="mt-5">
-        <Header title={t('Edit Profile')} />
-      </View>
       <ScrollView
         keyboardShouldPersistTaps={'handled'}
         showsVerticalScrollIndicator={false}
@@ -196,10 +190,6 @@ export const EditProfile = () => {
         <Button
           loading={loading}
           title={t('Save changes')}
-          buttonStyle={{
-            backgroundColor: Colors.SecondaryBlue,
-            marginHorizontal: RPW(8),
-          }}
           onPress={() => {
             Keyboard.dismiss();
             form.submit();
