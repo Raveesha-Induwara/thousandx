@@ -1,20 +1,25 @@
 import React, {useEffect, useState} from 'react';
 import {
   View,
-  Text,
   TouchableOpacity,
   FlatList,
-  StyleSheet,
   Alert,
   ActivityIndicator,
 } from 'react-native';
+import {Text} from '../../components/rneui';
 import {getDatabase, ref, onValue, remove} from 'firebase/database';
 import {useNavigation} from '@react-navigation/native';
 import {Colors} from '../../utils/Colors';
 import {useUser} from '@sezenta/react-native-connection';
 
+// Define interface for chat item
+interface ChatItem {
+  id: string;
+  messages: any; // want to replace 'any' with a more specific type if possible
+}
+
 const ChatDisplayScreen = () => {
-  const [chats, setChats] = useState([]);
+  const [chats, setChats] = useState<ChatItem[]>([]); // Specify type for chats state
   const navigation = useNavigation();
   const [loading, setLoading] = useState(true); // Loading state
   const user = useUser();
@@ -44,14 +49,14 @@ const ChatDisplayScreen = () => {
     });
   }, []);
 
-  const navigateToChat = otherUserId => {
-    navigation.navigate('ChatScreen', {
-      currentUser: 'user1',
-      otherUser: otherUserId,
-    });
+  const navigateToChat = (otherUserId: string) => {
+    navigation.navigate(
+      'ChatScreen',
+      {otherUser: otherUserId}, // route to the chat screen to identify the relevant receiver,
+    );
   };
 
-  const deleteChat = otherUserId => {
+  const deleteChat = (otherUserId: string) => {
     // Show alert confirmation before deleting the chat
     Alert.alert(
       'Delete Chat',
@@ -87,64 +92,34 @@ const ChatDisplayScreen = () => {
     );
   };
 
-  const renderChatItem = ({item}) => (
+  const renderChatItem = ({item}: {item: ChatItem}) => (
     <TouchableOpacity
       onPress={() => navigateToChat(item.id)}
       onLongPress={() => deleteChat(item.id)}>
-      <View style={styles.chatItem}>
-        <Text style={styles.chatItemText}>{item.id}</Text>
-        {/* You can display additional information about the chat, such as the last message */}
+      <View className="bg-primaryWhite p-5 mb-3 rounded-lg border-2 border-gray-300">
+        <Text className="text-base">{item.id}</Text>
+        {/* can display additional information about the chat, such as the last message */}
       </View>
     </TouchableOpacity>
   );
 
   if (loading) {
     return (
-      <View style={styles.loadingContainer}>
+      <View className="flex-1 justify-center items-center">
         <ActivityIndicator size="large" color={Colors.PrimaryBlack} />
       </View>
     );
   }
 
   return (
-    <View style={styles.container}>
+    <View className="flex-1 bg-primaryWhite pt-20 px-3">
       <FlatList
         data={chats}
         renderItem={renderChatItem}
         keyExtractor={item => item.id}
-        contentContainerStyle={styles.chatList}
       />
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#FFFFFF', // Background color white
-    paddingTop: 70, // Top padding for the whole screen
-    paddingHorizontal: 10, // Horizontal padding for the whole screen
-  },
-  chatList: {
-    paddingBottom: 10, // Bottom padding for the chat list
-  },
-  chatItem: {
-    backgroundColor: '#FFFFFF',
-    padding: 20,
-    marginBottom: 10,
-    borderRadius: 10,
-    elevation: 2,
-    borderWidth: 1, // Add grey border
-    borderColor: '#CCCCCC', // Grey border color
-  },
-  chatItemText: {
-    fontSize: 16,
-  },
-  loadingContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-});
 
 export default ChatDisplayScreen;
