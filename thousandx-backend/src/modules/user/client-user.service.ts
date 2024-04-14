@@ -36,6 +36,7 @@ export class ClientService {
       firstName: existingUser.firstName,
       lastName: existingUser.lastName,
       email: existingUser.email,
+      profilePic: existingUser.profilePic,
     };
   }
 
