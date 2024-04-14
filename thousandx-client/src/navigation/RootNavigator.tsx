@@ -35,37 +35,50 @@ import ChatScreen from '../screens/chat/ChatScreen.tsx';
 import {AddressFormScreen} from '../screens/my-profile/AddressFormScreen.tsx';
 import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
 import {OnboardingScreen} from '../screens/splash/OnBoardingScreen.tsx';
+import {useTranslation} from 'react-i18next';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export const RootNavigator: React.FC = () => {
+  const {t} = useTranslation();
   return (
     <NavigationContainer>
       <Stack.Navigator
         initialRouteName="Tab"
         screenOptions={{
-          headerShown: false,
+          headerShown: true,
           headerStyle: {
-            backgroundColor: Colors.PrimaryBlue,
+            backgroundColor: Colors.PrimaryWhite,
           },
-          headerShadowVisible: false,
-          headerTintColor: Colors.PrimaryWhite,
+          headerShadowVisible: true,
+          headerTintColor: Colors.PrimaryBlack,
+          headerTitleAlign: 'center',
           headerTitleStyle: {
             fontWeight: 'bold',
+            color: Colors.PrimaryBlack,
           },
           //statusBarColor: Colors.PrimaryBlue,
         }}>
         <Stack.Screen
           name="Tab"
           component={TabNavigator}
-          options={{animation: 'slide_from_bottom'}}
+          options={{animation: 'slide_from_bottom', headerShown: false}}
         />
         <Stack.Screen name="Profile" component={ProfileScreen} />
-        <Stack.Screen name="EditProfileScreen" component={EditProfile} />
-        <Stack.Screen name="AddressManage" component={AddressManage} />
+        <Stack.Screen
+          name="EditProfileScreen"
+          component={EditProfile}
+          options={{title: t('Edit Profile')}}
+        />
+        <Stack.Screen
+          name="AddressManage"
+          component={AddressManage}
+          options={{title: t('Manage Address')}}
+        />
         <Stack.Screen
           name="LanguageSelectionScreen"
           component={LanguageSelectionScreen}
+          options={{title: t('Language')}}
         />
         <Stack.Screen name="Splash" component={SplashScreen} />
         <Stack.Screen
@@ -214,7 +227,11 @@ export const RootNavigator: React.FC = () => {
         <Stack.Screen name="Setting" component={Settings} />
         <Stack.Screen name="AddressFormScreen" component={AddressFormScreen} />
         <Stack.Screen name="ChatDisplayScreen" component={ChatDisplayScreen} />
-        <Stack.Screen name="ChatScreen" component={ChatScreen} />
+        <Stack.Screen
+          name="ChatScreen"
+          component={ChatScreen}
+          options={{title: t('Chat')}}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );
