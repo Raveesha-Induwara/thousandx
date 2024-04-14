@@ -210,7 +210,7 @@ const Profile = () => {
             onPress={() => {
               // Navigating to  Privacy and Policy screen
               //add the screen name
-              navigation.navigate('LanguageSelectionScreen');
+              navigation.navigate('ChatScreen');
             }}>
             <View className="w-9 items-center">
               <AntDesign
@@ -232,7 +232,8 @@ const Profile = () => {
           <TouchableOpacity
             className="flex-row items-center bg-white p-2.5 rounded-xl mx-3 mt-2 mb-56"
             onPress={() => {
-              // Handle logout
+              // Handle logout expire JWD token,clear local cache data and navigate to the splash screen
+              navigation.navigate('Splash');
             }}>
             <View className="w-7 items-center">
               <AntDesign name="logout" size={24} color={Colors.SecondaryRed} />
