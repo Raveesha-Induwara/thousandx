@@ -40,7 +40,7 @@ export const TabNavigator = () => {
 
           if (route.name === 'Home') {
             iconName = focused ? 'home-outline' : 'home-outline';
-          } else if (route.name === 'Bookings' || route.name === 'සේවාවන්') {
+          } else if (route.name === 'Bookings' || route.name === '???????') {
             iconName = focused ? 'bars' : 'bars';
             return <AntDesign name={iconName} size={33} color={color} />;
           } else if (route.name === 'Chat') {
