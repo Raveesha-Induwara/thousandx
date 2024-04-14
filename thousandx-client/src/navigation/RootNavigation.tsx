@@ -12,6 +12,7 @@ export type RootStackParamList = {
   LanguageSelectionScreen: undefined;
   Tab: undefined;
   Notification: undefined;
+
   Explore: {mainCategory?: string; subCategory?: string};
   Splash: undefined;
   OnBoarding: undefined;
@@ -22,13 +23,16 @@ export type RootStackParamList = {
   RecoverAccount: undefined;
   EmailVerification: {mail: string};
   ResetMobile: undefined;
+
   SelectArea: undefined;
   Service_Filter: undefined;
   Setting: undefined;
   AddressFormScreen: undefined;
+  ChatScreen: {currentUser: 'user1'; otherUser: 'user4'};
+  ChatList: {otherUser: string};
   Review: undefined;
   BookingInitiation: undefined;
-  ChatScreen: undefined;
+
   PaymentMethod: undefined;
   CompletedOrder: undefined;
   TaskerProfile: {taskerID: string};

@@ -2,11 +2,10 @@ import React, {useCallback, useState} from 'react';
 import {
   Dimensions,
   SafeAreaView,
-  StatusBar,
   View,
-  ScrollView,
   TouchableOpacity,
   Keyboard,
+  KeyboardAvoidingView,
 } from 'react-native';
 import {Text, Button} from '../../components/rneui';
 import {Colors} from '../../utils/Colors';
@@ -66,100 +65,98 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
 
   return (
     <SafeAreaView className="flex-1">
-      <StatusBar backgroundColor={Colors.PrimaryWhite} />
-      <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Main container */}
-        <View style={{marginHorizontal: RPW(8), marginVertical: RPH(10)}}>
-          <View>
-            <TouchableOpacity
-              onPress={() => {
-                navigation.goBack();
-              }}>
-              <FontAwesome6
-                name="angle-left"
-                size={30}
-                color={Colors.PrimaryBlack}
-              />
-            </TouchableOpacity>
-          </View>
-
-          <View className="my-10">
-            <Text className="text-2xl font-semibold text-primaryBlack">
-              {t('Verification')}
-            </Text>
-            <Text className="mt-3 text-base font-normal text-SecondaryGrey">
-              {t('Please enter OTP that we send to the mobile number')}
-            </Text>
-          </View>
-
-          {/* Form */}
-          <View className="-mt-5 justify-around">
-            <Form form={form} onFinish={submit}>
-              <Form.Items
-                schema={[
-                  {
-                    id: 'otp',
-                    type: 'number',
-                    options: {
-                      rules: [
-                        {
-                          required: true,
-                          message: 'Verification code is required',
-                        },
-                        {
-                          len: 6,
-                          message: 'Verification code is only 6 digit number',
-                        },
-                      ],
-                    },
-                  },
-                ]}
-              />
-            </Form>
-          </View>
-
-          {/* Resend verification code */}
-          <View className="-mt-1 flex-row flex-wrap">
-            <Text className="text-base font-normal text-primaryBlack">
-              {t("Didn't you get sms?")}
-            </Text>
-            <TouchableOpacity
-              className="items-start"
-              onPress={() =>
-                resendClicked === false
-                  ? setResendClicked(true)
-                  : setResendClicked(false)
-              }>
-              <Text className="text-base font-semibold text-secondaryBlue">
-                {' '}
-                {t('Resend Code')}
-              </Text>
-            </TouchableOpacity>
-          </View>
-
-          {/* Button */}
-          <View className="my-8">
-            <Button
-              title="Verify"
-              secondary
-              loading={loading}
-              onPress={() => {
-                Keyboard.dismiss();
-                form.submit();
-              }}
-            />
-          </View>
-
-          {/* Reset account */}
+      {/* Main container */}
+      <KeyboardAvoidingView
+        style={{marginHorizontal: RPW(8), marginVertical: RPH(10)}}>
+        <View>
           <TouchableOpacity
-            className="-mt-3 flex-row justify-end"
-            onPress={() => navigation.navigate('RecoverAccount')}>
+            onPress={() => {
+              navigation.goBack();
+            }}>
+            <FontAwesome6
+              name="angle-left"
+              size={30}
+              color={Colors.PrimaryBlack}
+            />
+          </TouchableOpacity>
+        </View>
+
+        <View className="my-10">
+          <Text className="text-2xl font-semibold text-primaryBlack">
+            {t('Verification')}
+          </Text>
+          <Text className="mt-3 text-base font-normal text-SecondaryGrey">
+            {t('Please enter OTP that we send to the mobile number')}
+          </Text>
+        </View>
+
+        {/* Form */}
+        <View className="-mt-5 justify-around">
+          <Form form={form} onFinish={submit}>
+            <Form.Items
+              schema={[
+                {
+                  id: 'otp',
+                  type: 'number',
+                  options: {
+                    rules: [
+                      {
+                        required: true,
+                        message: t('Verification code is required'),
+                      },
+                      {
+                        len: 6,
+                        message: t('Verification code is only 6 digit number'),
+                      },
+                    ],
+                  },
+                },
+              ]}
+            />
+          </Form>
+        </View>
+
+        {/* Resend verification code */}
+        <View className="-mt-1 flex-row flex-wrap">
+          <Text className="text-base font-normal text-primaryBlack">
+            {t("Didn't you get sms?")}
+          </Text>
+          <TouchableOpacity
+            className="items-start"
+            onPress={() =>
+              resendClicked === false
+                ? setResendClicked(true)
+                : setResendClicked(false)
+            }>
             <Text className="text-base font-semibold text-secondaryBlue">
-              {t('Recover Account')}
+              {' '}
+              {t('Resend Code')}
             </Text>
           </TouchableOpacity>
         </View>
-      </ScrollView>
+
+        {/* Button */}
+        <View className="my-8">
+          <Button
+            title="Verify"
+            secondary
+            loading={loading}
+            onPress={() => {
+              Keyboard.dismiss();
+              form.submit();
+            }}
+          />
+        </View>
+
+        {/* Reset account */}
+        <TouchableOpacity
+          className="-mt-3 flex-row justify-end"
+          onPress={() => navigation.navigate('RecoverAccount')}>
+          <Text className="text-base font-semibold text-secondaryBlue">
+            {t('Recover Account')}
+          </Text>
+        </TouchableOpacity>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };

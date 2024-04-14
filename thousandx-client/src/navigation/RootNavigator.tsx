@@ -27,7 +27,7 @@ import {BookingInitiatingScreen} from '../screens/booking-initiation/BookingInit
 import {RecoveryAccountScreen} from '../screens/account-recovery/RecoveryAccountScreen.tsx';
 import {EmailVerificationScreen} from '../screens/account-recovery/EmailVerificationScreen.tsx';
 import {ResetMobileScreen} from '../screens/account-recovery/ResetMobileScreen.tsx';
-import ChatScreen from '../screens/chat/ChatScreen.tsx';
+import {ChatScreen} from '../screens/chat/ChatScreen.tsx';
 import {AddressFormScreen} from '../screens/my-profile/AddressFormScreen.tsx';
 import {OnboardingScreen} from '../screens/splash/OnBoardingScreen.tsx';
 import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
@@ -42,7 +42,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Tab"
+        initialRouteName="Splash"
         screenOptions={{
           headerShown: true,
           headerStyle: {
@@ -63,7 +63,11 @@ export const RootNavigator: React.FC = () => {
           options={{animation: 'slide_from_bottom', headerShown: false}}
         />
         <Stack.Screen name="Profile" component={ProfileScreen} />
-        <Stack.Screen name="EditProfileScreen" component={EditProfile} />
+        <Stack.Screen
+          name="EditProfileScreen"
+          component={EditProfile}
+          options={{title: t('Edit Profile')}}
+        />
         <Stack.Screen
           name="AddressManage"
           component={AddressManage}
@@ -207,7 +211,7 @@ export const RootNavigator: React.FC = () => {
           name="ChatScreen"
           component={ChatScreen}
           options={{
-            title: t('ChatScreen'),
+            title: t('Chat'),
           }}
         />
         <Stack.Screen
@@ -225,7 +229,13 @@ export const RootNavigator: React.FC = () => {
           }}
         />
         <Stack.Screen name="Setting" component={Settings} />
-        <Stack.Screen name="AddressFormScreen" component={AddressFormScreen} />
+        <Stack.Screen
+          name="AddressFormScreen"
+          component={AddressFormScreen}
+          options={{
+            title: t('Address Form'),
+          }}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );

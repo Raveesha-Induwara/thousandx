@@ -292,6 +292,7 @@ const Profile = () => {
               className="flex-row items-center bg-white p-2.5 rounded-xl mx-3 mt-2 mb-56"
               onPress={() => {
                 // Handle logout
+                navigation.navigate('Welcome');
               }}>
               <View className="w-7 items-center">
                 <AntDesign
