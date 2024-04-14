@@ -64,7 +64,11 @@ export const RootNavigator: React.FC = () => {
           options={{animation: 'slide_from_bottom', headerShown: false}}
         />
         <Stack.Screen name="Profile" component={ProfileScreen} />
-        <Stack.Screen name="EditProfileScreen" component={EditProfile} />
+        <Stack.Screen
+          name="EditProfileScreen"
+          component={EditProfile}
+          options={{title: t('Edit Profile')}}
+        />
         <Stack.Screen
           name="AddressManage"
           component={AddressManage}
@@ -215,7 +219,7 @@ export const RootNavigator: React.FC = () => {
           name="ChatScreen"
           component={ChatScreen}
           options={{
-            title: t('ChatScreen'),
+            title: t('Chat'),
           }}
         />
         <Stack.Screen
@@ -233,7 +237,13 @@ export const RootNavigator: React.FC = () => {
           }}
         />
         <Stack.Screen name="Setting" component={Settings} />
-        <Stack.Screen name="AddressFormScreen" component={AddressFormScreen} />
+        <Stack.Screen
+          name="AddressFormScreen"
+          component={AddressFormScreen}
+          options={{
+            title: t('Address Form'),
+          }}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );

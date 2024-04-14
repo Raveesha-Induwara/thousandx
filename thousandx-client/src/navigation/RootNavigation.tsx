@@ -29,7 +29,7 @@ export type RootStackParamList = {
   Setting: undefined;
   AddressFormScreen: undefined;
   ChatScreen: undefined;
-  ChatDisplayScreen: {otherUser: string};
+  ChatList: {otherUser: string};
   Review: undefined;
   BookingInitiation: undefined;
 
