@@ -1,7 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {
   View,
-  Text,
   TextInput,
   TouchableOpacity,
   FlatList,
@@ -11,10 +10,12 @@ import {
   StatusBar,
   ActivityIndicator,
 } from 'react-native';
+import {Text} from '../../components/rneui';
 import {initializeApp} from 'firebase/app';
 import {getDatabase, ref, onValue, push, off, get} from 'firebase/database';
 import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import {Colors} from '../../utils/Colors';
+import {useTranslation} from 'react-i18next';
 
 interface Message {
   text: string;
@@ -46,6 +47,7 @@ const ChatScreen = ({currentUser = 'user1', otherUser = 'user4'}: Props) => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [messageInput, setMessageInput] = useState('');
   const [loading, setLoading] = useState(true);
+  const {t} = useTranslation();
 
   useEffect(() => {
     const chatId1 = `${currentUser}/${otherUser}`;
@@ -126,41 +128,42 @@ const ChatScreen = ({currentUser = 'user1', otherUser = 'user4'}: Props) => {
 
     return (
       <View style={[styles.messageContainer, messageContainerStyle]}>
-        <Text style={styles.messageText}>{item.text}</Text>
+        <Text className="text-primaryWhite">{item.text}</Text>
       </View>
     );
   };
 
   if (loading) {
     return (
-      <View style={styles.loadingContainer}>
+      <View className="flex-1 justify-center items-center bg-primaryWhite">
         <ActivityIndicator size="large" color={Colors.PrimaryBlack} />
       </View>
     );
   }
 
   return (
-    <View style={styles.container}>
+    <View className="flex-1 bg-primaryWhite">
       <StatusBar
         backgroundColor={Colors.PrimaryWhite}
         barStyle={'dark-content'}
       />
       <FlatList
-        data={messages.slice().reverse()}
+        data={messages.slice().reverse()} //Latest send messages display in the bottom of the screen
         renderItem={renderMessage}
         keyExtractor={(_, index) => index.toString()}
-        contentContainerStyle={styles.messageList}
-        inverted
+        inverted //Message block render from bottom to top
       />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={styles.inputContainer}>
+        className="flex-row items-center bg-primaryWhite py-2 px-4 border-t-2 border-t-gray-300">
+        {/*Message text input field */}
         <TextInput
-          style={styles.input}
-          placeholder="Type your message"
+          className="flex-1 h-10 rounded-3xl px-3 border-2 mr-2 border-gray-300"
+          placeholder={t('Type your message')}
           value={messageInput}
           onChangeText={text => setMessageInput(text)}
         />
+        {/*Message send icon */}
         <TouchableOpacity onPress={sendMessage}>
           <EvilIcons name="sc-telegram" size={35} color={Colors.PrimaryBlack} />
         </TouchableOpacity>
@@ -170,21 +173,11 @@ const ChatScreen = ({currentUser = 'user1', otherUser = 'user4'}: Props) => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: Colors.PrimaryWhite,
-  },
-  messageList: {
-    paddingBottom: 10,
-  },
   messageContainer: {
     borderRadius: 8,
     padding: 8,
     marginVertical: 4,
     maxWidth: '80%',
-  },
-  messageText: {
-    color: Colors.PrimaryWhite,
   },
   sentMessage: {
     alignSelf: 'flex-end',
@@ -193,30 +186,6 @@ const styles = StyleSheet.create({
   receivedMessage: {
     alignSelf: 'flex-start',
     backgroundColor: '#001899',
-  },
-  inputContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: Colors.PrimaryWhite,
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    borderTopWidth: 1,
-    borderTopColor: '#CCCCCC',
-  },
-  input: {
-    flex: 1,
-    height: 40,
-    borderWidth: 1,
-    borderColor: '#CCCCCC',
-    borderRadius: 20,
-    paddingHorizontal: 16,
-    marginRight: 8,
-  },
-  loadingContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: Colors.PrimaryWhite,
   },
 });
 
