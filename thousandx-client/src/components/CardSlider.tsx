@@ -6,9 +6,9 @@ import {
   Dimensions,
   Image,
 } from 'react-native';
-import React, {useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import OfferCardImages from '../data/offerCardData';
-import {Colors} from '../utils/Colors';
+import classNames from 'classnames';
 
 // Get screen dimension
 const screenHeight = Dimensions.get('window').height;
@@ -27,11 +27,10 @@ interface OfferCardImagesProps {
   imageLink: string;
 }
 
-const viewConfigRef = {viewAreaCoveragePercentThreshold: 95};
-
 export const CardSlider = () => {
   let flatListRef = useRef<FlatList<OfferCardImagesProps> | null>();
   const [currentIndex, setCurrentIndex] = useState(0);
+  const viewConfigRef = {viewAreaCoveragePercentThreshold: 94};
 
   //only needed if you want to know the index
   const onViewRef = useRef(({changed}: {changed: any}) => {
@@ -43,16 +42,38 @@ export const CardSlider = () => {
     flatListRef.current?.scrollToIndex({animated: true, index: index});
   };
 
+  // Auto Scroll
+  useEffect(() => {
+    let interval = setInterval(() => {
+      if (currentIndex === OfferCardImages.length - 1) {
+        flatListRef.current?.scrollToIndex({animated: true, index: 0});
+      } else {
+        flatListRef.current?.scrollToIndex({
+          animated: true,
+          index: currentIndex + 1,
+        });
+      }
+    }, 3000);
+
+    return () => clearInterval(interval);
+  });
+
+  const getItemLayout = (data: any, index: number) => ({
+    length: screenWidth,
+    offset: screenWidth * index,
+    index: index,
+  });
+
   return (
     <View>
       {/* Carousel FlatList */}
       <FlatList
         className="mt-4 bg-primaryLightGrey"
-        horizontal={true}
         showsHorizontalScrollIndicator={false}
+        horizontal={true}
         pagingEnabled={true}
         snapToInterval={screenWidth}
-        snapToAlignment="center"
+        snapToAlignment="start"
         decelerationRate="normal"
         data={OfferCardImages}
         renderItem={({item}) => {
@@ -62,6 +83,7 @@ export const CardSlider = () => {
         ref={ref => {
           flatListRef.current = ref;
         }}
+        getItemLayout={getItemLayout}
         viewabilityConfig={viewConfigRef}
         onViewableItemsChanged={onViewRef.current}
       />
@@ -70,16 +92,13 @@ export const CardSlider = () => {
       <View className="flex-row justify-center my-5">
         {OfferCardImages.map(({}, index: number) => (
           <TouchableOpacity
-            className="w-2 h-2 mx-1 bg-primaryBlue rounded-full"
-            key={index.toString()}
-            style={[
+            className={classNames(
+              'w-2 h-2 mx-1 bg-SecondaryGrey rounded-full',
               {
-                backgroundColor:
-                  index === currentIndex
-                    ? Colors.PrimaryBlue
-                    : Colors.SecondaryGrey,
+                'bg-primaryBlue': index === currentIndex,
               },
-            ]}
+            )}
+            key={index.toString()}
             onPress={() => scrollToIndex(index)}
           />
         ))}
@@ -90,8 +109,8 @@ export const CardSlider = () => {
 
 const styles = StyleSheet.create({
   Image: {
-    marginHorizontal: RPW(5),
-    width: RPW(90),
+    marginHorizontal: RPW(3),
+    width: RPW(94),
     height: RPH(26),
     resizeMode: 'cover',
     borderRadius: 12,

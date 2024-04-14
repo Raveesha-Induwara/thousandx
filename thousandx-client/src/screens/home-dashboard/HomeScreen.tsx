@@ -154,7 +154,7 @@ export const HomeScreen = ({}) => {
           showsVerticalScrollIndicator={false}>
           {/* Header bar */}
           <View
-            className="bg-secondaryBlue flex-1 flex-row px-8 pt-10 pb-5 items-center justify-items-end"
+            className="bg-secondaryBlue flex-1 flex-row px-8 pt-8 pb-5 items-center justify-items-end"
             style={{paddingHorizontal: RPW(6)}}>
             <View className="flex-grow">
               <TouchableOpacity>
@@ -204,7 +204,7 @@ export const HomeScreen = ({}) => {
 
           {/* Screen Title */}
           <Text
-            className="mt-7 text-lg font-medium text-primaryBlack"
+            className="mt-7 text-base font-medium text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Hello, What needs you?')}
           </Text>
@@ -225,7 +225,7 @@ export const HomeScreen = ({}) => {
 
           {/* Offers Scroller */}
           <Text
-            className="mt-10 text-lg font-medium text-primaryBlack"
+            className="mt-10 text-base font-medium text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Special offers')}
           </Text>
@@ -235,7 +235,7 @@ export const HomeScreen = ({}) => {
 
           {/* Categories Scroller */}
           <Text
-            className="text-lg font-medium text-primaryBlack"
+            className="text-base font-medium text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Categories')}
           </Text>
@@ -252,7 +252,7 @@ export const HomeScreen = ({}) => {
 
           {/* Service Card */}
           <Text
-            className="mt-8 mb-4 text-lg font-medium text-primaryBlack"
+            className="mt-8 mb-4 text-base font-medium text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Services')}
           </Text>

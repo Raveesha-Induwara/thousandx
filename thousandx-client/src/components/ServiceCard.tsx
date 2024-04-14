@@ -55,10 +55,10 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
             style={styles.Image}
           />
           <View className="ml-5">
-            <Text className="mt-1 text-base text-primaryBlack font-medium">
+            <Text className="mt-1 text-sm text-primaryBlack font-medium">
               {firstName} {lastName}
             </Text>
-            <Text className="text-base text-secondaryBlue font-normal">
+            <Text className="text-sm text-secondaryBlue font-normal">
               {subCategory}
             </Text>
           </View>
@@ -66,40 +66,40 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
 
         <View className="mt-2">
           {/* Reviews & Rating */}
-          <View className="mt-2 ml-5 flex-row">
+          <View className="mt-2 ml-3 flex-row">
             <View className="flex-row items-center">
-              <FontAwesome name="star" size={20} color={Colors.PrimaryYellow} />
-              <Text className="ml-2 text-sm font-extrabold text-primaryYellow">
+              <FontAwesome name="star" size={18} color={Colors.PrimaryYellow} />
+              <Text className="ml-2 text-sm font-medium text-primaryYellow">
                 {rating}
               </Text>
             </View>
-            <Text className="ml-10 text-base font-semibold text-SecondaryGrey">
+            <Text className="ml-10 text-sm font-semibold text-SecondaryGrey">
               {noOfReviews}
-              <Text> Reviews</Text>
+              <Text className="text-SecondaryGrey"> Reviews</Text>
             </Text>
           </View>
 
           {/* Location & hourly rate */}
-          <View className="mt-2 ml-5 flex-row">
+          <View className="mt-2 ml-3 flex-row items-center">
             {/* Hourly rate */}
-            <View className="flex-row items-center">
+            <View className="flex-row basis-1/2">
               <EvilIcons
                 name="credit-card"
-                size={25}
+                size={20}
                 color={Colors.PrimaryBlack}
               />
-              <Text className="ml-1 text-base font-normal text-primaryBlack">
+              <Text className="ml-1 text-sm font-normal text-primaryBlack">
                 3000 onwards
               </Text>
             </View>
             {/* Location */}
-            <View className="flex-row ml-5 items-center">
+            <View className="flex-row ml-5">
               <EvilIcons
                 name="location"
-                size={25}
+                size={20}
                 color={Colors.PrimaryBlack}
               />
-              <Text className="ml-1 text-base font-normal text-primaryBlack">
+              <Text className="ml-1 text-sm font-normal text-primaryBlack">
                 {homeTown}
               </Text>
             </View>
