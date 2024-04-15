@@ -15,7 +15,7 @@ import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {ReviewDetails} from '../../data/ReviewDetails';
-import {useConnection} from '@sezenta/react-native-connection';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -33,6 +33,7 @@ const RPH = (percentage: number) => {
 
 export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
   const navigation = useNav();
+  const user = useUser();
   const {t} = useTranslation();
   const connection = useConnection();
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -154,7 +155,13 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
             <View className="flex flex-row space-x-5">
               <Pressable
                 onPress={() => {
-                  navigation.navigate('ChatScreen');
+                  navigation.navigate(
+                    'ChatScreen',
+                    {
+                      currentUser: user.phone,
+                      otherUser: taskerDetails.phone,
+                    }, // route to the chat screen to identify the relevant receiver and sender,
+                  );
                 }}>
                 <Icon name="message" color={Colors.SecondaryBlue} size={20} />
               </Pressable>
