@@ -28,7 +28,7 @@ export type RootStackParamList = {
   Service_Filter: undefined;
   Setting: undefined;
   AddressFormScreen: undefined;
-  ChatScreen: {currentUser: 'user1'; otherUser: 'user4'};
+  ChatScreen: {currentUser: string; otherUser: string};
   ChatList: {otherUser: string};
   Review: undefined;
   BookingInitiation: undefined;
