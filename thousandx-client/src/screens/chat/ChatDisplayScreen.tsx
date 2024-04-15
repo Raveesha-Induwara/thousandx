@@ -26,7 +26,7 @@ const ChatDisplayScreen = () => {
   console.log(user, '-----------------------------');
   useEffect(() => {
     // Fetch chats for the current user from Firebase
-    const currentUser = 'user1'; // Replace 'user1' with the current user's ID
+    const currentUser = user.phone; // Replace 'user' with the current user's ID
     const chatsRef = ref(getDatabase(), 'messages');
     onValue(chatsRef, snapshot => {
       if (snapshot.val()) {
@@ -42,17 +42,18 @@ const ChatDisplayScreen = () => {
             Object.keys(chat.messages).includes(currentUser),
         );
         setChats(userChats);
+        console.log(userChats); //console------------------------------------------------
       } else {
         setChats([]);
       }
       setLoading(false); // Set loading to false when chats are loaded
     });
-  }, []);
+  }, [user.phone]);
 
   const navigateToChat = (otherUserId: string) => {
     navigation.navigate(
       'ChatScreen',
-      {otherUser: otherUserId}, // route to the chat screen to identify the relevant receiver,
+      {currentUser: user.phone, otherUser: otherUserId}, // route to the chat screen to identify the relevant receiver and sender,
     );
   };
 
@@ -70,7 +71,7 @@ const ChatDisplayScreen = () => {
           text: 'Delete',
           onPress: () => {
             // Delete chat from Firebase Realtime Database
-            const currentUser = 'user1'; // Replace 'user1' with the current user's ID
+            const currentUser = user.phone; // Replace 'user1' with the current user's ID
             const chatRef = ref(
               getDatabase(),
               `messages/${currentUser}/${otherUserId}`,
@@ -112,7 +113,7 @@ const ChatDisplayScreen = () => {
   }
 
   return (
-    <View className="flex-1 bg-primaryWhite pt-20 px-3">
+    <View className="flex-1 bg-primaryWhite pt-10 px-3">
       <FlatList
         data={chats}
         renderItem={renderChatItem}
