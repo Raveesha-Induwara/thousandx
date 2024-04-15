@@ -43,7 +43,10 @@ export const TabNavigator = () => {
           } else if (route.name === 'Bookings' || route.name === 'සේවාවන්') {
             iconName = focused ? 'bars' : 'bars';
             return <AntDesign name={iconName} size={33} color={color} />;
-          } else if (route.name === 'Chat') {
+          } else if (
+            route.name === 'Chat List' ||
+            route.name === 'කතාබස් ලැයිස්තුව'
+          ) {
             iconName = focused ? 'chatbubbles-outline' : 'chatbubbles-outline';
           } else if (route.name === 'Profile') {
             iconName = focused
@@ -82,10 +85,14 @@ export const TabNavigator = () => {
         }}
       />
       <Tab.Screen
-        name="Chat"
+        name={t('Chat List')}
         component={ChatDisplayScreen}
         options={{
+          headerShown: true,
+          headerShadowVisible: true,
           tabBarLabel: t('Chat'),
+          headerTitleAlign: 'center',
+          headerTitleStyle: {fontSize: 22, fontWeight: 'bold'},
         }}
       />
       <Tab.Screen
