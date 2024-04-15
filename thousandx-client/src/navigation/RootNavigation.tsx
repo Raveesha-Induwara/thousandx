@@ -10,6 +10,8 @@ export type RootStackParamList = {
   TrackService: {bookingId: string};
   OrderInvoice: {invoiceId: string};
   LanguageSelectionScreen: undefined;
+  PrivacyPolicyScreen: undefined;
+  TermOfUseScreen: undefined;
   Tab: undefined;
   Notification: undefined;
 
