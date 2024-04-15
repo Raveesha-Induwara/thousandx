@@ -152,7 +152,6 @@ const Profile = () => {
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
               onPress={() => {
                 // Navigating to manage address screen
-                //add the screen name
                 navigation.navigate('AddressManage');
               }}>
               <View className="w-9 items-center">
@@ -176,7 +175,6 @@ const Profile = () => {
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
               onPress={() => {
                 // Navigating to Language screen
-                //add the screen name
                 navigation.navigate('LanguageSelectionScreen');
               }}>
               <View className="w-9 items-center">
@@ -196,7 +194,6 @@ const Profile = () => {
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
               onPress={() => {
                 // Navigating to Settings screen
-                //add the screen name
                 navigation.navigate('LanguageSelectionScreen');
               }}>
               <View className="w-9 items-center">
@@ -220,7 +217,6 @@ const Profile = () => {
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
               onPress={() => {
                 // Navigating to Help & FAQ screen
-                //add the screen name
                 navigation.navigate('LanguageSelectionScreen');
               }}>
               <View className="w-9 items-center">
@@ -244,8 +240,7 @@ const Profile = () => {
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
               onPress={() => {
                 // Navigating to  Privacy and Policy screen
-                //add the screen name
-                navigation.navigate('LanguageSelectionScreen');
+                navigation.navigate('PrivacyPolicyScreen');
               }}>
               <View className="w-9 items-center">
                 <AntDesign
@@ -263,13 +258,12 @@ const Profile = () => {
                 <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
               </View>
             </TouchableOpacity>
-            {/*Add the tab of  Privacy and Policy screen*/}
+            {/*Add the tab of Term of use screen*/}
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
               onPress={() => {
-                // Navigating to  Privacy and Policy screen
-                //add the screen name
-                navigation.navigate('LanguageSelectionScreen');
+                // Navigating to  Term of use screen
+                navigation.navigate('TermOfUseScreen');
               }}>
               <View className="w-9 items-center">
                 <AntDesign
@@ -292,6 +286,7 @@ const Profile = () => {
               className="flex-row items-center bg-white p-2.5 rounded-xl mx-3 mt-2 mb-56"
               onPress={() => {
                 // Handle logout
+                //also need to expire the JWD token
                 navigation.navigate('Welcome');
               }}>
               <View className="w-7 items-center">

@@ -58,7 +58,6 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
       const res = connection.get(`tasker/${route.params.taskerID}`);
       res.then(response => {
         setTaskerDetails(response.data);
-        console.log(response.data);
       });
       setIsLoading(false);
     } catch (e) {
@@ -154,7 +153,9 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
             <View className="flex flex-row space-x-5">
               <Pressable
                 onPress={() => {
-                  navigation.navigate('ChatScreen');
+                  navigation.navigate('ChatScreen', {
+                    phone: taskerDetails.phone,
+                  });
                 }}>
                 <Icon name="message" color={Colors.SecondaryBlue} size={20} />
               </Pressable>

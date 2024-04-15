@@ -34,6 +34,8 @@ import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
 import {TaskerProfileScreen} from '../screens/tasker-profile/TaskerProfileScreen.tsx';
 import {useTranslation} from 'react-i18next';
 import {TestScreen} from '../screens/test/TestScreen.tsx';
+import PrivacyPolicyScreen from '../screens/my-profile/PrivacyPolicyScreen.tsx';
+import TermsOfUseScreen from '../screens/my-profile/TermOfUseScreen.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -234,6 +236,20 @@ export const RootNavigator: React.FC = () => {
           component={AddressFormScreen}
           options={{
             title: t('Address Form'),
+          }}
+        />
+        <Stack.Screen
+          name="PrivacyPolicyScreen"
+          component={PrivacyPolicyScreen}
+          options={{
+            title: t('Privacy & Data Policy'),
+          }}
+        />
+        <Stack.Screen
+          name="TermOfUseScreen"
+          component={TermsOfUseScreen}
+          options={{
+            title: t('Terms of use'),
           }}
         />
       </Stack.Navigator>

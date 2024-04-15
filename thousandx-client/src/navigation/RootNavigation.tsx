@@ -10,6 +10,8 @@ export type RootStackParamList = {
   TrackService: {bookingId: string};
   OrderInvoice: {invoiceId: string};
   LanguageSelectionScreen: undefined;
+  PrivacyPolicyScreen: undefined;
+  TermOfUseScreen: undefined;
   Tab: undefined;
   Notification: undefined;
 
@@ -28,8 +30,8 @@ export type RootStackParamList = {
   Service_Filter: undefined;
   Setting: undefined;
   AddressFormScreen: undefined;
-  ChatScreen: {currentUser: 'user1'; otherUser: 'user4'};
-  ChatList: {otherUser: string};
+  ChatScreen: {phone: string};
+  ChatList: {phone: string};
   Review: undefined;
   BookingInitiation: undefined;
 
