@@ -1,0 +1,123 @@
+import React from 'react';
+import {Dimensions, StyleSheet} from 'react-native';
+import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import {Colors} from '../utils/Colors';
+import {CalenderScreen} from '../screens/calender/CalenderScreen';
+import {useTranslation} from 'react-i18next';
+import {ChatScreen} from '../screens/chat/ChatScreen';
+import TaskScreen from '../screens/Tasks/TaskScreen';
+import {ProfileScreen} from '../screens/profile/ProfileScreen';
+
+// Get screen dimension
+const screenHeight = Dimensions.get('window').height;
+
+// RPH is a function to set responsive height
+const RPH = (percentage: number) => {
+  return (percentage / 100) * screenHeight;
+};
+
+const Tab = createBottomTabNavigator();
+
+export const TabNavigator = () => {
+  const {t} = useTranslation();
+  return (
+    <Tab.Navigator
+      initialRouteName="Calender"
+      screenOptions={({route}) => ({
+        tabBarShowLabel: true,
+        tabBarLabelStyle: styles.tabBarLabelStyle,
+        tabBarHideOnKeyboard: true,
+        tabBarActiveTintColor: Colors.PrimaryBlack,
+        headerShown: false,
+        tabBarStyle: styles.tabBarStyle,
+
+        // eslint-disable-next-line react/no-unstable-nested-components
+        tabBarIcon: ({focused, color}) => {
+          let iconName;
+
+          if (route.name === 'Calender'||route.name ==='දින දර්ශනය') {
+            iconName = focused ? 'calendar-outline' : 'calendar-outline';
+          } else if (route.name === 'Tasks' || route.name === 'කාර්යයන්') {
+            iconName = focused ? 'bars' : 'bars';
+            return <AntDesign name={iconName} size={33} color={color} />;
+          } else if (
+            route.name === 'Chat List' ||
+            route.name === 'කතාබස් ලැයිස්තුව'
+          ) {
+            iconName = focused ? 'chatbubbles-outline' : 'chatbubbles-outline';
+          } else if (route.name === 'Profile' || route.name === 'ගිණුම'  ) {
+            iconName = focused
+              ? 'account-circle-outline'
+              : 'account-circle-outline';
+            return (
+              <MaterialCommunityIcons name={iconName} size={32} color={color} />
+            );
+          }
+          // You can return any component that you like here!
+          return (
+            <Ionicons
+              name={iconName ?? 'defaultIcon'}
+              size={30}
+              color={color}
+            />
+          );
+        },
+      })}>
+      <Tab.Screen
+        name="Calender"
+        component={CalenderScreen}
+        options={{
+          tabBarLabel: t('Calender'),
+        }}
+      />
+      <Tab.Screen
+        name={t('Tasks')}
+        component={TaskScreen}
+        options={{
+          headerShown: true,
+          headerShadowVisible: true,
+          tabBarLabel: t('My Tasks'),
+          headerTitleAlign: 'center',
+          headerTitleStyle: {fontSize: 22, fontWeight: 'bold'},
+        }}
+      />
+      <Tab.Screen
+        name={t('Chat List')}
+        component={ChatScreen}
+        options={{
+          headerShown: true,
+          headerShadowVisible: true,
+          tabBarLabel: t('Chat'),
+          headerTitleAlign: 'center',
+          headerTitleStyle: {fontSize: 22, fontWeight: 'bold'},
+        }}
+      />
+      <Tab.Screen
+        name={t("Profile")}
+        component={ProfileScreen}
+        options={{
+          tabBarLabel: t('Profile'),
+        }}
+      />
+    </Tab.Navigator>
+  );
+};
+
+const styles = StyleSheet.create({
+  tabBarStyle: {
+    height: RPH(9),
+    position: 'absolute',
+    backgroundColor: Colors.PrimaryWhite,
+    elevation: 2,
+  },
+  tabBarLabelStyle: {
+    marginTop: -8,
+    marginBottom: 6,
+    fontWeight: 'normal',
+    fontSize: 14,
+    textAlign: 'center',
+  },
+});

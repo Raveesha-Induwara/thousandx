@@ -82,7 +82,7 @@ export const WelcomeScreen: React.FC = () => {
           </View>
         </View>
 
-        <View className="flex-row mx-1 my-5 justify-between">
+        <View className="flex-row justify-between mx-1 my-5">
           <TouchableOpacity onPress={() => changeLanguage('si')}>
             <Text className="text-lg font-normal text-secondaryBlack">
               {t('Sinhala')}
@@ -96,7 +96,7 @@ export const WelcomeScreen: React.FC = () => {
         </View>
 
         <View
-          className="relative mx-auto flex-row items-center"
+          className="relative flex-row items-center mx-auto"
           style={{marginTop: RPH(8)}}>
           <Text className="text-base font-normal text-secondaryBlack">
             {t('Already have an account?')}

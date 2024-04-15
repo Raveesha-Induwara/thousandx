@@ -2,27 +2,26 @@ import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {FC, PropsWithChildren} from 'react';
 import {RouteProp, useNavigation} from '@react-navigation/native';
 export type RootStackParamList = {
-//   Profile: undefined;
-//   EditProfileScreen: undefined;
-//   TaskerProfile: undefined;
-//   Scheduling: undefined;
-//   AddressManage: undefined;
-//   BookingDetails: {bookingId: string};
-//   TrackService: {bookingId: string};
-//   OrderInvoice: {invoiceId: string};
-//   LanguageSelectionScreen: undefined;
-//   Tab: undefined;
-//   Notification: undefined;
-//   Explore: {mainCategory: string; subCategory: string};
+  //   Profile: undefined;
+  //   EditProfileScreen: undefined;
+  //   TaskerProfile: undefined;
+  //   Scheduling: undefined;
+  //   AddressManage: undefined;
+  //   BookingDetails: {bookingId: string};
+  //   TrackService: {bookingId: string};
+  //   OrderInvoice: {invoiceId: string};
+  //   LanguageSelectionScreen: undefined;
+  Tab: undefined;
+  //   Notification: undefined;
+  //   Explore: {mainCategory: string; subCategory: string};
   Splash: undefined;
   OnBoarding: undefined;
   Welcome: undefined;
-  SignUp: undefined;
+  SignUpRole: undefined;
   SignIn: undefined;
-  SignInVerification:undefined;
-  //  {
-  //   phone: string;
-  //   mode: 'login' | 'signup'
+  SignUpForm: {phone: string};
+  SignUpMobile: {role: 'individual' | 'business'};
+  Verification: {phone: string; mode: 'login' | 'signup'};
   // };
   // RecoverAccount: undefined;
   // EmailVerification: {mail: string};
@@ -30,9 +29,9 @@ export type RootStackParamList = {
   // Review: undefined;
   // BookingInitiation: undefined;
   //ServiceCard: {id:string, category:string, image_link:ImageProps, average_rating:string, no_of_reviews:string};
-//   ChatScreen: undefined;
-//   PaymentMethod: undefined;
-//   CompletedOrder: undefined;
+  //   ChatScreen: undefined;
+  //   PaymentMethod: undefined;
+  //   CompletedOrder: undefined;
 };
 
 export type NavigationHookType = NativeStackNavigationProp<RootStackParamList>;

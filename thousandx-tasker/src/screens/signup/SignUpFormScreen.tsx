@@ -5,12 +5,10 @@ import {
   StyleSheet,
   View,
   Keyboard,
-  Image,
 } from 'react-native';
 import {Button, Text} from '../../components/rneui';
-import {Colors} from '../../utils/Colors';
-import {ScrollView, TouchableOpacity} from '../../components/rneui';
-import {useNav} from '../../navigation/RootNavigation';
+import {ScrollView} from '../../components/rneui';
+import {Screen, useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import Form from '../../components/form';
 import {useConnection} from '@sezenta/react-native-connection';
@@ -28,33 +26,31 @@ const RPH = (percentage: number) => {
   return (percentage / 100) * screenHeight;
 };
 
-export const SignUpFormScreen = () => {
+export const SignUpFormScreen: Screen<'SignUpForm'> = () => {
   const navigation = useNav();
   const {t} = useTranslation();
   const [form] = Form.useForm();
   const [loading, setLoading] = useState<boolean>(false);
-  // const connection = useConnection();
-  const [isMobileNumberEntered, setIsMobileNumberEntered] = useState<boolean>(false);
+  const connection = useConnection();
+  const [isMobileNumberEntered, setIsMobileNumberEntered] =
+    useState<boolean>(false);
 
-  // const submit = useCallback(
-  //   async (values: any) => {
-  //     setLoading(true);
-  //     try {
-  //       await connection.post('auth/login/client/create-otp', values);
-  //       navigation.navigate('Verification', {
-  //         phone: values.phone,
-  //         mode: 'login',
-  //       });
-  //     } catch (e) {
-  //       if (!setValidationErrors(form, e)) {
-  //         console.error('Error', e);
-  //       }
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   },
-  //   [connection, form, navigation],
-  // );
+  const submit = useCallback(
+    async (values: any) => {
+      setLoading(true);
+      try {
+        // await connection.post('auth/login/client/create-otp', values);
+        navigation.navigate('Tab');
+      } catch (e) {
+        if (!setValidationErrors(form, e)) {
+          console.error('Error', e);
+        }
+      } finally {
+        setLoading(false);
+      }
+    },
+    [connection, form, navigation],
+  );
 
   // const submit = navigation.navigate('SignInVerification')
 
@@ -70,7 +66,7 @@ export const SignUpFormScreen = () => {
           marginHorizontal: RPW(8),
           marginTop: RPH(10),
         }}>
-        <View className="my-8 items-center">
+        <View className="items-center my-8">
           <Text className="text-2xl font-semibold text-primaryBlack">
             {t('Get Started Already')}!
           </Text>
@@ -80,9 +76,7 @@ export const SignUpFormScreen = () => {
         </View>
 
         {/* Form */}
-        <Form form={form} onValuesChange={handleFormChange}
-        // onFinish={navigation.navigate('Verification',{phone: values.phone,})}
-        >
+        <Form form={form} onValuesChange={handleFormChange} onFinish={submit}>
           <Form.Items
             schema={[
               {
@@ -139,24 +133,19 @@ export const SignUpFormScreen = () => {
       </ScrollView>
 
       {/* Button */}
-      <View className="mb-8">
+      <View className="mx-6 mb-8">
         <Button
           loading={loading}
           title={t('SignUp')}
-          buttonStyle={{
-            marginHorizontal: RPW(8),
-            backgroundColor: Colors.SecondaryBlue,
+          onPress={() => {
+            //navigation.navigate('Tab')
+            Keyboard.dismiss();
+            form.submit();
           }}
           // onPress={() => {
-          //   // navigation.navigate('SignInVerification')
-          //   // Keyboard.dismiss();
-          //   // form.submit();
-            
+          //   navigation.navigate('Tab');
           // }}
-
-          onPress={() => {
-            navigation.navigate('MobileNumber')
-          }}
+          secondary
         />
       </View>
     </KeyboardAvoidingView>

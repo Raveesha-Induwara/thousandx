@@ -2,14 +2,17 @@ import React from 'react';
 import {NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {RootStackParamList} from './RootNavigation';
-import { Colors } from '../utils/Colors';
+import {Colors} from '../utils/Colors';
 //screens
-import { WelcomeScreen } from '../screens/welcome/WelcomeScreen';
-import { SignUpScreen } from '../screens/signup/SignUpScreen';
+import {WelcomeScreen} from '../screens/welcome/WelcomeScreen';
+import {SignUpRoleScreen} from '../screens/signup/SignUpRoleScreen';
+import {SignUpMobileNumberScreen} from '../screens/signup/SignUpMobileNumberScreen';
 import {SignInScreen} from '../screens/signin/SignInScreen';
-import { OnboardingScreen } from '../screens/splash/OnBoardingScreen';
-import { SignInVerificationScreen } from '../screens/signin/SignInVerificationScreen';
-
+import {OnboardingScreen} from '../screens/splash/OnBoardingScreen';
+import {SignUpFormScreen} from '../screens/signup/SignUpFormScreen';
+import {VerificationScreen} from '../screens/mobile-verfication/verificationScreen';
+import {SplashScreen} from '../screens/splash/SplashScreen';
+import {TabNavigator} from './TabNavigator';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -17,25 +20,34 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="OnBoarding"
+        initialRouteName="Splash"
         screenOptions={{
-          headerShown: false,
+          headerShown: true,
           headerStyle: {
-            backgroundColor: Colors.PrimaryBlue,
+            backgroundColor: Colors.PrimaryWhite,
           },
-          headerShadowVisible: false,
-          headerTintColor: Colors.PrimaryWhite,
+
+          headerShadowVisible: true,
+          headerTintColor: Colors.PrimaryBlack,
+          headerTitleAlign: 'center',
           headerTitleStyle: {
             fontWeight: 'bold',
           },
           //statusBarColor: Colors.PrimaryBlue,
         }}>
-        
         <Stack.Screen
           name="OnBoarding"
           component={OnboardingScreen}
           options={{
             title: 'On Board Screen',
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="Splash"
+          component={SplashScreen}
+          options={{
+            headerShown: false,
           }}
         />
         <Stack.Screen
@@ -43,6 +55,7 @@ export const RootNavigator: React.FC = () => {
           component={WelcomeScreen}
           options={{
             title: 'Welcome',
+            headerShown: false,
           }}
         />
         <Stack.Screen
@@ -50,22 +63,50 @@ export const RootNavigator: React.FC = () => {
           component={SignInScreen}
           options={{
             title: 'SignIn',
+            headerShown: false,
           }}
         />
         <Stack.Screen
-          name="SignInVerification"
-          component={SignInVerificationScreen}
+          name="SignUpRole"
+          component={SignUpRoleScreen}
           options={{
-            title: 'SignInVerification',
-          }}
-        />
-        <Stack.Screen
-          name="SignUp"
-          component={SignUpScreen}
-          options={{
+            headerShown: false,
             title: 'SignUp',
           }}
         />
+        <Stack.Screen
+          name="SignUpMobile"
+          component={SignUpMobileNumberScreen}
+          options={{
+            headerShown: false,
+            title: 'SignUp',
+          }}
+        />
+        <Stack.Screen
+          name="SignUpForm"
+          component={SignUpFormScreen}
+          options={{
+            title: 'SignUp Form',
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="Verification"
+          component={VerificationScreen}
+          options={{
+            title: 'Mobile Verification',
+            headerShown: true,
+            headerTitleAlign: 'left',
+          }}
+        />
+        <Stack.Screen
+          name="Tab"
+          component={TabNavigator}
+          options={{
+            headerShown: false,
+          }}
+        />
+
         {/* <Stack.Screen
           name="RecoverAccount"
           component={RecoveryAccountScreen}

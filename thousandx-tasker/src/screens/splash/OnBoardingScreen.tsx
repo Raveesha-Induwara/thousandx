@@ -5,6 +5,7 @@ import Onboarding from 'react-native-onboarding-swiper';
 import {useNav} from '../../navigation/RootNavigation';
 import {Colors} from '../../utils/Colors';
 import classNames from 'classnames';
+import {FONT_FAMILY} from '../../../App';
 
 // Get screen dimension
 const screenHeight = Dimensions.get('window').height;
@@ -24,7 +25,7 @@ const color = (isLight: boolean) => backgroundColor(!isLight);
 
 const Done = ({isLight, ...props}: any) => (
   <Button
-    title={'Done'}
+    title={'Next'}
     buttonStyle={{
       backgroundColor: backgroundColor(isLight),
     }}
@@ -108,36 +109,11 @@ export const OnboardingScreen = () => {
           backgroundColor: Colors.PrimaryWhite,
           image: (
             <Image
-              source={require('../../assets/app-images/onboarding-1.png')}
+              source={require('../../assets/app-images/onboarding-1.jpg')}
               style={styles.ImageStyles}
             />
           ),
-          title: 'Unlock your business potential, Build, grow, and excel with ease',
-          subtitle:
-            'Our platform is designed to simplify business operations for service providers, offering seamless tools to expand your business while fostering a dedicated customer base.',
-        },
-        {
-          backgroundColor: Colors.PrimaryWhite,
-          image: (
-            <Image
-              source={require('../../assets/app-images/onboarding-2.png')}
-              style={styles.ImageStyles}
-            />
-          ),
-          title: 'Empowering service providers to thrive and connect with customers seamlessly',
-          subtitle:
-            'We equip service providers with tools for seamless engagement and operations, connecting your services with your audience effortlessly.',
-        },
-        {
-          backgroundColor: Colors.PrimaryWhite,
-          image: (
-            <Image
-              source={require('../../assets/app-images/onboarding-3.png')}
-              style={styles.ImageStyles}
-            />
-          ),
-          title:
-            'Show your business to 1000+ ready customers.....',
+          title: 'Show your business to 1000+ ready customers.....',
           subtitle:
             'Are you struggling with the finding customers, or have an issue with your visibility and accessibility? well, we got you covered!',
         },
@@ -145,15 +121,41 @@ export const OnboardingScreen = () => {
           backgroundColor: Colors.PrimaryWhite,
           image: (
             <Image
-              source={require('../../assets/app-images/onboarding-4.png')}
+              source={require('../../assets/app-images/onboarding-2.jpg')}
               style={styles.ImageStyles}
             />
           ),
           title:
-            'Empower providers with tools for seamless customer connections.',
+            'Unlock your business potential, Build, grow, and excel with ease',
           subtitle:
-            'Ascend to new business heights, fostering enduring customer relationships efficiently',
+            'Our platform is designed to simplify business operations for service providers, offering seamless tools to expand your business while fostering a dedicated customer base.',
         },
+        {
+          backgroundColor: Colors.PrimaryWhite,
+          image: (
+            <Image
+              source={require('../../assets/app-images/onboarding-3.jpg')}
+              style={styles.ImageStyles}
+            />
+          ),
+          title:
+            'Empowering service providers to thrive and connect with customers seamlessly',
+          subtitle:
+            'We equip service providers with tools for seamless engagement and operations, connecting your services with your audience effortlessly.',
+        },
+        // {
+        //   backgroundColor: Colors.PrimaryWhite,
+        //   image: (
+        //     <Image
+        //       source={require('../../assets/app-images/onboarding-4.png')}
+        //       style={styles.ImageStyles}
+        //     />
+        //   ),
+        //   title:
+        //     'Empower providers with tools for seamless customer connections.',
+        //   subtitle:
+        //     'Ascend to new business heights, fostering enduring customer relationships efficiently',
+        // },
       ]}
     />
   );
@@ -171,17 +173,19 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   TitleStyles: {
-    marginTop: -15,
+    marginTop: -20,
     fontSize: 20,
     fontWeight: 'bold',
     lineHeight: 28,
     color: Colors.PrimaryBlack,
+    fontFamily: FONT_FAMILY,
   },
   SubTitleStyles: {
-    marginTop: 15,
-    fontSize: 18,
+    marginTop: 10,
+    fontSize: 16,
     fontWeight: 'normal',
     lineHeight: 24,
     color: Colors.PrimaryBlack,
+    fontFamily: FONT_FAMILY,
   },
 });
