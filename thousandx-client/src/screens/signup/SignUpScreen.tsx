@@ -37,10 +37,15 @@ export const SignUpScreen: React.FC = () => {
   const submit = useCallback(
     async (values: any) => {
       setLoading(true);
+      let phoneNo = values.phone;
+      if (phoneNo[0] === '0') {
+        phoneNo = phoneNo.substring(1);
+      }
+      const phone = '+94' + phoneNo;
       try {
-        await connection.post('auth/signup/client/create-otp', values);
+        await connection.post('auth/signup/client/create-otp', {phone: phone});
         navigation.navigate('Verification', {
-          phone: values.phone,
+          phone: phone,
           mode: 'signup',
         });
       } catch (e) {

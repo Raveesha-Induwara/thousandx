@@ -38,10 +38,15 @@ export const SignInScreen = () => {
   const submit = useCallback(
     async (values: any) => {
       setLoading(true);
+      let phoneNo = values.phone;
+      if (phoneNo[0] === '0') {
+        phoneNo = phoneNo.substring(1);
+      }
+      const phone = '+94' + phoneNo;
       try {
-        await connection.post('auth/login/client/create-otp', values);
+        await connection.post('auth/login/client/create-otp', {phone: phone});
         navigation.navigate('Verification', {
-          phone: values.phone,
+          phone: phone,
           mode: 'login',
         });
       } catch (e) {
