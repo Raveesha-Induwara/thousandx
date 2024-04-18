@@ -17,6 +17,7 @@ import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import {Colors} from '../../utils/Colors';
 import {useTranslation} from 'react-i18next';
 import {Screen} from '../../navigation/RootNavigation';
+import {useUser} from '@sezenta/react-native-connection';
 
 interface Message {
   text: string;
@@ -40,14 +41,17 @@ const firebaseConfig = {
 const firebaseApp = initializeApp(firebaseConfig);
 
 export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
+  const otherUser = route.params.phone;
+  const currentUser = useUser();
+  //console.log(otherUser, 'AND', currentUser.phone);
   const [messages, setMessages] = useState<Message[]>([]);
   const [messageInput, setMessageInput] = useState('');
   const [loading, setLoading] = useState(true);
   const {t} = useTranslation();
 
   useEffect(() => {
-    const chatId1 = `${route.params.currentUser}/${route.params.otherUser}`;
-    const chatId2 = `${route.params.otherUser}/${route.params.currentUser}`;
+    const chatId1 = `${currentUser.phone}/${otherUser}`;
+    const chatId2 = `${otherUser}/${currentUser.phone}`;
 
     const messagesRef1 = ref(getDatabase(firebaseApp), `messages/${chatId1}`);
     const messagesRef2 = ref(getDatabase(firebaseApp), `messages/${chatId2}`);
@@ -67,20 +71,20 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
       off(messagesRef1, 'value');
       off(messagesRef2, 'value');
     };
-  }, [route.params.currentUser, route.params.otherUser]);
+  }, [currentUser.phone, otherUser]);
 
   const sendMessage = () => {
     if (messageInput.trim() !== '') {
       const newMessage: Message = {
         text: messageInput,
         timestamp: new Date().getTime(),
-        senderId: route.params.currentUser,
-        receiverId: route.params.otherUser,
+        senderId: currentUser.phone,
+        receiverId: otherUser,
       };
 
       const receiverChatRef = ref(
         getDatabase(firebaseApp),
-        `messages/${route.params.otherUser}/${route.params.currentUser}`,
+        `messages/${otherUser}/${currentUser.phone}`,
       );
 
       // Check if the receiver's chat already exists
@@ -99,7 +103,7 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
             // If receiver's chat doesn't exist, create a new chat node and push the message
             const senderChatRef = ref(
               getDatabase(firebaseApp),
-              `messages/${route.params.currentUser}/${route.params.otherUser}`,
+              `messages/${currentUser.phone}/${otherUser}`,
             );
             push(senderChatRef, newMessage)
               .then(() => {
@@ -117,7 +121,7 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
   };
 
   const renderMessage = ({item}: {item: Message}) => {
-    const isSentByCurrentUser = item.senderId === route.params.currentUser;
+    const isSentByCurrentUser = item.senderId === currentUser.phone;
     const messageContainerStyle = isSentByCurrentUser
       ? styles.sentMessage
       : styles.receivedMessage;

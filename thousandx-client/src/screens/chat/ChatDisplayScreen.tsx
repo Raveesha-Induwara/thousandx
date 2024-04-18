@@ -23,10 +23,10 @@ const ChatDisplayScreen = () => {
   const navigation = useNavigation();
   const [loading, setLoading] = useState(true); // Loading state
   const user = useUser();
+  const currentUser: string = user.phone; // The current user's ID
 
   useEffect(() => {
     // Fetch chats for the current user from Firebase
-    const currentUser: string = user.phone; // The current user's ID
     const chatsRef = ref(getDatabase(), `messages/${currentUser}`); // Reference to the Firebase Realtime Database location for fetching chats of the current user
     onValue(chatsRef, snapshot => {
       if (snapshot.val()) {
@@ -36,19 +36,21 @@ const ChatDisplayScreen = () => {
           messages: chatsData[otherUserId],
         })); // Map the chat data into an array of objects containing the user ID and corresponding messages
         setChats(chatsArray);
+        console.log('----', chats);
       } else {
         setChats([]);
       }
       setLoading(false); // Set loading to false when chats are loaded
     });
-  }, [user.phone]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser]);
 
   // Function to navigate to the chat screen
   const navigateToChat = (otherUserId: string) => {
-    navigation.navigate('ChatScreen', {
-      currentUser: user.phone,
-      otherUser: otherUserId,
-    });
+    navigation.navigate(
+      'ChatScreen',
+      {phone: otherUserId}, // route to the chat screen to identify the relevant receiver,
+    );
   };
 
   // Function to delete a chat

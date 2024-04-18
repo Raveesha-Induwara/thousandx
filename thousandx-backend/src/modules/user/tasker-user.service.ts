@@ -55,6 +55,19 @@ export class TaskerService {
     return tasker.toJSON();
   }
 
+  async getProfileURL(phone: string): Promise<object> {
+    const tasker = await this.userModel.findOne({ phone: phone }).exec();
+    if (!tasker) {
+      throw new NotFoundException("Invalid Tasker ID");
+    }
+    const result = {
+      firstName: tasker.firstName,
+      lastName: tasker.lastName,
+      profilePic: tasker.profilePic ? tasker.profilePic : 'undefined'
+    }
+    return result;
+  }
+
   async createUser(request: CreateTaskerDto): Promise<Tasker> {
     const user = await this.userModel.findOne({
       mobileNo: request.phone,

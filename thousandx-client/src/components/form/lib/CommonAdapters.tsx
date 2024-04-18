@@ -151,15 +151,30 @@ export default class CommonAdapters {
       message: 'Should be valid phone number',
       validator: async (_: any, value: any) => {
         //console.log('XXXXX', value);
-        if (value === undefined || value === '') {
-          //console.log('XXXXXY', value);
+        // if (value === undefined || value === '') {
+        //   //console.log('XXXXXY', value);
+        //   return;
+        // }
+        // if (!value || isValidPhoneNumber(value)) {
+        //   //console.log('XXXXXZ', value);
+        //   return;
+        // } else {
+        //   //console.log('XXXXXE', value);
+        //   throw Error('Invalid phone number');
+        // }
+
+        const newValue = '+94' + value;
+        // console.log('XXXXX', newValue)
+
+        if (newValue === undefined || newValue === '') {
+          //console.log('XXXXXY', newValue);
           return;
         }
-        if (!value || isValidPhoneNumber(value)) {
-          //console.log('XXXXXZ', value);
+        if (!newValue || isValidPhoneNumber(newValue)) {
+          //console.log('XXXXXZ', newValue);
           return;
         } else {
-          //console.log('XXXXXE', value);
+          //console.log('XXXXXE', newValue);
           throw Error('Invalid phone number');
         }
       },

@@ -25,7 +25,7 @@ export class TaskerController {
   @Public()
   @Get("/details/:category")
   @ApiOperation({
-    summary: "Get tasker details under relevant category",
+    summary: "Get tasker profiles under relevant category",
   })
   async findTasker(@Param("category") category: string): Promise<Tasker[]> {
     return this.taskerService.findTasker(category);
@@ -35,6 +35,12 @@ export class TaskerController {
   @ApiOperation({ summary: "Get details of a tasker" })
   async findOneTasker(@Param("id") id: string): Promise<Tasker> {
     return this.taskerService.findOneTasker(id);
+  }
+
+  @Get("/tasker-details/:phone")
+  @ApiOperation({ summary: "Get profile picture url and name of a tasker" })
+  async getProfileURL(@Param("phone") phone: string): Promise<object> {
+    return this.taskerService.getProfileURL(phone);
   }
 
   @Post()
