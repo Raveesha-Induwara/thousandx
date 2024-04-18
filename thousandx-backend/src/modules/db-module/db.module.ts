@@ -15,8 +15,6 @@ import {AdminPasswordModel} from "./schemas/admin-password.schema";
 import { BookingInvoiceModel } from './schemas/bookingInvoice.schema';
 import { ClientQuestionModel } from './schemas/client-quection.schema';
 
-
-
 const models = MongooseModule.forFeature([
   ClientModel,
   TaskerModel,
