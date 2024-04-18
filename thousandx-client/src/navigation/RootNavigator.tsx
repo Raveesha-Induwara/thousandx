@@ -36,6 +36,7 @@ import {useTranslation} from 'react-i18next';
 import {TestScreen} from '../screens/test/TestScreen.tsx';
 import PrivacyPolicyScreen from '../screens/my-profile/PrivacyPolicyScreen.tsx';
 import TermsOfUseScreen from '../screens/my-profile/TermOfUseScreen.tsx';
+import FAQScreen from '../screens/my-profile/FAQScreen.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -250,6 +251,13 @@ export const RootNavigator: React.FC = () => {
           component={TermsOfUseScreen}
           options={{
             title: t('Terms of use'),
+          }}
+        />
+        <Stack.Screen
+          name="FAQScreen"
+          component={FAQScreen}
+          options={{
+            title: t('Help & FAQ'),
           }}
         />
       </Stack.Navigator>

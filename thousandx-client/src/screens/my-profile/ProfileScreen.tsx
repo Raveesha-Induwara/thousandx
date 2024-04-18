@@ -217,7 +217,7 @@ const Profile = () => {
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
               onPress={() => {
                 // Navigating to Help & FAQ screen
-                navigation.navigate('LanguageSelectionScreen');
+                navigation.navigate('FAQScreen');
               }}>
               <View className="w-9 items-center">
                 <AntDesign
