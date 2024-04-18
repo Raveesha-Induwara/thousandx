@@ -32,6 +32,7 @@ export type RootStackParamList = {
   //   ChatScreen: undefined;
   //   PaymentMethod: undefined;
   //   CompletedOrder: undefined;
+  Test: undefined;
 };
 
 export type NavigationHookType = NativeStackNavigationProp<RootStackParamList>;

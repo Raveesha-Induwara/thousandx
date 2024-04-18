@@ -13,6 +13,7 @@ import {SignUpFormScreen} from '../screens/signup/SignUpFormScreen';
 import {VerificationScreen} from '../screens/mobile-verfication/verificationScreen';
 import {SplashScreen} from '../screens/splash/SplashScreen';
 import {TabNavigator} from './TabNavigator';
+import {TestScreen} from '../screens/Test/TestScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -20,7 +21,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Splash"
+        initialRouteName="Test"
         screenOptions={{
           headerShown: true,
           headerStyle: {
@@ -35,6 +36,7 @@ export const RootNavigator: React.FC = () => {
           },
           //statusBarColor: Colors.PrimaryBlue,
         }}>
+        <Stack.Screen name="Test" component={TestScreen} />
         <Stack.Screen
           name="OnBoarding"
           component={OnboardingScreen}

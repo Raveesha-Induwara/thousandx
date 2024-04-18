@@ -28,6 +28,7 @@ import {
   TouchableOpacity as RnTouchableOpacity,
   StatusBar,
 } from 'react-native';
+import {Dropdown as RnDropdown} from 'react-native-element-dropdown';
 
 // @ts-ignore
 export const TouchableOpacity = styled(RnTouchableOpacity);
@@ -107,6 +108,18 @@ export const ListItemChevron = styled(
 export const ScrollView = styled(RnScrollView, 'bg-white dark:bg-black', {
   props: {
     contentContainerStyle: true,
+  },
+});
+
+export const Dropdown = styled(RnDropdown<any>, {
+  props: {
+    containerStyle: true,
+    placeholderStyle: true,
+    selectedTextStyle: true,
+    itemContainerStyle: true,
+    itemTextStyle: true,
+    inputSearchStyle: true,
+    iconStyle: true,
   },
 });
 

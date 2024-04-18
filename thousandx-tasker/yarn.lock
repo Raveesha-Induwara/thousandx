@@ -47,6 +47,7 @@ __metadata:
     react-i18next: "npm:^14.0.0"
     react-native: "npm:0.73.1"
     react-native-dotenv: "npm:^3.4.9"
+    react-native-element-dropdown: "npm:2.10.1"
     react-native-image-crop-picker: "npm:^0.40.2"
     react-native-onboarding-swiper: "npm:^1.2.0"
     react-native-safe-area-context: "npm:^4.8.2"
@@ -9439,6 +9440,18 @@ __metadata:
   peerDependencies:
     "@babel/runtime": ^7.20.6
   checksum: 4d83c2ee25391df9338457327926fb2c521f4160f24fc9c7beaefa19d8b5c542085deb468a05b5996bbd94b5acb8c6c2f23a8fd529f888c12c5464c98d6cafe8
+  languageName: node
+  linkType: hard
+
+"react-native-element-dropdown@npm:2.10.1":
+  version: 2.10.1
+  resolution: "react-native-element-dropdown@npm:2.10.1"
+  dependencies:
+    lodash: "npm:^4.17.21"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: 7095d133696fe8d34435ee0bab03a62b2d9e3ee8e29406b7dc0ec9f5fd32a3b79055a108608fe8433b68c48dc679672e0ae746fe4afab86b2e107f17c9fcd0bc
   languageName: node
   linkType: hard
 
