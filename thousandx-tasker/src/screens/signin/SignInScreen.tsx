@@ -44,7 +44,7 @@ export const SignInScreen = () => {
       }
       const phone = '+94' + phoneNo;
       try {
-        await connection.post('auth/login/client/create-otp', {phone: phone});
+        await connection.post('auth/login/tasker/create-otp', {phone: phone});
         navigation.navigate('Verification', {
           phone: phone,
           mode: 'login',

@@ -7,10 +7,10 @@ import {
   KeyboardAvoidingView,
   Image,
 } from 'react-native';
-import {Button, ScrollView, Text} from '../../components/rneui';
-import {Screen, useNav} from '../../navigation/RootNavigation';
+import {Button, ScrollView, Text} from '../../components/rneui.tsx';
+import {Screen, useNav} from '../../navigation/RootNavigation.tsx';
 import {useTranslation} from 'react-i18next';
-import Form from '../../components/form';
+import Form from '../../components/form/index.ts';
 import {useConnection} from '@sezenta/react-native-connection';
 import {setValidationErrors} from '../../common/Utils.ts';
 
@@ -26,7 +26,7 @@ const RPH = (percentage: number) => {
   return (percentage / 100) * screenHeight;
 };
 
-export const SignUpMobileNumberScreen: Screen<'SignUpMobile'> = ({route}) => {
+export const SignUpScreen: Screen<'SignUp'> = () => {
   const navigation = useNav();
   const {t} = useTranslation();
   const [form] = Form.useForm();
@@ -37,7 +37,7 @@ export const SignUpMobileNumberScreen: Screen<'SignUpMobile'> = ({route}) => {
     async (values: any) => {
       setLoading(true);
       try {
-        // await connection.post('auth/signup/client/create-otp', values);
+        await connection.post('auth/signup/tasker/create-otp', values);
         navigation.navigate('Verification', {
           phone: values.phone,
           mode: 'signup',
@@ -50,7 +50,7 @@ export const SignUpMobileNumberScreen: Screen<'SignUpMobile'> = ({route}) => {
         setLoading(false);
       }
     },
-    [form, navigation],
+    [connection, form, navigation],
   );
 
   return (

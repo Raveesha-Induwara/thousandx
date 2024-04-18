@@ -1,14 +1,19 @@
 import React, {useCallback, useState} from 'react';
-import {Dimensions, SafeAreaView, StatusBar, Text, View} from 'react-native';
+import {
+  Dimensions,
+  Keyboard,
+  SafeAreaView,
+  StatusBar,
+  Text,
+  View,
+} from 'react-native';
 import {Button, ScrollView, TouchableOpacity} from '../../components/rneui';
 import {Colors} from '../../utils/Colors';
 import {useTranslation} from 'react-i18next';
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import Form from '../../components/form';
 import {useConnection} from '@sezenta/react-native-connection';
 import {setValidationErrors} from '../../common/Utils.ts';
-import {SignUpFormScreen} from '../signup/SignUpFormScreen.tsx';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -31,31 +36,31 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
   const [loading, setLoading] = useState<boolean>(false);
   const connection = useConnection();
 
-  // const submit = useCallback(
-  //   async (values: any) => {
-  //     setLoading(true);
-  //     try {
-  //       const resp = await connection.post(`auth/${mode}/client`, {
-  //         phone,
-  //         otp: values.otp,
-  //       });
-  //       const {tokens} = resp.data;
-  //       await connection.login(tokens.accessToken, tokens.refreshToken);
-  //       if (mode === 'signup') {
-  //         navigation.navigate('SignUpForm', {phone: phone});
-  //       } else {
-  //         navigation.navigate('Tab');
-  //       }
-  //     } catch (e: any) {
-  //       if (!setValidationErrors(form, e)) {
-  //         console.error('Error', e);
-  //       }
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   },
-  //   [connection, form, mode, navigation, phone],
-  // );
+  const submit = useCallback(
+    async (values: any) => {
+      setLoading(true);
+      try {
+        const resp = await connection.post(`auth/${mode}/tasker`, {
+          phone,
+          otp: values.otp,
+        });
+        const {tokens} = resp.data;
+        await connection.login(tokens.accessToken, tokens.refreshToken);
+        if (mode === 'signup') {
+          navigation.navigate('SelectRole');
+        } else {
+          navigation.navigate('Tab');
+        }
+      } catch (e: any) {
+        if (!setValidationErrors(form, e)) {
+          console.error('Error', e);
+        }
+      } finally {
+        setLoading(false);
+      }
+    },
+    [connection, form, mode, navigation, phone],
+  );
 
   return (
     <SafeAreaView className="flex-1 bg-primaryWhite">
@@ -76,7 +81,7 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
 
           {/* Form */}
           <View className="justify-around -mt-5">
-            <Form form={form} onFinish={SignUpFormScreen}>
+            <Form form={form} onFinish={submit}>
               <Form.Items
                 schema={[
                   {
@@ -129,13 +134,9 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
               title={t('Verify')}
               secondary
               loading={loading}
-              //onPress={form.submit}
               onPress={() => {
-                if (mode === 'signup') {
-                  navigation.navigate('SignUpForm', {phone: phone});
-                } else {
-                  navigation.navigate('Tab');
-                }
+                Keyboard.dismiss();
+                form.submit();
               }}
             />
           </View>
