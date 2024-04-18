@@ -94,7 +94,7 @@ export const MasterDataDropdown: FC<Props> = props => {
     <Dropdown
       selectedTextStyle="text-black"
       itemTextStyle="text-black"
-      className="w-full border-b-gray-400 border-b-2 border-solid"
+      className="mx-1 px-3 py-2 border-gray-400 border-2 border-solid rounded-md"
       minHeight={30}
       data={options}
       labelField={'name'}
