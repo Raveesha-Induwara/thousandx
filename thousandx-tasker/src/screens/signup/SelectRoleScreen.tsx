@@ -1,7 +1,6 @@
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   Dimensions,
-  Keyboard,
   StyleSheet,
   View,
   KeyboardAvoidingView,
@@ -11,11 +10,8 @@ import {Button, ScrollView, Text} from '../../components/rneui.tsx';
 import {CheckBox} from '@rneui/themed';
 import {Colors} from '../../utils/Colors.ts';
 import {useTranslation} from 'react-i18next';
-// import { useConnection } from '@sezenta/react-native-connection';
-// import { setValidationErrors } from '../../common/Utils.ts';
 import {Screen, useNav} from '../../navigation/RootNavigation.tsx';
 import Icon from 'react-native-vector-icons/AntDesign';
-import {SignUpFormScreen} from './SignUpFormScreen.tsx';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -29,11 +25,9 @@ const RPH = (percentage: number) => {
   return (percentage / 100) * screenHeight;
 };
 
-export const SignUpRoleScreen: Screen<'SignUpRole'> = () => {
+export const SelectRoleScreen: Screen<'SelectRole'> = () => {
   const navigation = useNav();
   const {t} = useTranslation();
-  // const [loading, setLoading] = useState<boolean>(false);
-
   const [isChecked1, setIsChecked1] = useState<boolean>(false);
   const [isChecked2, setIsChecked2] = useState<boolean>(false);
   const [isButtonEnabled, setIsButtonEnabled] = useState<boolean>(false);
@@ -52,28 +46,6 @@ export const SignUpRoleScreen: Screen<'SignUpRole'> = () => {
     setIsChecked1(false);
     setIsChecked2(true);
   };
-
-  // const connection = useConnection();
-
-  // const submit = useCallback(
-  //   async (values: any) => {
-  //     setLoading(true);
-  //     try {
-  //       await connection.post('auth/signup/client/create-otp', values);
-  //       navigation.navigate('Verification', {
-  //         phone: values.phone,
-  //         mode: 'signup',
-  //       });
-  //     } catch (e) {
-  //       if (!setValidationErrors(form, e)) {
-  //         console.error('Error', e);
-  //       }
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   },
-  //   [connection, form, navigation],
-  // );
 
   return (
     <KeyboardAvoidingView className="flex-1 bg-primaryWhite">
@@ -133,11 +105,10 @@ export const SignUpRoleScreen: Screen<'SignUpRole'> = () => {
           title={t('Continue')}
           onPress={() => {
             if (isButtonEnabled) {
-              Keyboard.dismiss();
               if (isChecked1) {
-                navigation.navigate('SignUpMobile', {role: 'individual'});
+                navigation.navigate('SignUpForm', {role: 'individual'});
               } else {
-                navigation.navigate('SignUpMobile', {role: 'business'});
+                navigation.navigate('SignUpForm', {role: 'business'});
               }
             }
           }}

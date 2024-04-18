@@ -1,18 +1,13 @@
 import React, {useCallback, useState} from 'react';
-import {
-  Dimensions,
-  KeyboardAvoidingView,
-  StyleSheet,
-  View,
-  Keyboard,
-} from 'react-native';
+import {Dimensions, KeyboardAvoidingView, View, Keyboard} from 'react-native';
 import {Button, Text} from '../../components/rneui';
 import {ScrollView} from '../../components/rneui';
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import Form from '../../components/form';
-import {useConnection} from '@sezenta/react-native-connection';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {setValidationErrors} from '../../common/Utils.ts';
+import {useMasterData} from '../../common/MasterData.tsx';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -26,20 +21,32 @@ const RPH = (percentage: number) => {
   return (percentage / 100) * screenHeight;
 };
 
-export const SignUpFormScreen: Screen<'SignUpForm'> = () => {
+export const SignUpFormScreen: Screen<'SignUpForm'> = ({route}) => {
+  const {role} = route.params;
+  console.log(role);
   const navigation = useNav();
   const {t} = useTranslation();
   const [form] = Form.useForm();
   const [loading, setLoading] = useState<boolean>(false);
   const connection = useConnection();
-  const [isMobileNumberEntered, setIsMobileNumberEntered] =
-    useState<boolean>(false);
+  const {getMasterDataValue} = useMasterData();
+  const user = useUser();
+  console.log(user);
 
+  // update tasker details
   const submit = useCallback(
     async (values: any) => {
       setLoading(true);
+      const district = getMasterDataValue(values.district);
+      const city = getMasterDataValue(values.city);
       try {
-        // await connection.post('auth/login/client/create-otp', values);
+        await connection.patch(`tasker/${user._id}`, {
+          firstName: values.first_name,
+          lastName: values.last_name,
+          district: district,
+          homeTown: city,
+          serviceType: role,
+        });
         navigation.navigate('Tab');
       } catch (e) {
         if (!setValidationErrors(form, e)) {
@@ -49,14 +56,8 @@ export const SignUpFormScreen: Screen<'SignUpForm'> = () => {
         setLoading(false);
       }
     },
-    [form, navigation],
+    [connection, form, getMasterDataValue, navigation, role, user._id],
   );
-
-  // const submit = navigation.navigate('SignInVerification')
-
-  const handleFormChange = () => {
-    setIsMobileNumberEntered(!!form.getFieldValue('phone'));
-  };
 
   return (
     <KeyboardAvoidingView className="flex-1 bg-primaryWhite">
@@ -76,13 +77,13 @@ export const SignUpFormScreen: Screen<'SignUpForm'> = () => {
         </View>
 
         {/* Form */}
-        <Form form={form} onValuesChange={handleFormChange} onFinish={submit}>
+        <Form form={form} onFinish={submit}>
           <Form.Items
             schema={[
               {
-                id: 'name',
+                id: 'first_name',
                 type: 'string',
-                name: t('Full Name'),
+                name: t('First Name'),
                 props: {
                   placeholder: t('Type name'),
                 },
@@ -90,41 +91,43 @@ export const SignUpFormScreen: Screen<'SignUpForm'> = () => {
                   rules: [
                     {
                       required: true,
-                      message: t('Full name is required'),
+                      message: t('First name is required'),
+                    },
+                  ],
+                },
+              },
+              {
+                id: 'last_name',
+                type: 'string',
+                name: t('Last Name'),
+                props: {
+                  placeholder: t('Type name'),
+                },
+                options: {
+                  rules: [
+                    {
+                      required: true,
+                      message: t('Last name is required'),
                     },
                   ],
                 },
               },
               {
                 id: 'district',
-                type: 'string',
                 name: t('Select District'),
-                props: {
-                  placeholder: t('select district'),
-                },
+                type: 'enum',
+                props: {type: 'District'},
                 options: {
-                  rules: [
-                    {
-                      required: true,
-                      message: t('District is required'),
-                    },
-                  ],
+                  rules: [{required: true, message: t('District is required')}],
                 },
               },
               {
-                id: 'district',
-                type: 'string',
-                name: t('Select District'),
-                props: {
-                  placeholder: t('select district'),
-                },
+                id: 'city',
+                name: t('Select City'),
+                type: 'enum',
+                props: {type: 'City'},
                 options: {
-                  rules: [
-                    {
-                      required: true,
-                      message: t('District is required'),
-                    },
-                  ],
+                  rules: [{required: true, message: t('City is required')}],
                 },
               },
             ]}
@@ -137,24 +140,13 @@ export const SignUpFormScreen: Screen<'SignUpForm'> = () => {
         <Button
           loading={loading}
           title={t('SignUp')}
+          secondary
           onPress={() => {
-            //navigation.navigate('Tab')
             Keyboard.dismiss();
             form.submit();
           }}
-          // onPress={() => {
-          //   navigation.navigate('Tab');
-          // }}
-          secondary
         />
       </View>
     </KeyboardAvoidingView>
   );
 };
-
-const styles = StyleSheet.create({
-  imageStyle: {
-    height: RPH(30),
-    resizeMode: 'contain',
-  },
-});

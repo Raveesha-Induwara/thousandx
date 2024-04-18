@@ -38,7 +38,7 @@ export const TabNavigator = () => {
         tabBarIcon: ({focused, color}) => {
           let iconName;
 
-          if (route.name === 'Calender'||route.name ==='දින දර්ශනය') {
+          if (route.name === 'Calender' || route.name === 'දින දර්ශනය') {
             iconName = focused ? 'calendar-outline' : 'calendar-outline';
           } else if (route.name === 'Tasks' || route.name === 'කාර්යයන්') {
             iconName = focused ? 'bars' : 'bars';
@@ -48,7 +48,7 @@ export const TabNavigator = () => {
             route.name === 'කතාබස් ලැයිස්තුව'
           ) {
             iconName = focused ? 'chatbubbles-outline' : 'chatbubbles-outline';
-          } else if (route.name === 'Profile' || route.name === 'ගිණුම'  ) {
+          } else if (route.name === 'Profile' || route.name === 'ගිණුම') {
             iconName = focused
               ? 'account-circle-outline'
               : 'account-circle-outline';
@@ -96,7 +96,7 @@ export const TabNavigator = () => {
         }}
       />
       <Tab.Screen
-        name={t("Profile")}
+        name={t('Profile')}
         component={ProfileScreen}
         options={{
           tabBarLabel: t('Profile'),

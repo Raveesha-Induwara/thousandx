@@ -13,7 +13,7 @@ export class Tasker {
   @Prop({ required: true })
   phone: string;
 
-  @Prop({required: false, default: "Active"})
+  @Prop({ required: false, default: "Active" })
   status: string;
 
   @Prop({ required: false })
@@ -27,6 +27,9 @@ export class Tasker {
 
   @Prop({ required: false })
   homeTown?: string;
+
+  @Prop({ required: false })
+  serviceType?: string;
 
   @Prop({ required: false })
   serviceCategory?: string;

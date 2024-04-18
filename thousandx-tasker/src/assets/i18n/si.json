@@ -34,6 +34,10 @@
     "Language": "භාෂාව",
     "Edit Profile": "ගිණුම සැකසීම",
     "Tasks":"කාර්යයන්",
-    "My Tasks":"කාර්යයන්"
+    "My Tasks":"කාර්යයන්",
+    "First Name": "මුල් නම",
+    "Last Name": "අවසන් නම",
+    "First name is required": "මුල් නම අවශ්ය වේ",
+    "Last name is required": "අවසාන නම අවශ්ය වේ"
   }
 }

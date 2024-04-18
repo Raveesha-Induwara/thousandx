@@ -11,15 +11,12 @@ import {
 } from "../db-module/schemas/client-user.schema";
 import { UpdateClientAddressDto, UpdateClientDto } from "./dto/update-user.dto";
 import { IsEmailOptions } from "validator";
-import { Otp, OtpDocument } from "../db-module/schemas/otp.schema";
 
 @Injectable()
 export class ClientService {
   constructor(
     @InjectModel(Client.name)
-    private readonly clientUserModel: Model<ClientDocument>,
-    @InjectModel(Otp.name)
-    private readonly otpModel: Model<OtpDocument>,
+    private readonly clientUserModel: Model<ClientDocument>
   ) {}
 
   async findUsers(): Promise<Client[]> {
@@ -71,31 +68,6 @@ export class ClientService {
     }
     return existingUser.email;
   }
-
-  // async createUser(createClientDto: CreateClientDto): Promise<Client> {
-  //   const user = await this.clientUserModel.findOne({
-  //     mobileNo: createClientDto.mobileNo,
-  //   });
-  //   if (user) {
-  //     throw new BadRequestException(
-  //       "This mobile number is already registered.",
-  //     );
-  //   }
-  //   let verifyCode: string = Math.floor(1000 + Math.random() * 9000).toString();
-  //   createClientDto.verificationCode = verifyCode;
-  //   const createdUser = await this.clientUserModel.create(createClientDto);
-  //   return createdUser.save();
-  // }
-
-  // async loginUser(mobileNo: string): Promise<string> {
-  //   const user = await this.clientUserModel.findOne({
-  //     mobileNo: mobileNo,
-  //   });
-  //   if (!user) {
-  //     throw new BadRequestException("This mobile number is not registered.");
-  //   }
-  //   return "Valid number";
-  // }
 
   async updateUser(
     phone: string,

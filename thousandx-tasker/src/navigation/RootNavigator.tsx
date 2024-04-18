@@ -5,8 +5,8 @@ import {RootStackParamList} from './RootNavigation';
 import {Colors} from '../utils/Colors';
 //screens
 import {WelcomeScreen} from '../screens/welcome/WelcomeScreen';
-import {SignUpRoleScreen} from '../screens/signup/SignUpRoleScreen';
-import {SignUpMobileNumberScreen} from '../screens/signup/SignUpMobileNumberScreen';
+import {SelectRoleScreen} from '../screens/signup/SelectRoleScreen';
+import {SignUpScreen} from '../screens/signup/SignUpScreen';
 import {SignInScreen} from '../screens/signin/SignInScreen';
 import {OnboardingScreen} from '../screens/splash/OnBoardingScreen';
 import {SignUpFormScreen} from '../screens/signup/SignUpFormScreen';
@@ -69,16 +69,16 @@ export const RootNavigator: React.FC = () => {
           }}
         />
         <Stack.Screen
-          name="SignUpRole"
-          component={SignUpRoleScreen}
+          name="SelectRole"
+          component={SelectRoleScreen}
           options={{
             headerShown: false,
             title: 'SignUp',
           }}
         />
         <Stack.Screen
-          name="SignUpMobile"
-          component={SignUpMobileNumberScreen}
+          name="SignUp"
+          component={SignUpScreen}
           options={{
             headerShown: false,
             title: 'SignUp',

@@ -44,7 +44,11 @@ export class UpdateClientAddressDto {
 export class UpdateTaskerDto {
   @IsOptional()
   @IsString()
-  name?: string;
+  firstName?: string;
+
+  @IsOptional()
+  @IsString()
+  lastName?: string;
 
   @IsOptional()
   @IsString()
@@ -89,6 +93,10 @@ export class UpdateTaskerDto {
   @IsOptional()
   @IsNumber()
   rating?: number;
+
+  @IsOptional()
+  @IsString()
+  serviceType?: string;
 }
 
 export class UpdateAdminDto {

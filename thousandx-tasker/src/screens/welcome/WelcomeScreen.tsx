@@ -26,7 +26,6 @@ const RPH = (percentage: number) => {
 };
 
 export const WelcomeScreen: React.FC = () => {
-  
   const navigation = useNav();
   const {t} = useTranslation();
 
@@ -65,7 +64,7 @@ export const WelcomeScreen: React.FC = () => {
                 loading={false}
                 title={t('Sign Up')}
                 onPress={() => {
-                  navigation.navigate('SignUpRole');
+                  navigation.navigate('SignUp');
                 }}
                 secondary
               />
