@@ -150,48 +150,35 @@ export default class CommonAdapters {
       name: 'phone',
       message: 'Should be valid phone number',
       validator: async (_: any, value: any) => {
-        console.log('XXXXX', value);
-        if (value === undefined || value === '') {
-          console.log('XXXXXY', value);
+        // console.log('XXXXX', value);
+        // if (value === undefined || value === '') {
+        //   console.log('XXXXXY', value);
+        //   return;
+        // }
+        // if (!value || isValidPhoneNumber(value)) {
+        //   console.log('XXXXXZ', value);
+        //   return;
+        // } else {
+        //   console.log('XXXXXE', value);
+        //   throw Error('Invalid phone number');
+        // }
+
+        const newValue = '+94' + value;
+
+        //console.log('XXXXX', newValue);
+        if (value === undefined || newValue === '') {
+          //console.log('XXXXXY', newValue);
           return;
         }
-        if (!value || isValidPhoneNumber(value)) {
-          console.log('XXXXXZ', value);
+        if (!value || isValidPhoneNumber(newValue)) {
+          //console.log('XXXXXZ', newValue);
           return;
         } else {
-          console.log('XXXXXE', value);
+          //console.log('XXXXXE', newValue);
           throw Error('Invalid phone number');
         }
       },
     },
-    // {
-    //   name: 'phoneVerification',
-    //   message: 'Should be valid phone number',
-    //   validator: async (_: any, value: any) => {
-    //     if (value === undefined || value.phone === '') {
-    //       return;
-    //     }
-    //     if (!value.phone || isValidPhoneNumber(value.phone)) {
-    //       return;
-    //     } else {
-    //       throw Error('Invalid phone number');
-    //     }
-    //   },
-    // },
-    // {
-    //   name: 'whatsappVerification',
-    //   message: 'Should be valid phone number',
-    //   validator: async (_: any, value: any) => {
-    //     if (value === undefined || value.whatsapp === '') {
-    //       return;
-    //     }
-    //     if (!value.whatsapp || isValidPhoneNumber(value.whatsapp)) {
-    //       return;
-    //     } else {
-    //       throw Error('Invalid phone number');
-    //     }
-    //   },
-    // },
     {
       name: 'array-item-equals',
       message: 'Duplicate value',

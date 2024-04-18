@@ -7,7 +7,7 @@ import {InlineFieldWrapper} from './InlineFieldWrapper';
 import {FormArrayAddButton, FormArrayRemoveButton} from './FormArrayButtons';
 import Switch from '../Switch';
 import {GrayFieldWrapper} from './GrayFieldWrapper';
-import {DefaultFieldWrapper} from "./DefaultFieldWrapper.tsx";
+import {DefaultFieldWrapper} from './DefaultFieldWrapper.tsx';
 
 const adapters = {
   string: {

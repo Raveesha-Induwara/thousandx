@@ -49,7 +49,7 @@ export const SignUpFormScreen: Screen<'SignUpForm'> = () => {
         setLoading(false);
       }
     },
-    [connection, form, navigation],
+    [form, navigation],
   );
 
   // const submit = navigation.navigate('SignInVerification')

@@ -6,10 +6,10 @@ import {
   View,
   Keyboard,
   Image,
+  ScrollView,
+  TouchableOpacity,
 } from 'react-native';
-import {Button, Text} from '../../components/rneui';
-import {Colors} from '../../utils/Colors';
-import {ScrollView, TouchableOpacity} from '../../components/rneui';
+import {Text, Button} from '../../components/rneui';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import Form from '../../components/form';
@@ -38,10 +38,15 @@ export const SignInScreen = () => {
   const submit = useCallback(
     async (values: any) => {
       setLoading(true);
+      let phoneNo = values.phone;
+      if (phoneNo[0] === '0') {
+        phoneNo = phoneNo.substring(1);
+      }
+      const phone = '+94' + phoneNo;
       try {
-        // await connection.post('auth/login/client/create-otp', values);
+        await connection.post('auth/login/client/create-otp', {phone: phone});
         navigation.navigate('Verification', {
-          phone: values.phone,
+          phone: phone,
           mode: 'login',
         });
       } catch (e) {
@@ -55,8 +60,6 @@ export const SignInScreen = () => {
     [connection, form, navigation],
   );
 
-  //const submit = navigation.navigate('Verification')
-
   return (
     <KeyboardAvoidingView className="flex-1 bg-primaryWhite">
       <ScrollView
@@ -65,17 +68,17 @@ export const SignInScreen = () => {
           marginHorizontal: RPW(8),
           marginTop: RPH(10),
         }}>
-        <View className="items-center my-8">
+        <View className="my-8 items-center">
           <Text className="text-2xl font-semibold text-primaryBlack">
             {t('Welcome back')}!
           </Text>
-          <Text className="mt-3 font-base semibold text- text-secondaryBlack">
+          <Text className="mt-3 text-lg font-normal text-secondaryBlack">
             {t('Login to your account')}
           </Text>
         </View>
 
         {/* Image */}
-        <View className="items-center my-5">
+        <View className="my-5 items-center">
           <Image
             source={require('../../assets/app-images/login.png')}
             style={styles.imageStyle}
@@ -83,41 +86,38 @@ export const SignInScreen = () => {
         </View>
 
         {/* Form */}
-        <View className="mt-5">
-          <Form
-            form={form}
-            onFinish={submit}>
-            <Form.Items
-              schema={[
-                {
-                  id: 'phone',
-                  type: 'phone',
-                  name: t('Mobile number'),
-                  props: {
-                    //placeholder: t('Enter mobile number'),
-                    defaultCountry: 'LK',
-                  },
-                  options: {
-                    rules: [
-                      {
-                        required: true,
-                        message: t('Mobile number is required'),
-                      },
-                      {
-                        validator: 'phone',
-                        message: t('Invalid phone number'),
-                      },
-                    ],
-                  },
+        <Form form={form} onFinish={submit}>
+          <Form.Items
+            schema={[
+              {
+                id: 'phone',
+                type: 'phone',
+                name: t('Mobile number'),
+                props: {
+                  placeholder: t('Mobile number'),
+                  defaultCountry: 'LK',
                 },
-              ]}
-            />
-          </Form>
-        </View>
+                options: {
+                  rules: [
+                    {
+                      required: true,
+                      message: t('Mobile number is required'),
+                    },
+                    {
+                      validator: 'phone',
+                      message: t('Invalid phone number'),
+                    },
+                  ],
+                },
+              },
+            ]}
+          />
+        </Form>
+
         {/* Recover account */}
         <TouchableOpacity
-          className="flex-row justify-end mb-6 "
-          // onPress={() => navigation.navigate('RecoverAccount')}
+          className="-mt-2 mb-6 flex-row justify-end"
+          //</ScrollView>onPress={() => navigation.navigate('RecoverAccount')}
         >
           <Text className="text-base font-semibold text-secondaryBlue">
             {t('Recover Account')}
@@ -125,15 +125,15 @@ export const SignInScreen = () => {
         </TouchableOpacity>
       </ScrollView>
       {/* Button */}
-      <View className="mx-6 mb-8">
+      <View className="mb-8" style={{marginHorizontal: RPW(8)}}>
         <Button
           loading={loading}
-          title={t('Login')}
+          title={t('Request OTP')}
+          secondary
           onPress={() => {
             Keyboard.dismiss();
             form.submit();
           }}
-          secondary
         />
       </View>
     </KeyboardAvoidingView>

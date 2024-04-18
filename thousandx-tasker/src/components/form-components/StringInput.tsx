@@ -1,19 +1,16 @@
 import React, {FC} from 'react';
 import {Input} from '../rneui';
 import {InputProps} from '@rneui/base';
-import {StyleSheet, View} from 'react-native';
+import {View} from 'react-native';
 import classnames from 'classnames';
 
-const styles = StyleSheet.create({
-  input: {borderColor: 'transparent'},
-});
 export const StringInput: FC<InputProps> = props => {
   return (
     <View
-      className={classnames('-mb-10 -mx-3', {
-        '-mb-8': props.multiline,
+      className={classnames('mt-4 -mx-3', {
+        '-mb-87': props.multiline,
       })}>
-      <Input {...props} inputContainerStyle={styles.input} />
+      <Input {...props} inputContainerStyle="mx-1 px-3 border-2 rounded-md" />
     </View>
   );
 };

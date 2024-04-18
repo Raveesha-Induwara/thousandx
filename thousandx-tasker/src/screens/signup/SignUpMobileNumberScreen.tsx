@@ -50,7 +50,7 @@ export const SignUpMobileNumberScreen: Screen<'SignUpMobile'> = ({route}) => {
         setLoading(false);
       }
     },
-    [connection, form, navigation],
+    [form, navigation],
   );
 
   return (
