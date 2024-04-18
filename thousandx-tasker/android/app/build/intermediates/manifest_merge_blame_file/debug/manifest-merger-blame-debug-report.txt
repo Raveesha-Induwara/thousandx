@@ -49,11 +49,11 @@
 32-->[androidx.core:core:1.9.0] C:\Users\Rishi\.gradle\caches\transforms-3\13659b94c66de92d98d7f8af61234b95\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
 33
 34    <application
-34-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:5:5-24:19
+34-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:5:5-23:19
 35        android:name="lk.thousandx.tasker.MainApplication"
 35-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:6:7-38
 36        android:allowBackup="false"
-36-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:10:7-34
+36-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:9:7-34
 37        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 37-->[androidx.core:core:1.9.0] C:\Users\Rishi\.gradle\caches\transforms-3\13659b94c66de92d98d7f8af61234b95\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
 38        android:debuggable="true"
@@ -62,97 +62,95 @@
 40-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:8:7-41
 41        android:label="@string/app_name"
 41-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:7:7-39
-42        android:roundIcon="@mipmap/ic_launcher_round"
-42-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:9:7-52
-43        android:theme="@style/AppTheme"
-43-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:11:7-38
-44        android:usesCleartextTraffic="true" >
-44-->E:\1000X\thousandx\thousandx-tasker\android\app\src\debug\AndroidManifest.xml:6:9-44
-45        <activity
-45-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:12:7-23:18
-46            android:name="lk.thousandx.tasker.MainActivity"
-46-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:13:9-37
-47            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
-47-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:15:9-118
-48            android:exported="true"
-48-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:18:9-32
-49            android:label="@string/app_name"
-49-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:14:9-41
-50            android:launchMode="singleTask"
-50-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:16:9-40
-51            android:windowSoftInputMode="adjustResize" >
-51-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:17:9-51
-52            <intent-filter>
-52-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:19:9-22:25
-53                <action android:name="android.intent.action.MAIN" />
-53-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:20:13-65
-53-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:20:21-62
-54
-55                <category android:name="android.intent.category.LAUNCHER" />
-55-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:21:13-73
-55-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:21:23-70
-56            </intent-filter>
-57        </activity>
-58
-59        <provider
-59-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:16:9-24:20
-60            android:name="com.reactnative.ivpusic.imagepicker.IvpusicImagePickerFileProvider"
-60-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:17:13-94
-61            android:authorities="lk.thousandx.tasker.provider"
-61-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:18:13-60
-62            android:exported="false"
-62-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:19:13-37
-63            android:grantUriPermissions="true" >
-63-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:20:13-47
-64            <meta-data
-64-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:21:13-23:78
-65                android:name="android.support.FILE_PROVIDER_PATHS"
-65-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:22:17-67
-66                android:resource="@xml/ivpusic_imagepicker_provider_paths" />
-66-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:23:17-75
-67        </provider>
-68
-69        <activity
-69-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:26:9-28:72
-70            android:name="com.yalantis.ucrop.UCropActivity"
-70-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:27:13-60
-71            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
-71-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:28:13-69
-72        <activity
-72-->[com.facebook.react:react-android:0.73.1] C:\Users\Rishi\.gradle\caches\transforms-3\65f520f887f0d0f390437980af8cd371\transformed\jetified-react-android-0.73.1-debug\AndroidManifest.xml:19:9-21:40
-73            android:name="com.facebook.react.devsupport.DevSettingsActivity"
-73-->[com.facebook.react:react-android:0.73.1] C:\Users\Rishi\.gradle\caches\transforms-3\65f520f887f0d0f390437980af8cd371\transformed\jetified-react-android-0.73.1-debug\AndroidManifest.xml:20:13-77
-74            android:exported="false" />
-74-->[com.facebook.react:react-android:0.73.1] C:\Users\Rishi\.gradle\caches\transforms-3\65f520f887f0d0f390437980af8cd371\transformed\jetified-react-android-0.73.1-debug\AndroidManifest.xml:21:13-37
-75
-76        <provider
-76-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Rishi\.gradle\caches\transforms-3\faa3592d2fc203d6c74b9a5f601058a1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
-77            android:name="androidx.startup.InitializationProvider"
-77-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Rishi\.gradle\caches\transforms-3\faa3592d2fc203d6c74b9a5f601058a1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:25:13-67
-78            android:authorities="lk.thousandx.tasker.androidx-startup"
-78-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Rishi\.gradle\caches\transforms-3\faa3592d2fc203d6c74b9a5f601058a1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:26:13-68
-79            android:exported="false" >
-79-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Rishi\.gradle\caches\transforms-3\faa3592d2fc203d6c74b9a5f601058a1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:27:13-37
-80            <meta-data
-80-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Rishi\.gradle\caches\transforms-3\faa3592d2fc203d6c74b9a5f601058a1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
-81                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-81-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Rishi\.gradle\caches\transforms-3\faa3592d2fc203d6c74b9a5f601058a1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:30:17-75
-82                android:value="androidx.startup" />
-82-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Rishi\.gradle\caches\transforms-3\faa3592d2fc203d6c74b9a5f601058a1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:31:17-49
-83            <meta-data
-83-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\Rishi\.gradle\caches\transforms-3\71b91ea8216105cda74b0317da307340\transformed\jetified-lifecycle-process-2.4.1\AndroidManifest.xml:31:13-33:52
-84                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-84-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\Rishi\.gradle\caches\transforms-3\71b91ea8216105cda74b0317da307340\transformed\jetified-lifecycle-process-2.4.1\AndroidManifest.xml:32:17-78
-85                android:value="androidx.startup" />
-85-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\Rishi\.gradle\caches\transforms-3\71b91ea8216105cda74b0317da307340\transformed\jetified-lifecycle-process-2.4.1\AndroidManifest.xml:33:17-49
-86        </provider>
-87
-88        <meta-data
-88-->[com.facebook.soloader:soloader:0.10.5] C:\Users\Rishi\.gradle\caches\transforms-3\03d018e18e7118763cc731de8f689ba0\transformed\jetified-soloader-0.10.5\AndroidManifest.xml:12:9-14:37
-89            android:name="com.facebook.soloader.enabled"
-89-->[com.facebook.soloader:soloader:0.10.5] C:\Users\Rishi\.gradle\caches\transforms-3\03d018e18e7118763cc731de8f689ba0\transformed\jetified-soloader-0.10.5\AndroidManifest.xml:13:13-57
-90            android:value="false" />
-90-->[com.facebook.soloader:soloader:0.10.5] C:\Users\Rishi\.gradle\caches\transforms-3\03d018e18e7118763cc731de8f689ba0\transformed\jetified-soloader-0.10.5\AndroidManifest.xml:14:13-34
-91    </application>
-92
-93</manifest>
+42        android:theme="@style/AppTheme"
+42-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:10:7-38
+43        android:usesCleartextTraffic="true" >
+43-->E:\1000X\thousandx\thousandx-tasker\android\app\src\debug\AndroidManifest.xml:6:9-44
+44        <activity
+44-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:11:7-22:18
+45            android:name="lk.thousandx.tasker.MainActivity"
+45-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:12:9-37
+46            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+46-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:14:9-118
+47            android:exported="true"
+47-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:17:9-32
+48            android:label="@string/app_name"
+48-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:13:9-41
+49            android:launchMode="singleTask"
+49-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:15:9-40
+50            android:windowSoftInputMode="adjustResize" >
+50-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:16:9-51
+51            <intent-filter>
+51-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:18:9-21:25
+52                <action android:name="android.intent.action.MAIN" />
+52-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:19:13-65
+52-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:19:21-62
+53
+54                <category android:name="android.intent.category.LAUNCHER" />
+54-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:20:13-73
+54-->E:\1000X\thousandx\thousandx-tasker\android\app\src\main\AndroidManifest.xml:20:23-70
+55            </intent-filter>
+56        </activity>
+57
+58        <provider
+58-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:16:9-24:20
+59            android:name="com.reactnative.ivpusic.imagepicker.IvpusicImagePickerFileProvider"
+59-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:17:13-94
+60            android:authorities="lk.thousandx.tasker.provider"
+60-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:18:13-60
+61            android:exported="false"
+61-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:19:13-37
+62            android:grantUriPermissions="true" >
+62-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:20:13-47
+63            <meta-data
+63-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:21:13-23:78
+64                android:name="android.support.FILE_PROVIDER_PATHS"
+64-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:22:17-67
+65                android:resource="@xml/ivpusic_imagepicker_provider_paths" />
+65-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:23:17-75
+66        </provider>
+67
+68        <activity
+68-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:26:9-28:72
+69            android:name="com.yalantis.ucrop.UCropActivity"
+69-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:27:13-60
+70            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+70-->[:react-native-image-crop-picker] E:\1000X\thousandx\thousandx-tasker\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:28:13-69
+71        <activity
+71-->[com.facebook.react:react-android:0.73.1] C:\Users\Rishi\.gradle\caches\transforms-3\65f520f887f0d0f390437980af8cd371\transformed\jetified-react-android-0.73.1-debug\AndroidManifest.xml:19:9-21:40
+72            android:name="com.facebook.react.devsupport.DevSettingsActivity"
+72-->[com.facebook.react:react-android:0.73.1] C:\Users\Rishi\.gradle\caches\transforms-3\65f520f887f0d0f390437980af8cd371\transformed\jetified-react-android-0.73.1-debug\AndroidManifest.xml:20:13-77
+73            android:exported="false" />
+73-->[com.facebook.react:react-android:0.73.1] C:\Users\Rishi\.gradle\caches\transforms-3\65f520f887f0d0f390437980af8cd371\transformed\jetified-react-android-0.73.1-debug\AndroidManifest.xml:21:13-37
+74
+75        <provider
+75-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Rishi\.gradle\caches\transforms-3\faa3592d2fc203d6c74b9a5f601058a1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+76            android:name="androidx.startup.InitializationProvider"
+76-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Rishi\.gradle\caches\transforms-3\faa3592d2fc203d6c74b9a5f601058a1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:25:13-67
+77            android:authorities="lk.thousandx.tasker.androidx-startup"
+77-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Rishi\.gradle\caches\transforms-3\faa3592d2fc203d6c74b9a5f601058a1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:26:13-68
+78            android:exported="false" >
+78-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Rishi\.gradle\caches\transforms-3\faa3592d2fc203d6c74b9a5f601058a1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:27:13-37
+79            <meta-data
+79-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Rishi\.gradle\caches\transforms-3\faa3592d2fc203d6c74b9a5f601058a1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+80                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+80-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Rishi\.gradle\caches\transforms-3\faa3592d2fc203d6c74b9a5f601058a1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:30:17-75
+81                android:value="androidx.startup" />
+81-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Rishi\.gradle\caches\transforms-3\faa3592d2fc203d6c74b9a5f601058a1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:31:17-49
+82            <meta-data
+82-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\Rishi\.gradle\caches\transforms-3\71b91ea8216105cda74b0317da307340\transformed\jetified-lifecycle-process-2.4.1\AndroidManifest.xml:31:13-33:52
+83                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+83-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\Rishi\.gradle\caches\transforms-3\71b91ea8216105cda74b0317da307340\transformed\jetified-lifecycle-process-2.4.1\AndroidManifest.xml:32:17-78
+84                android:value="androidx.startup" />
+84-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\Rishi\.gradle\caches\transforms-3\71b91ea8216105cda74b0317da307340\transformed\jetified-lifecycle-process-2.4.1\AndroidManifest.xml:33:17-49
+85        </provider>
+86
+87        <meta-data
+87-->[com.facebook.soloader:soloader:0.10.5] C:\Users\Rishi\.gradle\caches\transforms-3\03d018e18e7118763cc731de8f689ba0\transformed\jetified-soloader-0.10.5\AndroidManifest.xml:12:9-14:37
+88            android:name="com.facebook.soloader.enabled"
+88-->[com.facebook.soloader:soloader:0.10.5] C:\Users\Rishi\.gradle\caches\transforms-3\03d018e18e7118763cc731de8f689ba0\transformed\jetified-soloader-0.10.5\AndroidManifest.xml:13:13-57
+89            android:value="false" />
+89-->[com.facebook.soloader:soloader:0.10.5] C:\Users\Rishi\.gradle\caches\transforms-3\03d018e18e7118763cc731de8f689ba0\transformed\jetified-soloader-0.10.5\AndroidManifest.xml:14:13-34
+90    </application>
+91
+92</manifest>
