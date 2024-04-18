@@ -8,7 +8,6 @@ import {
 } from 'react-native';
 import React, {useCallback, useState} from 'react';
 import Form from '../../components/form';
-import {Colors} from '../../utils/Colors';
 import {Button} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
 import {useNav} from '../../navigation/RootNavigation';
@@ -64,7 +63,7 @@ export const ResetMobileScreen = () => {
         {/* Main container */}
         <View style={{marginHorizontal: RPW(8), marginVertical: RPH(10)}}>
           <View className="my-8 items-center">
-            <Text className="text-2xl font-extrabold text-primaryBlack">
+            <Text className="text-2xl font-semibold text-primaryBlack">
               {t('Reset Mobile Number')}
             </Text>
           </View>
@@ -86,11 +85,11 @@ export const ResetMobileScreen = () => {
                       rules: [
                         {
                           required: true,
-                          message: 'Mobile number is required',
+                          message: t('Mobile number is required'),
                         },
                         {
                           validator: 'phone',
-                          message: 'Invalid phone number',
+                          message: t('Invalid phone number'),
                         },
                       ],
                     },
@@ -106,7 +105,7 @@ export const ResetMobileScreen = () => {
         <Button
           loading={loading}
           title={t('Request OTP')}
-          buttonStyle={{backgroundColor: Colors.SecondaryBlue}}
+          secondary
           onPress={() => {
             Keyboard.dismiss();
             form.submit;

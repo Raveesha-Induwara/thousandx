@@ -6,10 +6,10 @@ import {Model} from "mongoose";
 import {RefreshTokenRequestDto} from "./dto/login.dto";
 import {getJwtOptions, getJwtRefreshOptions, getRefreshTokenVerifyOptions} from "./Utils";
 import {ConfigService} from "@nestjs/config";
-import {ClientUser, ClientUserDocument} from "../db-module/schemas/client-user.schema";
+import {Client, ClientDocument} from "../db-module/schemas/client-user.schema";
 import {RefreshToken, RefreshTokenDocument} from "../db-module/schemas/refresh-token.schema";
 import {UserType} from "../../enums/user-type.enum";
-import {AdminUser, AdminUserDocument} from "../db-module/schemas/admin-user.schema";
+import {Admin, AdminDocument} from "../db-module/schemas/admin-user.schema";
 
 
 @Injectable()
@@ -17,13 +17,15 @@ export class AuthService {
   constructor(
     private readonly jwtService: JwtService,
     private readonly config: ConfigService,
-    @InjectModel(ClientUser.name)
-    private clientUserModel: Model<ClientUserDocument>,
+    @InjectModel(Client.name)
+    private clientUserModel: Model<ClientDocument>,
+    @InjectModel(Admin.name)
+    private adminUserModel: Model<AdminDocument>,
     @InjectModel(RefreshToken.name)
     private refreshTokenModel: Model<RefreshTokenDocument>,
   ) {}
 
-  createPayload = (user?: ClientUser): object => {
+  createPayload = (user?: Client): object => {
     return {
       ...user,
       // picture: user.picture
@@ -77,7 +79,7 @@ export class AuthService {
       throw new ForbiddenException();
     }
 
-    console.log('JWT REFRESH VERIFIED', verified)
+    console.log("JWT REFRESH VERIFIED", verified);
 
     if (!verified) {
       throw new ForbiddenException();
@@ -88,7 +90,7 @@ export class AuthService {
       .exec();
 
     if (!currentTokenDoc) {
-      console.log('JWT REFRESH NO CURRENT TOKEN');
+      console.log("JWT REFRESH NO CURRENT TOKEN");
       throw new ForbiddenException();
     }
 
@@ -99,11 +101,13 @@ export class AuthService {
         _id: currentPayload.user._id,
       });
     } else if (currentToken.userType === UserType.Admin) {
-      user = await this.adminUserModel.findOne({_id: currentPayload.user._id})
+      user = await this.adminUserModel.findOne({
+        _id: currentPayload.user._id,
+      });
     }
 
     if (!user) {
-      console.log('JWT REFRESH NO USER');
+      console.log("JWT REFRESH NO USER");
       throw new ForbiddenException();
     }
 

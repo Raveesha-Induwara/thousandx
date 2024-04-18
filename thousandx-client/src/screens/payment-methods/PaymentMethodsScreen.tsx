@@ -1,92 +1,120 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {ScrollView, View} from 'react-native';
-import {Button} from '@rneui/themed';
-import {KeyboardAvoidingView, Text} from '../../components/rneui';
+import {Dimensions, StatusBar, TouchableOpacity, View} from 'react-native';
+import {Text, Button} from '../../components/rneui';
 import React, {useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import Header from '../../components/header/HeaderJiyath';
-import {RadioButton} from '../../components/RadioButton';
-import {paymentMethodInfo} from '../../data/PaymentMethods';
-import AddNewCardForm from '../../components/form/lib/AddNewCardForm';
 import {Colors} from '../../utils/Colors';
+import Icon from 'react-native-vector-icons/FontAwesome6';
+import classNames from 'classnames';
 
-// PaymentMethodScreen component
-export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
-  const navigation = useNav(); // Navigation instance
-  const {t} = useTranslation(); // Translation function
-  const [isComponentVisible, setIsComponentVisible] = useState(false); // State to manage component visibility
+// Get screen dimension
+const screenWidth = Dimensions.get('window').width;
+// RPW is a function to set responsive width and height
+const RPW = (percentage: number) => {
+  return (percentage / 100) * screenWidth;
+};
 
-  // Toggle component visibility
-  const toggleComponentVisibility = () => {
-    setIsComponentVisible(!isComponentVisible); // Toggle the state variable when the button is pressed
+const paymentMethodInfo = [
+  {
+    id: 1,
+    method: 'Credit card / Debit card',
+  },
+  {
+    id: 2,
+    method: 'Cash Payment',
+  },
+];
+
+export const PaymentMethodScreen: Screen<'PaymentMethod'> = () => {
+  const navigation = useNav();
+  const {t} = useTranslation();
+  const [selectedRadio, setSelectedRadio] = useState(paymentMethodInfo[0].id);
+  const [showSelectedOptionView, setShowSelectedOptionView] = useState(false);
+
+  const toggleView = () => {
+    setShowSelectedOptionView(!showSelectedOptionView);
   };
 
-  const gotoCompletedOrderScreen = () => {
-    navigation.navigate('CompletedOrder');
+  // Button handler method
+  const submit = () => {
+    return selectedRadio === 1
+      ? navigation.navigate('Review')
+      : navigation.navigate('CompletedOrder');
   };
 
   return (
-    <KeyboardAvoidingView>
-      <ScrollView
-        keyboardShouldPersistTaps={'handled'}
-        className="bg-white h-screen">
-        <View className="p-8 pb-0 pt-0 flex justify-start bg-white h-full ">
-          {/* Header */}
-          <Header
-            title={'Payment'}
-            onPress={() => {
-              // Navigating back
-              navigation.goBack();
-            }}
-          />
-
-          {/* Choose Payment text */}
-          <View className="pb-5 pt-5">
-            <Text className="text-lg font-semibold">Choose Payment</Text>
-          </View>
-
-          {/* Saved Payment Options text */}
-          <View className="pb-5 pt-2">
-            <Text className="text-base font-semibold">
-              Saved Payment Options
+    <View className="flex-1 bg-white">
+      <StatusBar
+        backgroundColor={Colors.PrimaryWhite}
+        barStyle={'dark-content'}
+      />
+      <View className="pb-5" style={{marginHorizontal: RPW(6)}}>
+        <View>
+          <View className="my-10 flex-row space-x-5 items-center">
+            {/* <Icon
+              name="money-check-dollar"
+              size={25}
+              color={Colors.PrimaryBlack}
+            /> */}
+            <Text className="text-lg font-normal">
+              {t('Choose payment method')}
             </Text>
           </View>
 
-          {/* Render saved payment options */}
-          <View className="bg-primaryLightGrey pt-3 pl-3 flex flex-col divide-y divide-black">
-            <View className="flex flex-col divide-y divide-black">
-              <RadioButton data={paymentMethodInfo}></RadioButton>
-            </View>
-          </View>
-
-          {/* Add New Payment Option button */}
           <View>
-            {/* <PrimaryButton
-              text="Add New Payment Option"
-              action={toggleComponentVisibility}
-              flag={false}></PrimaryButton> */}
-            {isComponentVisible && (
-              <AddNewCardForm onClose={() => {}} onSubmit={() => {}} />
-            )}
-          </View>
+            {/* Mapping through data to render radio buttons */}
+            {paymentMethodInfo.map(item => (
+              <TouchableOpacity
+                className={classNames('px-3 mb-8 border border-primaryGrey', {
+                  'border-secondaryBlue': selectedRadio === item.id,
+                })}
+                key={item.id}
+                onPress={() => {
+                  setSelectedRadio(item.id);
+                  toggleView();
+                }}>
+                <View className="flex flex-row my-3 justify-between items-center">
+                  <View className="flex-row space-x-4 ">
+                    {/* Radio button view */}
+                    <View className="w-6 h-6 border-2 rounded-full items-center justify-center">
+                      <View
+                        className={classNames('w-4 h-4 rounded-full', {
+                          'bg-primaryBlue': selectedRadio === item.id,
+                        })}
+                      />
+                    </View>
 
-          {/* Confirm button */}
-          <View className="pt-48">
-            <Button
-              buttonStyle={[
-                {
-                  height: 50,
-                  width: 300,
-                  marginRight: 50,
-                  backgroundColor: Colors.PrimaryBlue,
-                },
-              ]}
-              onPress={gotoCompletedOrderScreen}>
-              Confirm Booking
-            </Button>
+                    <Text className="text-base text-primaryGrey">
+                      {item.method}
+                    </Text>
+                  </View>
+
+                  <Icon
+                    name={item.id === 1 ? 'credit-card' : 'sack-dollar'}
+                    size={25}
+                    color={
+                      selectedRadio === item.id
+                        ? Colors.SecondaryBlue
+                        : Colors.PrimaryGrey
+                    }
+                  />
+                </View>
+              </TouchableOpacity>
+            ))}
           </View>
         </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+
+        {/* Button */}
+        <View className="mt-10">
+          <Button
+            title={t('Continue')}
+            onPress={() => {
+              submit();
+            }}
+            secondary
+          />
+        </View>
+      </View>
+    </View>
   );
 };

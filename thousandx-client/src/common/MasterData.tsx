@@ -56,20 +56,20 @@ export const MasterDataProvider: FC<PropsWithChildren> = props => {
 
   useEffect(() => {
     const handler = async () => {
-      console.log('AMMOOOOOOOOOOOOOOOO');
+      //console.log('AMMOOOOOOOOOOOOOOOO');
       const currentFilename = await AsyncStorage.getItem(
         `masterdata.${language}.name`,
       );
-      console.log('AMMOOOOOOOOOOOOOOOO NAME', currentFilename);
+      //console.log('AMMOOOOOOOOOOOOOOOO NAME', currentFilename);
       if (currentFilename) {
-        console.log('ASS D RD', currentFilename);
+        //console.log('ASS D RD', currentFilename);
         const lengthStr = await AsyncStorage.getItem(
           `masterdata.${language}.data-length`,
         );
-        console.log('AMMOOOOOOOOOOOOOOOO', lengthStr);
+        //console.log('AMMOOOOOOOOOOOOOOOO', lengthStr);
         if (lengthStr) {
           const length = parseInt(lengthStr, 10);
-          console.log('APPAAAAAAAAAAAA', length);
+          //console.log('APPAAAAAAAAAAAA', length);
           const dataArr = await Promise.all(
             [...Array(length)].map((_, index) =>
               AsyncStorage.getItem(`masterdata.${language}.data-${index}`),
@@ -78,13 +78,13 @@ export const MasterDataProvider: FC<PropsWithChildren> = props => {
           const asyncData = dataArr.join();
           const data = JSON.parse(asyncData ?? '{}');
           prepare(data);
-          console.log('AMMOOOOOOOOOOOOOOOO Done', lengthStr);
+          //console.log('AMMOOOOOOOOOOOOOOOO Done', lengthStr);
         }
       }
       const file = await connection.get('master-data/active/file');
       const filename = `${file.data.filename}/${language}.json`;
       if (currentFilename !== filename) {
-        console.log('FILE', filename);
+        //console.log('FILE', filename);
         const resp = await axios.get(`${filename}`);
         const data = resp.data;
         prepare(data);
@@ -104,7 +104,7 @@ export const MasterDataProvider: FC<PropsWithChildren> = props => {
           `masterdata.${language}.data-length`,
           `${count}`,
         );
-        console.log('AYYOOOOOOOOOOO', count);
+        //console.log('AYYOOOOOOOOOOO', count);
       }
     };
     handler().then();

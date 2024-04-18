@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   TouchableOpacity,
   StatusBar,
   Dimensions,
@@ -23,6 +22,7 @@ import {CardSlider} from '../../components/CardSlider';
 import {useFocusEffect} from '@react-navigation/native';
 import {useConnection} from '@sezenta/react-native-connection';
 import classNames from 'classnames';
+import {Text} from '../../components/rneui';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -47,7 +47,7 @@ export const HomeScreen = ({}) => {
   const {t} = useTranslation();
   const connection = useConnection();
   const tabBarHeight = useBottomTabBarHeight();
-  const [isLoading, setLoading] = useState(true);
+  const [isLoading, setLoading] = useState<boolean>(true);
   const [category, setCategory] = useState('All');
   const [categoryData, setCategoryData] = useState<any>([]);
   const [servicesCardList, setServicesCardList] = useState<any>([]);
@@ -58,7 +58,7 @@ export const HomeScreen = ({}) => {
     setServicesCardList(getServicesList(category, serviceProviderData));
   }, [category, serviceProviderData]);
 
-  //Get main categories from DB through api call
+  //Get main categories from DB
   useEffect(() => {
     try {
       const res = connection.get('service-category');
@@ -74,7 +74,7 @@ export const HomeScreen = ({}) => {
   // Get service providers profile data from DB
   useEffect(() => {
     try {
-      const res = connection.get('service_provider');
+      const res = connection.get('tasker');
       res.then(response => {
         setServiceProviderData(response.data);
       });
@@ -108,7 +108,7 @@ export const HomeScreen = ({}) => {
           }}>
           <View
             className={classNames(
-              'w-15 py-3 px-3 items-center justify-items-center rounded-xl border-2',
+              'w-15 py-3 px-3 items-center justify-items-center rounded-xl bg-primaryLightGrey',
               {
                 'bg-primaryLightGrey border-primaryBlack':
                   item.category === category,
@@ -119,7 +119,7 @@ export const HomeScreen = ({}) => {
             )}>
             <FontAwesome6
               name={item.iconName}
-              size={35}
+              size={30}
               color={
                 item.category === category
                   ? Colors.PrimaryGrey
@@ -128,7 +128,7 @@ export const HomeScreen = ({}) => {
             />
           </View>
 
-          <Text className="mt-1 text-sm font-semibold text-primaryBlack">
+          <Text className="mt-1 text-xs font-normal text-primaryBlack">
             {item.category}
           </Text>
         </TouchableOpacity>
@@ -149,10 +149,12 @@ export const HomeScreen = ({}) => {
           backgroundColor={Colors.SecondaryBlue}
           barStyle={'light-content'}
         />
-        <ScrollView className="flex-grow bg-primaryWhite">
+        <ScrollView
+          className="flex-grow bg-primaryWhite"
+          showsVerticalScrollIndicator={false}>
           {/* Header bar */}
           <View
-            className="bg-secondaryBlue flex-1 flex-row px-8 pt-10 pb-5 items-center justify-items-end"
+            className="bg-secondaryBlue flex-1 flex-row px-8 pt-8 pb-5 items-center justify-items-end"
             style={{paddingHorizontal: RPW(6)}}>
             <View className="flex-grow">
               <TouchableOpacity>
@@ -167,7 +169,7 @@ export const HomeScreen = ({}) => {
 
                   <View>
                     <View className="flex-row items-center">
-                      <Text className="text-base text-white font-extrabold pr-2">
+                      <Text className="text-base text-white font-medium pr-2">
                         Kottawa
                       </Text>
 
@@ -178,7 +180,7 @@ export const HomeScreen = ({}) => {
                       />
                     </View>
 
-                    <Text className="text-sm text-white font-bold">
+                    <Text className="text-sm text-white font-medium">
                       456,Hokandara East
                     </Text>
                   </View>
@@ -201,24 +203,19 @@ export const HomeScreen = ({}) => {
           </View>
 
           {/* Screen Title */}
-
           <Text
-            className="mt-7 text-lg font-bold text-primaryBlack"
+            className="mt-7 text-base font-medium text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Hello, What needs you?')}
           </Text>
 
           {/* Search bar */}
-
           <View className="mt-4 flex-grow" style={{marginHorizontal: RPW(6)}}>
             {/* When click the search bar go to new search screen */}
-
             <TouchableOpacity
               onPress={() => {
                 navigation.navigate('Explore', {
                   mainCategory: 'All',
-
-                  subCategory: 'All',
                 });
               }}>
               {/* Call the search bar component */}
@@ -227,9 +224,8 @@ export const HomeScreen = ({}) => {
           </View>
 
           {/* Offers Scroller */}
-
           <Text
-            className="mt-10 text-lg font-bold text-primaryBlack"
+            className="mt-10 text-base font-medium text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Special offers')}
           </Text>
@@ -239,7 +235,7 @@ export const HomeScreen = ({}) => {
 
           {/* Categories Scroller */}
           <Text
-            className="text-lg font-bold text-primaryBlack"
+            className="text-base font-medium text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Categories')}
           </Text>
@@ -256,16 +252,18 @@ export const HomeScreen = ({}) => {
 
           {/* Service Card */}
           <Text
-            className="mt-8 text-lg font-bold text-primaryBlack"
+            className="mt-8 mb-4 text-base font-medium text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Services')}
           </Text>
 
           <ScrollView
+            showsVerticalScrollIndicator={false}
             style={{marginBottom: tabBarHeight + 20, marginHorizontal: RPW(6)}}>
             {servicesCardList.map((item: any, index: number) => (
-              <View className="mt-4" key={index}>
+              <View className="mb-4" key={index}>
                 <ServiceCard
+                  taskerID={item._id}
                   firstName={item.firstName}
                   lastName={item.lastName}
                   homeTown={item.homeTown}

@@ -1,15 +1,14 @@
-// RootNavigator.js
-import {NavigationContainer} from '@react-navigation/native';
 import React from 'react';
+import {NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {RootStackParamList} from './RootNavigation';
-import EditProfile from '../screens/my-profile/EditProfile.tsx'; // Import the Edit Profile Screen
-import ProfileScreen from '../screens/my-profile/ProfileScreen.tsx'; // Import the My Profile Screen
+import {EditProfile} from '../screens/my-profile/EditProfile.tsx';
+import ProfileScreen from '../screens/my-profile/ProfileScreen.tsx';
 import AddressManage from '../screens/my-profile/AddressManage.tsx';
 import LanguageSelectionScreen from '../screens/my-profile/LanguageSelectionScreen.tsx';
 import {BookingDetailsScreen} from '../screens/bookingDetails/BookingDetailsScreen.tsx';
 import OrderInvoiceScreen from '../screens/orderInvoice/OrderInvoiceScreen.tsx';
-import TrackServiceScreen from '../screens/trackServiceStatus/TrackServiceScreen.tsx';
+import TrackServiceScreen from '../screens/track-service-tatus/TrackServiceScreen.tsx';
 import {TabNavigator} from '../navigation/TabNavigator.tsx';
 import {NotificationScreen} from '../screens/notification/NotificationScreen.tsx';
 import {ExploreScreen} from '../screens/explore/ExploreScreen.tsx';
@@ -18,52 +17,68 @@ import {SelectAreaScreen} from '../screens/area/SelectAreaScreen.tsx';
 import {WelcomeScreen} from '../screens/welcome/WelcomeScreen.tsx';
 import {VerificationScreen} from '../screens/verification/VerificationScreen.tsx';
 import {SignInScreen} from '../screens/signin/SignInScreen.tsx';
-import {SplashScreen1} from '../screens/splash/SplashScreen1.tsx';
-import {SplashScreen2} from '../screens/splash/SplashScreen2.tsx';
-import {SplashScreen3} from '../screens/splash/SplashScreen3.tsx';
 import {ServiceFilterScreen} from '../screens/filter/ServiceFilterScreen.tsx';
 import {Colors} from '../utils/Colors.ts';
-import {TaskerProfileScreen} from '../screens/TaskerProfile/TaskerProfileScreen.tsx';
-import {SchedulingScreen} from '../screens/TaskerProfile/SchedulingScreen.tsx';
+import {SchedulingScreen} from '../screens/tasker-profile/SchedulingScreen.tsx';
 import Settings from '../screens/my-profile/Settings.tsx';
-import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
+import {PaymentMethodScreen} from '../screens/payment-methods/PaymentMethodsScreen.tsx';
+import {CompletedOrderScreen} from '../screens/order-completed/CompletedOrderScreen.tsx';
+import {BookingInitiatingScreen} from '../screens/booking-initiation/BookingInitiatingScreen.tsx';
 import {RecoveryAccountScreen} from '../screens/account-recovery/RecoveryAccountScreen.tsx';
-import {ResetMobileScreen} from '../screens/account-recovery/ResetMobileScreen.tsx';
 import {EmailVerificationScreen} from '../screens/account-recovery/EmailVerificationScreen.tsx';
-import {TestScreen} from "../screens/test/TestScreen.tsx";
-// import {FONT_FAMILY} from '../../App.tsx';
+import {ResetMobileScreen} from '../screens/account-recovery/ResetMobileScreen.tsx';
+import {ChatScreen} from '../screens/chat/ChatScreen.tsx';
+import {AddressFormScreen} from '../screens/my-profile/AddressFormScreen.tsx';
+import {OnboardingScreen} from '../screens/splash/OnBoardingScreen.tsx';
+import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
+import {TaskerProfileScreen} from '../screens/tasker-profile/TaskerProfileScreen.tsx';
+import {useTranslation} from 'react-i18next';
+import {TestScreen} from '../screens/test/TestScreen.tsx';
+import PrivacyPolicyScreen from '../screens/my-profile/PrivacyPolicyScreen.tsx';
+import TermsOfUseScreen from '../screens/my-profile/TermOfUseScreen.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export const RootNavigator: React.FC = () => {
+  const {t} = useTranslation();
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Test"
+        initialRouteName="Splash"
         screenOptions={{
-          headerShown: false,
+          headerShown: true,
           headerStyle: {
-            backgroundColor: Colors.PrimaryBlue,
+            backgroundColor: Colors.PrimaryWhite,
           },
-          headerShadowVisible: false,
-          headerTintColor: Colors.PrimaryWhite,
+          headerShadowVisible: true,
+          headerTintColor: Colors.PrimaryBlack,
+          headerTitleAlign: 'center',
           headerTitleStyle: {
             fontWeight: 'bold',
+            color: Colors.PrimaryBlack,
           },
-          //statusBarColor: Colors.PrimaryBlue,
+          //statusBarColor: Colors.PrimaryWhite,
         }}>
         <Stack.Screen
           name="Tab"
           component={TabNavigator}
-          options={{animation: 'slide_from_bottom'}}
+          options={{animation: 'slide_from_bottom', headerShown: false}}
         />
         <Stack.Screen name="Profile" component={ProfileScreen} />
-        {/*Screen Added */}
-        <Stack.Screen name="EditProfileScreen" component={EditProfile} />
-        <Stack.Screen name="ManageScreen" component={AddressManage} />
+        <Stack.Screen
+          name="EditProfileScreen"
+          component={EditProfile}
+          options={{title: t('Edit Profile')}}
+        />
+        <Stack.Screen
+          name="AddressManage"
+          component={AddressManage}
+          options={{title: t('Manage Address')}}
+        />
         <Stack.Screen
           name="LanguageSelectionScreen"
           component={LanguageSelectionScreen}
+          options={{title: t('Language')}}
         />
         <Stack.Screen name="Splash" component={SplashScreen} />
         <Stack.Screen
@@ -74,111 +89,88 @@ export const RootNavigator: React.FC = () => {
         <Stack.Screen
           name="Explore"
           component={ExploreScreen}
-          options={{animation: 'fade_from_bottom'}}
+          options={{headerShown: false, animation: 'fade_from_bottom'}}
         />
         <Stack.Screen
           name="Service_Filter"
           component={ServiceFilterScreen}
-          options={{animation: 'slide_from_right'}}
+          options={{headerShown: true, animation: 'slide_from_bottom'}}
         />
         <Stack.Screen
-          name="SplashScreen1"
-          component={SplashScreen1}
+          name="OnBoarding"
+          component={OnboardingScreen}
           options={{
-            title: 'SplashScreen1',
-          }}
-        />
-        <Stack.Screen
-          name="SplashScreen2"
-          component={SplashScreen2}
-          options={{
-            title: 'SplashScreen2',
-            animation: 'slide_from_right',
-          }}
-        />
-        <Stack.Screen
-          name="SplashScreen3"
-          component={SplashScreen3}
-          options={{
-            title: 'SplashScreen3',
-            animation: 'slide_from_right',
+            headerShown: false,
           }}
         />
         <Stack.Screen
           name="SignIn"
           component={SignInScreen}
           options={{
-            title: 'SignIn',
+            headerShown: false,
           }}
         />
         <Stack.Screen
           name="SignUp"
           component={SignUpScreen}
           options={{
-            title: 'SignUp',
+            headerShown: false,
           }}
         />
         <Stack.Screen
           name="RecoverAccount"
           component={RecoveryAccountScreen}
           options={{
-            title: 'Recovery Account',
+            headerShown: false,
           }}
         />
         <Stack.Screen
           name="EmailVerification"
           component={EmailVerificationScreen}
           options={{
-            title: 'Email verification',
+            headerShown: false,
           }}
         />
         <Stack.Screen
           name="ResetMobile"
           component={ResetMobileScreen}
           options={{
-            title: 'SignIn',
+            headerShown: false,
           }}
         />
         <Stack.Screen
           name="SelectArea"
           component={SelectAreaScreen}
           options={{
-            title: 'Select Area',
+            headerShown: false,
           }}
         />
         <Stack.Screen
           name="Welcome"
           component={WelcomeScreen}
           options={{
-            title: 'Welcome',
+            headerShown: false,
           }}
         />
         <Stack.Screen
           name="Verification"
           component={VerificationScreen}
           options={{
-            title: 'Verification Screen',
+            headerShown: false,
           }}
         />
         <Stack.Screen
           name="BookingDetails"
           component={BookingDetailsScreen}
           options={{
-            title: 'BookingDetails',
-          }}
-        />
-        <Stack.Screen
-          name="TaskerProfile"
-          component={TaskerProfileScreen}
-          options={{
-            title: 'TaskerProfile',
+            title: t('Booking Details'),
           }}
         />
         <Stack.Screen
           name="Scheduling"
           component={SchedulingScreen}
           options={{
-            title: 'Scheduling',
+            title: t('Date & Time'),
           }}
         />
 
@@ -186,18 +178,80 @@ export const RootNavigator: React.FC = () => {
           name="OrderInvoice"
           component={OrderInvoiceScreen}
           options={{
-            title: 'OrderInvoice',
+            title: t('OrderInvoice'),
           }}
         />
         <Stack.Screen
           name="TrackService"
           component={TrackServiceScreen}
           options={{
-            title: 'TrackService',
+            title: t('TrackService'),
+          }}
+        />
+        <Stack.Screen
+          name="PaymentMethod"
+          component={PaymentMethodScreen}
+          options={{
+            title: t('Payment Method'),
+          }}
+        />
+        <Stack.Screen
+          name="CompletedOrder"
+          component={CompletedOrderScreen}
+          options={{
+            title: t('Booking Completed'),
+          }}
+        />
+        <Stack.Screen
+          name="BookingInitiation"
+          component={BookingInitiatingScreen}
+          options={{
+            title: t('Select Address'),
+          }}
+        />
+        <Stack.Screen
+          name="ChatScreen"
+          component={ChatScreen}
+          options={{
+            title: t('Chat'),
+          }}
+        />
+        <Stack.Screen
+          name="TaskerProfile"
+          component={TaskerProfileScreen}
+          options={{
+            title: t('Tasker Profile'),
+          }}
+        />
+        <Stack.Screen
+          name="Test"
+          component={TestScreen}
+          options={{
+            title: 'TestScreen',
           }}
         />
         <Stack.Screen name="Setting" component={Settings} />
-        <Stack.Screen name="Test" component={TestScreen} />
+        <Stack.Screen
+          name="AddressFormScreen"
+          component={AddressFormScreen}
+          options={{
+            title: t('Address Form'),
+          }}
+        />
+        <Stack.Screen
+          name="PrivacyPolicyScreen"
+          component={PrivacyPolicyScreen}
+          options={{
+            title: t('Privacy & Data Policy'),
+          }}
+        />
+        <Stack.Screen
+          name="TermOfUseScreen"
+          component={TermsOfUseScreen}
+          options={{
+            title: t('Terms of use'),
+          }}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );

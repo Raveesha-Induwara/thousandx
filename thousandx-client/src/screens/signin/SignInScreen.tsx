@@ -6,10 +6,10 @@ import {
   View,
   Keyboard,
   Image,
+  ScrollView,
+  TouchableOpacity,
 } from 'react-native';
-import {Button, Text} from '../../components/rneui';
-import {Colors} from '../../utils/Colors';
-import {ScrollView, TouchableOpacity} from '../../components/rneui';
+import {Text, Button} from '../../components/rneui';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import Form from '../../components/form';
@@ -38,10 +38,15 @@ export const SignInScreen = () => {
   const submit = useCallback(
     async (values: any) => {
       setLoading(true);
+      let phoneNo = values.phone;
+      if (phoneNo[0] === '0') {
+        phoneNo = phoneNo.substring(1);
+      }
+      const phone = '+94' + phoneNo;
       try {
-        await connection.post('auth/login/client/create-otp', values);
+        await connection.post('auth/login/client/create-otp', {phone: phone});
         navigation.navigate('Verification', {
-          phone: values.phone,
+          phone: phone,
           mode: 'login',
         });
       } catch (e) {
@@ -96,11 +101,11 @@ export const SignInScreen = () => {
                   rules: [
                     {
                       required: true,
-                      message: 'Mobile number is required',
+                      message: t('Mobile number is required'),
                     },
                     {
                       validator: 'phone',
-                      message: 'Invalid phone number',
+                      message: t('Invalid phone number'),
                     },
                   ],
                 },
@@ -113,20 +118,17 @@ export const SignInScreen = () => {
         <TouchableOpacity
           className="-mt-2 mb-6 flex-row justify-end"
           onPress={() => navigation.navigate('RecoverAccount')}>
-          <Text className="text-lg font-semibold text-secondaryBlue">
+          <Text className="text-base font-semibold text-secondaryBlue">
             {t('Recover Account')}
           </Text>
         </TouchableOpacity>
       </ScrollView>
       {/* Button */}
-      <View className="mb-8">
+      <View className="mb-8" style={{marginHorizontal: RPW(8)}}>
         <Button
           loading={loading}
           title={t('Request OTP')}
-          buttonStyle={{
-            marginHorizontal: RPW(8),
-            backgroundColor: Colors.SecondaryBlue,
-          }}
+          secondary
           onPress={() => {
             Keyboard.dismiss();
             form.submit();

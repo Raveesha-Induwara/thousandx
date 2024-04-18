@@ -21,7 +21,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Test"
+        initialRouteName="Splash"
         screenOptions={{
           headerShown: true,
           headerStyle: {

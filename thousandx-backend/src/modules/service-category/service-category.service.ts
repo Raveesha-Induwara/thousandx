@@ -1,5 +1,5 @@
 import { BadRequestException, Injectable } from "@nestjs/common";
-import { v4 as uuid } from 'uuid';
+import { v4 as uuid } from "uuid";
 import {
   ServiceCategory,
   ServiceCategoryDocument,
@@ -17,10 +17,11 @@ export class ServiceCategoryService {
   ) {}
 
   // Get all main service categories
-  async findMainCategories(): Promise<Array<Object>> {
-    return this.serviceCategoryModel
+  async findMainCategories(): Promise<any> {
+    const categoryDocs = await this.serviceCategoryModel
       .find({}, { _id: 1, category: 1, iconName: 1 })
       .exec();
+    return categoryDocs.map((d) => d.toJSON());
   }
 
   // Get sub categories for relevant service category

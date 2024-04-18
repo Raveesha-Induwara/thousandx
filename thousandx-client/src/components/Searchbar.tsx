@@ -2,22 +2,21 @@ import React, {useState} from 'react';
 import {SearchBar} from '@rneui/themed';
 import {StyleSheet, TouchableOpacity, View} from 'react-native';
 import {Colors} from '../utils/Colors';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import {useNav} from '../navigation/RootNavigation';
 
 export const SearchBarComponent = () => {
   const navigation = useNav();
-
-  // update input text
   const [searchText, setSearchText] = useState('');
+  // update input text
   const updateSearch = (text: string) => {
     setSearchText(text);
   };
 
   const searchIcon = (
-    <FontAwesome
-      name="search"
+    <AntDesign
+      name="search1"
       size={20}
       color={searchText.length > 0 ? Colors.PrimaryBlue : Colors.PrimaryBlack}
     />
@@ -37,13 +36,21 @@ export const SearchBarComponent = () => {
         containerStyle={styles.SearchBarContainerStyle}
         inputStyle={styles.SearchInputText}
         leftIconContainerStyle={styles.SearchIcon}
+        onSubmitEditing={() => {
+          navigation.navigate('Explore', {
+            mainCategory: searchText,
+            subCategory: searchText,
+          });
+          setSearchText('');
+        }}
+        returnKeyType="search"
       />
       <View className="items-end mr-6 -mt-11">
         <TouchableOpacity
           onPress={() => {
             navigation.navigate('Service_Filter');
           }}>
-          <FontAwesome6 name="sliders" size={25} color={Colors.PrimaryBlack} />
+          <FontAwesome6 name="sliders" size={25} color={Colors.PrimaryGrey} />
         </TouchableOpacity>
       </View>
     </View>

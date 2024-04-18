@@ -1,11 +1,12 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { Document, HydratedDocument } from "mongoose";
+import { HydratedDocument } from "mongoose";
 
 export type BookingDocument = HydratedDocument<Booking>;
 
-
 @Schema({collection:'booking'})
-export class Booking extends Document{
+export class Booking {
+    @Prop({required: true})
+    _id: string;
 
     @Prop({required:true})
     clientName:string;
@@ -32,12 +33,10 @@ export class Booking extends Document{
     clientAddress:string;
 
     @Prop({required:false})
-    invoiceId:string;
+    invoiceId?:string;
 
-    @Prop({required:false})
+    @Prop({required:true})
     status:string;
-
-
 }
 
 export const BookingSchema = SchemaFactory.createForClass(Booking);
@@ -45,4 +44,4 @@ export const BookingSchema = SchemaFactory.createForClass(Booking);
 export const BookingModel = {
     name: Booking.name,
     schema: BookingSchema,
-  };
+};

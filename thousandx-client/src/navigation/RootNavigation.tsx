@@ -4,30 +4,40 @@ import {RouteProp, useNavigation} from '@react-navigation/native';
 export type RootStackParamList = {
   Profile: undefined;
   EditProfileScreen: undefined;
-  TaskerProfile: undefined;
   Scheduling: undefined;
-  ManageScreen: undefined;
+  AddressManage: undefined;
   BookingDetails: {bookingId: string};
   TrackService: {bookingId: string};
   OrderInvoice: {invoiceId: string};
   LanguageSelectionScreen: undefined;
+  PrivacyPolicyScreen: undefined;
+  TermOfUseScreen: undefined;
   Tab: undefined;
   Notification: undefined;
-  Explore: {mainCategory: string; subCategory: string};
+
+  Explore: {mainCategory?: string; subCategory?: string};
+  Splash: undefined;
+  OnBoarding: undefined;
+  Welcome: undefined;
   SignUp: undefined;
   SignIn: undefined;
+  Verification: {phone: string; mode: 'login' | 'signup'};
   RecoverAccount: undefined;
   EmailVerification: {mail: string};
   ResetMobile: undefined;
-  SelectArea: {phone: string};
-  Welcome: undefined;
-  Verification: {phone: string; mode: 'login' | 'signup'};
-  SplashScreen1: undefined;
-  SplashScreen2: undefined;
-  SplashScreen3: undefined;
+
+  SelectArea: undefined;
   Service_Filter: undefined;
   Setting: undefined;
-  Splash: undefined;
+  AddressFormScreen: undefined;
+  ChatScreen: {phone: string};
+  ChatList: {phone: string};
+  Review: undefined;
+  BookingInitiation: undefined;
+
+  PaymentMethod: undefined;
+  CompletedOrder: undefined;
+  TaskerProfile: {taskerID: string};
   Test: undefined;
 };
 

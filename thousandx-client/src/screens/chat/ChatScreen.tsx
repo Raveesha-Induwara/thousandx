@@ -1,8 +1,6 @@
-// ChatScreen.js
 import React, {useState, useEffect} from 'react';
 import {
   View,
-  Text,
   TextInput,
   TouchableOpacity,
   FlatList,
@@ -10,103 +8,164 @@ import {
   KeyboardAvoidingView,
   Platform,
   StatusBar,
+  ActivityIndicator,
 } from 'react-native';
+import {Text} from '../../components/rneui';
 import {initializeApp} from 'firebase/app';
-import {getDatabase, ref, onValue, push, off} from 'firebase/database';
+import {getDatabase, ref, onValue, push, off, get} from 'firebase/database';
 import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import {Colors} from '../../utils/Colors';
+import {useTranslation} from 'react-i18next';
+import {Screen} from '../../navigation/RootNavigation';
+import {useUser} from '@sezenta/react-native-connection';
 
 interface Message {
   text: string;
   timestamp: number;
-  sender: string;
+  senderId: string; // Unique identifier for the sender
+  receiverId: string; // Unique identifier for the receiver
 }
 
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+// Firebase configuration
 const firebaseConfig = {
-  apiKey: 'AIzaSyD0Hx2Jdq2rwJPNTmqj-peYA5eq1Vgoj14',
-  authDomain: 'x-79e48.firebaseapp.com',
-  projectId: 'x-79e48',
-  storageBucket: 'https://x-79e48-default-rtdb.firebaseio.com/',
-  messagingSenderId: '1011387127027',
-  appId: '1:1018711180026:android:5cf1fa11cdb18746b5bf43',
-  measurementId: 'G-MZQPK0DW8R',
+  apiKey: 'AIzaSyDfttiQTc478T37h97t56Hj79o8f-qjyNA',
+  authDomain: 'https://x-client-5bd1a-default-rtdb.firebaseio.com',
+  projectId: 'x-client-5bd1a',
+  storageBucket: 'x-client-5bd1a.appspot.com',
+  messagingSenderId: '246395275175',
+  appId: '1:246395275175:android:0a615e828852f4cd529882',
+  measurementId: 'G-MZQPK0DW8R', // Optional
 };
 
+// Initialize Firebase
 const firebaseApp = initializeApp(firebaseConfig);
 
-const ChatScreen = () => {
+export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
+  const otherUser = route.params.phone;
+  const currentUser = useUser();
+  //console.log(otherUser, 'AND', currentUser.phone);
   const [messages, setMessages] = useState<Message[]>([]);
   const [messageInput, setMessageInput] = useState('');
+  const [loading, setLoading] = useState(true);
+  const {t} = useTranslation();
 
   useEffect(() => {
-    const messagesRef = ref(getDatabase(firebaseApp), 'messages');
-    onValue(messagesRef, snapshot => {
+    const chatId1 = `${currentUser.phone}/${otherUser}`;
+    const chatId2 = `${otherUser}/${currentUser.phone}`;
+
+    const messagesRef1 = ref(getDatabase(firebaseApp), `messages/${chatId1}`);
+    const messagesRef2 = ref(getDatabase(firebaseApp), `messages/${chatId2}`);
+
+    const onMessage = (snapshot: any) => {
       if (snapshot.val()) {
         const messageArray: Message[] = Object.values(snapshot.val());
         setMessages(messageArray);
       }
-    });
+      setLoading(false); // Set loading to false when messages are loaded
+    };
+
+    onValue(messagesRef1, onMessage);
+    onValue(messagesRef2, onMessage);
 
     return () => {
-      off(messagesRef, 'value');
+      off(messagesRef1, 'value');
+      off(messagesRef2, 'value');
     };
-  }, []);
+  }, [currentUser.phone, otherUser]);
 
   const sendMessage = () => {
     if (messageInput.trim() !== '') {
       const newMessage: Message = {
         text: messageInput,
         timestamp: new Date().getTime(),
-        sender: 'user2', // Replace with actual user identification
+        senderId: currentUser.phone,
+        receiverId: otherUser,
       };
 
-      const messagesRef = ref(getDatabase(firebaseApp), 'messages');
-      push(messagesRef, newMessage);
-      setMessageInput('');
+      const receiverChatRef = ref(
+        getDatabase(firebaseApp),
+        `messages/${otherUser}/${currentUser.phone}`,
+      );
+
+      // Check if the receiver's chat already exists
+      get(receiverChatRef)
+        .then(snapshot => {
+          if (snapshot.exists()) {
+            // If receiver's chat exists, push the message to the existing node
+            push(receiverChatRef, newMessage)
+              .then(() => {
+                setMessageInput('');
+              })
+              .catch(error => {
+                console.error('Error sending message:', error);
+              });
+          } else {
+            // If receiver's chat doesn't exist, create a new chat node and push the message
+            const senderChatRef = ref(
+              getDatabase(firebaseApp),
+              `messages/${currentUser.phone}/${otherUser}`,
+            );
+            push(senderChatRef, newMessage)
+              .then(() => {
+                setMessageInput('');
+              })
+              .catch(error => {
+                console.error('Error sending message:', error);
+              });
+          }
+        })
+        .catch(error => {
+          console.error('Error checking receiver chat:', error);
+        });
     }
   };
 
-  const renderMessage = ({item}: {item: Message}) => (
-    <View
-      style={[
-        styles.messageContainer,
-        item.sender === 'user2' ? styles.sentMessage : styles.receivedMessage,
-      ]}>
-      <Text style={styles.messageText}>{item.text}</Text>
-    </View>
-  );
+  const renderMessage = ({item}: {item: Message}) => {
+    const isSentByCurrentUser = item.senderId === currentUser.phone;
+    const messageContainerStyle = isSentByCurrentUser
+      ? styles.sentMessage
+      : styles.receivedMessage;
+
+    return (
+      <View style={[styles.messageContainer, messageContainerStyle]}>
+        <Text className="text-primaryWhite">{item.text}</Text>
+      </View>
+    );
+  };
+
+  if (loading) {
+    return (
+      <View className="flex-1 justify-center items-center bg-primaryWhite">
+        <ActivityIndicator size="large" color={Colors.PrimaryBlack} />
+      </View>
+    );
+  }
 
   return (
-    <View style={styles.container}>
+    <View className="flex-1 bg-primaryWhite">
       <StatusBar
         backgroundColor={Colors.PrimaryWhite}
         barStyle={'dark-content'}
       />
       <FlatList
-        data={messages.slice().reverse()}
+        data={messages.slice().reverse()} //Latest send messages display in the bottom of the screen
         renderItem={renderMessage}
-        keyExtractor={item => item.timestamp.toString()}
-        contentContainerStyle={styles.messagesContainer}
-        inverted={true}
+        keyExtractor={(_, index) => index.toString()}
+        inverted //Message block render from bottom to top
       />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={styles.inputContainer}>
+        className="flex-row items-center bg-primaryWhite py-2 px-4 border-t-2 border-t-gray-300">
+        {/*Message text input field */}
         <TextInput
-          style={styles.input}
-          placeholder="Type your message"
+          className="flex-1 h-10 rounded-3xl px-3 border-2 mr-2 border-gray-300"
+          placeholder={t('Type your message')}
           value={messageInput}
           onChangeText={text => setMessageInput(text)}
         />
+        {/*Message send icon */}
         <TouchableOpacity onPress={sendMessage}>
-          <View className="w-9 items-center">
-            <EvilIcons
-              name="sc-telegram"
-              size={35}
-              color={Colors.PrimaryBlack}
-            />
-          </View>
+          <EvilIcons name="sc-telegram" size={35} color={Colors.PrimaryBlack} />
         </TouchableOpacity>
       </KeyboardAvoidingView>
     </View>
@@ -114,17 +173,6 @@ const ChatScreen = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F5F5F5',
-    paddingBottom: 78,
-    paddingTop: 30,
-  },
-
-  messagesContainer: {
-    paddingHorizontal: 16,
-    paddingBottom: 16,
-  },
   messageContainer: {
     borderRadius: 8,
     padding: 8,
@@ -139,38 +187,4 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     backgroundColor: '#001899',
   },
-  messageText: {
-    color: '#FFFFFF',
-  },
-  inputContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between', // Adjusted for better spacing
-    borderTopWidth: 1,
-    borderColor: '#CCCCCC',
-    padding: 8,
-    backgroundColor: '#FFFFFF', // Background color for the input container
-    elevation: 5, // Add elevation for a subtle shadow effect (Android only)
-    marginBottom: 0,
-  },
-  input: {
-    flex: 1,
-    height: 40,
-    borderWidth: 1,
-    borderRadius: 20, // Increase the border radius for a more rounded appearance
-    paddingHorizontal: 16, // Increased horizontal padding for better readability
-    backgroundColor: '#F3F3F3', // Background color for the text input
-  },
-  sendButton: {
-    backgroundColor: '#007BFF',
-    borderRadius: 20, // Increase the border radius for consistency
-    paddingVertical: 10, // Adjusted padding for better appearance
-    paddingHorizontal: 16,
-  },
-  sendButtonText: {
-    color: '#FFFFFF',
-    fontWeight: 'bold',
-  },
 });
-
-export default ChatScreen;

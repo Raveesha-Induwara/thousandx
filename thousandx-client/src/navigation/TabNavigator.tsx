@@ -3,12 +3,13 @@ import {Dimensions, StyleSheet} from 'react-native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Colors} from '../utils/Colors';
 import {HomeScreen} from '../screens/home-dashboard/HomeScreen';
-import {BookingScreen} from '../screens/booking/BookingScreen';
-import ChatScreen from '../screens/chat/ChatScreen';
+import {BookingsScreen} from '../screens/bookings/BookingsScreen';
 import ProfileScreen from '../screens/my-profile/ProfileScreen';
+import {useTranslation} from 'react-i18next';
+import ChatDisplayScreen from '../screens/chat/ChatDisplayScreen';
 
 // Get screen dimension
 const screenHeight = Dimensions.get('window').height;
@@ -21,6 +22,7 @@ const RPH = (percentage: number) => {
 const Tab = createBottomTabNavigator();
 
 export const TabNavigator = () => {
+  const {t} = useTranslation();
   return (
     <Tab.Navigator
       initialRouteName="Home"
@@ -37,14 +39,19 @@ export const TabNavigator = () => {
           let iconName;
 
           if (route.name === 'Home') {
-            iconName = focused ? 'home-sharp' : 'home-outline';
-          } else if (route.name === 'Booking') {
-            iconName = focused ? 'library-books' : 'library-books';
-            return <MaterialIcons name={iconName} size={30} color={color} />;
-          } else if (route.name === 'Chat') {
-            iconName = focused ? 'chatbubbles' : 'chatbubbles-outline';
+            iconName = focused ? 'home-outline' : 'home-outline';
+          } else if (route.name === 'Bookings' || route.name === 'සේවාවන්') {
+            iconName = focused ? 'bars' : 'bars';
+            return <AntDesign name={iconName} size={33} color={color} />;
+          } else if (
+            route.name === 'Chat List' ||
+            route.name === 'කතාබස් ලැයිස්තුව'
+          ) {
+            iconName = focused ? 'chatbubbles-outline' : 'chatbubbles-outline';
           } else if (route.name === 'Profile') {
-            iconName = focused ? 'account-circle' : 'account-circle-outline';
+            iconName = focused
+              ? 'account-circle-outline'
+              : 'account-circle-outline';
             return (
               <MaterialCommunityIcons name={iconName} size={32} color={color} />
             );
@@ -63,28 +70,36 @@ export const TabNavigator = () => {
         name="Home"
         component={HomeScreen}
         options={{
-          tabBarLabel: 'Home',
+          tabBarLabel: t('Home'),
         }}
       />
       <Tab.Screen
-        name="Booking"
-        component={BookingScreen}
+        name={t('Bookings')}
+        component={BookingsScreen}
         options={{
-          tabBarLabel: 'Booking',
+          headerShown: true,
+          headerShadowVisible: true,
+          tabBarLabel: t('Bookings'),
+          headerTitleAlign: 'center',
+          headerTitleStyle: {fontSize: 22, fontWeight: 'bold'},
         }}
       />
       <Tab.Screen
-        name="Chat"
-        component={ChatScreen}
+        name={t('Chat List')}
+        component={ChatDisplayScreen}
         options={{
-          tabBarLabel: 'Chat',
+          headerShown: true,
+          headerShadowVisible: true,
+          tabBarLabel: t('Chat'),
+          headerTitleAlign: 'center',
+          headerTitleStyle: {fontSize: 22, fontWeight: 'bold'},
         }}
       />
       <Tab.Screen
         name="Profile"
         component={ProfileScreen}
         options={{
-          tabBarLabel: 'Profile',
+          tabBarLabel: t('Profile'),
         }}
       />
     </Tab.Navigator>
@@ -99,9 +114,9 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   tabBarLabelStyle: {
-    marginTop: -6,
+    marginTop: -8,
     marginBottom: 6,
-    fontWeight: 'bold',
+    fontWeight: 'normal',
     fontSize: 14,
     textAlign: 'center',
   },

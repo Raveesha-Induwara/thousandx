@@ -20,7 +20,7 @@ export class CreateClientDto {
   phone: string;
 }
 
-export class CreateServiceProviderDto {
+export class CreateTaskerDto {
   @ApiProperty()
   @IsString()
   firstName: string;

@@ -2,7 +2,6 @@ import { ApiProperty } from "@nestjs/swagger";
 import {IsArray, IsNumber, IsString} from "class-validator";
 
 export class CreateInvoiceDto{
-    
     @IsString()
     @ApiProperty()
     invoiceId:string;
@@ -10,9 +9,6 @@ export class CreateInvoiceDto{
     @IsString()
     @ApiProperty()
     bookingID:string;
-    
-
-    // createdDate:string;
 
     @IsString()
     @ApiProperty()
@@ -22,14 +18,12 @@ export class CreateInvoiceDto{
     @ApiProperty()
     taskerID:string;
 
-
     @IsNumber()
     @ApiProperty()
     totalPrice:number;
 
-   @ApiProperty()
-   @IsArray()
-    //@ApiProperty({isArray: true }) // Specify type for Swagger documentation
+    @ApiProperty()
+    @IsArray()
     items:[{
         itemName:string,
         Quantity:number,

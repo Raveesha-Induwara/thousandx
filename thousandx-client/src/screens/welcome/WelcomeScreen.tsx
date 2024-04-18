@@ -1,14 +1,17 @@
 import React from 'react';
-import {Image, StatusBar, Dimensions, Text, StyleSheet} from 'react-native';
+import {
+  Image,
+  StatusBar,
+  Dimensions,
+  StyleSheet,
+  View,
+  ScrollView,
+  TouchableOpacity,
+} from 'react-native';
 import {Colors} from '../../utils/Colors';
 import {useTranslation} from 'react-i18next';
 import {useNav} from '../../navigation/RootNavigation';
-import {
-  Button,
-  ScrollView,
-  TouchableOpacity,
-  View,
-} from '../../components/rneui';
+import {Text, Button} from '../../components/rneui';
 import i18next from 'i18next';
 
 // Get screen dimension
@@ -57,9 +60,7 @@ export const WelcomeScreen: React.FC = () => {
             <Button
               loading={false}
               title={t('Explore Now')}
-              buttonStyle={{
-                backgroundColor: Colors.SecondaryBlue,
-              }}
+              secondary
               onPress={() => {
                 navigation.navigate('Explore', {
                   mainCategory: 'All',
@@ -72,9 +73,7 @@ export const WelcomeScreen: React.FC = () => {
             <Button
               loading={false}
               title={t('Sign Up')}
-              buttonStyle={{
-                backgroundColor: Colors.SecondaryBlue,
-              }}
+              secondary
               onPress={() => {
                 navigation.navigate('SignUp');
               }}
@@ -82,7 +81,7 @@ export const WelcomeScreen: React.FC = () => {
           </View>
         </View>
 
-        <View className="flex-row justify-between mx-1 my-5">
+        <View className="flex-row mx-1 my-5 justify-between">
           <TouchableOpacity onPress={() => changeLanguage('si')}>
             <Text className="text-lg font-normal text-secondaryBlack">
               {t('Sinhala')}
@@ -96,16 +95,16 @@ export const WelcomeScreen: React.FC = () => {
         </View>
 
         <View
-          className="relative flex-row items-center mx-auto"
+          className="relative mx-auto flex-row flex-wrap justify-center"
           style={{marginTop: RPH(8)}}>
-          <Text className="text-base font-normal text-secondaryBlack">
+          <Text className="basis-9/12 text-lg font-normal text-secondaryBlack">
             {t('Already have an account?')}
           </Text>
           <TouchableOpacity
             onPress={() => {
               navigation.navigate('SignIn');
             }}>
-            <Text className="text-base font-semibold text-secondaryBlue">
+            <Text className="basis-4/12 text-lg font-semibold text-secondaryBlue">
               {'   '}
               {t('Login')}
             </Text>

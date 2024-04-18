@@ -11,6 +11,7 @@ import { AuthTaskerController } from "./auth-tasker.controller";
 import {AuthClientService} from "./auth-client.service";
 import {AuthAdminService} from "./auth-admin.service";
 import { AuthTaskerService } from "./auth-tasker.service";
+import { AuthAdminService } from "./auth-admin.service";
 
 @Module({
   imports: [

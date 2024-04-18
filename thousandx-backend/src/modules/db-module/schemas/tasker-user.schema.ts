@@ -3,10 +3,10 @@ import { MaxLength } from "class-validator";
 import { Double } from "mongodb";
 import { HydratedDocument } from "mongoose";
 
-export type TaskerUserDocument = HydratedDocument<TaskerUser>;
+export type TaskerDocument = HydratedDocument<Tasker>;
 
 @Schema({ collection: "tasker" })
-export class TaskerUser {
+export class Tasker {
   @Prop({ required: true })
   _id: string;
 
@@ -63,9 +63,9 @@ export class TaskerUser {
   dob?: Date;
 }
 
-export const TaskerUserSchema = SchemaFactory.createForClass(TaskerUser);
+export const TaskerSchema = SchemaFactory.createForClass(Tasker);
 
-export const TaskerUserModel = {
-  name: TaskerUser.name,
-  schema: TaskerUserSchema,
+export const TaskerModel = {
+  name: Tasker.name,
+  schema: TaskerSchema,
 };

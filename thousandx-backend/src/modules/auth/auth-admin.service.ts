@@ -2,7 +2,7 @@ import {Injectable, OnModuleInit} from "@nestjs/common";
 import {InjectModel} from "@nestjs/mongoose";
 import {Model} from "mongoose";
 import {AdminLoginRequestDto, LoginResponseDto} from "./dto/login.dto";
-import {AdminUser, AdminUserDocument} from "../db-module/schemas/admin-user.schema";
+import {Admin, AdminDocument} from "../db-module/schemas/admin-user.schema";
 import {ActiveStatus} from "../../enums/active-status.enum";
 import {FormValidationException} from "../../common/FormValidationException";
 import {UserType} from "../../enums/user-type.enum";
@@ -11,11 +11,12 @@ import {AdminPassword, AdminPasswordDocument} from "../db-module/schemas/admin-p
 import bcrypt from 'bcryptjs';
 import {v4 as uuid} from "uuid";
 
+
 @Injectable()
 export class AuthAdminService implements OnModuleInit {
   constructor(
     private readonly authService: AuthService,
-    @InjectModel(AdminUser.name) private adminUserModel: Model<AdminUserDocument>,
+    @InjectModel(Admin.name) private adminUserModel: Model<AdminDocument>,
     @InjectModel(AdminPassword.name) private passwordModel: Model<AdminPasswordDocument>,
   ) {
   }

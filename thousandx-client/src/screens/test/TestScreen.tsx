@@ -2,7 +2,6 @@ import {Screen} from '../../navigation/RootNavigation';
 import {ScrollView, View} from 'react-native';
 import {
   Button,
-  Dropdown,
   Image,
   KeyboardAvoidingView,
   Text,
@@ -20,6 +19,7 @@ export const TestScreen: Screen<'Test'> = () => {
   const {getMasterDataValue, getMasterDataType} = useMasterData();
   const [loading, setLoading] = useState<boolean>(false);
   const [image, setImage] = useState<string>();
+
   return (
     <KeyboardAvoidingView>
       <ScrollView
@@ -28,22 +28,31 @@ export const TestScreen: Screen<'Test'> = () => {
         <View className="p-8 pb-0 pt-0 flex bg-white h-full">
           <Text>{getMasterDataValue('2')}</Text>
           <Text>{JSON.stringify(getMasterDataType('City'))}</Text>
+          {/* <MasterData children={'40'} /> */}
 
           <Form
-            onValuesChange={values =>
-              console.log('Value changed', JSON.stringify(values))
-            }>
+            onValuesChange={values => {
+              console.log('Value changed', JSON.stringify(values));
+              console.log(getMasterDataValue(values.province));
+            }}>
             <Form.Items
               schema={[
                 {
-                  id: 'city',
-                  name: 'City',
+                  id: 'province',
+                  name: 'Province',
                   type: 'enum',
-                  props: {type: 'City'},
+                  props: {type: 'Province'},
+                },
+                {
+                  id: 'district',
+                  name: 'District',
+                  type: 'enum',
+                  props: {type: 'District'},
                 },
               ]}
             />
           </Form>
+
           <Button
             loading={loading}
             onPress={async () => {

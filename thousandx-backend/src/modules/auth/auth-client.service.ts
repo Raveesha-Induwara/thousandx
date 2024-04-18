@@ -3,7 +3,7 @@ import {v4 as uuid} from "uuid";
 import {InjectModel} from "@nestjs/mongoose";
 import {Model} from "mongoose";
 import {LoginOtpRequestDto, LoginOtpResponseDto, LoginRequestDto, LoginResponseDto} from "./dto/login.dto";
-import {ClientUser, ClientUserDocument} from "../db-module/schemas/client-user.schema";
+import {Client, ClientDocument} from "../db-module/schemas/client-user.schema";
 import {Otp, OtpDocument} from "../db-module/schemas/otp.schema";
 import {ActiveStatus} from "../../enums/active-status.enum";
 import {FormValidationException} from "../../common/FormValidationException";
@@ -16,7 +16,7 @@ import {AuthService} from "./auth.service";
 export class AuthClientService {
   constructor(
     private readonly authService: AuthService,
-    @InjectModel(ClientUser.name) private clientUserModel: Model<ClientUserDocument>,
+    @InjectModel(Client.name) private clientUserModel: Model<ClientDocument>,
     @InjectModel(Otp.name) private otpModel: Model<OtpDocument>,
   ) {}
 
@@ -79,7 +79,7 @@ export class AuthClientService {
       throw new FormValidationException({otp: 'Phone number is already registered'})
     }
 
-    const newUser: ClientUser = {
+    const newUser: Client = {
       _id: uuid(),
       phone,
       status: ActiveStatus.Active
@@ -111,7 +111,7 @@ export class AuthClientService {
       throw new FormValidationException({otp: 'Phone number is not registered'})
     }
 
-    const user: ClientUser = existingUser.toJSON();
+    const user: Client = existingUser.toJSON();
 
     await this.otpModel.deleteOne({_id: otpDocument._id}).exec();
     return {

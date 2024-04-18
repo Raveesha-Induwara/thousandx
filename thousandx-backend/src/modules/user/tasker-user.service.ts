@@ -1,22 +1,22 @@
-import { BadRequestException, Injectable } from "@nestjs/common";
+import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
 import { v4 as uuid } from "uuid";
 import { Model } from "mongoose";
 import { InjectModel } from "@nestjs/mongoose";
-import { TaskerUser } from "../db-module/schemas/tasker-user.schema";
-import { TaskerUserDocument } from "../db-module/schemas/tasker-user.schema";
-import { CreateServiceProviderDto } from "./dto/create-user.dto";
-import { UpdateServiceProviderDto } from "./dto/update-user.dto";
+import { Tasker } from "../db-module/schemas/tasker-user.schema";
+import { TaskerDocument } from "../db-module/schemas/tasker-user.schema";
+import { CreateTaskerDto } from "./dto/create-user.dto";
+import { UpdateTaskerDto } from "./dto/update-user.dto";
 
 @Injectable()
-export class ServiceProviderService {
+export class TaskerService {
   constructor(
-    @InjectModel(TaskerUser.name)
-    private readonly userModel: Model<TaskerUserDocument>,
+    @InjectModel(Tasker.name)
+    private readonly userModel: Model<TaskerDocument>,
   ) {}
 
-  // Get specific data from all service providers
-  async findUsers(): Promise<TaskerUser[]> {
-    return this.userModel
+  // Get details of all service providers
+  async findAllTasker(): Promise<Tasker[]> {
+    const taskerDoc: TaskerDocument[] = await this.userModel
       .find(
         {},
         {
@@ -31,28 +31,44 @@ export class ServiceProviderService {
         },
       )
       .exec();
+    return taskerDoc.map((d) => d.toJSON());
   }
 
-  async findUserId(category: string): Promise<any> {
-    if(category == 'All'){
-      return this.userModel.find().exec();
+  async findTasker(category: string): Promise<any> {
+    if (category == "All") {
+      return this.findAllTasker();
     }
-    const user = this.userModel.find({ serviceCategory: category }).exec();
-    if (!user) {
-      return ("No available service providers");
-    }
-    return (await user);
+    const taskerDoc: TaskerDocument[] = await this.userModel
+      .find({ serviceCategory: category })
+      .exec();
+    // if (taskerDoc.length == 0) {
+    //   return "No available service providers";
+    // }
+    return taskerDoc.map((d) => d.toJSON());
   }
 
-  // async findOTPCode(mobileNo: string): Promise<string> {
-  //   const user = await this.userModel.findOne({ mobileNo: mobileNo });
-  //   if (!user) {
-  //     throw new BadRequestException("This mobile number is not registered.");
-  //   }
-  //   return user.verificationCode;
-  // }
+  async findOneTasker(id: string): Promise<Tasker> {
+    const tasker = await this.userModel.findOne({ _id: id }).exec();
+    if (!tasker) {
+      throw new NotFoundException("Invalid Tasker ID");
+    }
+    return tasker.toJSON();
+  }
 
-  async createUser(request: CreateServiceProviderDto): Promise<TaskerUser> {
+  async getProfileURL(phone: string): Promise<object> {
+    const tasker = await this.userModel.findOne({ phone: phone }).exec();
+    if (!tasker) {
+      throw new NotFoundException("Invalid Tasker ID");
+    }
+    const result = {
+      firstName: tasker.firstName,
+      lastName: tasker.lastName,
+      profilePic: tasker.profilePic ? tasker.profilePic : 'undefined'
+    }
+    return result;
+  }
+
+  async createUser(request: CreateTaskerDto): Promise<Tasker> {
     const user = await this.userModel.findOne({
       mobileNo: request.phone,
     });
@@ -62,9 +78,9 @@ export class ServiceProviderService {
       );
     }
     // let verifyCode: string = Math.floor(1000 + Math.random() * 9000).toString();
-    // createServiceProviderDto.verificationCode = verifyCode;
+    // createTaskerDto.verificationCode = verifyCode;
 
-    const tasker: TaskerUser = {
+    const tasker: Tasker = {
       _id: uuid(),
       phone: request.phone,
       status: "Active",
@@ -75,27 +91,27 @@ export class ServiceProviderService {
       serviceCategory: request.serviceCategory,
       subServiceCategory: request.subServiceCategory,
       rating: request.rating,
-      noOfReviews: request.noOfReviews
+      noOfReviews: request.noOfReviews,
     };
 
     const createdUser = await this.userModel.create(tasker);
     return createdUser;
   }
 
-  async updateUser(
+  async updatedTasker(
     id: string,
-    updateServiceProviderDto: UpdateServiceProviderDto,
-  ): Promise<TaskerUser> {
-    const updatedUser = await this.userModel
-      .findByIdAndUpdate(id, updateServiceProviderDto, { new: true })
+    updateTaskerDto: UpdateTaskerDto,
+  ): Promise<Tasker> {
+    const updatedTasker = await this.userModel
+      .findByIdAndUpdate(id, updateTaskerDto, { new: true })
       .exec();
-    return updatedUser;
+    return updatedTasker.toJSON();
   }
 
-  async deleteUser(id: string): Promise<TaskerUser> {
-    const deletedUser = await this.userModel
+  async deleteTasker(id: string): Promise<Tasker> {
+    const deletedTasker = await this.userModel
       .findByIdAndDelete({ _id: id })
       .exec();
-    return deletedUser;
+    return deletedTasker.toJSON();
   }
 }

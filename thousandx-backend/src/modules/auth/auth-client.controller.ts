@@ -18,9 +18,8 @@ import {AuthAdminService} from "./auth-admin.service";
 export class AuthClientController {
   constructor(
     private readonly authService: AuthService,
-    private readonly authAdminService: AuthAdminService,
     private readonly authClientService: AuthClientService,
-  ) {}
+    private readonly authAdminService: AuthAdminService) {}
 
   @Public()
   @Post("/login/client/create-otp")
@@ -40,7 +39,7 @@ export class AuthClientController {
 
   @Public()
   @HttpCode(HttpStatus.CREATED)
-  @ApiBody({ type: LoginRequestDto })
+  @ApiBody({type: LoginRequestDto})
   @ApiOperation({
     description: "Login user",
     summary: "Login user",
@@ -54,7 +53,7 @@ export class AuthClientController {
 
   @Public()
   @HttpCode(HttpStatus.CREATED)
-  @ApiBody({ type: LoginRequestDto })
+  @ApiBody({type: LoginRequestDto})
   @ApiOperation({
     description: "SignUp user",
     summary: "SignUp user",
@@ -76,11 +75,12 @@ export class AuthClientController {
 
   @Public()
   @HttpCode(HttpStatus.CREATED)
-  @ApiBody({ type: LoginRequestDto })
+  @ApiBody({type: LoginRequestDto})
   @ApiOperation({
     description: "Login user",
     summary: "Login user",
   })
+
   @Public()
   @Post("/login/admin")
   async handlerAdminLogin(

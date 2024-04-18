@@ -13,12 +13,12 @@ export class ServiceCategoryController {
 
   @Get()
   @ApiOperation({ summary: "Get all main service categories" })
-  async findMainCategories() {
+  async findMainCategories(): Promise<any> {
     return this.serviceCategoryService.findMainCategories();
   }
 
   @Get(":category")
-  @ApiOperation({ summary: "Get sub service categories" })
+  @ApiOperation({ summary: "Get sub service categories under main category" })
   async findSubCategory(@Param("category") request: string) {
     return this.serviceCategoryService.findSubCategory(request);
   }

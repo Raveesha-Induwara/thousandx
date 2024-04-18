@@ -22,7 +22,8 @@ import {ConfigModule, ConfigService} from "@nestjs/config";
 import { ServiceCategoryModule } from "../service-category/service-category.module";
 import {DbModule} from "../db-module/db.module";
 import {Configuration} from "../../common/Configuration";
-import { BookingInvoiceModule } from "../booking-invoice/booking-invoice.module"
+import { BookingInvoiceModule } from "../booking-invoice/booking-invoice.module";
+import { ReviewsModule } from "../reviews/reviews.module";
 import {APP_INTERCEPTOR} from "@nestjs/core";
 import {DateInterceptor} from "./DateInterceptor";
 import {FileModule} from "@sezenta/nest-files-s3";
@@ -70,6 +71,7 @@ import {MasterdataModule} from "../masterdata-module/masterdata.module";
     // FileModule,
     // SyncModule,
     ServiceCategoryModule,
+    ReviewsModule
   ],
   controllers: [AppController],
   providers: [

@@ -1,11 +1,11 @@
 import React, {useState, useCallback} from 'react';
 import {
   View,
-  Text,
   TouchableOpacity,
   ScrollView,
   Dimensions,
   Alert,
+  ActivityIndicator,
 } from 'react-native';
 import {
   NavigationProp,
@@ -14,15 +14,14 @@ import {
 } from '@react-navigation/native';
 import {RootStackParamList} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
-import {Button} from '@rneui/themed';
-import {Header} from '../../components/HeaderNav';
-import {useConnection} from '@sezenta/react-native-connection';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
+import {Text, Button} from '../../components/rneui';
 import {Colors} from '../../utils/Colors';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
 
-// RPW and RPH are functions to set responsive width and height
+// RPW is a function to set responsive width
 const RPW = (percentage: number) => {
   return (percentage / 100) * screenWidth;
 };
@@ -31,20 +30,23 @@ const AddressDisplayScreen = () => {
   const navigation = useNavigation<NavigationProp<RootStackParamList>>();
   const [addresses, setAddresses] = useState<Array<any>>([]);
   const [index, setIndex] = useState<number>(0);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const {t} = useTranslation();
+  const user = useUser();
   const connection = useConnection();
 
   // Get user addresses as an array
   const fetchDataFromDB = useCallback(() => {
     try {
-      const res = connection.get('client/address/+94705632854');
+      const res = connection.get(`client/address/${user.phone}`);
       res.then(response => {
         setAddresses(response.data);
+        setIsLoading(false);
       });
     } catch (e) {
       console.log('Error ', e);
     }
-  }, [connection]);
+  }, [connection, user.phone]);
 
   // Fetch data
   useFocusEffect(
@@ -56,17 +58,16 @@ const AddressDisplayScreen = () => {
   // Delete address
   const deleteAddress = useCallback(async () => {
     try {
-      await connection.delete(`client/address/+94705632854/${index}`);
+      await connection.delete(`client/address/${user.phone}/${index}`);
     } catch (e) {
       console.log('Error ', e);
     } finally {
       fetchDataFromDB();
     }
-  }, [connection, fetchDataFromDB, index]);
+  }, [connection, fetchDataFromDB, index, user.phone]);
 
   // Delete address function
-  const handleDeleteAddress = (indexNo: number) => {
-    setIndex(indexNo);
+  function handleDeleteAddress(indexNo: number) {
     Alert.alert('Delete address', 'Are you sure to delete?', [
       {
         text: 'No',
@@ -75,58 +76,65 @@ const AddressDisplayScreen = () => {
       },
       {
         text: 'Yes',
-        onPress: () => deleteAddress(),
+        onPress: () => {
+          setIndex(indexNo);
+          deleteAddress();
+        },
       },
     ]);
     return true;
-  };
+  }
 
-  return (
-    <View className="flex-1 bg-primaryWhite">
-      {/* Header component */}
-      <View className="mt-5">
-        <Header title={t('Manage Address')} />
+  if (isLoading) {
+    return (
+      <View className="flex-1 justify-center bg-primaryWhite">
+        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
       </View>
-
-      <View
-        style={{
-          marginHorizontal: RPW(8),
-        }}>
-        {/* Save Changes Button */}
-        <View className="mb-8">
-          <Button
-            title={t('Add Address')}
-            onPress={() => {
-              navigation.navigate('AddressFormScreen');
-            }}
-          />
+    );
+  } else {
+    return (
+      <View className="flex-1 bg-primaryWhite">
+        <View
+          style={{
+            marginHorizontal: RPW(8),
+          }}>
+          {/* Save Changes Button */}
+          <View className="my-8">
+            <Button
+              title={t('Add Address')}
+              secondary
+              onPress={() => {
+                navigation.navigate('AddressFormScreen');
+              }}
+            />
+          </View>
+          {/* Display address list */}
+          <ScrollView showsVerticalScrollIndicator={false}>
+            {addresses.length === 0 ? (
+              <Text className="text-base self-center">No address added</Text>
+            ) : (
+              addresses.map((address, indexNo) => (
+                <TouchableOpacity
+                  className="flex-row mb-2 px-2 py-2 justify-between items-center bg-primaryLightGrey rounded-lg"
+                  key={index}>
+                  {/* Address */}
+                  <Text className="flex-0.7 text-base text-primaryGrey">
+                    {address}
+                  </Text>
+                  {/* Delete button */}
+                  <Button
+                    title={t('Delete')}
+                    error
+                    onPress={() => handleDeleteAddress(indexNo)}
+                  />
+                </TouchableOpacity>
+              ))
+            )}
+          </ScrollView>
         </View>
-        {/* Display address list */}
-        <ScrollView showsVerticalScrollIndicator={false}>
-          {addresses.length === 0 ? (
-            <Text className="text-lg self-center">No address added</Text>
-          ) : (
-            addresses.map((address, indexNo) => (
-              <TouchableOpacity
-                className="flex-row mb-2 px-2 py-2 justify-between items-center bg-primaryLightGrey rounded-lg"
-                key={index}>
-                {/* Address */}
-                <Text className="flex-0.7 text-base text-primaryGrey">
-                  {address}
-                </Text>
-                {/* Delete button */}
-                <Button
-                  title={t('Delete')}
-                  buttonStyle={{backgroundColor: Colors.SecondaryRed}}
-                  onPress={() => handleDeleteAddress(indexNo)}
-                />
-              </TouchableOpacity>
-            ))
-          )}
-        </ScrollView>
       </View>
-    </View>
-  );
+    );
+  }
 };
 
 export default AddressDisplayScreen;

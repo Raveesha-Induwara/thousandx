@@ -1,11 +1,9 @@
-import {Dimensions, FlatList, StatusBar, Text, View} from 'react-native';
+import {Dimensions, StatusBar, Text, View} from 'react-native';
 import React from 'react';
-import {ScrollView} from '../../components/rneui';
-import {SafeAreaView} from 'react-native-safe-area-context';
 import {Colors} from '../../utils/Colors';
-import {Header} from '../../components/HeaderNav';
 import {Notification} from '../../components/Notification';
 import NotificationData from '../../data/notificationData';
+import {ScrollView} from '../../components/rneui';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -47,25 +45,19 @@ export const NotificationScreen = () => {
   };
 
   return (
-    <SafeAreaView className="flex-1">
+    <View className="flex-1">
       <StatusBar
         backgroundColor={Colors.PrimaryWhite}
         barStyle={'dark-content'}
       />
-      <ScrollView className="flex-grow" showsVerticalScrollIndicator={false}>
-        {/* Call the Header component */}
-        <Header title="Notifications" />
-
-        <FlatList
-          style={{marginHorizontal: RPW(6)}}
-          showsVerticalScrollIndicator={false}
-          data={NotificationData}
-          keyExtractor={item => item.id.toString()}
-          renderItem={({item}) => {
-            return (
+      <ScrollView className="flex-grow bg-primaryWhite">
+        {/* Display notification list */}
+        <View style={{marginHorizontal: RPW(6)}}>
+          <ScrollView className="mt-8" showsVerticalScrollIndicator={false}>
+            {NotificationData.map(item => (
               <View className="mb-5">
                 <View className="mb-5 place-self-center">
-                  <Text className="text-primaryBlack text-lg font-semibold ">
+                  <Text className="text-primaryGrey text-sm font-semibold ">
                     {getDate(item.date)}
                   </Text>
                 </View>
@@ -75,10 +67,10 @@ export const NotificationScreen = () => {
                   time={item.time}
                 />
               </View>
-            );
-          }}
-        />
+            ))}
+          </ScrollView>
+        </View>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 };

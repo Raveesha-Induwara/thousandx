@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   TouchableOpacity,
   Dimensions,
   StatusBar,
@@ -8,16 +7,16 @@ import {
   StyleSheet,
   FlatList,
   ActivityIndicator,
+  ScrollView,
 } from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {Colors} from '../../utils/Colors';
-import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import {useNav} from '../../navigation/RootNavigation';
-//import {useTranslation} from 'react-i18next';
-import {Header} from '../../components/HeaderNav';
-import {Button} from '../../components/rneui';
+import {useTranslation} from 'react-i18next';
+import {Text, Button, CheckBox} from '../../components/rneui';
 import {useConnection} from '@sezenta/react-native-connection';
 import classNames from 'classnames';
+import {useMasterData} from '../../common/MasterData.tsx';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -33,26 +32,26 @@ const RPH = (percentage: number) => {
 
 export const ServiceFilterScreen = () => {
   const navigation = useNav();
-  //const {t} = useTranslation();
+  const {t} = useTranslation();
   const connection = useConnection();
   const [isLoading, setIsLoading] = useState(true);
   const [loading, setLoading] = useState<boolean>(false);
   const [mainCategory, setMainCategory] = useState('Technicians');
   const [subCategory, setSubCategory] = useState('All');
-  const [categoryData, setCategoryData] = useState(null);
+  const [categoryData, setCategoryData] = useState<Array<Object>>();
   const [subCategoryData, setSubCategoryData] = useState(null);
+  const [selected, setSelected] = useState<boolean>(false);
+  const {getMasterDataType} = useMasterData();
 
-  // Get main categories from DB through api call
+  // Get main category list from master data
   useEffect(() => {
-    try {
-      const res = connection.get('service-category');
-      res.then(response => {
-        setCategoryData(response.data);
-      });
-    } catch (e) {
-      console.log('Error ', e);
-    }
-  }, [connection]);
+    const data = getMasterDataType('Main Service Category');
+    const array: Array<Object> = [];
+    Object.values(data).forEach(values => {
+      array.push(values);
+    });
+    setCategoryData(array);
+  }, [getMasterDataType]);
 
   // Get sub categories from DB through api call
   useEffect(() => {
@@ -72,32 +71,21 @@ export const ServiceFilterScreen = () => {
     return (
       <View className="mb-5">
         <TouchableOpacity
-          className="items-center"
           onPress={() => {
-            setMainCategory(item.category);
+            setMainCategory(item.name);
           }}>
           <View
             className={classNames(
-              'w-15 py-4 px-4 items-center justify-items-center rounded-full',
-              {'bg-secondaryBlue': item.category === mainCategory},
-              {
-                'bg-primaryWhite': item.category !== mainCategory,
-              },
-            )}
-            // eslint-disable-next-line react-native/no-inline-styles
-            style={{
-              borderColor: Colors.SecondaryBlue,
-              borderWidth: 1,
-            }}>
-            <FontAwesome6
-              name={item.iconName}
-              size={25}
-              color={
-                item.category === mainCategory
-                  ? Colors.PrimaryLightGrey
-                  : Colors.PrimaryBlack
-              }
-            />
+              'py-2 px-2 items-center justify-items-center bg-primaryLightGrey rounded-md',
+              {'bg-secondaryBlue': item.name === mainCategory},
+            )}>
+            {/* Main category name */}
+            <Text
+              className={classNames('text-base font-medium text-primaryGrey', {
+                'text-primaryWhite': item.name === mainCategory,
+              })}>
+              {item.name}
+            </Text>
           </View>
         </TouchableOpacity>
       </View>
@@ -107,36 +95,35 @@ export const ServiceFilterScreen = () => {
   // Sub category items render method
   const _renderSubCategories = ({item}: any) => {
     return (
-      <View className="mb-5">
-        <TouchableOpacity
-          className="items-center"
-          onPress={() => {
-            setSubCategory(item.name);
-          }}>
-          <View
-            className="w-11/12 py-2 items-center justify-items-center border-SecondaryGrey rounded-lg border-2"
-            style={
-              item.name === subCategory
-                ? {backgroundColor: Colors.SecondaryBlue}
-                : {backgroundColor: Colors.PrimaryWhite}
-            }>
-            {/* Sub category name */}
-            <Text
-              className="text-lg font-semibold"
-              style={
-                item.name === subCategory
-                  ? {color: Colors.PrimaryWhite}
-                  : {color: Colors.PrimaryBlack}
-              }>
-              {item.name}
-            </Text>
-          </View>
-        </TouchableOpacity>
-      </View>
+      <TouchableOpacity
+        className="items-start"
+        onPress={() => {
+          setSubCategory(item.name);
+        }}>
+        <View className="flex-row items-center">
+          {/* Checkbox */}
+          <CheckBox
+            checked={item.name === subCategory ? true : false}
+            containerStyle={styles.checkboxContainer}
+            checkedColor={Colors.SecondaryBlue}
+            onPress={() => setSubCategory(item.name)}
+          />
+          {/* Sub category name */}
+          <Text
+            className={classNames(
+              'basis-4/6 text-base font-normal text-primaryGrey',
+              {
+                'text-primaryBlack': item.name === subCategory,
+              },
+            )}>
+            {item.name}
+          </Text>
+        </View>
+      </TouchableOpacity>
     );
   };
 
-  //
+  // set screen loading animation
   if (isLoading) {
     return (
       <View className="flex-1 justify-center bg-primaryWhite">
@@ -150,63 +137,97 @@ export const ServiceFilterScreen = () => {
           backgroundColor={Colors.PrimaryWhite}
           barStyle={'dark-content'}
         />
-        <View className="flex-grow mt-6 bg-primaryWhite">
-          {/* Call the custom Header component */}
-          <Header title="Search Services" />
-
-          <View className="flex-row -mt-5">
-            {/* Left side main service category list */}
-            <View
-              className="py-1 bg-primaryLightGrey justify-items-center"
-              style={{width: RPW(30), height: RPH(74)}}>
-              <FlatList
-                className="mt-4"
-                style={{marginHorizontal: RPW(6)}}
-                showsVerticalScrollIndicator={false}
-                horizontal={false}
-                data={categoryData} // use data set from DB
-                keyExtractor={item => item.category_id}
-                renderItem={_renderMainCategories}
+        <ScrollView className="flex-grow bg-primaryWhite">
+          {/* All categories select checkbox */}
+          <TouchableOpacity
+            className="mt-6 items-start"
+            style={{marginHorizontal: RPW(6)}}
+            onPress={() => {
+              selected ? setSelected(false) : setSelected(true);
+            }}>
+            <View className="flex-row items-center">
+              <Text className={'mr-4 text-lg font-normal text-primaryBlack'}>
+                {t('All categories')}
+              </Text>
+              <CheckBox
+                checked={selected}
+                containerStyle={styles.checkboxContainer}
+                checkedColor={Colors.SecondaryBlue}
+                onPress={() =>
+                  selected ? setSelected(false) : setSelected(true)
+                }
               />
             </View>
+          </TouchableOpacity>
 
-            {/* Right side sub category list */}
-            <View
-              className="bg-primaryWhite"
-              style={{width: RPW(70), height: RPH(74)}}>
-              {/* Category Heading */}
-              <View className="py-2 bg-primaryLightGrey items-center">
-                <Text className="mt-1 text-lg font-bold text-primaryBlack">
-                  {mainCategory} Category
-                </Text>
+          {/* Category filter section */}
+          {!selected ? (
+            <View className="flex-row" style={{marginHorizontal: RPW(6)}}>
+              {/* Left side main service category list */}
+              <View className="basis-2/6 py-1 bg-white justify-items-center">
+                <FlatList
+                  className="mt-4"
+                  showsVerticalScrollIndicator={false}
+                  horizontal={false}
+                  scrollEnabled={false}
+                  data={categoryData}
+                  keyExtractor={(item: any) => item._id}
+                  renderItem={_renderMainCategories}
+                />
               </View>
-              {/* Sub service category list */}
-              <FlatList
-                className="mt-4"
-                style={{marginHorizontal: RPW(6)}}
-                showsVerticalScrollIndicator={false}
-                horizontal={false}
-                data={subCategoryData} // use data set from DB
-                keyExtractor={(item: any) => item.sub_category_id}
-                renderItem={_renderSubCategories}
-              />
-            </View>
-          </View>
 
-          {/* Button Container*/}
-          <View
-            className="absolute bg-primaryWhite w-full"
-            style={styles.ButtonContainer}>
+              {/* Right side sub category list */}
+              <View className="basis-4/6 ml-5">
+                {/* Category Heading */}
+                <View className="mt-5">
+                  <Text className="text-base font-semibold text-primaryBlack">
+                    {mainCategory} Category
+                  </Text>
+                </View>
+                {/* Sub service category list */}
+                <FlatList
+                  className="mt-4"
+                  showsVerticalScrollIndicator={true}
+                  horizontal={false}
+                  scrollEnabled={false}
+                  data={subCategoryData} // use data set from DB
+                  keyExtractor={(item: any) => item.sub_category_id}
+                  renderItem={_renderSubCategories}
+                />
+              </View>
+            </View>
+          ) : (
+            <View />
+          )}
+        </ScrollView>
+
+        {/* Button Container*/}
+        <View
+          className="flex-row absolute bg-primaryWhite w-full"
+          style={styles.ButtonContainer}>
+          {/* Reset button */}
+          <View className="flex-0.5">
             <Button
               loading={loading}
-              title={'Continue'}
-              buttonStyle={{
-                backgroundColor: Colors.SecondaryBlue,
+              title={t('Reset All')}
+              secondary
+              onPress={() => {
+                setSubCategory('All');
+                setMainCategory('Technicians');
+                setSelected(false);
               }}
+            />
+          </View>
+          {/* Apply button */}
+          <View className="flex-0.5 ml-4">
+            <Button
+              loading={loading}
+              title={t('Apply')}
+              secondary
               onPress={() => {
                 setLoading(true);
                 navigation.navigate('Explore', {
-                  mainCategory: mainCategory,
+                  mainCategory: selected ? 'All' : mainCategory,
                   subCategory: subCategory,
                 });
                 setLoading(false);
@@ -222,6 +243,11 @@ export const ServiceFilterScreen = () => {
 const styles = StyleSheet.create({
   ButtonContainer: {
     paddingHorizontal: RPW(6),
-    marginTop: RPH(88),
+    height: RPH(10),
+    marginTop: RPH(84),
+  },
+  checkboxContainer: {
+    marginLeft: -10,
+    marginVertical: 0,
   },
 });

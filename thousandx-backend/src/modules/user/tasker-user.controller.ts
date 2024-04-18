@@ -5,54 +5,64 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import { ServiceProviderService } from "./tasker-user.service";
-import { CreateServiceProviderDto } from "./dto/create-user.dto";
-import { UpdateServiceProviderDto } from "./dto/update-user.dto";
-import { TaskerUser } from "../db-module/schemas/tasker-user.schema";
+import { TaskerService } from "./tasker-user.service";
+import { CreateTaskerDto } from "./dto/create-user.dto";
+import { UpdateTaskerDto } from "./dto/update-user.dto";
+import { Tasker } from "../db-module/schemas/tasker-user.schema";
+import { Public } from "../auth/decorators/public.decorator";
 
-@ApiTags("Service Provider")
-@Controller("service_provider")
-export class ServiceProviderController {
-  constructor(private readonly usersService: ServiceProviderService) {}
+@ApiTags("Tasker")
+@Controller("tasker")
+export class TaskerController {
+  constructor(private readonly taskerService: TaskerService) {}
 
   @Get()
-  @ApiOperation({ summary: "Get all service providers" })
-  async findUsers(): Promise<TaskerUser[]> {
-    return this.usersService.findUsers();
+  @ApiOperation({ summary: "Get all tasker profile data" })
+  async findAllTasker(): Promise<Tasker[]> {
+    return this.taskerService.findAllTasker();
   }
 
-  @Get("/:category")
-  @ApiOperation({ summary: "Get service provider profiles under relevant category" })
-  async findUserId(@Param("category") category: string): Promise<TaskerUser[]> {
-    return this.usersService.findUserId(category);
+  @Public()
+  @Get("/details/:category")
+  @ApiOperation({
+    summary: "Get tasker profiles under relevant category",
+  })
+  async findTasker(@Param("category") category: string): Promise<Tasker[]> {
+    return this.taskerService.findTasker(category);
   }
 
-  // @Get(":mobileNo")
-  // @ApiOperation({ summary: "Get OTP code for relevant mobile number" })
-  // async findOTPCode(@Param("mobileNo") mobileNo: string): Promise<string> {
-  //   return this.usersService.findOTPCode(mobileNo);
-  // }
+  @Get("/:id")
+  @ApiOperation({ summary: "Get details of a tasker" })
+  async findOneTasker(@Param("id") id: string): Promise<Tasker> {
+    return this.taskerService.findOneTasker(id);
+  }
+
+  @Get("/tasker-details/:phone")
+  @ApiOperation({ summary: "Get profile picture url and name of a tasker" })
+  async getProfileURL(@Param("phone") phone: string): Promise<object> {
+    return this.taskerService.getProfileURL(phone);
+  }
 
   @Post()
-  @ApiOperation({ summary: "Create a new service provider" })
+  @ApiOperation({ summary: "Create a new tasker" })
   @ApiCreatedResponse({ description: "Created user object as response" })
   @ApiBadRequestResponse({ description: "User cannot register. Try again!" })
-  async createUser(@Body() createServiceProviderDto: CreateServiceProviderDto) {
-    return this.usersService.createUser(createServiceProviderDto);
+  async createUser(@Body() createTaskerDto: CreateTaskerDto) {
+    return this.taskerService.createUser(createTaskerDto);
   }
 
   @Patch(":id")
-  @ApiOperation({ summary: "Update a service provider" })
-  async updateUser(
+  @ApiOperation({ summary: "Update tasker details" })
+  async updatedTasker(
     @Param("id") id: string,
-    @Body() updateServiceProviderDto: UpdateServiceProviderDto,
+    @Body() updateTaskerDto: UpdateTaskerDto,
   ) {
-    return this.usersService.updateUser(id, updateServiceProviderDto);
+    return this.taskerService.updatedTasker(id, updateTaskerDto);
   }
 
   @Delete(":id")
-  @ApiOperation({ summary: "Delete a service provider" })
+  @ApiOperation({ summary: "Delete a tasker profile" })
   async deleteUser(@Param("id") id: string) {
-    return this.usersService.deleteUser(id);
+    return this.taskerService.deleteTasker(id);
   }
 }

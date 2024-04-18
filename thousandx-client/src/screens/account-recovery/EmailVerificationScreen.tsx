@@ -45,7 +45,7 @@ export const EmailVerificationScreen: Screen<'EmailVerification'> = ({
         <View style={{marginHorizontal: RPW(8), marginVertical: RPH(10)}}>
           <View className="my-8 items-center">
             <Text className="text-xl font-extrabold text-primaryBlack">
-              Recovery Email Verification
+              {t('Recovery Email Verification')}
             </Text>
           </View>
 
@@ -59,7 +59,7 @@ export const EmailVerificationScreen: Screen<'EmailVerification'> = ({
 
           <View>
             <Text className="text-primaryBlack text-lg text-center">
-              A verification code has been send to{'\n'}
+              {t('A verification code has been send to')} {'\n'}
               <Text className="font-extrabold text-secondaryBlack">
                 route.params.mail
               </Text>
@@ -72,7 +72,7 @@ export const EmailVerificationScreen: Screen<'EmailVerification'> = ({
               form={form}
               onFinish={value => {
                 //if (verificationCode == value.verificationCode) {
-                navigation.navigate('ResetMobile', {mail: 'route.params.mail'});
+                navigation.navigate('ResetMobile', {mail: route.params.mail});
                 //} else {
                 //  Alert.alert('Verification code is Invalid');
                 //}
@@ -86,11 +86,13 @@ export const EmailVerificationScreen: Screen<'EmailVerification'> = ({
                       rules: [
                         {
                           required: true,
-                          message: 'Verification code is required',
+                          message: t('Verification code is required'),
                         },
                         {
-                          len: 4,
-                          message: 'Verification code is only 4 digit number',
+                          len: 6,
+                          message: t(
+                            'Verification code is only 6 digit number',
+                          ),
                         },
                       ],
                     },
@@ -103,7 +105,7 @@ export const EmailVerificationScreen: Screen<'EmailVerification'> = ({
           {/* Resend verification code */}
           <View className="-mt-1 flex-row">
             <Text className="text-xl font-bold text-secondaryBlack">
-              Resend
+              {t('Resend')}
             </Text>
             <TouchableOpacity
               onPress={() =>
@@ -113,7 +115,7 @@ export const EmailVerificationScreen: Screen<'EmailVerification'> = ({
               }>
               <Text className="text-xl font-bold text-secondaryBlue">
                 {'   '}
-                verification code
+                {t('verification code')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -121,8 +123,8 @@ export const EmailVerificationScreen: Screen<'EmailVerification'> = ({
           <View className="my-8">
             <Button
               loading={false}
-              title={'Verify'}
-              buttonStyle={{backgroundColor: Colors.SecondaryBlue}}
+              title={t('Verify')}
+              secondary
               onPress={form.submit}
             />
           </View>

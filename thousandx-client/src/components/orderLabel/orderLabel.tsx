@@ -1,8 +1,9 @@
-import {View, Text, TouchableOpacity, Image, ImageProps} from 'react-native';
+import {View, Text, TouchableOpacity, Image} from 'react-native';
 import React from 'react';
 import {useNav} from '../../navigation/RootNavigation';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Colors} from '../../utils/Colors';
+import {useTranslation} from 'react-i18next';
 
 // interface for bookings' data set
 interface Booking {
@@ -20,10 +21,10 @@ interface Booking {
 
 //orderLabel component
 
-const orderLabel: React.FC<{item: Booking}> = ({item}) => {
+export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
   let TextColor: string;
-
   const navigation = useNav();
+  const {t} = useTranslation();
 
   //change color of date in details label
   switch (item.status) {
@@ -41,15 +42,12 @@ const orderLabel: React.FC<{item: Booking}> = ({item}) => {
       break;
   }
 
-  //navigation function
-
-  const goToBookingDetailsScreen = () => {
-    navigation.navigate('BookingDetails', {bookingId: item._id});
-  };
-
   return (
-    <TouchableOpacity onPress={goToBookingDetailsScreen}>
-      <View className="flex-row p-5 my-3 mx-5 rounded-[5px] bg-primaryWhite shadow-sm">
+    <TouchableOpacity
+      onPress={() => {
+        navigation.navigate('BookingDetails', {bookingId: item._id});
+      }}>
+      <View className="flex-row p-5 mx-5 my-3 border bg-primaryWhite border-secondaryBlue">
         {/* tasker profile photo container */}
 
         <View className="bg-center bg-contain basis-1/3">
@@ -59,7 +57,6 @@ const orderLabel: React.FC<{item: Booking}> = ({item}) => {
               style={{width: 80, height: 80, borderRadius: 40}}
             />
           ) : (
-           
           )} */}
           <Image
             source={require('../../assets/app-images/emptyProfile.jpg')}
@@ -80,15 +77,17 @@ const orderLabel: React.FC<{item: Booking}> = ({item}) => {
                 alignContent: 'center',
               }}
             />
-            <Text className="text-base font-bold text-primaryBlue">
+            <Text className="text-base font-bold text-secondaryBlue">
               {' '}
               {item.taskerName}
             </Text>
           </Text>
           <Text className="mb-[2px] text-sm ">
-            Service Type: {item.serviceMainCategory}
+            {t('Service Type')}: {item.serviceMainCategory}
           </Text>
-          <Text className="mb-[2px] text-sm ">Status: {item.status}</Text>
+          <Text className="mb-[2px] text-sm ">
+            {t('Status')}:{item.status}
+          </Text>
           <Text className="mb-[2px] text-sm">
             <AntDesign
               name="calendar"
@@ -110,5 +109,3 @@ const orderLabel: React.FC<{item: Booking}> = ({item}) => {
     </TouchableOpacity>
   );
 };
-
-export default orderLabel;

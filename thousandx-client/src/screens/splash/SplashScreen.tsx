@@ -1,5 +1,6 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {ScrollView, Text, View} from 'react-native';
+import {ScrollView, View} from 'react-native';
+import {Text} from '../../components/rneui';
 import React, {useEffect} from 'react';
 //import {useTranslation} from 'react-i18next';
 import {KeyboardAvoidingView} from '../../components/rneui.tsx';

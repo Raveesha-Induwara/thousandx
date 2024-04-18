@@ -54,7 +54,7 @@ export class BookingController {
     }
 
     @Patch(':id')
-    @ApiOperation({summary:'Cancel booking'})
+    @ApiOperation({summary:'Update booking details'})
     async updateBookingById(
      @Param('id')
      id:string,

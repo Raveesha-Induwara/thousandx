@@ -10,7 +10,7 @@ import classNames from 'classnames';
 const screenHeight = Dimensions.get('window').height;
 const screenWidth = Dimensions.get('window').width;
 
-// RPH ans RPW are functions to set responsive width and height
+// RPH and RPW are functions to set responsive width and height
 const RPH = (percentage: number) => {
   return (percentage / 100) * screenHeight;
 };
@@ -62,7 +62,6 @@ const Skip = ({skipLabel, ...props}: any) => (
       borderColor: Colors.PrimaryGrey,
       backgroundColor: Colors.PrimaryWhite,
     }}
-    // eslint-disable-next-line react-native/no-inline-styles
     containerStyle={{
       marginHorizontal: RPW(10),
       width: RPW(23),

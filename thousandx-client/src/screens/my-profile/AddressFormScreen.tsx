@@ -9,10 +9,8 @@ import {
 import {useNavigation} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
 import Form, {setValidationErrors} from '../../components/form';
-import {Button} from '@rneui/themed';
-import {useConnection} from '@sezenta/react-native-connection';
-import {Colors} from '../../utils/Colors';
-import {Header} from '../../components/HeaderNav';
+import {Button} from '../../components/rneui';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -26,6 +24,7 @@ export const AddressFormScreen = () => {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState<boolean>(false);
   const connection = useConnection();
+  const user = useUser();
   const navigation = useNavigation();
   const {t} = useTranslation();
 
@@ -42,7 +41,7 @@ export const AddressFormScreen = () => {
         values.town;
       setLoading(true);
       try {
-        await connection.patch('client/address/+94705632854', {
+        await connection.patch(`client/address/${user.phone}`, {
           address: address,
         });
         navigation.goBack();
@@ -54,15 +53,11 @@ export const AddressFormScreen = () => {
         setLoading(false);
       }
     },
-    [connection, form, navigation],
+    [connection, form, navigation, user.phone],
   );
 
   return (
     <KeyboardAvoidingView className="flex-grow bg-primaryWhite">
-      {/* Header component */}
-      <View className="mt-5">
-        <Header title={t('Add Address')} />
-      </View>
       <ScrollView
         keyboardShouldPersistTaps={'handled'}
         showsVerticalScrollIndicator={false}
@@ -70,7 +65,7 @@ export const AddressFormScreen = () => {
         style={{marginHorizontal: RPW(2)}}>
         {/* User input fields */}
 
-        <View className="flex-1  content-center px-7">
+        <View className="mt-12 flex-1  content-center px-7">
           <Form form={form} onFinish={submit}>
             <Form.Items
               className="bg-primaryYellow"
@@ -101,7 +96,7 @@ export const AddressFormScreen = () => {
                   id: 'lane_2',
                   type: 'string',
                   name: t('Lane 02'),
-                  props: {placeholder: t('Lane 01')},
+                  props: {placeholder: t('Lane 02')},
                   options: {
                     rules: [
                       {required: false, message: t('Lane 02 is required')},
@@ -124,14 +119,11 @@ export const AddressFormScreen = () => {
       </ScrollView>
 
       {/* Button */}
-      <View className="mb-8">
+      <View className="mb-8" style={{marginHorizontal: RPW(8)}}>
         <Button
           loading={loading}
           title={t('Submit')}
-          buttonStyle={{
-            backgroundColor: Colors.SecondaryBlue,
-            marginHorizontal: RPW(8),
-          }}
+          secondary
           onPress={() => {
             Keyboard.dismiss();
             form.submit();
