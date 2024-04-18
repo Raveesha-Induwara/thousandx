@@ -9,6 +9,7 @@ import {ConfigService} from "@nestjs/config";
 import {ClientUser, ClientUserDocument} from "../db-module/schemas/client-user.schema";
 import {RefreshToken, RefreshTokenDocument} from "../db-module/schemas/refresh-token.schema";
 import {UserType} from "../../enums/user-type.enum";
+import {AdminUser, AdminUserDocument} from "../db-module/schemas/admin-user.schema";
 
 
 @Injectable()
@@ -76,6 +77,8 @@ export class AuthService {
       throw new ForbiddenException();
     }
 
+    console.log('JWT REFRESH VERIFIED', verified)
+
     if (!verified) {
       throw new ForbiddenException();
     }
@@ -85,6 +88,7 @@ export class AuthService {
       .exec();
 
     if (!currentTokenDoc) {
+      console.log('JWT REFRESH NO CURRENT TOKEN');
       throw new ForbiddenException();
     }
 
@@ -94,9 +98,12 @@ export class AuthService {
       user = await this.clientUserModel.findOne({
         _id: currentPayload.user._id,
       });
+    } else if (currentToken.userType === UserType.Admin) {
+      user = await this.adminUserModel.findOne({_id: currentPayload.user._id})
     }
 
     if (!user) {
+      console.log('JWT REFRESH NO USER');
       throw new ForbiddenException();
     }
 
@@ -118,7 +125,7 @@ export class AuthService {
         .updateOne({ _id: currentToken._id }, tokenUpdate)
         .exec();
 
-      return await this.createTokens(user, currentToken.userType);
+      return await this.createTokens(user.toJSON(), currentToken.userType);
     } else {
       if (currentToken.created < Date.now() - 1000 * 60 * 60 * 24 * 30) {
         await this.refreshTokenModel
@@ -134,7 +141,7 @@ export class AuthService {
         .updateOne({ _id: currentToken._id }, tokenUpdate)
         .exec();
 
-      return await this.createTokens(user, currentToken.userType);
+      return await this.createTokens(user.toJSON(), currentToken.userType);
     }
   }
 }

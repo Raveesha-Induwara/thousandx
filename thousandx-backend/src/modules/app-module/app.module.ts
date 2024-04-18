@@ -18,13 +18,15 @@ import { UserModule } from "../user/user.module";
 import { AcceptLanguageResolver, I18nModule, QueryResolver } from "nestjs-i18n";
 import * as path from "path";
 import { BookingModule } from "../booking/booking.module";
-import { ConfigModule } from "@nestjs/config";
+import {ConfigModule, ConfigService} from "@nestjs/config";
 import { ServiceCategoryModule } from "../service-category/service-category.module";
-import { LocationModule } from "../location/location.module";
-import { ServiceModule } from "../service/service.module";
 import {DbModule} from "../db-module/db.module";
 import {Configuration} from "../../common/Configuration";
-import { BookingInvoiceModule } from "../booking-invoice/booking-invoice.module";
+import { BookingInvoiceModule } from "../booking-invoice/booking-invoice.module"
+import {APP_INTERCEPTOR} from "@nestjs/core";
+import {DateInterceptor} from "./DateInterceptor";
+import {FileModule} from "@sezenta/nest-files-s3";
+import {MasterdataModule} from "../masterdata-module/masterdata.module";
 
 @Module({
   imports: [
@@ -33,7 +35,16 @@ import { BookingInvoiceModule } from "../booking-invoice/booking-invoice.module"
       load: [Configuration],
     }),
     MongooseModule.forRoot(process.env.DB_URL, { dbName: process.env.DB_NAME }),
-
+    FileModule.registerAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: async (configs: ConfigService) => {
+        return {
+          s3Bucket: configs.get<string>('files.s3Bucket') ?? '',
+          filesUrl: configs.get<string>('files.baseUrl') ?? '',
+        };
+      },
+    }),
     I18nModule.forRoot({
       fallbackLanguage: "en",
       viewEngine: "none" as any,
@@ -54,13 +65,11 @@ import { BookingInvoiceModule } from "../booking-invoice/booking-invoice.module"
     // FoodModule,
     // MealModule,
     // AdminModule,
-    // MasterDataModule,
+    MasterdataModule,
     // MdModule,
     // FileModule,
     // SyncModule,
     ServiceCategoryModule,
-    LocationModule,
-    ServiceModule,
   ],
   controllers: [AppController],
   providers: [
@@ -72,10 +81,10 @@ import { BookingInvoiceModule } from "../booking-invoice/booking-invoice.module"
     //   provide: APP_INTERCEPTOR,
     //   useClass: FileUrlInterceptor,
     // },
-    // {
-    //   provide: APP_INTERCEPTOR,
-    //   useClass: DateInterceptor,
-    // },
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: DateInterceptor,
+    },
     AppService,
   ],
 })

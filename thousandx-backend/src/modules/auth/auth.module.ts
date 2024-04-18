@@ -9,6 +9,7 @@ import {DbModule} from "../db-module/db.module";
 import {AuthClientController} from "./auth-client.controller";
 import { AuthTaskerController } from "./auth-tasker.controller";
 import {AuthClientService} from "./auth-client.service";
+import {AuthAdminService} from "./auth-admin.service";
 import { AuthTaskerService } from "./auth-tasker.service";
 
 @Module({
@@ -31,6 +32,7 @@ import { AuthTaskerService } from "./auth-tasker.service";
     AuthService,
     AuthClientService,
     AuthTaskerService,
+    AuthAdminService,
   ],
   exports: [JwtStrategy, PassportModule],
 })

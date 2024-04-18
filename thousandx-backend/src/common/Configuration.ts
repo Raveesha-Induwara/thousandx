@@ -3,6 +3,10 @@ export const Configuration = () => ({
     dbUrl: process.env.DB_URL,
     dbName: process.env.DB_NAME,
   },
+  files: {
+    s3Bucket: process.env.FILE_STORE_BUCKET,
+    baseUrl: process.env.FILE_STORE_URL
+  },
   auth: {
     jwt: {
       ignoreTokenExpire: process.env['JWT_IGNORE_EXPIRE'] === 'true',

@@ -9364,6 +9364,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"querystring@npm:^0.2.1":
+  version: 0.2.1
+  resolution: "querystring@npm:0.2.1"
+  checksum: 6841b32bec4f16ffe7f5b5e4373b47ad451f079cde3a7f45e63e550f0ecfd8f8189ef81fb50079413b3fc1c59b06146e4c98192cb74ed7981aca72090466cd94
+  languageName: node
+  linkType: hard
+
 "queue-microtask@npm:^1.2.2":
   version: 1.2.3
   resolution: "queue-microtask@npm:1.2.3"
@@ -10954,6 +10961,7 @@ __metadata:
     libphonenumber-js: "npm:^1.10.53"
     nativewind: "npm:^2.0.11"
     prettier: "npm:2.8.8"
+    querystring: "npm:^0.2.1"
     radash: "npm:^11.0.0"
     rc-field-form: "npm:1.41.0"
     react: "npm:18.2.0"

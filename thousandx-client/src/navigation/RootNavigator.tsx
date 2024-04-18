@@ -1,9 +1,10 @@
-import React from 'react';
+// RootNavigator.js
 import {NavigationContainer} from '@react-navigation/native';
+import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {RootStackParamList} from './RootNavigation';
-import {EditProfile} from '../screens/my-profile/EditProfile.tsx';
-import ProfileScreen from '../screens/my-profile/ProfileScreen.tsx';
+import EditProfile from '../screens/my-profile/EditProfile.tsx'; // Import the Edit Profile Screen
+import ProfileScreen from '../screens/my-profile/ProfileScreen.tsx'; // Import the My Profile Screen
 import AddressManage from '../screens/my-profile/AddressManage.tsx';
 import LanguageSelectionScreen from '../screens/my-profile/LanguageSelectionScreen.tsx';
 import {BookingDetailsScreen} from '../screens/bookingDetails/BookingDetailsScreen.tsx';
@@ -17,22 +18,20 @@ import {SelectAreaScreen} from '../screens/area/SelectAreaScreen.tsx';
 import {WelcomeScreen} from '../screens/welcome/WelcomeScreen.tsx';
 import {VerificationScreen} from '../screens/verification/VerificationScreen.tsx';
 import {SignInScreen} from '../screens/signin/SignInScreen.tsx';
+import {SplashScreen1} from '../screens/splash/SplashScreen1.tsx';
+import {SplashScreen2} from '../screens/splash/SplashScreen2.tsx';
+import {SplashScreen3} from '../screens/splash/SplashScreen3.tsx';
 import {ServiceFilterScreen} from '../screens/filter/ServiceFilterScreen.tsx';
 import {Colors} from '../utils/Colors.ts';
 import {TaskerProfileScreen} from '../screens/TaskerProfile/TaskerProfileScreen.tsx';
 import {SchedulingScreen} from '../screens/TaskerProfile/SchedulingScreen.tsx';
 import Settings from '../screens/my-profile/Settings.tsx';
-import {PaymentMethodScreen} from '../screens/payment-methods/PaymentMethodsScreen.tsx';
-import {CompletedOrderScreen} from '../screens/order-completed/CompletedOrderScreen.tsx';
-import {ReviewScreen} from '../screens/review/ReviewScreen.tsx';
-import {BookingInitiatingScreen} from '../screens/booking-initiation/BookingInitiatingScreen.tsx';
-import {RecoveryAccountScreen} from '../screens/account-recovery/RecoveryAccountScreen.tsx';
-import {EmailVerificationScreen} from '../screens/account-recovery/EmailVerificationScreen.tsx';
-import {ResetMobileScreen} from '../screens/account-recovery/ResetMobileScreen.tsx';
-import ChatScreen from '../screens/chat/ChatScreen.tsx';
-import {AddressFormScreen} from '../screens/my-profile/AddressFormScreen.tsx';
 import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
-import {OnboardingScreen} from '../screens/splash/OnBoardingScreen.tsx';
+import {RecoveryAccountScreen} from '../screens/account-recovery/RecoveryAccountScreen.tsx';
+import {ResetMobileScreen} from '../screens/account-recovery/ResetMobileScreen.tsx';
+import {EmailVerificationScreen} from '../screens/account-recovery/EmailVerificationScreen.tsx';
+import {TestScreen} from "../screens/test/TestScreen.tsx";
+// import {FONT_FAMILY} from '../../App.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -40,7 +39,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Splash"
+        initialRouteName="Test"
         screenOptions={{
           headerShown: false,
           headerStyle: {
@@ -59,8 +58,9 @@ export const RootNavigator: React.FC = () => {
           options={{animation: 'slide_from_bottom'}}
         />
         <Stack.Screen name="Profile" component={ProfileScreen} />
+        {/*Screen Added */}
         <Stack.Screen name="EditProfileScreen" component={EditProfile} />
-        <Stack.Screen name="AddressManage" component={AddressManage} />
+        <Stack.Screen name="ManageScreen" component={AddressManage} />
         <Stack.Screen
           name="LanguageSelectionScreen"
           component={LanguageSelectionScreen}
@@ -82,10 +82,26 @@ export const RootNavigator: React.FC = () => {
           options={{animation: 'slide_from_right'}}
         />
         <Stack.Screen
-          name="OnBoarding"
-          component={OnboardingScreen}
+          name="SplashScreen1"
+          component={SplashScreen1}
           options={{
-            title: 'On Board Screen',
+            title: 'SplashScreen1',
+          }}
+        />
+        <Stack.Screen
+          name="SplashScreen2"
+          component={SplashScreen2}
+          options={{
+            title: 'SplashScreen2',
+            animation: 'slide_from_right',
+          }}
+        />
+        <Stack.Screen
+          name="SplashScreen3"
+          component={SplashScreen3}
+          options={{
+            title: 'SplashScreen3',
+            animation: 'slide_from_right',
           }}
         />
         <Stack.Screen
@@ -180,44 +196,8 @@ export const RootNavigator: React.FC = () => {
             title: 'TrackService',
           }}
         />
-        <Stack.Screen
-          name="PaymentMethod"
-          component={PaymentMethodScreen}
-          options={{
-            title: 'PaymentMethod',
-          }}
-        />
-        <Stack.Screen
-          name="CompletedOrder"
-          component={CompletedOrderScreen}
-          options={{
-            title: 'PaymentMethod',
-          }}
-        />
-
-        <Stack.Screen
-          name="Review"
-          component={ReviewScreen}
-          options={{
-            title: 'Review',
-          }}
-        />
-        <Stack.Screen
-          name="BookingInitiation"
-          component={BookingInitiatingScreen}
-          options={{
-            title: 'BookingInitiation',
-          }}
-        />
-        <Stack.Screen
-          name="ChatScreen"
-          component={ChatScreen}
-          options={{
-            title: 'ChatScreen',
-          }}
-        />
         <Stack.Screen name="Setting" component={Settings} />
-        <Stack.Screen name="AddressFormScreen" component={AddressFormScreen} />
+        <Stack.Screen name="Test" component={TestScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
