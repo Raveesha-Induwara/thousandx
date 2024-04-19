@@ -28,7 +28,7 @@ const RPH = (percentage: number) => {
   return (percentage / 100) * screenHeight;
 };
 
-export const BookingInitiatingScreen: Screen<'BookingInitiation'> = () => {
+export const SelectAddressScreen: Screen<'SelectAddress'> = () => {
   const navigation = useNav();
   const user = useUser();
   const connection = useConnection();

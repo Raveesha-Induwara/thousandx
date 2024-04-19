@@ -34,7 +34,7 @@ export type RootStackParamList = {
   ChatScreen: {phone: string};
   ChatList: {phone: string};
   Review: undefined;
-  BookingInitiation: undefined;
+  SelectAddress: undefined;
 
   PaymentMethod: undefined;
   CompletedOrder: undefined;

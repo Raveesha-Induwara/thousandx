@@ -23,7 +23,7 @@ import {SchedulingScreen} from '../screens/tasker-profile/SchedulingScreen.tsx';
 import Settings from '../screens/my-profile/Settings.tsx';
 import {PaymentMethodScreen} from '../screens/payment-methods/PaymentMethodsScreen.tsx';
 import {CompletedOrderScreen} from '../screens/order-completed/CompletedOrderScreen.tsx';
-import {BookingInitiatingScreen} from '../screens/booking-initiation/BookingInitiatingScreen.tsx';
+import {SelectAddressScreen} from '../screens/select-address/SelectAddressScreen.tsx';
 import {RecoveryAccountScreen} from '../screens/account-recovery/RecoveryAccountScreen.tsx';
 import {EmailVerificationScreen} from '../screens/account-recovery/EmailVerificationScreen.tsx';
 import {ResetMobileScreen} from '../screens/account-recovery/ResetMobileScreen.tsx';
@@ -45,7 +45,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Splash"
+        initialRouteName="TaskerProfile"
         screenOptions={{
           headerShown: true,
           headerStyle: {
@@ -204,8 +204,8 @@ export const RootNavigator: React.FC = () => {
           }}
         />
         <Stack.Screen
-          name="BookingInitiation"
-          component={BookingInitiatingScreen}
+          name="SelectAddress"
+          component={SelectAddressScreen}
           options={{
             title: t('Select Address'),
           }}
