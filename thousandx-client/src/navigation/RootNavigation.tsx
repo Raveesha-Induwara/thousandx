@@ -4,7 +4,6 @@ import {RouteProp, useNavigation} from '@react-navigation/native';
 export type RootStackParamList = {
   Profile: undefined;
   EditProfileScreen: undefined;
-  Scheduling: undefined;
   AddressManage: undefined;
   BookingDetails: {bookingId: string};
   TrackService: {bookingId: string};
@@ -34,11 +33,23 @@ export type RootStackParamList = {
   ChatScreen: {phone: string};
   ChatList: {phone: string};
   Review: undefined;
-  SelectAddress: undefined;
 
-  PaymentMethod: undefined;
-  CompletedOrder: undefined;
   TaskerProfile: {taskerID: string};
+  Scheduling: {taskerID: string};
+  SelectAddress: {
+    taskerID: string;
+    date: string;
+    time: string;
+    description: string;
+  };
+  PaymentMethod: {
+    taskerID: string;
+    date: string;
+    time: string;
+    description: string;
+    address?: string;
+  };
+  CompletedOrder: {orderID: string};
   Test: undefined;
 };
 

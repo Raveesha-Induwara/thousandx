@@ -28,7 +28,8 @@ const RPH = (percentage: number) => {
   return (percentage / 100) * screenHeight;
 };
 
-export const SelectAddressScreen: Screen<'SelectAddress'> = () => {
+export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
+  const {taskerID, date, time, description} = route.params;
   const navigation = useNav();
   const user = useUser();
   const connection = useConnection();
@@ -66,8 +67,13 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = () => {
       ? setError(true)
       : (setError(false),
         setLoading(true),
-        navigation.navigate('PaymentMethod'),
-        console.log(selectedAddress));
+        navigation.navigate('PaymentMethod', {
+          taskerID: taskerID,
+          date: date,
+          time: time,
+          description: description,
+          address: addressList[selectedAddress],
+        }));
   };
 
   if (isLoading) {
@@ -180,11 +186,15 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = () => {
             {/* Apply button */}
             <View className="flex-0.5 ml-4">
               <Button
-                loading={loading}
                 title={t('Skip')}
                 secondary
                 onPress={() => {
-                  navigation.navigate('PaymentMethod');
+                  navigation.navigate('PaymentMethod', {
+                    taskerID: taskerID,
+                    date: date,
+                    time: time,
+                    description: description,
+                  });
                 }}
               />
             </View>

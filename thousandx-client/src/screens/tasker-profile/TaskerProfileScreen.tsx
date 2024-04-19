@@ -277,7 +277,9 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
             loading={loading}
             onPress={() => {
               setLoading(true);
-              navigation.navigate('Scheduling');
+              navigation.navigate('Scheduling', {
+                taskerID: route.params.taskerID,
+              });
               setLoading(false);
             }}
             secondary

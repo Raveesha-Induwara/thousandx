@@ -1,10 +1,11 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {Dimensions, View, StatusBar} from 'react-native';
+import {Dimensions, View, StatusBar, BackHandler} from 'react-native';
 import {Button, Text} from '../../components/rneui';
 import React from 'react';
 import {useTranslation} from 'react-i18next';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
+import {useFocusEffect} from '@react-navigation/native';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -19,40 +20,23 @@ const RPH = (percentage: number) => {
   return (percentage / 100) * screenHeight;
 };
 
-export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({}) => {
+export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
   const navigation = useNav();
-  const {t} = useTranslation(); // Translation function
+  const {t} = useTranslation();
 
-  //api call for order details
-  // useEffect(() => {
-  //   axios
-  //     .get('http://10.0.2.2:4000/dev/api/v1/completedOrder/1')
-  //     .then(res => {
-  //       //console.log(res.data);
-  //       setCompletedOrderDetails(res.data);
-  //       // setLoading(false);
-  //     })
-  //     .catch(err => {
-  //       console.log(err);
-  //     });
-  //   //console.log(completedOrderDetails);
-  // }, []);
+  // Back handler function
+  // Stop Go to back screen
+  const handlerBackPress = () => {
+    BackHandler.removeEventListener;
+    return true;
+  };
 
-  //api call for price details
-  // useEffect(() => {
-  //   axios
-  //     .get('http://10.0.2.2:4000/dev/api/v1/booking/invoice/invoiceId')
-  //     .then(res => {
-  //       //console.log(res.data);
-  //       setPriceDetails(res.data);
-  //       // setLoading(false);
-  //     })
-  //     .catch(err => {
-  //       console.log(err);
-  //     });
-  //   console.log(priceDetails);
-  //   console.log(priceDetails.bookingID);
-  // }, []);
+  useFocusEffect(() => {
+    BackHandler.addEventListener('hardwareBackPress', handlerBackPress);
+    return () => {
+      BackHandler.removeEventListener('hardwareBackPress', handlerBackPress);
+    };
+  });
 
   return (
     <View className="flex-1 bg-white">
@@ -73,7 +57,9 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({}) => {
             <Text className="text-lg font-medium">{t('Booked and Done!')}</Text>
           </View>
           <View className="mb-5 flex-row justify-center">
-            <Text className="my-3 text-primaryBlue">{t('Order Id : ')}</Text>
+            <Text className="my-3 text-primaryBlue">
+              {t('Order Id : ')} {route.params.orderID}
+            </Text>
           </View>
         </View>
 

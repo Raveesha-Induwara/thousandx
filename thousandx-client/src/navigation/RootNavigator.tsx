@@ -45,7 +45,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="TaskerProfile"
+        initialRouteName="Tab"
         screenOptions={{
           headerShown: true,
           headerStyle: {
@@ -201,6 +201,7 @@ export const RootNavigator: React.FC = () => {
           component={CompletedOrderScreen}
           options={{
             title: t('Booking Completed'),
+            headerShown: false,
           }}
         />
         <Stack.Screen
