@@ -245,7 +245,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
               {booking.status == 'completed' ? (
                 <Button title={t('Add Review')} onPress={goToAddReview} />
               ) : (
-                <View></View>
+                <View />
               )}
 
               {/*Cancell Booking button */}
@@ -256,7 +256,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                   error
                 />
               ) : (
-                <View></View>
+                <View />
               )}
 
               {/* View invoice button */}

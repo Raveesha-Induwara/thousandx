@@ -13,6 +13,7 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import {Double} from 'react-native/Libraries/Types/CodegenTypes';
 import {useNav} from '../navigation/RootNavigation';
+import {useMasterData} from '../common/MasterData';
 
 interface ServiceCardProps {
   taskerID: string;
@@ -44,6 +45,8 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
   noOfReviews,
 }) => {
   const navigation = useNav();
+  const {getMasterDataValue} = useMasterData();
+  const city = getMasterDataValue(homeTown);
 
   return (
     <TouchableOpacity
@@ -100,7 +103,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
                 color={Colors.PrimaryBlack}
               />
               <Text className="ml-1 text-sm font-normal text-primaryBlack">
-                {homeTown}
+                {city}
               </Text>
             </View>
           </View>

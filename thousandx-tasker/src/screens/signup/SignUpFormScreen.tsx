@@ -7,7 +7,6 @@ import {useTranslation} from 'react-i18next';
 import Form from '../../components/form';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {setValidationErrors} from '../../common/Utils.ts';
-import {useMasterData} from '../../common/MasterData.tsx';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -29,7 +28,6 @@ export const SignUpFormScreen: Screen<'SignUpForm'> = ({route}) => {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState<boolean>(false);
   const connection = useConnection();
-  const {getMasterDataValue} = useMasterData();
   const user = useUser();
   console.log(user);
 
@@ -37,14 +35,12 @@ export const SignUpFormScreen: Screen<'SignUpForm'> = ({route}) => {
   const submit = useCallback(
     async (values: any) => {
       setLoading(true);
-      const district = getMasterDataValue(values.district);
-      const city = getMasterDataValue(values.city);
       try {
         await connection.patch(`tasker/${user._id}`, {
           firstName: values.first_name,
           lastName: values.last_name,
-          district: district,
-          homeTown: city,
+          district: values.district,
+          homeTown: values.city,
           serviceType: role,
         });
         navigation.navigate('Tab');
@@ -56,7 +52,7 @@ export const SignUpFormScreen: Screen<'SignUpForm'> = ({route}) => {
         setLoading(false);
       }
     },
-    [connection, form, getMasterDataValue, navigation, role, user._id],
+    [connection, form, navigation, role, user._id],
   );
 
   return (

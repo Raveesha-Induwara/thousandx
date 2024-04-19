@@ -16,6 +16,7 @@ import {Colors} from '../../utils/Colors';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {ReviewDetails} from '../../data/ReviewDetails';
 import {useConnection} from '@sezenta/react-native-connection';
+import {useMasterData} from '../../common/MasterData';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -35,6 +36,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
   const navigation = useNav();
   const {t} = useTranslation();
   const connection = useConnection();
+  const {getMasterDataValue} = useMasterData();
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(false);
   const [taskerDetails, setTaskerDetails] = useState({
@@ -178,7 +180,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                 <View className="flex flex-col">
                   <Text className="text-sm">{t('location')}</Text>
                   <Text className="text-sm font-medium">
-                    {taskerDetails.homeTown}
+                    {getMasterDataValue(taskerDetails.homeTown)}
                   </Text>
                 </View>
               </View>
