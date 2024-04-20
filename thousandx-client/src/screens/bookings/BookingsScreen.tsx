@@ -15,6 +15,7 @@ const Tab = createMaterialTopTabNavigator();
 
 export const BookingsScreen: React.FC = () => {
   const {t} = useTranslation();
+
   return (
     <SafeAreaView className="flex-1 bg-primaryWhite">
       <StatusBar
