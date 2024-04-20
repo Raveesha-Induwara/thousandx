@@ -7,17 +7,7 @@ import {useTranslation} from 'react-i18next';
 import {Screen} from '../../navigation/RootNavigation';
 import {useUser} from '@sezenta/react-native-connection';
 import {Colors} from '../../utils/Colors';
-
-// Firebase configuration
-const firebaseConfig = {
-  apiKey: 'AIzaSyDfttiQTc478T37h97t56Hj79o8f-qjyNA',
-  authDomain: 'https://x-client-5bd1a-default-rtdb.firebaseio.com',
-  projectId: 'x-client-5bd1a',
-  storageBucket: 'x-client-5bd1a.appspot.com',
-  messagingSenderId: '246395275175',
-  appId: '1:246395275175:android:7479bf2627a8fb87529882',
-  measurementId: 'G-MZQPK0DW8R', // Optional
-};
+import firebaseConfig from './firebaseConfig';
 // Initialize Firebase
 const firebaseApp = initializeApp(firebaseConfig);
 
@@ -64,7 +54,10 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
     const newMessage = newMessages[0];
     const messageToSend = {
       text: newMessage.text,
-      timestamp: newMessage.createdAt.getTime(),
+      timestamp:
+        newMessage.createdAt instanceof Date
+          ? newMessage.createdAt.getTime()
+          : newMessage.createdAt,
       senderId: currentUser.phone,
       receiverId: otherUser,
     };
