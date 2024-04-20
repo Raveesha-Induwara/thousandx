@@ -12,6 +12,8 @@ export type RootStackParamList = {
   //   OrderInvoice: {invoiceId: string};
   //   LanguageSelectionScreen: undefined;
   //   Notification: undefined;
+  ChatScreen: {phone: string};
+  ChatList: {phone: string};
   Tab: undefined;
   Splash: undefined;
   OnBoarding: undefined;
