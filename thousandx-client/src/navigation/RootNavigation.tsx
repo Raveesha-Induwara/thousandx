@@ -12,6 +12,7 @@ export type RootStackParamList = {
   LanguageSelectionScreen: undefined;
   PrivacyPolicyScreen: undefined;
   TermOfUseScreen: undefined;
+  FAQScreen: undefined;
   Tab: undefined;
   Notification: undefined;
 
