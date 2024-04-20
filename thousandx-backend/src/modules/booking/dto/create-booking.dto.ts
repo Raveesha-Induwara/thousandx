@@ -2,43 +2,35 @@ import { ApiProperty } from "@nestjs/swagger";
 import { IsOptional, IsString } from "class-validator";
 
 export class CreateBookingDto {
-    @IsOptional()
-    status='ongoing';
+  @IsOptional()
+  status = "ongoing";
 
-    @ApiProperty()
-    @IsString()
-    clientName:string;
+  @ApiProperty()
+  @IsString()
+  clientID: string;
 
-    @ApiProperty()
-    @IsString()
-    taskerName:string;
+  @ApiProperty()
+  @IsString()
+  taskerID: string;
 
-    @ApiProperty()
-    @IsString()
-    serviceMainCategory:string;
+  @ApiProperty()
+  @IsString()
+  jobDescription: string;
 
-    @ApiProperty()
-    @IsString()
-    serviceSubCategory:string;
+  @ApiProperty()
+  @IsString()
+  scheduledDate: string;
 
-    @ApiProperty()
-    @IsString()
-    jobDescription:string;
+  @ApiProperty()
+  @IsString()
+  timeSlot: string;
 
-    @ApiProperty()
-    @IsString()
-    scheduledDate:string;
+  @ApiProperty()
+  @IsString()
+  @IsOptional()
+  clientAddress?: string;
 
-    @ApiProperty()
-    @IsString()
-    timeSlot:string;
-
-    @ApiProperty()
-    @IsString()
-    clientAddress:string;
-
-    // @ApiProperty()
-    // @IsOptional()
-    // @IsString()
-    // invoiceId?:string;
+  @ApiProperty()
+  @IsString()
+  paymentMethod: string;
 }
