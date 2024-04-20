@@ -8,19 +8,26 @@ import {useTranslation} from 'react-i18next';
 // interface for bookings' data set
 interface Booking {
   _id: string;
-  clientName: string;
-  taskerName: string;
-  serviceMainCategory: string;
-  serviceSubCategory: string;
+  bookingID: string;
+  taskerID: {
+    _id: string;
+    phone: string;
+    firstName: string;
+    lastName: string;
+    district: string;
+    homeTown: string;
+    serviceCategory: string;
+    subServiceCategory: string;
+  };
   jobDescription: string;
   scheduledDate: string;
   timeSlot: string;
   clientAddress: string;
   status: string;
+  paymentMethod: string;
 }
 
 //orderLabel component
-
 export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
   let TextColor: string;
   const navigation = useNav();
@@ -79,14 +86,14 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
             />
             <Text className="text-base font-bold text-secondaryBlue">
               {' '}
-              {item.taskerName}
+              {item.taskerID.firstName} {item.taskerID.lastName}
             </Text>
           </Text>
           <Text className="mb-[2px] text-sm ">
-            {t('Service Type')}: {item.serviceMainCategory}
+            {t('Service Type')}: {item.taskerID.serviceCategory}
           </Text>
           <Text className="mb-[2px] text-sm ">
-            {t('Status')}:{item.status}
+            {t('Status')}: {item.status}
           </Text>
           <Text className="mb-[2px] text-sm">
             <AntDesign

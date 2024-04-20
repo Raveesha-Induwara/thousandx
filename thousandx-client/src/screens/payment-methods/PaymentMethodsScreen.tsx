@@ -1,11 +1,18 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {Dimensions, StatusBar, TouchableOpacity, View} from 'react-native';
+import {
+  Alert,
+  Dimensions,
+  StatusBar,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import {Text, Button} from '../../components/rneui';
-import React, {useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Colors} from '../../utils/Colors';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import classNames from 'classnames';
+import {useUser, useConnection} from '@sezenta/react-native-connection';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -17,7 +24,7 @@ const RPW = (percentage: number) => {
 const paymentMethodInfo = [
   {
     id: 1,
-    method: 'Credit card / Debit card',
+    method: 'Credit card/Debit card',
   },
   {
     id: 2,
@@ -25,9 +32,14 @@ const paymentMethodInfo = [
   },
 ];
 
-export const PaymentMethodScreen: Screen<'PaymentMethod'> = () => {
+export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
+  const {taskerID, date, time, description, address} = route.params;
+  // console.log(address);
+  const user = useUser();
+  const connection = useConnection();
   const navigation = useNav();
   const {t} = useTranslation();
+  const [loading, setLoading] = useState<boolean>(false);
   const [selectedRadio, setSelectedRadio] = useState(paymentMethodInfo[0].id);
   const [showSelectedOptionView, setShowSelectedOptionView] = useState(false);
 
@@ -36,11 +48,44 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = () => {
   };
 
   // Button handler method
-  const submit = () => {
-    return selectedRadio === 1
-      ? navigation.navigate('Review')
-      : navigation.navigate('CompletedOrder');
-  };
+  // const navigationScreen = () => {
+  //   return selectedRadio === 1
+  //     ? navigation.navigate('CompletedOrder')
+  //     : navigation.navigate('CompletedOrder');
+  // };
+
+  // update profile image url in DB
+  const submit = useCallback(async () => {
+    try {
+      setLoading(true);
+      const res = await connection.post('bookings/new', {
+        clientID: user._id,
+        taskerID: taskerID,
+        jobDescription: description,
+        scheduledDate: date,
+        timeSlot: time,
+        clientAddress: address,
+        paymentMethod: paymentMethodInfo[selectedRadio].method,
+      });
+      navigation.navigate('CompletedOrder', {
+        orderID: res.data.bookingID,
+      });
+    } catch (e) {
+      Alert.alert('Booking not successfully try again');
+    } finally {
+      setLoading(false);
+    }
+  }, [
+    address,
+    connection,
+    date,
+    description,
+    navigation,
+    selectedRadio,
+    taskerID,
+    time,
+    user._id,
+  ]);
 
   return (
     <View className="flex-1 bg-white">
@@ -108,10 +153,12 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = () => {
         <View className="mt-10">
           <Button
             title={t('Continue')}
+            loading={loading}
+            secondary
             onPress={() => {
               submit();
+              console.log(selectedRadio);
             }}
-            secondary
           />
         </View>
       </View>

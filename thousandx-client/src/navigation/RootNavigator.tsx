@@ -23,7 +23,7 @@ import {SchedulingScreen} from '../screens/tasker-profile/SchedulingScreen.tsx';
 import Settings from '../screens/my-profile/Settings.tsx';
 import {PaymentMethodScreen} from '../screens/payment-methods/PaymentMethodsScreen.tsx';
 import {CompletedOrderScreen} from '../screens/order-completed/CompletedOrderScreen.tsx';
-import {BookingInitiatingScreen} from '../screens/booking-initiation/BookingInitiatingScreen.tsx';
+import {SelectAddressScreen} from '../screens/select-address/SelectAddressScreen.tsx';
 import {RecoveryAccountScreen} from '../screens/account-recovery/RecoveryAccountScreen.tsx';
 import {EmailVerificationScreen} from '../screens/account-recovery/EmailVerificationScreen.tsx';
 import {ResetMobileScreen} from '../screens/account-recovery/ResetMobileScreen.tsx';
@@ -36,6 +36,7 @@ import {useTranslation} from 'react-i18next';
 import {TestScreen} from '../screens/test/TestScreen.tsx';
 import PrivacyPolicyScreen from '../screens/my-profile/PrivacyPolicyScreen.tsx';
 import TermsOfUseScreen from '../screens/my-profile/TermOfUseScreen.tsx';
+import FAQScreen from '../screens/my-profile/FAQScreen.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -44,7 +45,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Splash"
+        initialRouteName="Tab"
         screenOptions={{
           headerShown: true,
           headerStyle: {
@@ -200,11 +201,12 @@ export const RootNavigator: React.FC = () => {
           component={CompletedOrderScreen}
           options={{
             title: t('Booking Completed'),
+            headerShown: false,
           }}
         />
         <Stack.Screen
-          name="BookingInitiation"
-          component={BookingInitiatingScreen}
+          name="SelectAddress"
+          component={SelectAddressScreen}
           options={{
             title: t('Select Address'),
           }}
@@ -250,6 +252,13 @@ export const RootNavigator: React.FC = () => {
           component={TermsOfUseScreen}
           options={{
             title: t('Terms of use'),
+          }}
+        />
+        <Stack.Screen
+          name="FAQScreen"
+          component={FAQScreen}
+          options={{
+            title: t('Help & FAQ'),
           }}
         />
       </Stack.Navigator>

@@ -28,27 +28,27 @@ const invoiceInit = {
 
 const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
   const [invoice, setInvoice] = useState(invoiceInit);
-  const [isLoading, setLoading] = useState(true);
+  const [isLoading, setLoading] = useState(false);
   const connection = useConnection();
   const {t} = useTranslation();
 
-  const fetchDataFromMongoDB = useCallback(() => {
-    try {
-      const res = connection.get(`booking/invoice/${route.params.invoiceId}`);
-      res.then(res => {
-        setInvoice(res.data);
-        setLoading(false);
-      });
-    } catch (e) {
-      console.log('Error', e);
-    }
-  });
+  // const fetchDataFromMongoDB = useCallback(() => {
+  //   try {
+  //     const res = connection.get(`booking/invoice/${route.params.invoiceId}`);
+  //     res.then(res => {
+  //       setInvoice(res.data);
+  //       setLoading(false);
+  //     });
+  //   } catch (e) {
+  //     console.log('Error', e);
+  //   }
+  // });
 
-  useFocusEffect(
-    useCallback(() => {
-      fetchDataFromMongoDB();
-    }, [fetchDataFromMongoDB]),
-  );
+  // useFocusEffect(
+  //   useCallback(() => {
+  //     fetchDataFromMongoDB();
+  //   }, [fetchDataFromMongoDB]),
+  // );
 
   if (isLoading) {
     return (
