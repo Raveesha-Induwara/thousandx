@@ -3947,13 +3947,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/uuid@npm:^9":
-  version: 9.0.7
-  resolution: "@types/uuid@npm:9.0.7"
-  checksum: b329ebd4f9d1d8e08d4f2cc211be4922d70d1149f73d5772630e4a3acfb5170c6d37b3d7a39a0412f1a56e86e8a844c7f297c798b082f90380608bf766688787
-  languageName: node
-  linkType: hard
-
 "@types/yargs-parser@npm:*":
   version: 21.0.3
   resolution: "@types/yargs-parser@npm:21.0.3"
@@ -11507,7 +11500,6 @@ __metadata:
     "@types/react": "npm:^18.2.6"
     "@types/react-native-onboarding-swiper": "npm:^1"
     "@types/react-test-renderer": "npm:^18.0.0"
-    "@types/uuid": "npm:^9"
     axios: "npm:^1.6.3"
     babel-jest: "npm:^29.6.3"
     babel-loader: "npm:^8.3.0"
@@ -11539,7 +11531,6 @@ __metadata:
     react-test-renderer: "npm:18.2.0"
     tailwindcss: "npm:3.2.2"
     typescript: "npm:5.0.4"
-    uuid: "npm:^9.0.1"
   languageName: unknown
   linkType: soft
 
@@ -11894,15 +11885,6 @@ __metadata:
   bin:
     uuid: ./bin/uuid
   checksum: 1c13950df865c4f506ebfe0a24023571fa80edf2e62364297a537c80af09c618299797bbf2dbac6b1f8ae5ad182ba474b89db61e0e85839683991f7e08795347
-  languageName: node
-  linkType: hard
-
-"uuid@npm:^9.0.1":
-  version: 9.0.1
-  resolution: "uuid@npm:9.0.1"
-  bin:
-    uuid: dist/bin/uuid
-  checksum: 1607dd32ac7fc22f2d8f77051e6a64845c9bce5cd3dd8aa0070c074ec73e666a1f63c7b4e0f4bf2bc8b9d59dc85a15e17807446d9d2b17c8485fbc2147b27f9b
   languageName: node
   linkType: hard
 
