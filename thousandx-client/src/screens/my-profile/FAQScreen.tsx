@@ -76,6 +76,7 @@ const FAQScreen = () => {
                 <Text className="text-lg font-bold flex-1 text-black">
                   {item.question}
                 </Text>
+                {/* Arrow icon for expanding/collapsing */}
                 <Icon
                   name="caret-forward"
                   size={24}
@@ -85,6 +86,7 @@ const FAQScreen = () => {
                   }}
                 />
               </View>
+              {/* Answer displayed if the question is expanded */}
               {expandedQuestionIndex === index && (
                 <Text className="text-base text-gray-600">{item.answer}</Text>
               )}
