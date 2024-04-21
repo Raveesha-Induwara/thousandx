@@ -13,8 +13,6 @@ import {
 import React, {useCallback, useEffect, useState} from 'react';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {useNavigation} from '@react-navigation/native';
-// import ImagePicker from 'react-native-image-crop-picker';
-// import AsyncStorage from '@react-native-async-storage/async-storage';
 import Form, {setValidationErrors} from '../../components/form';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {Colors} from '../../utils/Colors';
@@ -32,55 +30,16 @@ const RPW = (percentage: number) => {
 
 //Edit Profile Function
 export const EditProfile = () => {
-  const user = useUser();
-  const {t} = useTranslation();
-  const [form] = Form.useForm();
-  const navigation = useNavigation();
-  const connection = useConnection();
-  //const [selectedImage, setSelectedImage] = useState(''); // Add state to store the selected image URI
-  const [loading, setLoading] = useState<boolean>(false);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [image, setImage] = useState<string>();
+  const user = useUser(); // Access user data
+  const {t} = useTranslation(); // Translation function
+  const [form] = Form.useForm(); // Form hook
+  const navigation = useNavigation(); // Navigation hook
+  const connection = useConnection(); // Connection hook
+  const [loading, setLoading] = useState<boolean>(false); // Loading state
+  const [isLoading, setIsLoading] = useState<boolean>(true); // Loading state for initial data fetch
+  const [image, setImage] = useState<string>(); // State to store user image URL
 
-  // useEffect(() => {
-  //   // Load the previously selected image from local storage when the component mounts
-  //   loadSelectedImage();
-  // }, []);
-
-  // const loadSelectedImage = async () => {
-  //   try {
-  //     const storedImage = await AsyncStorage.getItem('selectedImage');
-  //     if (storedImage) {
-  //       setSelectedImage(storedImage);
-  //     }
-  //   } catch (error) {
-  //     console.error('Error loading selected image:', error);
-  //   }
-  // };
-
-  // Function to handle image selection
-  // const handleSelectImage = async () => {
-  //   try {
-  //     const image = await ImagePicker.openPicker({
-  //       width: 300,
-  //       height: 400,
-  //       cropping: true,
-  //     });
-
-  //     // Save the selected image URI in local storage
-  //     await AsyncStorage.setItem('selectedImage', image.path);
-
-  //     // Set the selected image URI
-  //     setSelectedImage(image.path);
-
-  //     Alert.alert('Profile photo updated successfully!');
-  //   } catch (error) {
-  //     console.error('Error selecting image:', error);
-  //     Alert.alert('Error updating profile photo. Please try again.');
-  //   }
-  // };
-
-  // Get user details
+  // Get user details from the database
   useEffect(() => {
     try {
       const res = connection.get(`client/${user._id}`);
@@ -94,7 +53,7 @@ export const EditProfile = () => {
     }
   }, [connection, user._id]);
 
-  // update profile image url in DB
+  // Update profile picture URL in the database
   const updateProfilePic = useCallback(
     async (url: string) => {
       try {
@@ -149,7 +108,7 @@ export const EditProfile = () => {
     },
     [connection, form, navigation, user.phone],
   );
-
+  // Render loading indicator while initial data is loading
   if (isLoading) {
     return (
       <View className="flex-1 justify-center">
@@ -158,6 +117,7 @@ export const EditProfile = () => {
     );
   } else {
     return (
+      // Keyboard avoiding view to handle keyboard visibility
       <KeyboardAvoidingView className="flex-1 bg-primaryWhite">
         <StatusBar
           barStyle={'dark-content'}
