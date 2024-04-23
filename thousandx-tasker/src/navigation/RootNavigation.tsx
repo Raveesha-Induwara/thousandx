@@ -7,12 +7,12 @@ export type RootStackParamList = {
   //   TaskerProfile: undefined;
   //   Scheduling: undefined;
   //   AddressManage: undefined;
-  //   BookingDetails: {bookingId: string};
   //   TrackService: {bookingId: string};
   //   OrderInvoice: {invoiceId: string};
   //   LanguageSelectionScreen: undefined;
   //   Notification: undefined;
   Tab: undefined;
+  TaskDetails: {taskId: string};
   Splash: undefined;
   OnBoarding: undefined;
   Welcome: undefined;

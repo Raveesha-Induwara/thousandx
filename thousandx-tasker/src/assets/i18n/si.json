@@ -38,6 +38,8 @@
     "First Name": "මුල් නම",
     "Last Name": "අවසන් නම",
     "First name is required": "මුල් නම අවශ්ය වේ",
-    "Last name is required": "අවසාන නම අවශ්ය වේ"
+    "Last name is required": "අවසාන නම අවශ්ය වේ",
+    "Accepted":"Accepted",
+  "Booking Succesfully Accepted":"Booking Succesfully Accepted"
   }
 }

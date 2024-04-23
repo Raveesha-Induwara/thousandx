@@ -1,143 +1,31 @@
 [
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\font_poppins_semibolditalic.ttf.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\font\\poppins_semibolditalic.ttf"
-    },
-    {
         "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-xhdpi_ic_launcher.png.flat",
         "source": "lk.thousandx.tasker.app-main-39:/mipmap-xhdpi/ic_launcher.png"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-xxhdpi_ic_launcher_monochrome.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-xxhdpi\\ic_launcher_monochrome.png"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\font_poppins_lightitalic.ttf.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\font\\poppins_lightitalic.ttf"
     },
     {
         "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-hdpi_ic_launcher_monochrome.png.flat",
         "source": "lk.thousandx.tasker.app-main-39:/mipmap-hdpi/ic_launcher_monochrome.png"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-xxxhdpi_ic_launcher_round.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-xxxhdpi\\ic_launcher_round.png"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/font_poppins.xml.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/font/poppins.xml"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-mdpi_ic_launcher_background.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-mdpi\\ic_launcher_background.png"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-xhdpi_ic_launcher_background.png.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/mipmap-xhdpi/ic_launcher_background.png"
     },
     {
-        "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-xxhdpi_ic_launcher_foreground.png.flat",
-        "source": "lk.thousandx.tasker.app-main-39:/mipmap-xxhdpi/ic_launcher_foreground.png"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/font_poppins_regular.ttf.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/font/poppins_regular.ttf"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-mdpi_ic_launcher_monochrome.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-mdpi\\ic_launcher_monochrome.png"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-xxxhdpi_ic_launcher_background.png.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/mipmap-xxxhdpi/ic_launcher_background.png"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\font_poppins_extrabolditalic.ttf.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\font\\poppins_extrabolditalic.ttf"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-xhdpi_ic_launcher_round.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-xhdpi\\ic_launcher_round.png"
-    },
-    {
-        "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-mdpi_ic_launcher_foreground.png.flat",
-        "source": "lk.thousandx.tasker.app-main-39:/mipmap-mdpi/ic_launcher_foreground.png"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-xhdpi_ic_launcher.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-xhdpi\\ic_launcher.png"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-xhdpi_ic_launcher_monochrome.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-xhdpi\\ic_launcher_monochrome.png"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-mdpi_ic_launcher_foreground.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-mdpi\\ic_launcher_foreground.png"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\font_poppins_bold.ttf.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\font\\poppins_bold.ttf"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\font_poppins_medium.ttf.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\font\\poppins_medium.ttf"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\font_poppins_thin.ttf.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\font\\poppins_thin.ttf"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\font_poppins_semibold.ttf.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\font\\poppins_semibold.ttf"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-xxhdpi_ic_launcher_round.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-xxhdpi\\ic_launcher_round.png"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-xxhdpi_ic_launcher_foreground.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-xxhdpi\\ic_launcher_foreground.png"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-hdpi_ic_launcher_round.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-hdpi\\ic_launcher_round.png"
-    },
-    {
-        "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-xxxhdpi_ic_launcher_monochrome.png.flat",
-        "source": "lk.thousandx.tasker.app-main-39:/mipmap-xxxhdpi/ic_launcher_monochrome.png"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\font_poppins_regular.ttf.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\font\\poppins_regular.ttf"
-    },
-    {
-        "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-xhdpi_ic_launcher_monochrome.png.flat",
-        "source": "lk.thousandx.tasker.app-main-39:/mipmap-xhdpi/ic_launcher_monochrome.png"
-    },
-    {
-        "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
-        "source": "lk.thousandx.tasker.app-main-39:/mipmap-xxxhdpi/ic_launcher_foreground.png"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\font_poppins_extralightitalic.ttf.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\font\\poppins_extralightitalic.ttf"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\drawable_rn_edit_text_material.xml.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\drawable\\rn_edit_text_material.xml"
-    },
-    {
-        "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-xhdpi_ic_launcher_foreground.png.flat",
-        "source": "lk.thousandx.tasker.app-main-39:/mipmap-xhdpi/ic_launcher_foreground.png"
-    },
-    {
-        "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-hdpi_ic_launcher.png.flat",
-        "source": "lk.thousandx.tasker.app-main-39:/mipmap-hdpi/ic_launcher.png"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\font_poppins.xml.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\font\\poppins.xml"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-xxxhdpi_ic_launcher.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-xxxhdpi\\ic_launcher.png"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\font_poppins_thinitalic.ttf.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\font\\poppins_thinitalic.ttf"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-xhdpi_ic_launcher_background.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-xhdpi\\ic_launcher_background.png"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\drawable-mdpi_logo.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\drawable-mdpi\\logo.png"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/font_poppins_semibold.ttf.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/font/poppins_semibold.ttf"
     },
     {
         "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-mdpi_ic_launcher_monochrome.png.flat",
@@ -148,115 +36,127 @@
         "source": "lk.thousandx.tasker.app-main-39:/mipmap-xxhdpi/ic_launcher_monochrome.png"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-xxhdpi_ic_launcher.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-xxhdpi\\ic_launcher.png"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\font_poppins_mediumitalic.ttf.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\font\\poppins_mediumitalic.ttf"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\drawable-xhdpi_logo.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\drawable-xhdpi\\logo.png"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/font_poppins_medium.ttf.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/font/poppins_medium.ttf"
     },
     {
         "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-xxxhdpi_ic_launcher.png.flat",
         "source": "lk.thousandx.tasker.app-main-39:/mipmap-xxxhdpi/ic_launcher.png"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-hdpi_ic_launcher_monochrome.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-hdpi\\ic_launcher_monochrome.png"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-xxhdpi_ic_launcher_foreground.png.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/mipmap-xxhdpi/ic_launcher_foreground.png"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-xhdpi_ic_launcher_foreground.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-xhdpi\\ic_launcher_foreground.png"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/font_poppins_italic.ttf.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/font/poppins_italic.ttf"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-hdpi_ic_launcher.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-hdpi\\ic_launcher.png"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-mdpi_ic_launcher_foreground.png.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/mipmap-mdpi/ic_launcher_foreground.png"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\drawable-xxhdpi_logo.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\drawable-xxhdpi\\logo.png"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/font_poppins_mediumitalic.ttf.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/font/poppins_mediumitalic.ttf"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-xxxhdpi_ic_launcher_background.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-xxxhdpi\\ic_launcher_background.png"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/font_poppins_thinitalic.ttf.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/font/poppins_thinitalic.ttf"
+    },
+    {
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/font_poppins_bolditalic.ttf.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/font/poppins_bolditalic.ttf"
     },
     {
         "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-xxhdpi_ic_launcher.png.flat",
         "source": "lk.thousandx.tasker.app-main-39:/mipmap-xxhdpi/ic_launcher.png"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-xxxhdpi\\ic_launcher_foreground.png"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/font_poppins_thin.ttf.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/font/poppins_thin.ttf"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-hdpi_ic_launcher_background.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-hdpi\\ic_launcher_background.png"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/font_poppins_black.ttf.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/font/poppins_black.ttf"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-xxxhdpi_ic_launcher_monochrome.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-xxxhdpi\\ic_launcher_monochrome.png"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/font_poppins_extralight.ttf.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/font/poppins_extralight.ttf"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-hdpi_ic_launcher_foreground.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-hdpi\\ic_launcher_foreground.png"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-mdpi_ic_launcher_background.png.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/mipmap-mdpi/ic_launcher_background.png"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-xxhdpi_ic_launcher_background.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-xxhdpi\\ic_launcher_background.png"
-    },
-    {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\font_poppins_italic.ttf.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\font\\poppins_italic.ttf"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-hdpi_ic_launcher_background.png.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/mipmap-hdpi/ic_launcher_background.png"
     },
     {
         "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-mdpi_ic_launcher.png.flat",
         "source": "lk.thousandx.tasker.app-main-39:/mipmap-mdpi/ic_launcher.png"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\font_poppins_black.ttf.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\font\\poppins_black.ttf"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-xxhdpi_ic_launcher_background.png.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/mipmap-xxhdpi/ic_launcher_background.png"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-mdpi_ic_launcher_round.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-mdpi\\ic_launcher_round.png"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/font_poppins_bold.ttf.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/font/poppins_bold.ttf"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\mipmap-mdpi_ic_launcher.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\mipmap-mdpi\\ic_launcher.png"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/font_poppins_blackitalic.ttf.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/font/poppins_blackitalic.ttf"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\font_poppins_extrabold.ttf.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\font\\poppins_extrabold.ttf"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/font_poppins_semibolditalic.ttf.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/font/poppins_semibolditalic.ttf"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\font_poppins_bolditalic.ttf.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\font\\poppins_bolditalic.ttf"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/font_poppins_lightitalic.ttf.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/font/poppins_lightitalic.ttf"
+    },
+    {
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/font_poppins_extrabold.ttf.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/font/poppins_extrabold.ttf"
     },
     {
         "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-hdpi_ic_launcher_foreground.png.flat",
         "source": "lk.thousandx.tasker.app-main-39:/mipmap-hdpi/ic_launcher_foreground.png"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\font_poppins_extralight.ttf.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\font\\poppins_extralight.ttf"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/font_poppins_extralightitalic.ttf.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/font/poppins_extralightitalic.ttf"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\font_poppins_blackitalic.ttf.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\font\\poppins_blackitalic.ttf"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-xxxhdpi_ic_launcher_monochrome.png.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/mipmap-xxxhdpi/ic_launcher_monochrome.png"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\drawable-xxxhdpi_logo.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\drawable-xxxhdpi\\logo.png"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-xhdpi_ic_launcher_monochrome.png.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/mipmap-xhdpi/ic_launcher_monochrome.png"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\font_poppins_light.ttf.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\font\\poppins_light.ttf"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/mipmap-xxxhdpi/ic_launcher_foreground.png"
     },
     {
-        "merged": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-merged_res-37:\\drawable-hdpi_logo.png.flat",
-        "source": "C:\\Users\\Rishi\\.gradle\\daemon\\8.3\\lk.thousandx.tasker.app-main-39:\\drawable-hdpi\\logo.png"
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/font_poppins_light.ttf.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/font/poppins_light.ttf"
+    },
+    {
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/font_poppins_extrabolditalic.ttf.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/font/poppins_extrabolditalic.ttf"
+    },
+    {
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-xhdpi_ic_launcher_foreground.png.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/mipmap-xhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "lk.thousandx.tasker.app-merged_res-37:/drawable_rn_edit_text_material.xml.flat",
+        "source": "lk.thousandx.tasker.app-main-39:/drawable/rn_edit_text_material.xml"
     }
 ]
