@@ -83,6 +83,7 @@ const data = [
 ];
 
 const TermsOfUseScreen = () => {
+  const currentYear = new Date().getFullYear(); // Get the current year
   const {t} = useTranslation(); // Hook for translation
   // Function to render each term item
   const renderItem = ({item}: {item: TermItem}) => (
@@ -109,7 +110,7 @@ const TermsOfUseScreen = () => {
         ListFooterComponent={
           <Text className="text-center mt-5 mb-5 text-xs text-gray-800">
             {t(
-              '© All rights reserved 2024 | Skymax Engineering Private Limited',
+              `© All rights reserved ${currentYear} | Skymax Engineering Private Limited`,
             )}
           </Text>
         }
