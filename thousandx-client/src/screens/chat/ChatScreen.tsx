@@ -20,14 +20,16 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Define chat IDs for both users
     const chatId1 = `${currentUser.phone}/${otherUser}`;
     const chatId2 = `${otherUser}/${currentUser.phone}`;
-
+    // Reference to messages for both chat IDs
     const messagesRef1 = ref(getDatabase(firebaseApp), `messages/${chatId1}`);
     const messagesRef2 = ref(getDatabase(firebaseApp), `messages/${chatId2}`);
-
+    // Callback function to handle new messages
     const onMessage = (snapshot: any) => {
       if (snapshot.val()) {
+        // Convert Firebase snapshot to an array of messages
         const messageArray: IMessage[] = Object.values(snapshot.val()).map(
           (message: any) => ({
             _id: message.timestamp,
@@ -42,7 +44,7 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
       }
       setLoading(false); // Set loading to false when messages are loaded
     };
-
+    // Set up listeners to track changes in both chat threads
     onValue(messagesRef1, onMessage);
     onValue(messagesRef2, onMessage);
 
@@ -51,6 +53,7 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
       off(messagesRef2, 'value');
     };
   }, [currentUser.phone, otherUser]);
+  // Function to send a new message
   const onSend = (newMessages: IMessage[] = []) => {
     const newMessage = newMessages[0];
     const messageToSend = {
@@ -68,10 +71,11 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
 
     const chatRef1 = ref(getDatabase(firebaseApp), `messages/${chatId1}`);
     const chatRef2 = ref(getDatabase(firebaseApp), `messages/${chatId2}`);
-
+    // Check if chat exists for the sender
     get(chatRef1)
       .then(snapshot1 => {
         if (snapshot1.exists()) {
+          // Chat exists, push message to the existing chat
           push(chatRef1, messageToSend)
             .then(() => console.log('Message sent successfully'))
             .catch(error => {
@@ -80,9 +84,11 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
               Alert.alert('Error', 'Failed to send message', [{text: 'OK'}]);
             });
         } else {
+          // Check if chat exists for the receiver
           get(chatRef2)
             .then(snapshot2 => {
               if (snapshot2.exists()) {
+                // Chat exists, push message to the existing chat
                 push(chatRef2, messageToSend)
                   .then(() => console.log('Message sent successfully'))
                   .catch(error => {

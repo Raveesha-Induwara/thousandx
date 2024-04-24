@@ -42,10 +42,11 @@ export const EditProfile = () => {
   // Get user details from the database
   useEffect(() => {
     try {
+      //Get the current saved profile pic if available
       const res = connection.get(`client/${user._id}`);
       res.then(response => {
         const imageURL = response.data.profilePic;
-        setImage(imageURL);
+        setImage(imageURL); //set image to the database saved s3 image url
         setIsLoading(false);
       });
     } catch (e) {
@@ -59,11 +60,11 @@ export const EditProfile = () => {
       try {
         await connection.patch(`client/${user.phone}`, {
           profilePic: url,
-        });
+        }); //update the relevant user id profile pic url
       } catch (e) {
         Alert.alert('Not updated');
       } finally {
-        //
+        console.log('updated');
       }
     },
     [connection, user.phone],
@@ -74,15 +75,16 @@ export const EditProfile = () => {
     setLoading(true);
     try {
       const url = await ImageUploader.galleryPick(connection, {
-        width: 100,
-        height: 100,
+        width: 100, // Width for cropping
+        height: 100, // Height for cropping
       });
-      updateProfilePic(url);
-      setImage(url);
+      updateProfilePic(url); //update the profile pic url
+      setImage(url); //set current profile pic url
     } catch (e) {
+      Alert.alert('Error updating profile photo. Please try again.');
       console.log('Error', e);
     } finally {
-      setLoading(false);
+      setLoading(false); //Loading end after upload the image
     }
   };
 
@@ -164,7 +166,6 @@ export const EditProfile = () => {
           <View className="content-center px-7">
             <Form form={form} onFinish={submit}>
               <Form.Items
-                className="bg-primaryYellow"
                 schema={[
                   {
                     id: 'firstName',
@@ -211,12 +212,12 @@ export const EditProfile = () => {
         {/* Button */}
         <View className="mb-8" style={{marginHorizontal: RPW(8)}}>
           <Button
-            loading={loading}
+            loading={loading} //loading enable until the action happen
             title={t('Save changes')}
-            secondary
+            secondary //button type
             onPress={() => {
-              Keyboard.dismiss();
-              form.submit();
+              Keyboard.dismiss(); //Hide keyboard when press the button
+              form.submit(); //submit the form when press the button
             }}
           />
         </View>
