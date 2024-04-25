@@ -6,7 +6,7 @@ import {useCallback, useState} from 'react';
 import {OrderLabel} from '../../components/orderLabel/orderLabel';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useFocusEffect} from '@react-navigation/native';
-import {useConnection} from '@sezenta/react-native-connection';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useTranslation} from 'react-i18next';
 // import {useTranslation} from 'react-i18next';
 const Tab = createMaterialTopTabNavigator();
@@ -15,23 +15,22 @@ const Tab = createMaterialTopTabNavigator();
 
 export const BookingsScreen: React.FC = () => {
   const {t} = useTranslation();
+
   return (
     <SafeAreaView className="flex-1 bg-primaryWhite">
       <StatusBar
         backgroundColor={Colors.PrimaryWhite}
         barStyle={'dark-content'}
       />
+
       {/* Top Tab Navigator */}
+
       <View className="flex-1 -mt-5">
         <Tab.Navigator
           initialRouteName="Ongoing"
           screenOptions={{
             tabBarActiveTintColor: Colors.SecondaryBlue,
-            //tabBarContentContainerStyle: {flexBasis: 1},
-            //tabBarShowLabel: false,
             tabBarLabelStyle: {
-              //color: Colors.PrimaryBlack,
-              //fontFamily: FontFamily,
               fontSize: 16,
               letterSpacing: 0.5,
               fontWeight: '500',
@@ -41,14 +40,7 @@ export const BookingsScreen: React.FC = () => {
             tabBarStyle: {
               marginTop: 0,
               elevation: 0,
-              //backgroundColor: Colors.PrimaryLightGrey,
-              //shadowColor: Colors.PrimaryWhite,
-              //marginHorizontal: 20,
-              //borderRadius: 25,
-              //marginHorizontal: 10,
             },
-            tabBarItemStyle: {},
-            //tabBarGap: 1,
             tabBarIndicatorStyle: {height: 1},
             tabBarPressColor: Colors.PrimaryLightGrey,
             tabBarPressOpacity: 0.2,
@@ -69,6 +61,7 @@ const OngoingList: React.FC = () => {
   const connection = useConnection();
   const [isLoading, setLoading] = useState<boolean>(false);
   const {t} = useTranslation();
+  const user = useUser();
 
   //fetch Data From MongoDB
   useFocusEffect(
@@ -76,7 +69,9 @@ const OngoingList: React.FC = () => {
       const fetchData = async () => {
         setLoading(true);
         try {
-          const res = await connection.get('bookings/ongoing');
+          const res = await connection.get(
+            `bookings/ongoing/tasker/${user._id}`,
+          );
           setBookings(res.data);
         } catch (error) {
           console.log('Error', error);
@@ -126,6 +121,7 @@ const CompletedList: React.FC = () => {
   const [isLoading, setLoading] = useState(true);
   const connection = useConnection();
   const {t} = useTranslation();
+  const user = useUser();
 
   //fetch Data From MongoDB
   useFocusEffect(
@@ -133,7 +129,9 @@ const CompletedList: React.FC = () => {
       const fetchData = async () => {
         setLoading(true);
         try {
-          const res = await connection.get('bookings/completed');
+          const res = await connection.get(
+            `bookings/completed/tasker/${user._id}`,
+          );
           setBookings(res.data);
         } catch (error) {
           console.log('Error', error);
@@ -183,6 +181,7 @@ const CancelledList: React.FC = () => {
   const [isLoading, setLoading] = useState(true);
   const connection = useConnection();
   const {t} = useTranslation();
+  const user = useUser();
 
   //fetch Data From MongoDB
   useFocusEffect(
@@ -190,7 +189,9 @@ const CancelledList: React.FC = () => {
       const fetchData = async () => {
         setLoading(true);
         try {
-          const res = await connection.get('bookings/cancelled');
+          const res = await connection.get(
+            `bookings/cancelled/tasker/${user._id}`,
+          );
           setBookings(res.data);
         } catch (error) {
           console.log('Error', error);
@@ -227,6 +228,7 @@ const CancelledList: React.FC = () => {
           //keyExtractor={item => item.id}
           data={bookings}
           renderItem={({item}) => <OrderLabel item={item} />}
+          refreshing={isLoading}
         />
       </View>
     );

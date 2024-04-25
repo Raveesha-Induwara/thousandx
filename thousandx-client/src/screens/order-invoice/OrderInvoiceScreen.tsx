@@ -11,8 +11,39 @@ import {useTranslation} from 'react-i18next';
 const invoiceInit = {
   invoiceId: null,
   bookingID: null,
-  customerID: null,
-  taskerID: null,
+  taskerID: {
+    _id: null,
+    phone: null,
+    firstName: null,
+    lastName: null,
+    district: null,
+    homeTown: null,
+    profilePic: null,
+    serviceType: null,
+    subServiceCategory: null,
+    serviceCategory: null,
+    hourlyRate: null,
+    description: null,
+    noOfReviews: null,
+    rating: null,
+    NIC: null,
+    email: null,
+    dob: null,
+    address: null,
+  },
+  customerID: {
+    _id: null,
+    phone: null,
+    status: null,
+    firstName: null,
+    lastName: null,
+    district: null,
+    homeTown: null,
+    profilePic: null,
+    email: null,
+    address: null,
+    dob: null,
+  },
   totalPrice: 0,
   items: [
     {
@@ -32,22 +63,25 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
   const connection = useConnection();
   const {t} = useTranslation();
 
-  const fetchDataFromMongoDB = useCallback(() => {
-    try {
-      const res = connection.get(`booking/invoice/${route.params.invoiceId}`);
-      res.then(res => {
-        setInvoice(res.data);
-        setLoading(false);
-      });
-    } catch (e) {
-      console.log('Error', e);
-    }
-  });
-
+  //fetch Data From MongoDB
   useFocusEffect(
     useCallback(() => {
-      fetchDataFromMongoDB();
-    }, [fetchDataFromMongoDB]),
+      const fetchData = async () => {
+        setLoading(true);
+        try {
+          console.log(route.params.invoiceId);
+          const res = await connection.get(
+            `booking/invoice/${route.params.invoiceId}`,
+          );
+          setInvoice(res.data);
+        } catch (error) {
+          console.log('Error', error);
+        } finally {
+          setLoading(false);
+        }
+      };
+      fetchData();
+    }, [connection, route.params.invoiceId]),
   );
 
   if (isLoading) {
@@ -61,11 +95,16 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
       <SafeAreaView className="flex-1 bg-primaryWhite">
         <ScrollView>
           <View className="flex-1 px-6 -mt-5">
+            
             {/* invoice info */}
             <View className="justify-between mt-8">
               <View className="flex-row">
                 <Text style={styles.label}>{'Invoice Number'}:</Text>
                 <Text style={styles.text}>{invoice.invoiceId}</Text>
+              </View>
+              <View className="flex-row mt-1">
+                <Text style={styles.label}>{t('Booking ID')}:</Text>
+                <Text style={styles.text}>{invoice.bookingID}</Text>
               </View>
               <View className="flex-row mt-1">
                 <Text style={styles.label}>{t('Date')}:</Text>
@@ -79,15 +118,17 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
               <Text style={styles.subtitle}>{t('Customer Information')}</Text>
               <View className="flex-row my-2">
                 <Text style={styles.label}>{t('Name')}:</Text>
-                <Text style={styles.text}>{invoice.customerID}</Text>
+                <Text style={styles.text}>
+                  {invoice.customerID.firstName} {invoice.customerID.lastName}
+                </Text>
               </View>
               <View className="flex-row my-2">
                 <Text style={styles.label}>No:</Text>
-                <Text style={styles.text}>{}</Text>
+                <Text style={styles.text}>{invoice.customerID.phone}</Text>
               </View>
               <View className="flex-row my-2">
                 <Text style={styles.label}>{t('Address')}:</Text>
-                <Text style={styles.text}>{}</Text>
+                <Text style={styles.text}>{invoice.customerID.address}</Text>
               </View>
             </View>
 
@@ -97,15 +138,17 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
               <Text style={styles.subtitle}>{t('Tasker Information')}</Text>
               <View className="flex-row my-2">
                 <Text style={styles.label}>{t('Name')}:</Text>
-                <Text style={styles.text}>{invoice.taskerID}</Text>
+                <Text style={styles.text}>
+                  {invoice.taskerID.firstName} {invoice.taskerID.lastName}
+                </Text>
               </View>
               <View className="flex-row my-2">
                 <Text style={styles.label}>No:</Text>
-                <Text style={styles.text}>{}</Text>
+                <Text style={styles.text}>{invoice.taskerID.phone}</Text>
               </View>
               <View className="flex-row my-2">
                 <Text style={styles.label}>{t('Address')}:</Text>
-                <Text style={styles.text}>{}</Text>
+                <Text style={styles.text}>{invoice.taskerID.address}</Text>
               </View>
             </View>
 

@@ -17,14 +17,15 @@ import {useFocusEffect} from '@react-navigation/native';
 import {useConnection} from '@sezenta/react-native-connection';
 import {Button} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
+import {useMasterData} from '../../common/MasterData';
 
 export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
+  const {t} = useTranslation();
   const navigation = useNav();
+  const connection = useConnection();
+  const {getMasterDataValue} = useMasterData();
   const [booking, setBooking] = useState<any>([]);
   const [isLoading, setLoading] = useState(true);
-  const connection = useConnection();
-  const {t} = useTranslation();
-  console.log('================', route.params.bookingId);
 
   //fetch Data From MongoDB
   useFocusEffect(
@@ -33,7 +34,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
         setLoading(true);
         try {
           const res = await connection.get(
-            `bookings/${route.params.bookingId}`,
+            `bookings/tasker/${route.params.bookingId}`,
           );
           setBooking(res.data);
         } catch (error) {
@@ -46,15 +47,12 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
     }, [connection, route.params.bookingId]),
   );
 
+  //cancell booking function
   const cancelBooking = async () => {
-    const canceledStatus = {
-      status: 'cancelled',
-    };
     try {
-      await connection.post(
-        `bookings/${route.params.bookingId}`,
-        canceledStatus,
-      );
+      await connection.patch(`bookings/${route.params.bookingId}`, {
+        status: 'cancelled',
+      });
     } catch (e) {
       console.log('Error', e);
     } finally {
@@ -62,24 +60,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
     }
   };
 
-  /*Screen Navigation functions*/
-  const goToTrackSericeScreen = () => {
-    navigation.navigate('TrackService', {bookingId: route.params.bookingId});
-  };
-  const goToOrderInvoiceScreen = () => {
-    navigation.navigate('OrderInvoice', {invoiceId: booking.invoiceId});
-  };
-  const goToNeedHelpScreen = () => {
-    console.log('Help?');
-  };
-  const goToAddReview = () => {
-    console.log('Add reviews');
-  };
-  const goToEditAddressScreen = () => {
-    navigation.navigate('AddressManage');
-  };
-
-  // Alert function
+  // Alert function before cancel booking
   const alertBeforeCancel = () => {
     Alert.alert(t('Cancel?'), t('Do you want to cancell this service'), [
       {
@@ -125,8 +106,8 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                   <Text className="mb-0 text-sm font-bold text-primaryGrey">
                     {t('Service')}
                   </Text>
-                  <Text className="text-base font-semibold text-primaryBlack">
-                    {booking.serviceMainCategory}
+                  <Text className="text-base font-medium text-primaryBlack">
+                    {booking.taskerID.subServiceCategory}
                   </Text>
                 </View>
 
@@ -134,19 +115,21 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                   <Text className="mb-0 text-sm font-bold text-primaryGrey">
                     {t('Date')}
                   </Text>
-                  <Text className="text-base font-semibold text-primaryBlack">
+                  <Text className="text-base font-medium text-primaryBlack">
                     {booking.scheduledDate}
                   </Text>
                   <Text className="mt-3 mb-0 text-sm font-bold text-primaryGrey">
                     {t('Time')}
                   </Text>
-                  <Text className="text-base font-semibold text-primaryBlack">
+                  <Text className="text-base font-medium text-primaryBlack">
                     {booking.timeSlot}
                   </Text>
                 </View>
               </View>
+
               {/* Reschedule booking button */}
-              {booking.status == 'ongoing' ? (
+
+              {booking.status === 'ongoing' ? (
                 <View className="flex-row justify-end mx-2 mt-3 ">
                   <View className="flex-0.5">
                     <Button
@@ -161,39 +144,42 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
             </View>
 
             {/* Location */}
-            {/* My location */}
+
             <View className="flex w-full p-4 mt-4 border rounded-lg bg-primaryWhite h-fit">
               <View className="flex flex-row justify-between pr-3">
                 <Text className="text-sm font-bold text-primaryGrey">
                   {t('Address')}
                 </Text>
 
-                <TouchableOpacity onPress={goToEditAddressScreen}>
+                <TouchableOpacity
+                  onPress={() => {
+                    navigation.navigate('AddressManage');
+                  }}>
                   <AntDesign
                     name="edit"
                     size={22}
-                    // Inline Css added Unable to add Tailwind Css
-                    // eslint-disable-next-line react-native/no-inline-styles
                     style={{
                       color: Colors.PrimaryBlack,
-                      //alignSelf: 'center',
                       fontWeight: 'bold',
                     }}
                   />
                 </TouchableOpacity>
               </View>
-              <Text className="mt-2 mb-0 text-base font-semibold text-primaryBlack ">
-                {booking.clientAddress}
+              <Text className="mt-2 mb-0 text-base font-medium text-primaryBlack ">
+                {booking.clientAddress !== undefined
+                  ? booking.clientAddress
+                  : 'No address added'}
               </Text>
             </View>
+
             {/* Service provider location */}
             <View className="flex w-full p-4 mt-4 border rounded-lg bg-primaryWhite h-fit">
               <View className="flex-row items-baseline mb-3">
                 <Text className="mr-3 text-sm font-bold text-primaryGrey">
                   {t('Location')}
                 </Text>
-                <Text className="text-base font-semibold text-primaryBlack">
-                  {booking.Taskerlocation}
+                <Text className="text-base font-medium text-primaryBlack">
+                  {getMasterDataValue(booking.taskerID.homeTown)}
                 </Text>
               </View>
 
@@ -221,7 +207,9 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                 <View className="flex-1 bg-primaryWhite">
                   <Button
                     title={t('Need Help?')}
-                    onPress={goToNeedHelpScreen}
+                    onPress={() => {
+                      console.log('Help?');
+                    }}
                     white
                   />
                 </View>
@@ -230,7 +218,11 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                 <View className="flex-1 mx-2 bg-primaryWhite">
                   <Button
                     title={t('TrackService')}
-                    onPress={goToTrackSericeScreen}
+                    onPress={() => {
+                      navigation.navigate('TrackService', {
+                        bookingId: route.params.bookingId,
+                      });
+                    }}
                     white
                   />
                 </View>
@@ -242,28 +234,37 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
           <View className="justify-between mx-4 mb-10 ">
             {/* Add reviews button */}
             <View className="flex-1 m-1">
-              {booking.status == 'completed' ? (
-                <Button title={t('Add Review')} onPress={goToAddReview} />
+              {booking.status === 'completed' ? (
+                <Button
+                  title={t('Add Review')}
+                  onPress={() => {
+                    console.log('Add reviews');
+                  }}
+                />
               ) : (
-                <View></View>
+                <View />
               )}
 
               {/*Cancell Booking button */}
-              {booking.status == 'ongoing' ? (
+              {booking.status === 'ongoing' ? (
                 <Button
                   title={t('Cancel Booking')}
                   onPress={alertBeforeCancel}
                   error
                 />
               ) : (
-                <View></View>
+                <View />
               )}
 
               {/* View invoice button */}
               <View className="flex-1 mt-2">
                 <Button
                   title={t('View Invoice')}
-                  onPress={goToOrderInvoiceScreen}
+                  onPress={() => {
+                    navigation.navigate('OrderInvoice', {
+                      invoiceId: booking.invoiceID,
+                    });
+                  }}
                   secondary
                 />
               </View>

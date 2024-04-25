@@ -5,11 +5,12 @@ export type BookingInvoiceDocument = HydratedDocument<BookingInvoice>;
 
 @Schema({ collection: "bookingInvoice", timestamps: true })
 export class BookingInvoice {
+
   @Prop({ required: true })
   _id: string;
-
-  @Prop({ required: true, unique: true })
-  invoiceId: string;
+ 
+  @Prop({ required: true })
+  invoiceID: string;
 
   @Prop({ required: true })
   bookingID: string;

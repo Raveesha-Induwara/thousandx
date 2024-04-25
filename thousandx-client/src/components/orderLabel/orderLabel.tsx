@@ -8,19 +8,36 @@ import {useTranslation} from 'react-i18next';
 // interface for bookings' data set
 interface Booking {
   _id: string;
-  clientName: string;
-  taskerName: string;
-  serviceMainCategory: string;
-  serviceSubCategory: string;
+  bookingID: string;
+  taskerID: {
+    _id: string;
+    phone: string;
+    firstName: string;
+    lastName: string;
+    district: string;
+    homeTown: string;
+    profilePic: string;
+    serviceType: string;
+    subServiceCategory: string;
+    serviceCategory: string;
+    hourlyRate: number;
+    description: string;
+    noOfReviews: number;
+    rating: number;
+    NIC: string;
+    email: string;
+    dob: string;
+    address: string;
+  };
   jobDescription: string;
   scheduledDate: string;
   timeSlot: string;
   clientAddress: string;
   status: string;
+  paymentMethod: string;
 }
 
 //orderLabel component
-
 export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
   let TextColor: string;
   const navigation = useNav();
@@ -51,17 +68,17 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
         {/* tasker profile photo container */}
 
         <View className="bg-center bg-contain basis-1/3">
-          {/* {item.businessProfilePhoto ? (
+          {item.taskerID.profilePic ? (
             <Image
-              source={item.businessProfilePhoto}
+              source={{uri: item.taskerID.profilePic}}
               style={{width: 80, height: 80, borderRadius: 40}}
             />
           ) : (
-          )} */}
-          <Image
-            source={require('../../assets/app-images/emptyProfile.jpg')}
-            style={{width: 80, height: 80, borderRadius: 40}}
-          />
+            <Image
+              source={require('../../assets/app-images/emptyProfile.jpg')}
+              style={{width: 80, height: 80, borderRadius: 40}}
+            />
+          )}
         </View>
 
         {/* Booking details label */}
@@ -79,14 +96,14 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
             />
             <Text className="text-base font-bold text-secondaryBlue">
               {' '}
-              {item.taskerName}
+              {item.taskerID.firstName} {item.taskerID.lastName}
             </Text>
           </Text>
           <Text className="mb-[2px] text-sm ">
-            {t('Service Type')}: {item.serviceMainCategory}
+            {t('Service Type')}: {item.taskerID.serviceCategory}
           </Text>
           <Text className="mb-[2px] text-sm ">
-            {t('Status')}:{item.status}
+            {t('Status')}: {item.status}
           </Text>
           <Text className="mb-[2px] text-sm">
             <AntDesign

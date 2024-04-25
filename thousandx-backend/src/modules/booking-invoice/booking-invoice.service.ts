@@ -1,23 +1,43 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { BookingInvoice, BookingInvoiceDocument } from '../db-module/schemas/bookingInvoice.schema';
+import { BookingInvoice, BookingInvoiceDocument } from '../db-module/schemas/booking-invoice.schema';
 import mongoose from 'mongoose';
 import { CreateInvoiceDto } from './dto/create-invoice.dto';
 import { v4 as uuid } from "uuid";
+import { Tasker, TaskerDocument } from '../db-module/schemas/tasker-user.schema';
+import { Client, ClientDocument } from '../db-module/schemas/client-user.schema';
+import { CounterService } from '../common/CounterService';
 
 @Injectable()
 export class BookingInvoiceService {
 
     constructor(
         @InjectModel(BookingInvoice.name)
-        private bookingInvoiceModel:mongoose.Model<BookingInvoiceDocument>
+        private bookingInvoiceModel:mongoose.Model<BookingInvoiceDocument>,
+
+        @InjectModel(Tasker.name)
+        private taskerModel: mongoose.Model<TaskerDocument>,
+    
+        @InjectModel(Client.name)
+        private clientModel:mongoose.Model<ClientDocument>,
+
+        private readonly counterService: CounterService,
     ){}
 
     //create booking invoice
     async create(request:CreateInvoiceDto):Promise<BookingInvoice>{
+
+   // generate invoice ID
+    const nextId = await this.counterService.nextId(BookingInvoice.name);
+    var today = new Date();
+    const invoiceId =
+      nextId.toString() +
+      today.getFullYear().toString() +
+      today.getMonth().toString() +
+      today.getDate().toString();
         const newInvoice: BookingInvoice = {
             _id: uuid(),
-            invoiceId: request.invoiceId,
+            invoiceID:invoiceId,
             bookingID: request.bookingID,
             customerID: request.customerID,
             taskerID: request.taskerID,
@@ -30,8 +50,9 @@ export class BookingInvoiceService {
 
     //get booking invoice by id
     async findById(id:string):Promise<BookingInvoice>{
-        const Invoice = await this.bookingInvoiceModel.findById(id);
+        const Invoice = await this.bookingInvoiceModel.findById(id)
+        .populate("taskerID", "", this.taskerModel)
+        .populate("customerID", "", this.clientModel);
         return Invoice.toJSON();
     }
-
 }

@@ -5,6 +5,7 @@ export type BookingDocument = HydratedDocument<Booking>;
 
 @Schema({ collection: "booking" })
 export class Booking {
+  
   @Prop({ required: true })
   _id: string;
 
