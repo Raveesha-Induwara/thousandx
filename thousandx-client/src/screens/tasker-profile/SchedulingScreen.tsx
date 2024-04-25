@@ -25,8 +25,7 @@ const RPW = (percentage: number) => {
 };
 
 // Define the SchedulingScreen component
-export const SchedulingScreen: Screen<'Scheduling'> = ({}) => {
-  // Find today date
+export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
   var today = new Date();
   const todayDate = today.toISOString().split('T')[0];
   const navigation = useNav();
@@ -35,13 +34,30 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({}) => {
   const [selectDate, setSelectDate] = useState<string>(todayDate);
   //const [selectTimeSlot, setSelectTimeSlot] = useState<string>('');
   const [slots, setSlots] = useState([]);
+  const [text, onChangeText] = useState<string>('');
+  const [error, setError] = useState<boolean>(false);
 
   // Get time slot list for a given date
   const getTimeSlotList = () => {
     TimeSlots.forEach((element: any) => {
       element.date === selectDate ? setSlots(element.slotsp) : setSlots([]);
     });
-    //console.log('==========', slots);
+    console.log('==========', slots);
+  };
+
+  // Confirm button handler method
+  const submit = () => {
+    return text === ''
+      ? setError(true)
+      : (setLoading(true),
+        Keyboard.dismiss(),
+        navigation.navigate('SelectAddress', {
+          taskerID: route.params.taskerID,
+          date: selectDate,
+          time: '3.30',
+          description: text,
+        }),
+        setLoading(false));
   };
 
   // Time slots render method
@@ -111,8 +127,20 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({}) => {
                 numberOfLines={8}
                 multiline={true}
                 maxLength={200}
+                value={text}
+                onChangeText={onChangeText}
+                onChange={() => setError(false)}
               />
             </View>
+
+            {/* Display error message */}
+            {error ? (
+              <View>
+                <Text className="mx-5 mt-2 text-red-500">
+                  {t('Task description is required')}
+                </Text>
+              </View>
+            ) : null}
           </View>
         </View>
       </ScrollView>
@@ -123,12 +151,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({}) => {
           title={t('Confirm Booking')}
           loading={loading}
           secondary
-          onPress={() => {
-            setLoading(true);
-            Keyboard.dismiss();
-            navigation.navigate('BookingInitiation');
-            setLoading(false);
-          }}
+          onPress={submit}
         />
       </View>
     </KeyboardAvoidingView>

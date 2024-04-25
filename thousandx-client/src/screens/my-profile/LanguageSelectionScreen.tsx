@@ -14,10 +14,11 @@ const RPH = (percentage: number) => {
 };
 
 const LanguageSelectionScreen = () => {
-  const {t} = useTranslation();
+  const {t} = useTranslation(); // Hook for translation
 
+  // Function to change language
   const changeLanguage = (language: string) => {
-    i18next.changeLanguage(language);
+    i18next.changeLanguage(language); // Change the language using i18next
   };
 
   return (
@@ -29,16 +30,19 @@ const LanguageSelectionScreen = () => {
 
       {/* Language selection button */}
       <View className="items-center bg-white" style={{marginTop: RPH(20)}}>
+        {/* English language button */}
         <TouchableOpacity
           onPress={() => changeLanguage('en')}
           className="w-4/5 p-5 my-3 bg-secondaryBlue rounded-xl">
           <Text className="text-center text-white">{t('English')}</Text>
         </TouchableOpacity>
+        {/* Sinhala language button */}
         <TouchableOpacity
           onPress={() => changeLanguage('si')}
           className="w-4/5 p-5 my-3 bg-secondaryBlue rounded-xl">
           <Text className="text-center text-white">{t('Sinhala')}</Text>
         </TouchableOpacity>
+        {/* Tamil language button */}
         <TouchableOpacity
           onPress={() => changeLanguage('ta')}
           className="w-4/5 p-5 my-3 bg-secondaryBlue rounded-xl">

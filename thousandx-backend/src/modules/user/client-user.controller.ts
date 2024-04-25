@@ -15,19 +15,19 @@ export class ClientController {
   async findUsers(): Promise<Client[]> {
     return this.usersService.findUsers();
   }
-
+  //Get the particular client name and email
   @Get("/:id")
   @ApiOperation({ summary: "Get client name and email using id" })
   async getUserDetails(@Param("id") id: string): Promise<object> {
     return this.usersService.getUserDetails(id);
   }
-
+  //Get the particular client address
   @Get("/address/:phone")
   @ApiOperation({ summary: "Get client address" })
   async getAddress(@Param("phone") phone: string): Promise<Array<string>> {
     return this.usersService.getAddress(phone);
   }
-
+  //update a particular client address
   @Patch("/address/:phone")
   @ApiOperation({ summary: "Update client address" })
   async addAddress(
@@ -36,7 +36,7 @@ export class ClientController {
   ): Promise<string> {
     return this.usersService.updateUserAddress(phone, request);
   }
-
+  //Delete a particular client address
   @Delete("/address/:phone/:index")
   @ApiOperation({ summary: "Delete client address" })
   async deleteAddress(

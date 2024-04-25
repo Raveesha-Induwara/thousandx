@@ -5,6 +5,7 @@ import {
   KeyboardAvoidingView,
   Keyboard,
   Dimensions,
+  Alert,
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
@@ -47,6 +48,7 @@ export const AddressFormScreen = () => {
         navigation.goBack();
       } catch (e) {
         if (!setValidationErrors(form, e)) {
+          Alert.alert('Not updated');
           console.error('Error', e);
         }
       } finally {

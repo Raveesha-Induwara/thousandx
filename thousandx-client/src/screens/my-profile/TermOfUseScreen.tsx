@@ -7,8 +7,9 @@ interface TermItem {
   title: string;
   content: string[];
 }
-
+// Data for terms of use
 const data = [
+  // Each object represents a section of terms
   {
     id: '1',
     title: 'General',
@@ -82,10 +83,14 @@ const data = [
 ];
 
 const TermsOfUseScreen = () => {
-  const {t} = useTranslation();
+  const currentYear = new Date().getFullYear(); // Get the current year
+  const {t} = useTranslation(); // Hook for translation
+  // Function to render each term item
   const renderItem = ({item}: {item: TermItem}) => (
     <View className="mb-5">
+      {/* Render the title of the section */}
       <Text className="text-base font-bold mb-2">{item.title}</Text>
+      {/* Render the content of the section */}
       {item.content.map((text: string, index: number) => (
         <Text key={index} className="text-base">
           {text}
@@ -96,6 +101,7 @@ const TermsOfUseScreen = () => {
 
   return (
     <View className="flex-1 bg-primaryWhite px-5">
+      {/* FlatList to render the terms of use */}
       <FlatList
         data={data}
         renderItem={renderItem}
@@ -104,7 +110,7 @@ const TermsOfUseScreen = () => {
         ListFooterComponent={
           <Text className="text-center mt-5 mb-5 text-xs text-gray-800">
             {t(
-              '© All rights reserved 2024 | Skymax Engineering Private Limited',
+              `© All rights reserved ${currentYear} | Skymax Engineering Private Limited`,
             )}
           </Text>
         }

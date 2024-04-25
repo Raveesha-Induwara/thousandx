@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^1.21.0",
+    "@react-native-community/cli-hermes": "^13.6.6",
     "@react-navigation/bottom-tabs": "^6.5.11",
     "@react-navigation/material-top-tabs": "^6.6.13",
     "@react-navigation/native": "^6.1.17",
@@ -22,6 +23,7 @@
     "classnames": "^2.5.1",
     "dayjs": "^1.11.10",
     "events": "^3.3.0",
+    "firebase": "^10.11.0",
     "i18next": "^23.7.13",
     "jwt-decode": "3.1.2",
     "libphonenumber-js": "^1.10.53",
@@ -33,6 +35,7 @@
     "react-native": "0.73.1",
     "react-native-calendars": "^1.1304.1",
     "react-native-element-dropdown": "^2.10.1",
+    "react-native-gifted-chat": "^2.4.0",
     "react-native-image-crop-picker": "^0.40.2",
     "react-native-onboarding-swiper": "^1.2.0",
     "react-native-pager-view": "^6.3.0",

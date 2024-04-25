@@ -18,16 +18,17 @@ import { UserModule } from "../user/user.module";
 import { AcceptLanguageResolver, I18nModule, QueryResolver } from "nestjs-i18n";
 import * as path from "path";
 import { BookingModule } from "../booking/booking.module";
-import {ConfigModule, ConfigService} from "@nestjs/config";
+import { ConfigModule, ConfigService } from "@nestjs/config";
 import { ServiceCategoryModule } from "../service-category/service-category.module";
-import {DbModule} from "../db-module/db.module";
-import {Configuration} from "../../common/Configuration";
+import { DbModule } from "../db-module/db.module";
+import { Configuration } from "../../common/Configuration";
 import { BookingInvoiceModule } from "../booking-invoice/booking-invoice.module";
 import { ReviewsModule } from "../reviews/reviews.module";
-import {APP_INTERCEPTOR} from "@nestjs/core";
-import {DateInterceptor} from "./DateInterceptor";
-import {FileModule} from "@sezenta/nest-files-s3";
-import {MasterdataModule} from "../masterdata-module/masterdata.module";
+import { APP_INTERCEPTOR } from "@nestjs/core";
+import { DateInterceptor } from "./DateInterceptor";
+import { FileModule } from "@sezenta/nest-files-s3";
+import { MasterdataModule } from "../masterdata-module/masterdata.module";
+import { ClientQuestionsModule } from "../quections/client-quections.module";
 
 @Module({
   imports: [
@@ -41,8 +42,8 @@ import {MasterdataModule} from "../masterdata-module/masterdata.module";
       inject: [ConfigService],
       useFactory: async (configs: ConfigService) => {
         return {
-          s3Bucket: configs.get<string>('files.s3Bucket') ?? '',
-          filesUrl: configs.get<string>('files.baseUrl') ?? '',
+          s3Bucket: configs.get<string>("files.s3Bucket") ?? "",
+          filesUrl: configs.get<string>("files.baseUrl") ?? "",
         };
       },
     }),
@@ -71,7 +72,8 @@ import {MasterdataModule} from "../masterdata-module/masterdata.module";
     // FileModule,
     // SyncModule,
     ServiceCategoryModule,
-    ReviewsModule
+    ReviewsModule,
+    ClientQuestionsModule,
   ],
   controllers: [AppController],
   providers: [

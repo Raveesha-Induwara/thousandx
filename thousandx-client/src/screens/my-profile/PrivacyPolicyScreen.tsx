@@ -5,6 +5,7 @@ import {Text} from '../../components/rneui';
 
 const PrivacyPolicyScreen = () => {
   const {t} = useTranslation();
+  const currentYear = new Date().getFullYear(); // Get the current year
   // Privacy policy data
   const privacyPolicy = [
     {
@@ -67,7 +68,7 @@ const PrivacyPolicyScreen = () => {
         ListFooterComponent={
           <Text className="text-center mt-5 mb-5 text-xs text-gray-800">
             {t(
-              '© All rights reserved 2024 | Skymax Engineering Private Limited',
+              `© All rights reserved ${currentYear} | Skymax Engineering Private Limited`,
             )}
           </Text>
         }

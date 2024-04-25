@@ -13,6 +13,7 @@ import {CounterModel} from "./schemas/counter.schema";
 import {AdminModel} from "./schemas/admin-user.schema";
 import {AdminPasswordModel} from "./schemas/admin-password.schema";
 import { BookingInvoiceModel } from './schemas/booking-invoice.schema';
+import { ClientQuestionModel } from './schemas/client-quection.schema';
 
 const models = MongooseModule.forFeature([
   ClientModel,
@@ -27,7 +28,8 @@ const models = MongooseModule.forFeature([
   MasterDataModel,
   ConfigurationModel,
   CounterModel,
-  AdminPasswordModel
+  AdminPasswordModel,
+  ClientQuestionModel
 ]);
 
 @Module({
