@@ -34,7 +34,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
         setLoading(true);
         try {
           const res = await connection.get(
-            `bookings/tasker/${route.params.bookingId}`,
+            `bookings/client/${route.params.bookingId}`,
           );
           setBooking(res.data);
         } catch (error) {

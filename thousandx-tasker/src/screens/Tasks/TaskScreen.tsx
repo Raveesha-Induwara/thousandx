@@ -2,7 +2,7 @@ import * as React from 'react';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import {Colors} from '../../utils/Colors';
 import {ActivityIndicator, FlatList, StatusBar, View} from 'react-native';
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback, useState} from 'react';
 import OrderLabel from '../../components/task-label/taskLabel';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useFocusEffect} from '@react-navigation/native';
@@ -80,7 +80,7 @@ const PendingList: React.FC = () => {
         setLoading(true);
         try {
           const res = await connection.get(
-            `bookings/ongoing/client/${user._id}`,
+            `bookings/ongoing/tasker/${user._id}`,
           );
           setBookings(res.data);
         } catch (error) {
@@ -90,7 +90,7 @@ const PendingList: React.FC = () => {
         }
       };
       fetchData();
-    }, [connection]),
+    }, [connection, user._id]),
   );
 
   //loading view when data set loading
@@ -100,7 +100,7 @@ const PendingList: React.FC = () => {
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
       </View>
     );
-  } else if (bookings.length == 0) {
+  } else if (bookings.length === 0) {
     return (
       <View className="justify-center flex-1 -mt-10 bg-primaryWhite">
         <Text className="font-bold text-center text-l">
@@ -139,7 +139,7 @@ const CompletedList: React.FC = () => {
         setLoading(true);
         try {
           const res = await connection.get(
-            `bookings/completed/client/${user._id}`,
+            `bookings/completed/tasker/${user._id}`,
           );
           setBookings(res.data);
         } catch (error) {
@@ -149,7 +149,7 @@ const CompletedList: React.FC = () => {
         }
       };
       fetchData();
-    }, [connection]),
+    }, [connection, user._id]),
   );
 
   //loading view when data set loading
@@ -159,7 +159,7 @@ const CompletedList: React.FC = () => {
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
       </View>
     );
-  } else if (bookings.length == 0) {
+  } else if (bookings.length === 0) {
     return (
       <View className="justify-center flex-1 -mt-10 ">
         <Text className="font-bold text-center text-l">
@@ -198,7 +198,7 @@ const CancelledList: React.FC = () => {
         setLoading(true);
         try {
           const res = await connection.get(
-            `bookings/cancelled/client/${user._id}`,
+            `bookings/cancelled/tasker/${user._id}`,
           );
           setBookings(res.data);
         } catch (error) {
@@ -208,7 +208,7 @@ const CancelledList: React.FC = () => {
         }
       };
       fetchData();
-    }, [connection]),
+    }, [connection, user._id]),
   );
 
   //loading view when data set loading
@@ -218,7 +218,7 @@ const CancelledList: React.FC = () => {
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
       </View>
     );
-  } else if (bookings.length == 0) {
+  } else if (bookings.length === 0) {
     return (
       <View className="justify-center flex-1 -mt-10 ">
         <Text className="font-bold text-center text-l">
