@@ -1,4 +1,4 @@
-import {View, Text, TouchableOpacity, Image, ImageProps} from 'react-native';
+import {View, Text, TouchableOpacity, Image} from 'react-native';
 import React from 'react';
 import {useNav} from '../../navigation/RootNavigation';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -34,7 +34,6 @@ interface task {
 }
 
 //orderLabel component
-
 const orderLabel: React.FC<{item: task}> = ({item}) => {
   let TextColor: string;
   let accepted;
@@ -42,7 +41,7 @@ const orderLabel: React.FC<{item: task}> = ({item}) => {
   const {t} = useTranslation();
 
   //check task is accepted or not
-  if (item.isAccepted == true) {
+  if (item.isAccepted === true) {
     accepted = 'Yes';
     TextColor = 'green';
   } else {
@@ -97,13 +96,14 @@ const orderLabel: React.FC<{item: task}> = ({item}) => {
             <Text className="mb-[2px] text-sm ">
               {t('Accepted')}:
               <Text style={{color: TextColor, fontWeight: '900'}}>
+                {'  '}
                 {accepted}
               </Text>
             </Text>
           </View>
 
           <Text className="mb-[2px] text-sm ">
-            {t('Status')}:{item.status}
+            {t('Status')}: {item.status}
           </Text>
           <Text className="mb-[2px] text-sm">
             <AntDesign
