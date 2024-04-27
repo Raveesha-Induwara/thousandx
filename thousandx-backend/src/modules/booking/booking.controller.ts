@@ -26,21 +26,21 @@ export class BookingController {
   }
 
 
-  @Patch(":id")
+  @Patch("update/:id")
   @ApiOperation({ summary: "Update booking details" })
   async updateBookingDetails(
     @Param("id")
     id: string,
     @Body()
     request: UpdateBookingDto,
-  ): Promise<Booking> {
+  ): Promise<Booking>{
     return this.bookingService.updateBookingDetails(id, request);
   }
   
 
   //client app
 
-  @Get("ongoing/tasker/:id")
+  @Get("ongoing/client/:id")
   @ApiOperation({ summary: "Get all listed Ongoing bookings of user to client app" })
   async getAllOngoingBookingsWithTasker(
     @Param("id")
@@ -49,7 +49,7 @@ export class BookingController {
     return this.bookingService.findAllOngoingWithTasker(id);
   }
 
-  @Get("completed/tasker/:id")
+  @Get("completed/client/:id")
   @ApiOperation({ summary: "Get all listed Completed bookings of user to client app" })
   async getAllCompletedBookingsWithTasker(
     @Param("id")
@@ -59,7 +59,7 @@ export class BookingController {
   }
 
 
-  @Get("cancelled/tasker/:id")
+  @Get("cancelled/client/:id")
   @ApiOperation({ summary: "Get all listed Cancelled bookings" })
   async getAllCancelledBookingsWithTasker(
     @Param("id")
@@ -68,7 +68,7 @@ export class BookingController {
     return this.bookingService.findAllCancelledWithTasker(id);
   }
 
-  @Get("tasker/:id")
+  @Get("client/:id")
   @ApiOperation({ summary: "Get booking by id" })
   async getBookingByIdWithTasker(
     @Param("id")
@@ -82,7 +82,7 @@ export class BookingController {
 
   //tasker app
 
-  @Get("ongoing/client/:id")
+  @Get("ongoing/tasker/:id")
   @ApiOperation({ summary: "Get all listed Ongoing bookings of user to tasker app" })
   async getAllOngoingBookingsWithClient(
     @Param("id")
@@ -91,7 +91,7 @@ export class BookingController {
     return this.bookingService.findAllOngoingWithClient(id);
   }
 
-  @Get("completed/client/:id")
+  @Get("completed/tasker/:id")
   @ApiOperation({ summary: "Get all listed Completed bookings of user to tasker app" })
   async getAllCompletedBookingsWithClient(
     @Param("id")
@@ -100,7 +100,7 @@ export class BookingController {
     return this.bookingService.findAllCompletedWithClient(id);
   }
 
-  @Get("cancelled/client/:id")
+  @Get("cancelled/tasker/:id")
   @ApiOperation({ summary: "Get all listed Cancelled bookings" })
   async getAllCancelledBookingsWithClient(
     @Param("id")
@@ -109,12 +109,12 @@ export class BookingController {
     return this.bookingService.findAllCancelledWithClient(id);
   }
 
-  @Get("client/:id")
+  @Get("tasker/:id")
   @ApiOperation({ summary: "Get booking by id with client details" })
   async getBookingByIdWithClient(
     @Param("id")
     id: string,
-  ): Promise<Booking> {
+  ):Promise<Booking> {
     return this.bookingService.findByIdWithClient(id);
   }
 

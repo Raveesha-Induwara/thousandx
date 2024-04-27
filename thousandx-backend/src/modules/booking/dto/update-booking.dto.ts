@@ -43,5 +43,5 @@ export class UpdateBookingDto {
 
   @IsString()
   @IsOptional()
-  invoiceId?: string;
+  invoiceID?: string;
 }

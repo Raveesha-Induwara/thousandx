@@ -6,7 +6,6 @@ export class CreateBookingDto {
   status?= "ongoing";
 
   @IsOptional()
-  @IsOptional()
   @IsBoolean()
   isAccepted?: boolean = false;
 

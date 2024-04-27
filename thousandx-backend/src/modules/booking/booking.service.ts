@@ -55,7 +55,6 @@ export class BookingService {
     return createdBooking.toJSON();
   }
 
-
   async updateBookingDetails(
     id: string,
     updateBookingDto: UpdateBookingDto,

@@ -70,7 +70,7 @@ const OngoingList: React.FC = () => {
         setLoading(true);
         try {
           const res = await connection.get(
-            `bookings/ongoing/tasker/${user._id}`,
+            `bookings/ongoing/client/${user._id}`,
           );
           setBookings(res.data);
         } catch (error) {
@@ -130,7 +130,7 @@ const CompletedList: React.FC = () => {
         setLoading(true);
         try {
           const res = await connection.get(
-            `bookings/completed/tasker/${user._id}`,
+            `bookings/completed/client/${user._id}`,
           );
           setBookings(res.data);
         } catch (error) {
@@ -190,7 +190,7 @@ const CancelledList: React.FC = () => {
         setLoading(true);
         try {
           const res = await connection.get(
-            `bookings/cancelled/tasker/${user._id}`,
+            `bookings/cancelled/client/${user._id}`,
           );
           setBookings(res.data);
         } catch (error) {
