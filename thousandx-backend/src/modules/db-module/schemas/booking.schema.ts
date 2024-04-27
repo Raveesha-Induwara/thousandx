@@ -5,6 +5,7 @@ export type BookingDocument = HydratedDocument<Booking>;
 
 @Schema({ collection: "booking" })
 export class Booking {
+  
   @Prop({ required: true })
   _id: string;
 
@@ -12,7 +13,7 @@ export class Booking {
   bookingID: string;
 
   @Prop({ required: false, type: mongoose.Schema.Types.String, ref: "Invoice" })
-  InvoiceID?: string;
+  invoiceID?: string;
 
   @Prop({ required: true, type: mongoose.Schema.Types.String, ref: "Client" })
   clientID: string;
@@ -41,6 +42,9 @@ export class Booking {
 
   @Prop({ required: true })
   paymentMethod: string;
+
+  @Prop({ required: true, default: false })
+  isAccepted: boolean;
 }
 
 export const BookingSchema = SchemaFactory.createForClass(Booking);

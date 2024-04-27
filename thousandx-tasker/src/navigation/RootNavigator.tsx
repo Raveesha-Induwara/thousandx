@@ -14,10 +14,14 @@ import {VerificationScreen} from '../screens/mobile-verfication/verificationScre
 import {SplashScreen} from '../screens/splash/SplashScreen';
 import {TabNavigator} from './TabNavigator';
 import {TestScreen} from '../screens/Test/TestScreen';
+import {TaskDetailsScreen} from '../screens/task-details/TaskDetailsScreen';
+import {useTranslation} from 'react-i18next';
+import {ChatScreen} from '../screens/chat/ChatScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export const RootNavigator: React.FC = () => {
+  const {t} = useTranslation();
   return (
     <NavigationContainer>
       <Stack.Navigator
@@ -106,6 +110,20 @@ export const RootNavigator: React.FC = () => {
           component={TabNavigator}
           options={{
             headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="TaskDetails"
+          component={TaskDetailsScreen}
+          options={{
+            headerTitle: 'Task Details',
+          }}
+        />
+        <Stack.Screen
+          name="ChatScreen"
+          component={ChatScreen}
+          options={{
+            title: t('Chat'),
           }}
         />
 

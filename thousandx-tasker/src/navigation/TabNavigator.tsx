@@ -7,9 +7,9 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Colors} from '../utils/Colors';
 import {CalenderScreen} from '../screens/calender/CalenderScreen';
 import {useTranslation} from 'react-i18next';
-import {ChatScreen} from '../screens/chat/ChatScreen';
-import TaskScreen from '../screens/Tasks/TaskScreen';
+import {TaskScreen} from '../screens/tasks/TaskScreen';
 import {ProfileScreen} from '../screens/profile/ProfileScreen';
+import ChatDisplayScreen from '../screens/chat/ChatDisplayScreen';
 
 // Get screen dimension
 const screenHeight = Dimensions.get('window').height;
@@ -31,7 +31,8 @@ export const TabNavigator = () => {
         tabBarLabelStyle: styles.tabBarLabelStyle,
         tabBarHideOnKeyboard: true,
         tabBarActiveTintColor: Colors.PrimaryBlack,
-        headerShown: false,
+        headerShown: true,
+        headerTitleAlign: 'center',
         tabBarStyle: styles.tabBarStyle,
 
         // eslint-disable-next-line react/no-unstable-nested-components
@@ -77,22 +78,15 @@ export const TabNavigator = () => {
         name={t('Tasks')}
         component={TaskScreen}
         options={{
-          headerShown: true,
-          headerShadowVisible: true,
-          tabBarLabel: t('My Tasks'),
-          headerTitleAlign: 'center',
-          headerTitleStyle: {fontSize: 22, fontWeight: 'bold'},
+          tabBarLabel: t('Tasks'),
+          headerTitle: t('My Tasks'),
         }}
       />
       <Tab.Screen
         name={t('Chat List')}
-        component={ChatScreen}
+        component={ChatDisplayScreen}
         options={{
-          headerShown: true,
-          headerShadowVisible: true,
           tabBarLabel: t('Chat'),
-          headerTitleAlign: 'center',
-          headerTitleStyle: {fontSize: 22, fontWeight: 'bold'},
         }}
       />
       <Tab.Screen

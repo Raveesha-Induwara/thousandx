@@ -2,7 +2,7 @@ import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { BookingInvoiceService } from './booking-invoice.service';
 import { CreateInvoiceDto } from './dto/create-invoice.dto';
-import { BookingInvoice } from '../db-module/schemas/bookingInvoice.schema';
+import { BookingInvoice } from '../db-module/schemas/booking-invoice.schema';
 
 @ApiTags('Booking-Invoice')
 @Controller('booking/invoice')

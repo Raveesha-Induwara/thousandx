@@ -60,6 +60,7 @@ const AddressDisplayScreen = () => {
     try {
       await connection.delete(`client/address/${user.phone}/${index}`);
     } catch (e) {
+      Alert.alert('Not Deleted');
       console.log('Error ', e);
     } finally {
       fetchDataFromDB();

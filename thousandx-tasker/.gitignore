@@ -79,3 +79,6 @@ Thumbs.db
 # Serverless
 .serverless
 .webpack
+
+#  Firebase configuration
+firebaseConfig.tsx

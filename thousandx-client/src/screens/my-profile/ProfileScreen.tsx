@@ -16,11 +16,49 @@ import {Colors} from '../../utils/Colors';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {ScrollView} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
-//import AsyncStorage from '@react-native-async-storage/async-storage';
 import {RootStackParamList} from '../../navigation/RootNavigation';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
+import {t} from 'i18next';
 
+// Define the props for profile navigation item
+interface ProfileNavItemProps {
+  icon: React.ReactNode;
+  text: string;
+  onPress: () => void;
+}
+
+// Define the props for logout button
+interface LogoutButtonProps {
+  onPress: () => void;
+}
+// Component for profile navigation item
+const ProfileNavItem: React.FC<ProfileNavItemProps> = ({
+  icon,
+  text,
+  onPress,
+}) => (
+  <TouchableOpacity
+    className="flex-row items-center justify-between bg-primaryWhite-DEFAULT p-2 m-1"
+    onPress={onPress}>
+    <View className="flex-row items-center">
+      {icon}
+      <Text className="ml-3 text-base text-primaryBlack-DEFAULT">{text}</Text>
+    </View>
+    <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
+  </TouchableOpacity>
+);
+// Component for logout button
+const LogoutButton: React.FC<LogoutButtonProps> = ({onPress}) => (
+  <TouchableOpacity
+    className="flex-row items-center bg-primaryWhite-DEFAULT p-2 m-1"
+    onPress={onPress}>
+    <AntDesign name="logout" size={24} color={Colors.SecondaryRed} />
+    <Text className="ml-3 text-base text-red-600">{t('Logout')}</Text>
+  </TouchableOpacity>
+);
+// Profile component
 const Profile = () => {
+  // Set status bar color
   StatusBar.setBackgroundColor(Colors.PrimaryBlue);
   const navigation = useNavigation<NavigationProp<RootStackParamList>>();
   const {t} = useTranslation();
@@ -30,26 +68,6 @@ const Profile = () => {
   const [email, setEmail] = useState<string>();
   const [image, setImage] = useState<string>();
   const [isLoading, setIsLoading] = useState<boolean>(true);
-
-  // State to store selected image
-  //const [selectedImage, setSelectedImage] = useState<null | string>(null);
-
-  // const loadSelectedImage = async () => {
-  //   try {
-  //     const storedImage = await AsyncStorage.getItem('selectedImage');
-  //     if (storedImage) {
-  //       setSelectedImage(storedImage);
-  //     }
-  //   } catch (error) {
-  //     console.error('Error loading selected image:', error);
-  //   }
-  // };
-  // Use useFocusEffect to run the effect when the screen comes into focus
-  // useFocusEffect(
-  //   React.useCallback(() => {
-  //     loadSelectedImage();
-  //   }, []),
-  // );
 
   // Get user name and email
   const fetchDataFromDB = useCallback(() => {
@@ -78,7 +96,16 @@ const Profile = () => {
       fetchDataFromDB();
     }, [fetchDataFromDB]),
   );
-
+  // Function to navigate to a specific screen
+  const navigateTo = (screenName: keyof RootStackParamList) => () => {
+    navigation.navigate(screenName);
+  };
+  // Function to handle logout
+  const handleLogout = () => {
+    // Handle logout logic here
+    navigation.navigate('Welcome');
+  };
+  // Render loading indicator if data is loading, otherwise render profile details
   if (isLoading) {
     return (
       <View className="flex-1 justify-center">
@@ -127,182 +154,78 @@ const Profile = () => {
             </View>
           </View>
 
-          <View className=" flex-1 bg-white">
-            {/*Add the tab of edit profile screen*/}
-            <TouchableOpacity
-              className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-4 border-neutral-600"
-              onPress={() => {
-                // Navigating to EditProfileScreen
-                navigation.navigate('EditProfileScreen');
-              }}>
-              <View className="w-9 items-center">
+          <ScrollView className="bg-primaryWhite-DEFAULT p-5">
+            <ProfileNavItem
+              icon={
                 <AntDesign name="user" size={20} color={Colors.PrimaryBlack} />
-              </View>
-              <View className="flex-1 justify-center ">
-                <Text className="font-normal text-black text-lg">
-                  {t('Edit Profile')}
-                </Text>
-              </View>
-              <View className="w-9 items-center">
-                <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
-              </View>
-            </TouchableOpacity>
-            {/*Add the tab of manage screen*/}
-            <TouchableOpacity
-              className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
-              onPress={() => {
-                // Navigating to manage address screen
-                navigation.navigate('AddressManage');
-              }}>
-              <View className="w-9 items-center">
+              }
+              text={t('Edit Profile')}
+              onPress={navigateTo('EditProfileScreen')}
+            />
+            <ProfileNavItem
+              icon={
                 <AntDesign
                   name="enviromento"
                   size={20}
                   color={Colors.PrimaryBlack}
                 />
-              </View>
-              <View className="flex-1 justify-center ">
-                <Text className="font-normal text-black text-lg">
-                  {t('Manage Address')}
-                </Text>
-              </View>
-              <View className="w-9 items-center">
-                <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
-              </View>
-            </TouchableOpacity>
-            {/*Add the tab of Language screen*/}
-            <TouchableOpacity
-              className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
-              onPress={() => {
-                // Navigating to Language screen
-                navigation.navigate('LanguageSelectionScreen');
-              }}>
-              <View className="w-9 items-center">
+              }
+              text={t('Manage Address')}
+              onPress={navigateTo('AddressManage')}
+            />
+            <ProfileNavItem
+              icon={
                 <AntDesign name="earth" size={20} color={Colors.PrimaryBlack} />
-              </View>
-              <View className="flex-1 justify-center ">
-                <Text className="font-normal text-black text-lg">
-                  {t('Language')}
-                </Text>
-              </View>
-              <View className="w-9 items-center">
-                <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
-              </View>
-            </TouchableOpacity>
-            {/*Add the tab of Settings screen*/}
-            <TouchableOpacity
-              className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
-              onPress={() => {
-                // Navigating to Settings screen
-                navigation.navigate('LanguageSelectionScreen');
-              }}>
-              <View className="w-9 items-center">
+              }
+              text={t('Language')}
+              onPress={navigateTo('LanguageSelectionScreen')}
+            />
+            <ProfileNavItem
+              icon={
                 <AntDesign
                   name="setting"
                   size={24}
                   color={Colors.PrimaryBlack}
                 />
-              </View>
-              <View className="flex-1 justify-center ">
-                <Text className="font-normal text-black text-lg">
-                  {t('Settings')}
-                </Text>
-              </View>
-              <View className="w-9 items-center">
-                <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
-              </View>
-            </TouchableOpacity>
-            {/*Add the tab of Help & FAQ screen*/}
-            <TouchableOpacity
-              className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
-              onPress={() => {
-                // Navigating to Help & FAQ screen
-                navigation.navigate('FAQScreen');
-              }}>
-              <View className="w-9 items-center">
+              }
+              text={t('Settings')}
+              onPress={navigateTo('Setting')}
+            />
+            <ProfileNavItem
+              icon={
                 <AntDesign
                   name="question"
                   size={26}
                   color={Colors.PrimaryBlack}
                 />
-              </View>
-              <View className="flex-1 justify-center ">
-                <Text className="font-normal text-black text-lg">
-                  {t('Help & FAQ')}
-                </Text>
-              </View>
-              <View className="w-9 items-center">
-                <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
-              </View>
-            </TouchableOpacity>
-            {/*Add the tab of  Privacy and Policy screen*/}
-            <TouchableOpacity
-              className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
-              onPress={() => {
-                // Navigating to  Privacy and Policy screen
-                navigation.navigate('PrivacyPolicyScreen');
-              }}>
-              <View className="w-9 items-center">
+              }
+              text={t('Help & FAQ')}
+              onPress={navigateTo('FAQScreen')}
+            />
+            <ProfileNavItem
+              icon={
                 <AntDesign
                   name="solution1"
                   size={24}
                   color={Colors.PrimaryBlack}
                 />
-              </View>
-              <View className="flex-1 justify-center ">
-                <Text className="font-normal text-black text-lg">
-                  {t('Privacy and Policy')}
-                </Text>
-              </View>
-              <View className="w-9 items-center">
-                <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
-              </View>
-            </TouchableOpacity>
-            {/*Add the tab of Term of use screen*/}
-            <TouchableOpacity
-              className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 border-neutral-600"
-              onPress={() => {
-                // Navigating to  Term of use screen
-                navigation.navigate('TermOfUseScreen');
-              }}>
-              <View className="w-9 items-center">
+              }
+              text={t('Privacy and Policy')}
+              onPress={navigateTo('PrivacyPolicyScreen')}
+            />
+            <ProfileNavItem
+              icon={
                 <AntDesign
                   name="infocirlceo"
                   size={24}
                   color={Colors.PrimaryBlack}
                 />
-              </View>
-              <View className="flex-1 justify-center ">
-                <Text className="font-normal text-black text-lg">
-                  {t('Terms of use')}
-                </Text>
-              </View>
-              <View className="w-9 items-center">
-                <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
-              </View>
-            </TouchableOpacity>
-            {/* Logout button with icon */}
-            <TouchableOpacity
-              className="flex-row items-center bg-white p-2.5 rounded-xl mx-3 mt-2 mb-56"
-              onPress={() => {
-                // Handle logout
-                //also need to expire the JWD token
-                navigation.navigate('Welcome');
-              }}>
-              <View className="w-7 items-center">
-                <AntDesign
-                  name="logout"
-                  size={24}
-                  color={Colors.SecondaryRed}
-                />
-              </View>
-              <View className="flex-1 justify-center ml-2.5 ">
-                <Text className="font-normal text-red-500 text-lg">
-                  {t('Logout')}
-                </Text>
-              </View>
-            </TouchableOpacity>
-          </View>
+              }
+              text={t('Terms of use')}
+              onPress={navigateTo('TermOfUseScreen')}
+            />
+            <LogoutButton onPress={handleLogout} />
+          </ScrollView>
         </ScrollView>
       </>
     );

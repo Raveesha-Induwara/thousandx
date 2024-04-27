@@ -42,7 +42,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
     TimeSlots.forEach((element: any) => {
       element.date === selectDate ? setSlots(element.slotsp) : setSlots([]);
     });
-    //console.log('==========', slots);
+    console.log('==========', slots);
   };
 
   // Confirm button handler method

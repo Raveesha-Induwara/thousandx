@@ -38,9 +38,9 @@ export class Client {
   @Prop({ required: false })
   dob?: Date;
 }
-
+// Create the Mongoose schema based on the Client class
 export const ClientSchema = SchemaFactory.createForClass(Client);
-
+// Export ClientModel object with name and schema
 export const ClientModel = {
   name: Client.name,
   schema: ClientSchema,

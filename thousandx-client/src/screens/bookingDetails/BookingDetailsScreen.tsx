@@ -34,7 +34,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
         setLoading(true);
         try {
           const res = await connection.get(
-            `bookings/${route.params.bookingId}`,
+            `bookings/tasker/${route.params.bookingId}`,
           );
           setBooking(res.data);
         } catch (error) {
@@ -47,6 +47,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
     }, [connection, route.params.bookingId]),
   );
 
+  //cancell booking function
   const cancelBooking = async () => {
     try {
       await connection.patch(`bookings/${route.params.bookingId}`, {
@@ -59,7 +60,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
     }
   };
 
-  // Alert function
+  // Alert function before cancel booking
   const alertBeforeCancel = () => {
     Alert.alert(t('Cancel?'), t('Do you want to cancell this service'), [
       {
@@ -125,7 +126,9 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                   </Text>
                 </View>
               </View>
+
               {/* Reschedule booking button */}
+
               {booking.status === 'ongoing' ? (
                 <View className="flex-row justify-end mx-2 mt-3 ">
                   <View className="flex-0.5">
@@ -141,7 +144,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
             </View>
 
             {/* Location */}
-            {/* My location */}
+
             <View className="flex w-full p-4 mt-4 border rounded-lg bg-primaryWhite h-fit">
               <View className="flex flex-row justify-between pr-3">
                 <Text className="text-sm font-bold text-primaryGrey">
@@ -155,11 +158,8 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                   <AntDesign
                     name="edit"
                     size={22}
-                    // Inline Css added Unable to add Tailwind Css
-                    // eslint-disable-next-line react-native/no-inline-styles
                     style={{
                       color: Colors.PrimaryBlack,
-                      //alignSelf: 'center',
                       fontWeight: 'bold',
                     }}
                   />
@@ -171,6 +171,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                   : 'No address added'}
               </Text>
             </View>
+
             {/* Service provider location */}
             <View className="flex w-full p-4 mt-4 border rounded-lg bg-primaryWhite h-fit">
               <View className="flex-row items-baseline mb-3">
@@ -261,7 +262,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                   title={t('View Invoice')}
                   onPress={() => {
                     navigation.navigate('OrderInvoice', {
-                      invoiceId: booking.invoiceId,
+                      invoiceId: booking.invoiceID,
                     });
                   }}
                   secondary

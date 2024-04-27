@@ -3,39 +3,41 @@ import {ConnectionType} from '@sezenta/react-native-connection';
 import {Image} from 'react-native-image-crop-picker';
 
 export default class S3FileUploader {
-  fileUrl: string = '';
-
+  fileUrl: string = ''; // Initializing the file URL property
+  // Constructor for S3FileUploader
   constructor(
     private readonly connection: ConnectionType,
     private readonly setLoading?: (loading: boolean) => void,
   ) {}
-
+  // Method to get the file URL
   getUrl = () => {
     return this.fileUrl;
   };
-
+  // Method to upload an image to S3
   upload = async (image: Image) => {
     return new Promise<string>((resolve, reject) => {
       const handle = async () => {
         try {
-          this.setLoading?.(true);
+          this.setLoading?.(true); // Setting loading state to true
+          // Determining the file name from the image
           const fileName =
             image.filename ??
             (image.path
               ? image.path.split('/').reverse().at(0)
               : 'profile.jpeg');
-
+          // Requesting a pre-signed URL for uploading
           const response = await this.connection.post('files/pre-signed-url', {
-            fileName: fileName,
+            fileName: fileName, // File name
             mimeType: image.mime,
-            mask: false,
+            mask: false, // Whether to mask the URL or not
           });
           const value = response.data;
+          // Extracting the URL path and query parameters from the pre-signed URL
           const urlPath = value.upload.substring(0, value.upload.indexOf('?'));
           const query = value.upload.substring(value.upload.indexOf('?') + 1);
           const url: any = querystring.parse(query);
-          this.fileUrl = value.download;
-          const xhr = new XMLHttpRequest();
+          this.fileUrl = value.download; // Setting the file URL for download
+          const xhr = new XMLHttpRequest(); // Creating a new XMLHttpRequest for uploading the image
           const awsSecurityToken = url['x-amz-security-token'];
           delete url['x-amz-security-token'];
           xhr.open('PUT', `${urlPath}?${querystring.encode(url)}`, true);

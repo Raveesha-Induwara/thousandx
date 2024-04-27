@@ -16,8 +16,18 @@ interface Booking {
     lastName: string;
     district: string;
     homeTown: string;
-    serviceCategory: string;
+    profilePic: string;
+    serviceType: string;
     subServiceCategory: string;
+    serviceCategory: string;
+    hourlyRate: number;
+    description: string;
+    noOfReviews: number;
+    rating: number;
+    NIC: string;
+    email: string;
+    dob: string;
+    address: string;
   };
   jobDescription: string;
   scheduledDate: string;
@@ -58,17 +68,17 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
         {/* tasker profile photo container */}
 
         <View className="bg-center bg-contain basis-1/3">
-          {/* {item.businessProfilePhoto ? (
+          {item.taskerID.profilePic ? (
             <Image
-              source={item.businessProfilePhoto}
+              source={{uri: item.taskerID.profilePic}}
               style={{width: 80, height: 80, borderRadius: 40}}
             />
           ) : (
-          )} */}
-          <Image
-            source={require('../../assets/app-images/emptyProfile.jpg')}
-            style={{width: 80, height: 80, borderRadius: 40}}
-          />
+            <Image
+              source={require('../../assets/app-images/emptyProfile.jpg')}
+              style={{width: 80, height: 80, borderRadius: 40}}
+            />
+          )}
         </View>
 
         {/* Booking details label */}

@@ -7,7 +7,7 @@ import ProfileScreen from '../screens/my-profile/ProfileScreen.tsx';
 import AddressManage from '../screens/my-profile/AddressManage.tsx';
 import LanguageSelectionScreen from '../screens/my-profile/LanguageSelectionScreen.tsx';
 import {BookingDetailsScreen} from '../screens/bookingDetails/BookingDetailsScreen.tsx';
-import OrderInvoiceScreen from '../screens/orderInvoice/OrderInvoiceScreen.tsx';
+import OrderInvoiceScreen from '../screens/order-invoice/OrderInvoiceScreen.tsx';
 import TrackServiceScreen from '../screens/track-service-tatus/TrackServiceScreen.tsx';
 import {TabNavigator} from '../navigation/TabNavigator.tsx';
 import {NotificationScreen} from '../screens/notification/NotificationScreen.tsx';
