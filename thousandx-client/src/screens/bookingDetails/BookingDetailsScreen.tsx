@@ -238,6 +238,10 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                 <Button
                   title={t('Add Review')}
                   onPress={() => {
+                    navigation.navigate('RatingScreen', {
+                      bookingId: route.params.bookingId,
+                      taskerId: booking.taskerID._id,
+                    });
                     console.log('Add reviews');
                   }}
                 />
