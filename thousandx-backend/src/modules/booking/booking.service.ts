@@ -3,7 +3,7 @@ import { InjectModel } from "@nestjs/mongoose";
 import { Booking, BookingDocument } from "../db-module/schemas/booking.schema";
 import * as mongoose from "mongoose";
 import { CreateBookingDto } from "./dto/create-booking.dto";
-import { GetBookingDate, UpdateBookingDto } from "./dto/update-booking.dto";
+import { UpdateBookingDto } from "./dto/update-booking.dto";
 import { v4 as uuid } from "uuid";
 import { CounterService } from "../common/CounterService";
 import {
