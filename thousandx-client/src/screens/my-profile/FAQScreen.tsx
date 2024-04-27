@@ -1,7 +1,6 @@
 import React, {useState, useCallback} from 'react';
 import {
   View,
-  Text,
   TouchableOpacity,
   ScrollView,
   ActivityIndicator,
@@ -10,6 +9,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import {useFocusEffect} from '@react-navigation/native';
 import {useConnection} from '@sezenta/react-native-connection';
 import {Colors} from '../../utils/Colors';
+import {Text} from '../../components/rneui';
 // Interface for FAQ item
 interface FAQItem {
   question: string;
