@@ -33,6 +33,7 @@ export type RootStackParamList = {
   ChatScreen: {phone: string};
   ChatList: {phone: string};
   Review: undefined;
+  RatingScreen: {bookingId: string; taskerId: string};
 
   TaskerProfile: {taskerID: string};
   Scheduling: {taskerID: string};
