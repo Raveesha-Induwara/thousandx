@@ -5,7 +5,6 @@ export type BookingDocument = HydratedDocument<Booking>;
 
 @Schema({ collection: "booking" })
 export class Booking {
-  
   @Prop({ required: true })
   _id: string;
 
@@ -45,6 +44,9 @@ export class Booking {
 
   @Prop({ required: true, default: false })
   isAccepted: boolean;
+
+  @Prop({ required: false })
+  acceptedDate?: string;
 }
 
 export const BookingSchema = SchemaFactory.createForClass(Booking);
