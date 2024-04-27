@@ -121,15 +121,21 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
                 <View className="flex flex-row my-3 justify-between items-center">
                   <View className="flex-row space-x-4 ">
                     {/* Radio button view */}
-                    <View className="w-6 h-6 border-2 rounded-full items-center justify-center">
+                    <View
+                      className={classNames(
+                        'w-6 h-6 border-2 border-primaryGrey rounded-full items-center justify-center',
+                        {'border-secondaryBlue': selectedRadio === item.id},
+                      )}>
                       <View
                         className={classNames('w-4 h-4 rounded-full', {
-                          'bg-primaryBlue': selectedRadio === item.id,
+                          'bg-secondaryBlue': selectedRadio === item.id,
                         })}
                       />
                     </View>
-
-                    <Text className="text-base text-primaryGrey">
+                    <Text
+                      className={classNames('text-base text-primaryGrey', {
+                        'text-secondaryBlue': selectedRadio === item.id,
+                      })}>
                       {item.method}
                     </Text>
                   </View>

@@ -37,6 +37,7 @@ import {TestScreen} from '../screens/test/TestScreen.tsx';
 import PrivacyPolicyScreen from '../screens/my-profile/PrivacyPolicyScreen.tsx';
 import TermsOfUseScreen from '../screens/my-profile/TermOfUseScreen.tsx';
 import FAQScreen from '../screens/my-profile/FAQScreen.tsx';
+import {RatingScreen} from '../screens/rating/RatingScreen.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -45,7 +46,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Tab"
+        initialRouteName="Splash"
         screenOptions={{
           headerShown: true,
           headerStyle: {
@@ -259,6 +260,13 @@ export const RootNavigator: React.FC = () => {
           component={FAQScreen}
           options={{
             title: t('Help & FAQ'),
+          }}
+        />
+        <Stack.Screen
+          name="RatingScreen"
+          component={RatingScreen}
+          options={{
+            title: t('Rate the Service'),
           }}
         />
       </Stack.Navigator>

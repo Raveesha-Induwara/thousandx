@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-import {  IsBoolean, IsDefined, IsOptional, IsString } from "class-validator";
+import {  IsBoolean, IsOptional, IsString } from "class-validator";
 
 export class CreateBookingDto {
   @IsOptional()

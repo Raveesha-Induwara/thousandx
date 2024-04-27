@@ -1,3 +1,4 @@
+import { ApiProperty } from "@nestjs/swagger";
 import { IsBoolean, IsOptional, IsString } from "class-validator";
 
 export class UpdateBookingDto {
@@ -8,22 +9,6 @@ export class UpdateBookingDto {
   @IsOptional()
   @IsBoolean()
   isAccepted?: boolean;
-
-  // @IsString()
-  // @IsOptional()
-  // clientName?:string;
-
-  // @IsString()
-  // @IsOptional()
-  // taskerName?:string;
-
-  // @IsString()
-  // @IsOptional()
-  // serviceMainCategory?:string;
-
-  // @IsString()
-  // @IsOptional()
-  // serviceSubCategory?:string;
 
   @IsString()
   @IsOptional()
@@ -44,4 +29,18 @@ export class UpdateBookingDto {
   @IsString()
   @IsOptional()
   invoiceID?: string;
+
+  @IsString()
+  @IsOptional()
+  acceptedDate?: string;
+}
+
+export class GetBookingDate {
+  @ApiProperty()
+  @IsString()
+  id: string;
+
+  @ApiProperty()
+  @IsString()
+  date: string;
 }

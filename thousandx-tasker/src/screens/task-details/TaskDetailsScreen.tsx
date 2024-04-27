@@ -89,8 +89,11 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
 
   const acceptBooking = async () => {
     try {
-      await connection.patch(`bookings/update/${route.params.taskId}`, {
+      var today = new Date();
+      const todayDate = today.toISOString().split('T')[0];
+      await connection.patch(`bookings/${route.params.taskId}`, {
         isAccepted: true,
+        acceptedDate: todayDate,
       });
       Alert.alert(t('Accepted'), t('Booking Succesfully Accepted')),
         [navigation.goBack()];
@@ -251,7 +254,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                   />
                 )
               ) : (
-                <View></View>
+                <View />
               )}
             </View>
 
@@ -275,7 +278,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                   />
                 )
               ) : (
-                <View></View>
+                <View />
               )}
             </View>
           </View>

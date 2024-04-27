@@ -1,17 +1,59 @@
-import {BackHandler, View, Dimensions,
+import {
+  BackHandler,
+  View,
+  Dimensions,
   ScrollView,
-  StatusBar} from 'react-native';
-import {Text, KeyboardAvoidingView, Image} from '../../components/rneui';
-import React from 'react';
+  StatusBar,
+  ActivityIndicator,
+} from 'react-native';
+import {Text} from '../../components/rneui';
+import React, {useCallback} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
 import {Calendar} from 'react-native-calendars';
-import Icon from 'react-native-vector-icons/FontAwesome6';
 import {useState} from 'react';
 import {Colors} from '../../utils/Colors';
-import ScheduledTaskDetails from '../../data/ScheduledTaskDetails';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
+import {AcceptedTaskLabel} from '../../components/task-label/AcceptedLabel';
+
+// Get screen dimension
+const screenWidth = Dimensions.get('window').width;
+
+// RPH is a function to set responsive width
+const RPW = (percentage: number) => {
+  return (percentage / 100) * screenWidth;
+};
 
 export const CalenderScreen = () => {
+  var today = new Date();
+  const todayDate = today.toISOString().split('T')[0];
+  const {t} = useTranslation();
+  const user = useUser();
+  const connection = useConnection();
+  const [isLoading, setLoading] = useState<boolean>(false);
+  const [selectedDate, setSelectedDate] = useState(todayDate); //to handle the date selected from the calander
+  const [jobList, setJobList] = useState<Array<any>>([]);
+
+  // Get all accepted booking under selected date
+  useFocusEffect(
+    useCallback(() => {
+      const fetchData = async () => {
+        setLoading(true);
+        try {
+          const res = await connection.get(
+            `bookings/accepted/tasker/${user._id}/${selectedDate}`,
+          );
+          setJobList(res.data);
+        } catch (error) {
+          console.log('Error', error);
+        } finally {
+          setLoading(false);
+        }
+      };
+      fetchData();
+    }, [connection, selectedDate, user._id]),
+  );
+
   // Back handler function
   // Stop Going back from Home to Login
   const handlerBackPress = () => {
@@ -26,126 +68,56 @@ export const CalenderScreen = () => {
     };
   });
 
-  const {t} = useTranslation(); // Translation function
-
-  // Get screen dimension
-  const screenWidth = Dimensions.get('window').width;
-  const screenHeight = Dimensions.get('window').height;
-
-  // RPH and RPW are functions to set responsive width and height
-  const RPW = (percentage: number) => {
-    return (percentage / 100) * screenWidth;
-  };
-
-  const RPH = (percentage: number) => {
-    return (percentage / 100) * screenHeight;
-  };
-  // Create instance of ScheduledTaskDetails class
-  const scheduledTasks = new ScheduledTaskDetails();
-
-  const [selectedDate, setSelectedDate] = useState(''); //to handle the date selected from the calander
-  const [selectedSchedules, setSelectedSchedules] = useState(
-    scheduledTasks.scheduledTaskInfo[0].tasks,
-  );//to handle the schedules for a given date
-
-  const [error, setError] = useState(false);
-
-  //function to handle the selection of schedules in case there is no schedules for a given date
-  const updateSelectedSchedules = (date: string) => {
-    try {
-      setSelectedSchedules(
-        getSelectedScheduleTasks(date, scheduledTasks.scheduledTaskInfo)[0]
-          .tasks,
-      );
-      setError(false);
-    } catch (error) {
-      console.log(error);
-      setError(true);
-    }
-  };
-
-  //function to get the schedules for a given date
-  const getSelectedScheduleTasks = (date: string, data: any) => {
-    let schedules = data.filter((item: any) => item.date === date);
-    console.log('schedules', schedules);
-    return schedules;
-  };
-
   return (
-    <KeyboardAvoidingView>
+    <ScrollView keyboardShouldPersistTaps={'handled'} className="bg-white">
       <StatusBar
         backgroundColor={Colors.PrimaryWhite}
         barStyle={'dark-content'}
       />
-      <ScrollView
-        keyboardShouldPersistTaps={'handled'}
-        className="h-screen bg-white ">
-        <View className="flex-1 pb-10 my-5" style={{marginHorizontal: RPW(6)}}>
-          
-          {/* Calendar component */}
-          <View>
-            <Calendar
-              onDayPress={day => {
-                setSelectedDate(day.dateString);
+      <View className="flex-1 pb-10">
+        {/* Calendar component */}
+        <Calendar
+          style={{marginHorizontal: RPW(2)}}
+          onDayPress={day => {
+            setSelectedDate(day.dateString);
+          }}
+          markedDates={{
+            [selectedDate]: {
+              selected: true,
+              disableTouchEvent: true,
+              selectedColor: 'orange',
+            },
+          }}
+        />
 
-                updateSelectedSchedules(day.dateString);
-              }}
-              markedDates={{
-                [selectedDate]: {
-                  selected: true,
-                  disableTouchEvent: true,
-                  selectedColor: 'orange',
-                },
-              }}
-            />
-
-            {/* render necessary component for a given date */}
-            <View className="my-5 mt-10 ">
-
-              {/* component to render when there is no schedules for a given date */}
-              {error === true ? (
-                <View>
-                  <Text>{t('No schedules available!')}</Text>
-                </View>
-              ) : (
-                <View className="mt-3">
-                  {/* render the schedules for a given date */}
-                  <ScrollView>
-                    {selectedSchedules.map((item: any) => (
-                      <View className="p-5 mb-5 border border-black">
-                        <View className="flex flex-row space-x-2">
-                          <Image
-                            className="w-6 h-6 rounded-full "
-                            source={item.profilePicture}
-                          />
-                          <Text className="text-sm ">{item.clientName}</Text>
-                        </View>
-                        <Text className="pt-2 text-base font-semibold text-primaryGrey">
-                          {item.service}
-                        </Text>
-                        <View className="flex flex-row pt-2 space-x-3">
-                          <View className="flex flex-row space-x-2">
-                            <Icon name="location-dot" size={15} />
-                            <Text className="text-xs text-primaryGrey">
-                              {item.location}
-                            </Text>
-                          </View>
-                          <View className="flex flex-row space-x-2">
-                            <Icon name="star" size={15}></Icon>
-                            <Text className="text-xs text-primaryGrey">
-                              {item.price}
-                            </Text>
-                          </View>
-                        </View>
-                      </View>
-                    ))}
-                  </ScrollView>
-                </View>
-              )}
+        {/* render necessary component for a given date */}
+        <View className="mt-2 mb-10">
+          {/* component to render when there is no schedules for a given date */}
+          {jobList.length === 0 ? (
+            <View
+              className="mt-12 items-center"
+              style={{marginHorizontal: RPW(6)}}>
+              <Text>{t('No accepted jobs available!')}</Text>
             </View>
-          </View>
+          ) : (
+            <View className="mt-3">
+              {/* render the schedules for a given date */}
+              <ScrollView>
+                {isLoading ? (
+                  <View className="justify-center items-center ">
+                    <ActivityIndicator
+                      size={'small'}
+                      color={Colors.PrimaryBlack}
+                    />
+                  </View>
+                ) : (
+                  jobList.map((item: any) => <AcceptedTaskLabel item={item} />)
+                )}
+              </ScrollView>
+            </View>
+          )}
         </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+      </View>
+    </ScrollView>
   );
 };

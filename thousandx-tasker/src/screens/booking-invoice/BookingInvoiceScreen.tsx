@@ -11,6 +11,8 @@ import Icon from 'react-native-vector-icons/FontAwesome'; // Import the icon lib
 import {useTranslation} from 'react-i18next';
 import {Screen} from '../../navigation/RootNavigation';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
+import {ActivityIndicator} from 'react-native';
+import {Colors} from '../../utils/Colors';
 
 interface Item {
   name: string;
@@ -29,6 +31,7 @@ const BookingInvoiceScreen: Screen<'BookingInvoice'> = ({route}) => {
     {name: string; quantity: string; price: string}[]
   >([]);
   const connection = useConnection();
+  const [isLoading, setIsLoading] = useState(true);
 
   // Function to add an item
   const addItem = () => {
@@ -51,7 +54,7 @@ const BookingInvoiceScreen: Screen<'BookingInvoice'> = ({route}) => {
 
   //Fetch Invoice Data
   useEffect(() => {
-    if (route.params.invoice_id) {
+    if (invoice_id) {
       const fetchInvoice = async () => {
         try {
           const invoice = await connection.get(
@@ -60,18 +63,22 @@ const BookingInvoiceScreen: Screen<'BookingInvoice'> = ({route}) => {
           setItems(invoice.data.items);
           setInvoiceNo(invoice.data.invoiceID);
           setInvoice_id(invoice.data._id);
+          setIsLoading(false);
         } catch (e) {
           console.error(e);
           Alert.alert(t('Try Again'), t('Failed to fetch invoice data'));
         }
       };
       fetchInvoice();
+    } else {
+      setIsLoading(false);
     }
-  }, []);
+  }, [invoice_id]);
 
   //update invoice
 
   const updateInvoice = async () => {
+    setIsLoading(true);
     try {
       const updatedInvoice = await connection.patch(
         `booking/invoice/update/${invoice_id}`,
@@ -80,9 +87,11 @@ const BookingInvoiceScreen: Screen<'BookingInvoice'> = ({route}) => {
           totalPrice: calculateTotal(),
         },
       );
+      setIsLoading(false);
       Alert.alert(t('Invoice Updated'), t('Invoice has been updated'));
       //console.log(updatedInvoice);
     } catch (e) {
+      setIsLoading(false);
       console.error(e);
       Alert.alert(t('Try Again'), t('Failed to update invoice'));
     }
@@ -101,6 +110,7 @@ const BookingInvoiceScreen: Screen<'BookingInvoice'> = ({route}) => {
 
   //Function to send invoice
   const sendInvoice = async () => {
+    setIsLoading(true);
     try {
       const createdInvoice = await connection.post('booking/invoice/create', {
         bookingID: route.params.booking_id,
@@ -113,112 +123,127 @@ const BookingInvoiceScreen: Screen<'BookingInvoice'> = ({route}) => {
       await connection.patch(`bookings/update/${route.params.booking_id}`, {
         invoiceID: createdInvoice.data._id,
       });
+      setIsLoading(false);
       setInvoiceNo(createdInvoice.data.invoiceID);
       Alert.alert(
         t('Invoice Sent'),
         t('Invoice has been sent to the customer'),
       );
     } catch (e) {
+      setIsLoading(false);
       console.error(e);
       Alert.alert(t('Try Again'), t('Failed to send invoice'));
     }
   };
 
-  return (
-    <View className="flex-1 p-5 bg-primaryWhite ">
-      <View className="flex-row justify-between mb-5 ">
-        <View className="flex-1 ">
-          <Text className="font-bold text-black">{t('Invoice Date')}</Text>
-          <Text>{currentDate}</Text>
-        </View>
-        <View className="items-end flex-1 mr-3">
-          <Text className="font-bold text-right text-black">
-            {t('Invoice No')}
-          </Text>
-          <Text className="text-right">{invoiceNo}</Text>
-        </View>
+  //loading view when data set loading
+  if (isLoading) {
+    return (
+      <View className="justify-center flex-1 bg-primaryWhite">
+        <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
       </View>
-
-      <ScrollView
-        className="mb-5 border-2 border-gray-300 rounded"
-        showsVerticalScrollIndicator={false}>
-        <View className="flex-row items-center justify-between p-2 border-b-2 border-b-gray-200">
-          <Text className="flex-1 font-semibold text-black">
-            {t('Item Name')}
-          </Text>
-          <Text className="flex-1 font-semibold text-black">
-            {t('Quantity')}
-          </Text>
-          <Text className="flex-1 font-semibold text-black">
-            {t('Unit Price')}
-          </Text>
+    );
+  } else {
+    return (
+      <View className="flex-1 p-5 bg-primaryWhite ">
+        <View className="flex-row justify-between mb-5 ">
+          <View className="flex-1 ">
+            <Text className="font-bold text-black">{t('Invoice Date')}</Text>
+            <Text>{currentDate}</Text>
+          </View>
+          <View className="items-end flex-1 mr-3">
+            <Text className="font-bold text-right text-black">
+              {t('Invoice No')}
+            </Text>
+            <Text className="text-right">{invoiceNo}</Text>
+          </View>
         </View>
 
-        {items.map((item, index) => (
-          <View
-            key={index}
-            className="flex-row items-center justify-between p-2 border-b-2 border-b-gray-200">
-            <TextInput
-              className="flex-1 p-2 ml-2 text-black border-2 border-gray-200 rounded"
-              value={item.name}
-              onChangeText={text => updateItem(index, 'name', text)}
-            />
-            <TextInput
-              className="flex-1 p-2 ml-2 text-black border-2 border-gray-200 rounded"
-              value={item.quantity}
-              onChangeText={text => updateItem(index, 'quantity', text)}
-              keyboardType="numeric"
-            />
-            <TextInput
-              className="flex-1 p-2 ml-2 text-black border-2 border-gray-200 rounded"
-              value={item.price}
-              onChangeText={text => updateItem(index, 'price', text)}
-              keyboardType="numeric"
-            />
-            <TouchableOpacity
-              onPress={() => removeItem(index)}
-              className="p-2 ml-2 rounded-sm bg-primaryWhite">
-              <Text>
-                <Icon name="times" size={20} color="black" />
-              </Text>
-            </TouchableOpacity>
+        <ScrollView
+          className="mb-5 border-2 border-gray-300 rounded"
+          showsVerticalScrollIndicator={false}>
+          <View className="flex-row items-center justify-between p-2 border-b-2 border-b-gray-200">
+            <Text className="flex-1 font-semibold text-black">
+              {t('Item Name')}
+            </Text>
+            <Text className="flex-1 font-semibold text-black">
+              {t('Quantity')}
+            </Text>
+            <Text className="flex-1 font-semibold text-black">
+              {t('Unit Price')}
+            </Text>
           </View>
-        ))}
-      </ScrollView>
 
-      <View className="flex-row items-center justify-between mb-4 mr-2">
-        {/* <TouchableOpacity
+          {items.map((item, index) => (
+            <View
+              key={index}
+              className="flex-row items-center justify-between p-2 border-b-2 border-b-gray-200">
+              <TextInput
+                className="flex-1 p-2 ml-2 text-black border-2 border-gray-200 rounded"
+                value={item.name}
+                onChangeText={text => updateItem(index, 'name', text)}
+              />
+              <TextInput
+                className="flex-1 p-2 ml-2 text-black border-2 border-gray-200 rounded"
+                value={item.quantity}
+                onChangeText={text => updateItem(index, 'quantity', text)}
+                keyboardType="numeric"
+              />
+              <TextInput
+                className="flex-1 p-2 ml-2 text-black border-2 border-gray-200 rounded"
+                value={item.price}
+                onChangeText={text => updateItem(index, 'price', text)}
+                keyboardType="numeric"
+              />
+              <TouchableOpacity
+                onPress={() => removeItem(index)}
+                className="p-2 ml-2 rounded-sm bg-primaryWhite">
+                <Text>
+                  <Icon name="times" size={20} color="black" />
+                </Text>
+              </TouchableOpacity>
+            </View>
+          ))}
+        </ScrollView>
+
+        <View className="flex-row items-center justify-between mb-4 mr-2">
+          {/* <TouchableOpacity
           onPress={addItem}
           className="items-center w-1/2 p-2 mr-2 bg-blue-500 rounded">
           <Text className="text-black">{t('Add Item')}</Text>
         </TouchableOpacity> */}
-        <Button title={t('Add Item')} onPress={addItem} />
+          <Button title={t('Add Item')} onPress={addItem} />
 
-        <View className="items-end flex-1">
-          <Text className="font-bold text-black">{t('TOTAL')}</Text>
-          <Text className="mt-1 text-lg text-black">
-            {t('Rs')} {calculateTotal()}
-          </Text>
+          <View className="items-end flex-1">
+            <Text className="font-bold text-black">{t('TOTAL')}</Text>
+            <Text className="mt-1 text-lg text-black">
+              {t('Rs')} {calculateTotal()}
+            </Text>
+          </View>
+        </View>
+
+        <View className="flex-row mb-2 ">
+          {invoiceNo ? (
+            <View className="flex-1">
+              <Button
+                title={t('Update Invoice')}
+                secondary
+                onPress={updateInvoice}
+              />
+            </View>
+          ) : (
+            <View className="flex-1">
+              <Button
+                title={t('Send Invoice')}
+                secondary
+                onPress={sendInvoice}
+              />
+            </View>
+          )}
         </View>
       </View>
-
-      <View className="flex-row mb-2 ">
-        {invoiceNo ? (
-          <View className="flex-1">
-            <Button
-              title={t('Update Invoice')}
-              secondary
-              onPress={updateInvoice}
-            />
-          </View>
-        ) : (
-          <View className="flex-1">
-            <Button title={t('Send Invoice')} secondary onPress={sendInvoice} />
-          </View>
-        )}
-      </View>
-    </View>
-  );
+    );
+  }
 };
 
 export default BookingInvoiceScreen;

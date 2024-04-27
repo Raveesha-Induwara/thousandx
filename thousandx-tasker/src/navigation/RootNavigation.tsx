@@ -23,13 +23,20 @@ export type RootStackParamList = {
   SelectRole: undefined;
   SignUpForm: {role: 'individual' | 'business'};
   Verification: {phone: string; mode: 'login' | 'signup'};
-  // };
+  EditProfile: undefined;
+  FinancialDetails: undefined;
+  EditFinancialDetails: undefined;
+  LanguageSelectionScreen: undefined;
+  PersonalDetails: undefined;
+  Reviews: undefined;
+  ServiceDetails: undefined;
+  //   TrackService: {bookingId: string};
+  //   OrderInvoice: {invoiceId: string};
+  //   Notification: undefined;
   // RecoverAccount: undefined;
   // EmailVerification: {mail: string};
   // ResetMobile: undefined;
-  // Review: undefined;
-  //   ChatScreen: undefined;
-  //   PaymentMethod: undefined;
+  // PaymentMethod: undefined;
   Test: undefined;
 };
 

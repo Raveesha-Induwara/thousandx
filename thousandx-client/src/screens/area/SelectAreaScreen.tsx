@@ -16,7 +16,6 @@ import {useTranslation} from 'react-i18next';
 import {Text, Button} from '../../components/rneui';
 import {useFocusEffect} from '@react-navigation/native';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
-import {useMasterData} from '../../common/MasterData.tsx';
 import Form from '../../components/form';
 
 // Get screen dimension
@@ -37,19 +36,16 @@ export const SelectAreaScreen: Screen<'SelectArea'> = () => {
   const user = useUser();
   const [form] = Form.useForm();
   const connection = useConnection();
-  const {getMasterDataValue} = useMasterData();
   const [loading, setLoading] = useState<boolean>(false);
 
   // Update the client district and city
   const submit = useCallback(
     async (values: any) => {
-      const district = getMasterDataValue(values.district);
-      const city = getMasterDataValue(values.city);
       setLoading(true);
       try {
         const res = connection.patch(`client/${user.phone}`, {
-          district: district,
-          homeTown: city,
+          district: values.district,
+          homeTown: values.city,
         });
         res.then(response => {
           console.log(response.data);
@@ -61,7 +57,7 @@ export const SelectAreaScreen: Screen<'SelectArea'> = () => {
         setLoading(false);
       }
     },
-    [connection, getMasterDataValue, navigation, user.phone],
+    [connection, navigation, user.phone],
   );
 
   // Back handler function

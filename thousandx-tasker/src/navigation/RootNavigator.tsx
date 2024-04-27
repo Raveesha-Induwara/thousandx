@@ -14,10 +14,17 @@ import {VerificationScreen} from '../screens/mobile-verfication/verificationScre
 import {SplashScreen} from '../screens/splash/SplashScreen';
 import {TabNavigator} from './TabNavigator';
 import {TestScreen} from '../screens/Test/TestScreen';
-import {TaskDetailsScreen} from '../screens/task-details/TaskDetailsScreen';
 import {useTranslation} from 'react-i18next';
 import {ChatScreen} from '../screens/chat/ChatScreen';
 import BookingInvoiceScreen from '../screens/booking-invoice/BookingInvoiceScreen';
+import {EditProfileScreen} from '../screens/profile/EditProfile';
+import {FinancialDetailsScreen} from '../screens/profile/FinancialDetailsScreen';
+import {EditFinancialDetailsScreen} from '../screens/profile/EditFinancialDetails';
+import LanguageSelectionScreen from '../screens/profile/LanguageSelectionScreen';
+import {PersonalDetailsScreen} from '../screens/profile/PersonalDetailsScreen';
+import ReviewScreen from '../screens/profile/ReviewScreen';
+import {ServiceDetailsScreen} from '../screens/profile/ServiceDetails';
+import {TaskDetailsScreen} from '../screens/task-details/TaskDetailsScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -26,7 +33,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Splash"
+        initialRouteName="Tab"
         screenOptions={{
           headerShown: true,
           headerStyle: {
@@ -120,6 +127,7 @@ export const RootNavigator: React.FC = () => {
             headerTitle: 'Task Details',
           }}
         />
+
         <Stack.Screen
           name="ChatScreen"
           component={ChatScreen}
@@ -128,11 +136,56 @@ export const RootNavigator: React.FC = () => {
           }}
         />
         <Stack.Screen
+          name="EditProfile"
+          component={EditProfileScreen}
+          options={{
+            title: t('Edit Profile'),
+          }}
+        />
+        <Stack.Screen
           name="BookingInvoice"
           component={BookingInvoiceScreen}
           options={{
             title: t('Invoice'),
           }}
+        />
+        <Stack.Screen
+          name="FinancialDetails"
+          component={FinancialDetailsScreen}
+          options={{
+            title: t('Financial Details'),
+            animation: 'slide_from_right',
+          }}
+        />
+        <Stack.Screen
+          name="EditFinancialDetails"
+          component={EditFinancialDetailsScreen}
+          options={{
+            title: t('Financial Details'),
+          }}
+        />
+        <Stack.Screen
+          name="LanguageSelectionScreen"
+          component={LanguageSelectionScreen}
+          options={{title: t('Language')}}
+        />
+        <Stack.Screen
+          name="PersonalDetails"
+          component={PersonalDetailsScreen}
+          options={{
+            title: t('Personal Details'),
+            animation: 'slide_from_right',
+          }}
+        />
+        <Stack.Screen
+          name="Reviews"
+          component={ReviewScreen}
+          options={{title: t('Reviews & Ratings')}}
+        />
+        <Stack.Screen
+          name="ServiceDetails"
+          component={ServiceDetailsScreen}
+          options={{title: t('Service Details'), animation: 'slide_from_right'}}
         />
 
         {/* <Stack.Screen

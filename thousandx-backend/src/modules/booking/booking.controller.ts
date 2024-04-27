@@ -19,83 +19,74 @@ export class BookingController {
   @Post("new")
   @ApiOperation({ summary: "create new booking" })
   async createBooking(
-    @Body()
-    createBookingDto: CreateBookingDto,
+    @Body() createBookingDto: CreateBookingDto,
   ): Promise<Booking> {
     return this.bookingService.create(createBookingDto);
   }
 
-
   @Patch("update/:id")
   @ApiOperation({ summary: "Update booking details" })
   async updateBookingDetails(
-    @Param("id")
-    id: string,
-    @Body()
-    request: UpdateBookingDto,
+    @Param("id") id: string,
+    @Body() request: UpdateBookingDto,
   ): Promise<Booking>{
     return this.bookingService.updateBookingDetails(id, request);
   }
-  
 
   //client app
 
   @Get("ongoing/client/:id")
-  @ApiOperation({ summary: "Get all listed Ongoing bookings of user to client app" })
+  @ApiOperation({
+    summary: "Get all listed Ongoing bookings of user to client app",
+  })
   async getAllOngoingBookingsWithTasker(
-    @Param("id")
-    id:string,
+    @Param("id") id: string,
   ): Promise<Booking[]> {
     return this.bookingService.findAllOngoingWithTasker(id);
   }
 
   @Get("completed/client/:id")
-  @ApiOperation({ summary: "Get all listed Completed bookings of user to client app" })
+  @ApiOperation({
+    summary: "Get all listed Completed bookings of user to client app",
+  })
   async getAllCompletedBookingsWithTasker(
-    @Param("id")
-    id:string,
+    @Param("id") id: string,
   ): Promise<Booking[]> {
     return this.bookingService.findAllCompletedWithTasker(id);
   }
 
-
   @Get("cancelled/client/:id")
   @ApiOperation({ summary: "Get all listed Cancelled bookings" })
   async getAllCancelledBookingsWithTasker(
-    @Param("id")
-    id:string,
+    @Param("id") id: string,
   ): Promise<Booking[]> {
     return this.bookingService.findAllCancelledWithTasker(id);
   }
 
   @Get("client/:id")
   @ApiOperation({ summary: "Get booking by id" })
-  async getBookingByIdWithTasker(
-    @Param("id")
-    id: string,
-  ): Promise<Booking> {
+  async getBookingByIdWithTasker(@Param("id") id: string): Promise<Booking> {
     return this.bookingService.findByIdWithTasker(id);
   }
-
-
-
 
   //tasker app
 
   @Get("ongoing/tasker/:id")
-  @ApiOperation({ summary: "Get all listed Ongoing bookings of user to tasker app" })
+  @ApiOperation({
+    summary: "Get all listed Ongoing bookings of user to tasker app",
+  })
   async getAllOngoingBookingsWithClient(
-    @Param("id")
-    id:string,
+    @Param("id") id: string,
   ): Promise<Booking[]> {
     return this.bookingService.findAllOngoingWithClient(id);
   }
 
   @Get("completed/tasker/:id")
-  @ApiOperation({ summary: "Get all listed Completed bookings of user to tasker app" })
+  @ApiOperation({
+    summary: "Get all listed Completed bookings of user to tasker app",
+  })
   async getAllCompletedBookingsWithClient(
-    @Param("id")
-    id:string,
+    @Param("id") id: string,
   ): Promise<Booking[]> {
     return this.bookingService.findAllCompletedWithClient(id);
   }
@@ -103,8 +94,7 @@ export class BookingController {
   @Get("cancelled/tasker/:id")
   @ApiOperation({ summary: "Get all listed Cancelled bookings" })
   async getAllCancelledBookingsWithClient(
-    @Param("id")
-    id:string,
+    @Param("id") id: string,
   ): Promise<Booking[]> {
     return this.bookingService.findAllCancelledWithClient(id);
   }
@@ -118,4 +108,12 @@ export class BookingController {
     return this.bookingService.findByIdWithClient(id);
   }
 
+  @Get("accepted/tasker/:id/:date")
+  @ApiOperation({ summary: "Get all accepted bookings by tasker id" })
+  async getAcceptedBookings(
+    @Param("id") id: string,
+    @Param("date") date: string,
+  ): Promise<Array<Booking>> {
+    return this.bookingService.getAcceptedBookings(id, date);
+  }
 }

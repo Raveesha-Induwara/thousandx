@@ -80,7 +80,7 @@ const OngoingList: React.FC = () => {
         }
       };
       fetchData();
-    }, [connection]),
+    }, [connection, user._id]),
   );
 
   //loading view when data set loading
@@ -140,7 +140,7 @@ const CompletedList: React.FC = () => {
         }
       };
       fetchData();
-    }, [connection]),
+    }, [connection, user._id]),
   );
 
   //loading view when data set loading
@@ -200,7 +200,7 @@ const CancelledList: React.FC = () => {
         }
       };
       fetchData();
-    }, [connection]),
+    }, [connection, user._id]),
   );
 
   //loading view when data set loading

@@ -94,6 +94,7 @@ export const TabNavigator = () => {
         component={ProfileScreen}
         options={{
           tabBarLabel: t('Profile'),
+          headerShown: false,
         }}
       />
     </Tab.Navigator>

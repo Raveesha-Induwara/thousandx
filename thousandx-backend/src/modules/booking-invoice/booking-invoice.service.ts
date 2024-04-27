@@ -28,6 +28,7 @@ export class BookingInvoiceService {
     //create booking invoice
     async create(request:CreateInvoiceDto):Promise<BookingInvoice>{
 
+
    // generate invoice ID
     const nextId = await this.counterService.nextId(BookingInvoice.name);
     var today = new Date();
@@ -36,6 +37,8 @@ export class BookingInvoiceService {
       today.getFullYear().toString() +
       today.getMonth().toString() +
       today.getDate().toString();
+
+     
         const newInvoice: BookingInvoice = {
             _id: uuid(),
             invoiceID:invoiceId,
@@ -45,6 +48,7 @@ export class BookingInvoiceService {
             totalPrice: request.totalPrice,
             items: request.items
         };
+        console.log(newInvoice);
         const createdInvoice = await this.bookingInvoiceModel.create(newInvoice);
         return createdInvoice.toJSON();
     }
