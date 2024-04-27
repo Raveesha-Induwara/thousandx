@@ -24,6 +24,7 @@ export class Reviews {
       clientID: string;
       comment: string;
       rate: string;
+      date: string;
     },
   ];
 }
