@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-import {IsArray, IsNumber, IsOptional, IsString} from "class-validator";
+import {IsArray, IsString} from "class-validator";
 
 export class CreateInvoiceDto{
 
@@ -15,22 +15,17 @@ export class CreateInvoiceDto{
     @ApiProperty()
     taskerID:string;
 
-    @IsNumber()
+    @IsString()
     @ApiProperty()
-    totalPrice:number;
+    totalPrice:string;
 
     @ApiProperty()
     @IsArray()
     items:[{
         itemName:string,
-        Quantity:number,
-        unitPrice:number,
-        totalPrice:number
+        Quantity:string,
+        unitPrice:string,
+        totalPrice:string
     }]
 
-    // @IsArray()
-    // @ApiProperty({ type: BookingInvoiceItem, isArray: true }) // Specify type for Swagger documentation
-    // @ValidateNested({ each: true })
-    // @Type(() => BookingInvoiceItem) // Ensure proper validation and transformation
-    // items: BookingInvoiceItem[];
 }

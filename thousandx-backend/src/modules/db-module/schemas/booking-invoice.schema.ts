@@ -25,15 +25,15 @@ export class BookingInvoice {
   // createdDate:Date;
 
   @Prop({ required: true })
-  totalPrice: number;
+  totalPrice: string;
 
   @Prop({ required: true, default: [] })
   items: [
     {
       itemName: string;
-      Quantity: number;
-      unitPrice: number;
-      totalPrice: number;
+      Quantity: string;
+      unitPrice: string;
+      totalPrice: string;
     },
   ];
 }

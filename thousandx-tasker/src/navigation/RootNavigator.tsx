@@ -17,6 +17,7 @@ import {TestScreen} from '../screens/Test/TestScreen';
 import {TaskDetailsScreen} from '../screens/task-details/TaskDetailsScreen';
 import {useTranslation} from 'react-i18next';
 import {ChatScreen} from '../screens/chat/ChatScreen';
+import BookingInvoiceScreen from '../screens/booking-invoice/BookingInvoiceScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -124,6 +125,13 @@ export const RootNavigator: React.FC = () => {
           component={ChatScreen}
           options={{
             title: t('Chat'),
+          }}
+        />
+        <Stack.Screen
+          name="BookingInvoice"
+          component={BookingInvoiceScreen}
+          options={{
+            title: t('Invoice'),
           }}
         />
 

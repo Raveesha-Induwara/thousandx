@@ -8,7 +8,7 @@ export type RootStackParamList = {
   //   Scheduling: undefined;
   //   AddressManage: undefined;
   //   TrackService: {bookingId: string};
-  //   OrderInvoice: {invoiceId: string};
+       BookingInvoice: {booking_id: string, customer_id: string,invoice_id:string};
   //   LanguageSelectionScreen: undefined;
   //   Notification: undefined;
   ChatScreen: {phone: string};

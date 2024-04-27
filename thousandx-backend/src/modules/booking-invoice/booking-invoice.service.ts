@@ -7,6 +7,7 @@ import { v4 as uuid } from "uuid";
 import { Tasker, TaskerDocument } from '../db-module/schemas/tasker-user.schema';
 import { Client, ClientDocument } from '../db-module/schemas/client-user.schema';
 import { CounterService } from '../common/CounterService';
+import { UpdateInvoiceDto } from './dto/update-invoice.dto';
 
 @Injectable()
 export class BookingInvoiceService {
@@ -55,4 +56,20 @@ export class BookingInvoiceService {
         .populate("customerID", "", this.clientModel);
         return Invoice.toJSON();
     }
+
+       //get booking invoice by id without populate
+       async findByIdWithoutPopulate(id:string):Promise<BookingInvoice>{
+        const Invoice = await this.bookingInvoiceModel.findById(id).exec();
+        return Invoice.toJSON();
+    }
+
+    //update booking invoice details
+    async updateInvoiceDetails(
+        id:string,
+        updateInvoiceDto:UpdateInvoiceDto
+    ):Promise<BookingInvoice>{
+        const updatedInvoice = await this.bookingInvoiceModel
+        .findByIdAndUpdate({_id:id},updateInvoiceDto,{new:true}).exec();
+        return updatedInvoice.toJSON();
+}
 }
