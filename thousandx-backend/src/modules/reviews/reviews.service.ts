@@ -22,6 +22,7 @@ export class ReviewsService {
       clientID: request.clientID,
       comment: request.comment,
       rate: request.rate,
+      date: request.date,
     };
 
     if (!existingTasker) {

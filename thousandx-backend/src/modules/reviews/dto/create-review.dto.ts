@@ -21,4 +21,8 @@ export class CreateReviewDto {
   @ApiProperty()
   @IsString()
   rate: string;
+
+  @ApiProperty()
+  @IsString()
+  date: string;
 }

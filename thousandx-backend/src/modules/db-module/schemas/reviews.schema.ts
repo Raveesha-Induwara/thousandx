@@ -23,7 +23,8 @@ export class Reviews {
       bookingID: string;
       clientID: string;
       comment: string;
-      rate: string;
+        rate: string;
+        date: string;
     },
   ];
 }
