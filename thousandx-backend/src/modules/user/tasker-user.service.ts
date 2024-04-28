@@ -27,7 +27,8 @@ export class TaskerService {
           serviceCategory: 1,
           subServiceCategory: 1,
           noOfReviews: 1,
-          rating: 1,
+          averageRate: 1,
+          profilePic: 1,
         },
       )
       .exec();

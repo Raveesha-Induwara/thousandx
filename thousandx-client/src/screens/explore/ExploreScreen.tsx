@@ -161,15 +161,7 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
               {taskerData.length !== 0 ? (
                 taskerData.map((item: any) => (
                   <View className="my-2">
-                    <ServiceCard
-                      taskerID={item._id}
-                      firstName={item.firstName}
-                      lastName={item.lastName}
-                      subCategory={item.subServiceCategory}
-                      homeTown={item.homeTown}
-                      rating={item.rating}
-                      noOfReviews={item.noOfReviews}
-                    />
+                    <ServiceCard item={item} />
                   </View>
                 ))
               ) : (

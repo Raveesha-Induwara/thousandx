@@ -50,13 +50,13 @@ export const HomeScreen = ({}) => {
   const [isLoading, setLoading] = useState<boolean>(true);
   const [category, setCategory] = useState('All');
   const [categoryData, setCategoryData] = useState<any>([]);
-  const [servicesCardList, setServicesCardList] = useState<any>([]);
-  const [serviceProviderData, setServiceProviderData] = useState<any>([]);
+  const [taskerList, setTaskerList] = useState<Array<object>>([]);
+  const [taskerData, setTaskerData] = useState<Array<object>>([]);
 
   // Rerender the services according to the selected category
   useEffect(() => {
-    setServicesCardList(getServicesList(category, serviceProviderData));
-  }, [category, serviceProviderData]);
+    setTaskerList(getServicesList(category, taskerData));
+  }, [category, taskerData]);
 
   //Get main categories from DB
   useEffect(() => {
@@ -76,7 +76,7 @@ export const HomeScreen = ({}) => {
     try {
       const res = connection.get('tasker');
       res.then(response => {
-        setServiceProviderData(response.data);
+        setTaskerData(response.data);
       });
     } catch (e) {
       console.log('Error ', e);
@@ -260,17 +260,9 @@ export const HomeScreen = ({}) => {
           <ScrollView
             showsVerticalScrollIndicator={false}
             style={{marginBottom: tabBarHeight + 20, marginHorizontal: RPW(6)}}>
-            {servicesCardList.map((item: any, index: number) => (
+            {taskerList.map((item: any, index: number) => (
               <View className="mb-4" key={index}>
-                <ServiceCard
-                  taskerID={item._id}
-                  firstName={item.firstName}
-                  lastName={item.lastName}
-                  homeTown={item.homeTown}
-                  rating={item.rating}
-                  noOfReviews={item.noOfReviews}
-                  subCategory={item.subServiceCategory}
-                />
+                <ServiceCard item={item} />
               </View>
             ))}
           </ScrollView>
