@@ -125,6 +125,7 @@ const BookingInvoiceScreen: Screen<'BookingInvoice'> = ({route}) => {
       });
       setIsLoading(false);
       setInvoiceNo(createdInvoice.data.invoiceID);
+      setInvoice_id(createdInvoice.data._id);
       Alert.alert(
         t('Invoice Sent'),
         t('Invoice has been sent to the customer'),

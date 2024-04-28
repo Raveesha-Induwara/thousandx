@@ -57,6 +57,7 @@ export class BookingService {
       paymentMethod: request.paymentMethod,
       isAccepted: request.isAccepted,
     };
+    console.log(newBooking);
     const createdBooking = await this.bookingModel.create(newBooking);
     return createdBooking.toJSON();
   }
