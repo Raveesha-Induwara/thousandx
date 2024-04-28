@@ -26,23 +26,33 @@ const ChatDisplayScreen = () => {
   const currentUser: string = user.phone; // The current user's ID
 
   useEffect(() => {
-    // Fetch chats for the current user from Firebase
-    const chatsRef = ref(getDatabase(), `messages/${currentUser}`); // Reference to the Firebase Realtime Database location for fetching chats of the current user
+    const chatsRef = ref(getDatabase(), 'messages'); // Reference to the Firebase Realtime Database location for fetching chats
     onValue(chatsRef, snapshot => {
       if (snapshot.val()) {
-        const chatsData = snapshot.val(); // Extract the data from the snapshot, representing chats for the current user
-        const chatsArray = Object.keys(chatsData).map(otherUserId => ({
-          id: otherUserId,
-          messages: chatsData[otherUserId],
-        })); // Map the chat data into an array of objects containing the user ID and corresponding messages
+        const chatsData = snapshot.val(); // Extract the data from the snapshot, representing chats
+        const chatsArray: ChatItem[] = [];
+
+        // Iterate over each user's chat data
+        Object.keys(chatsData).forEach(userId => {
+          // Check if the current user's ID is present in the chat data of the other user
+          if (userId !== currentUser && chatsData[userId][currentUser]) {
+            // Construct chat item for the other user's chat
+            const chatItem: ChatItem = {
+              id: userId, // The other user's ID
+              messages: chatsData[userId][currentUser], // Messages between the other user and the current user
+            };
+            // Push the chat item to the chats array
+            chatsArray.push(chatItem);
+          }
+        });
+
         setChats(chatsArray);
-        console.log('----', chats);
+        setLoading(false); // Set loading to false when chats are loaded
       } else {
         setChats([]);
+        setLoading(false); // Set loading to false when no chats are available
       }
-      setLoading(false); // Set loading to false when chats are loaded
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser]);
 
   // Function to navigate to the chat screen
