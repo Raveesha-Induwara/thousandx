@@ -1,6 +1,5 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { MaxLength } from "class-validator";
-import { Double } from "mongodb";
 import { HydratedDocument } from "mongoose";
 
 export type TaskerDocument = HydratedDocument<Tasker>;
@@ -43,11 +42,14 @@ export class Tasker {
   @Prop({ required: false })
   description?: string;
 
-  @Prop({ required: false, default: 0 })
-  noOfReviews?: number;
+  @Prop({ required: true, default: 0 })
+  noOfReviews: number;
+
+  @Prop({ required: true, default: 0 })
+  averageRate: number;
 
   @Prop({ required: false, default: 0 })
-  rating?: Double;
+  completeJobs?: number;
 
   @Prop({ required: false })
   @MaxLength(12)
