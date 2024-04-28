@@ -2,6 +2,7 @@ import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { ReviewsService } from './reviews.service';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CreateReviewDto } from './dto/create-review.dto';
+import { Reviews } from '../db-module/schemas/reviews.schema';
 
 @ApiTags("Review")
 @Controller("reviews")
@@ -10,13 +11,19 @@ export class ReviewsController {
 
   @Post()
   @ApiOperation({ summary: "Add a review" })
-  addReview(@Body() request: CreateReviewDto): Promise<any> {
+  async addReview(@Body() request: CreateReviewDto): Promise<any> {
     return this.reviewService.addReview(request);
   }
 
-  @Get('/count/:id')
-  @ApiOperation({ summary: 'Get total review for a tasker' })
-  getReviewCount(@Param('id') id: string): Promise<number> {
-    return this.reviewService.getReviewCount(id);
+  @Get("/:id")
+  @ApiOperation({ summary: "Get all reviews for a tasker" })
+  async getReviewCount(@Param("id") id: string): Promise<Array<Reviews>> {
+    return this.reviewService.getReviewsList(id);
+  }
+
+  @Get("average_rate/:id")
+  @ApiOperation({ summary: "Get average rating of a tasker" })
+  async getAverageRating(@Param("id") id: string): Promise<number> {
+    return this.reviewService.getAverageRating(id);
   }
 }
