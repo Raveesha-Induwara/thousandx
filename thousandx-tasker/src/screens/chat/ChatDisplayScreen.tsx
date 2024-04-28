@@ -8,9 +8,9 @@ import {
 } from 'react-native';
 import {Text} from '../../components/rneui';
 import {getDatabase, ref, onValue, remove} from 'firebase/database';
-import {useNavigation} from '@react-navigation/native';
 import {Colors} from '../../utils/Colors';
 import {useUser} from '@sezenta/react-native-connection';
+import {useNav} from '../../navigation/RootNavigation';
 
 // Define interface for chat item
 interface ChatItem {
@@ -20,14 +20,14 @@ interface ChatItem {
 
 const ChatDisplayScreen = () => {
   const [chats, setChats] = useState<ChatItem[]>([]); // Specify type for chats state
-  const navigation = useNavigation();
+  const navigation = useNav();
   const [loading, setLoading] = useState(true); // Loading state
   const user = useUser();
   const currentUser: string = user.phone; // The current user's ID
 
   useEffect(() => {
     // Fetch chats for the current user from Firebase
-    const chatsRef = ref(getDatabase(), 'messages'); // Reference to the Firebase Realtime Database location for fetching chats of the current user
+    const chatsRef = ref(getDatabase(), `messages/${currentUser}`); // Reference to the Firebase Realtime Database location for fetching chats of the current user
     onValue(chatsRef, snapshot => {
       if (snapshot.val()) {
         const chatsData = snapshot.val(); // Extract the data from the snapshot, representing chats for the current user
@@ -68,7 +68,6 @@ const ChatDisplayScreen = () => {
           text: 'Delete',
           onPress: () => {
             // Delete chat from Firebase Realtime Database
-            const currentUser = user.phone; // Replace 'user1' with the current user's ID
             const chatRef = ref(
               getDatabase(),
               `messages/${currentUser}/${otherUserId}`,
