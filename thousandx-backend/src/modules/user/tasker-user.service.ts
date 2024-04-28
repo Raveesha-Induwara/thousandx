@@ -90,7 +90,7 @@ export class TaskerService {
       homeTown: request.homeTown,
       serviceCategory: request.serviceCategory,
       subServiceCategory: request.subServiceCategory,
-      rating: request.rating,
+      averageRate: request.rating,
       noOfReviews: request.noOfReviews,
     };
 

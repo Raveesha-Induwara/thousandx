@@ -52,7 +52,7 @@ export class CreateTaskerDto {
 
   @ApiProperty()
   @IsNumber()
-  rating: Double;
+  rating: number;
 
   @ApiProperty()
   @IsNumber()
