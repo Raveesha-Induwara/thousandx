@@ -73,7 +73,7 @@ const FAQScreen = () => {
             activeOpacity={0.8}>
             <View className="border-2 border-gray-500 rounded-lg p-3 mb-4">
               <View className="flex-row items-center mb-2">
-                <Text className="text-lg font-bold flex-1 text-black">
+                <Text className="text-lg font-medium flex-1 text-black">
                   {item.question}
                 </Text>
                 {/* Arrow icon for expanding/collapsing */}

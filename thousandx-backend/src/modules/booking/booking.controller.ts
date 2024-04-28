@@ -3,7 +3,7 @@ import { BookingService } from "./booking.service";
 import { Booking } from "../db-module/schemas/booking.schema";
 import { ApiOperation, ApiTags } from "@nestjs/swagger";
 import { CreateBookingDto } from "./dto/create-booking.dto";
-import { GetBookingDate, UpdateBookingDto } from "./dto/update-booking.dto";
+import { UpdateBookingDto } from "./dto/update-booking.dto";
 
 @ApiTags("Booking")
 @Controller("bookings")
