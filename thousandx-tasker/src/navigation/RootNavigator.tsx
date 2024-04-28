@@ -21,7 +21,7 @@ import {FinancialDetailsScreen} from '../screens/profile/FinancialDetailsScreen'
 import {EditFinancialDetailsScreen} from '../screens/profile/EditFinancialDetails';
 import LanguageSelectionScreen from '../screens/profile/LanguageSelectionScreen';
 import {PersonalDetailsScreen} from '../screens/profile/PersonalDetailsScreen';
-import ReviewScreen from '../screens/profile/ReviewScreen';
+import {ReviewScreen} from '../screens/profile/ReviewScreen';
 import {ServiceDetailsScreen} from '../screens/profile/ServiceDetails';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -31,7 +31,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Tab"
+        initialRouteName="Splash"
         screenOptions={{
           headerShown: true,
           headerStyle: {

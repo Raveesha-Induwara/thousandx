@@ -220,7 +220,7 @@ const CancelledList: React.FC = () => {
     );
   } else if (bookings.length === 0) {
     return (
-      <View className="justify-center flex-1 -mt-10 ">
+      <View className="justify-center flex-1 -mt-10">
         <Text className="font-bold text-center text-l">
           {t('Empty Bookings')}
         </Text>

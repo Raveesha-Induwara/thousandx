@@ -40,6 +40,10 @@
     "First name is required": "මුල් නම අවශ්ය වේ",
     "Last name is required": "අවසාන නම අවශ්ය වේ",
     "Accepted":"Accepted",
-  "Booking Succesfully Accepted":"Booking Succesfully Accepted"
+    "Booking Succesfully Accepted":"Booking Succesfully Accepted",
+    "Full Name": "සම්පූර්ණ නම",
+    "Email": "විද්යුත් තැපැල් ලිපිනය",
+    "Home town": "නගරය",
+    "Reviews & Ratings": ""
   }
 }
