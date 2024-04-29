@@ -109,13 +109,6 @@ export const HomeScreen = ({}) => {
           <View
             className={classNames(
               'w-15 py-3 px-3 items-center justify-items-center rounded-xl bg-primaryLightGrey',
-              {
-                'bg-primaryLightGrey border-primaryBlack':
-                  item.category === category,
-              },
-              {
-                'border-secondaryBlue': item.category !== category,
-              },
             )}>
             <FontAwesome6
               name={item.iconName}
@@ -240,21 +233,52 @@ export const HomeScreen = ({}) => {
             {t('Categories')}
           </Text>
 
-          <FlatList
-            className="mt-4"
-            style={{marginHorizontal: RPW(6)}}
-            horizontal={true}
-            showsHorizontalScrollIndicator={false}
-            data={categoryData}
-            keyExtractor={(item: any) => item.category_id}
-            renderItem={_renderCategories}
-          />
+          <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+            <View
+              className="flex flex-row items-center"
+              style={{marginLeft: RPW(6)}}>
+              {/* All selection option */}
+              <TouchableOpacity
+                className="mt-4 items-center"
+                onPress={() => setCategory('All')}>
+                <View
+                  className={
+                    'w-15 py-3 px-3 items-center justify-items-center rounded-xl bg-primaryLightGrey'
+                  }>
+                  <FontAwesome6
+                    name={'border-all'}
+                    size={30}
+                    color={
+                      category === 'All'
+                        ? Colors.PrimaryGrey
+                        : Colors.SecondaryBlue
+                    }
+                  />
+                </View>
+                <Text className="mt-1 text-xs font-normal text-primaryBlack">
+                  All
+                </Text>
+              </TouchableOpacity>
+
+              {/* FlatList for render main category item */}
+              <FlatList
+                className="mt-4"
+                style={{marginHorizontal: RPW(6)}}
+                horizontal={true}
+                scrollEnabled={false}
+                showsHorizontalScrollIndicator={false}
+                data={categoryData}
+                keyExtractor={(item: any) => item.category_id}
+                renderItem={_renderCategories}
+              />
+            </View>
+          </ScrollView>
 
           {/* Service Card */}
           <Text
             className="mt-8 mb-4 text-base font-medium text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
-            {category}
+            {category === 'All' ? 'All Categories' : category + '  Category'}
           </Text>
 
           <ScrollView

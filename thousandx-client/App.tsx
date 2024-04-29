@@ -83,7 +83,7 @@ const theme = createTheme({
         backgroundColor: props.primary
           ? themeColor.colors.primary
           : props.secondary
-          ? themeColor.colors.secondary //button color
+          ? themeColor.colors.secondary
           : props.error
           ? themeColor.colors.error
           : props.white
