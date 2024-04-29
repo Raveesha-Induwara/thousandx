@@ -6,6 +6,7 @@ import {
   StatusBar,
   TouchableOpacity,
   ActivityIndicator,
+  BackHandler,
 } from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {Text, Image} from '../../components/rneui';
@@ -16,6 +17,7 @@ import {Colors} from '../../utils/Colors';
 import {useNav} from '../../navigation/RootNavigation';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useMasterData} from '../../common/MasterData';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -72,6 +74,19 @@ export const ProfileScreen = () => {
       console.log(e);
     }
   }, [connection, user._id]);
+
+  // clear app data and local storage
+  const clearAppData = async function () {
+    try {
+      const keys = await AsyncStorage.getAllKeys();
+      await AsyncStorage.multiRemove(keys);
+      await AsyncStorage.clear();
+    } catch (error) {
+      console.error('Error clearing app data.');
+    } finally {
+      BackHandler.exitApp();
+    }
+  };
 
   // Render loading indicator while initial data is loading
   if (isLoading) {
@@ -310,7 +325,7 @@ export const ProfileScreen = () => {
 
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5"
-              onPress={() => {}}>
+              onPress={clearAppData}>
               <View className="w-9 items-center">
                 <Icon
                   name="arrow-right-from-bracket"
