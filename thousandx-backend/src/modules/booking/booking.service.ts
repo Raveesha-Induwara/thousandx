@@ -115,6 +115,7 @@ export class BookingService {
       .find({ status: "ongoing", taskerID: id, isAccepted: false })
       .populate("clientID", "", this.clientModel)
       .exec();
+    
     return bookings.map((d) => d.toJSON());
   }
 
@@ -124,6 +125,7 @@ export class BookingService {
       .find({ status: "completed", taskerID: id })
       .populate("clientID", "", this.clientModel)
       .exec();
+      console.log(bookings);
     return bookings.map((d) => d.toJSON());
   }
 
