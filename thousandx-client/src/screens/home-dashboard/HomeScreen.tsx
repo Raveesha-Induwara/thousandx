@@ -254,7 +254,7 @@ export const HomeScreen = ({}) => {
           <Text
             className="mt-8 mb-4 text-base font-medium text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
-            {t('Services')}
+            {category}
           </Text>
 
           <ScrollView

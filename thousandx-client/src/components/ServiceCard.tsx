@@ -14,7 +14,7 @@ import {useNav} from '../navigation/RootNavigation';
 import {useMasterData} from '../common/MasterData';
 
 interface ServiceCardProps {
-  taskerID: string;
+  _id: string;
   firstName: string;
   lastName: string;
   subServiceCategory: string;
@@ -40,7 +40,7 @@ export const ServiceCard: React.FC<{item: ServiceCardProps}> = ({item}) => {
   return (
     <TouchableOpacity
       onPress={() =>
-        navigation.navigate('TaskerProfile', {taskerID: item.taskerID})
+        navigation.navigate('TaskerProfile', {taskerID: item._id})
       }>
       <View className="mb-1 py-4 px-3 bg-primaryWhite border border-primaryGrey">
         <View className="flex-row">

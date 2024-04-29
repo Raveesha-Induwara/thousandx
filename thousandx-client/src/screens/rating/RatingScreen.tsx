@@ -1,12 +1,19 @@
 import React, {useCallback, useState} from 'react';
-import {View, TextInput, Keyboard, Alert} from 'react-native';
-import StarRating from 'react-native-star-rating'; // Assuming you have a star rating component library
+import {View, TextInput, Keyboard, Alert, Dimensions} from 'react-native';
+import StarRating from 'react-native-star-rating';
 import {Button} from '../../components/rneui';
 import {Text} from '../../components/rneui';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useNavigation} from '@react-navigation/native';
 import {Screen} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
+import {Colors} from '../../utils/Colors';
+
+// Get screen dimension
+const screenWidth = Dimensions.get('window').width;
+const RPW = (percentage: number) => {
+  return (percentage / 100) * screenWidth;
+};
 
 export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
   const [rating, setRating] = useState(0);
@@ -33,8 +40,7 @@ export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
         bookingID: route.params.bookingId,
         clientID: user._id,
         comment: comment,
-        rate: rating.toString(),
-        date: new Date().toLocaleDateString(),
+        rate: rating,
       });
       // Make POST request to submit review
       await connection.post('reviews', requestBody, {
@@ -65,33 +71,38 @@ export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
   ]);
 
   return (
-    <View className="flex-1 items-center bg-primaryWhite p-5 pt-20">
+    <View
+      className="flex-1 bg-primaryWhite pt-10"
+      style={{paddingHorizontal: RPW(6)}}>
       {/* Star rating section */}
-      <View className="mb-7 mr-32">
-        <Text className="text-black mb-1">{t('Rate the service:')}</Text>
+      <View className="mb-10">
+        <Text className="text-black mb-3">{t('Rate the service:')}</Text>
         <StarRating
           maxStars={5}
+          containerStyle={{maxWidth: RPW(60)}}
           rating={rating}
           selectedStar={(selectedRating: number) =>
             handleRatingChange(selectedRating)
           }
-          fullStarColor="yellow" // Set star color to yellow
+          fullStarColor={Colors.PrimaryYellow} // Set star color to yellow
         />
       </View>
       {/* Comment input section */}
       <View className="mb-5">
-        <Text className="text-black mb-1">{t('Leave a comment:')}</Text>
+        <Text className="text-black mb-3">{t('Leave a comment:')}</Text>
         <TextInput
-          className="border-2 border-gray-400 h-36 w-80 align-text-top"
+          className="border-2 border-gray-400 align-text-top"
           multiline
-          numberOfLines={5}
+          numberOfLines={6}
           value={comment}
           onChangeText={text => handleCommentChange(text)}
           placeholder={t('Type the comment')}
         />
       </View>
       {/* Submit button section */}
-      <View className="absolute bottom-5 w-full">
+      <View
+        className="absolute bottom-5 w-full"
+        style={{marginHorizontal: RPW(6)}}>
         <Button
           title={t('Submit Rating & Comment')}
           loading={loading}
