@@ -17,7 +17,7 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {SearchBar} from '@rneui/themed';
 import {ServiceCard} from '../../components/ServiceCard';
-import {useConnection} from '@sezenta/react-native-connection';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useFocusEffect} from '@react-navigation/native';
 
 // Get screen dimension
@@ -30,6 +30,7 @@ const RPW = (percentage: number) => {
 
 export const ExploreScreen: Screen<'Explore'> = ({route}) => {
   const navigation = useNav();
+  const user = useUser();
   const connection = useConnection();
   const [isLoading, setLoading] = useState(true);
   const [taskerData, setTaskerData] = useState<any>([]);
@@ -91,7 +92,9 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
             <View className="flex-row pt-10 items-center justify-between">
               <TouchableOpacity
                 onPress={() => {
-                  navigation.navigate('Tab');
+                  user === undefined
+                    ? navigation.navigate('Welcome')
+                    : navigation.navigate('Tab');
                 }}>
                 <FontAwesome6
                   name="angle-left"

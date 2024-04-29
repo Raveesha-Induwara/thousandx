@@ -7,6 +7,7 @@ import {
   Linking,
   ActivityIndicator,
   StyleSheet,
+  Alert,
 } from 'react-native';
 import {Image, Text, Button} from '../../components/rneui';
 import React, {useEffect, useState} from 'react';
@@ -17,7 +18,7 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {StarRatingDisplay} from 'react-native-star-rating-widget';
-import {useConnection} from '@sezenta/react-native-connection';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useMasterData} from '../../common/MasterData';
 
 // Get screen dimension
@@ -37,6 +38,7 @@ const RPH = (percentage: number) => {
 export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
   const navigation = useNav();
   const {t} = useTranslation();
+  const user = useUser();
   const connection = useConnection();
   const {getMasterDataValue} = useMasterData();
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -82,6 +84,26 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
       setIsLoading(false);
     }
   }, [connection, route.params.taskerID]);
+
+  // Check whether user is already login or not
+  const HandleUserLogin = () => {
+    Alert.alert(
+      'Log into the app first.',
+      'Do you wish to register or log in to 1000X?',
+      [
+        {
+          text: 'No',
+          onPress: () => null,
+          style: 'cancel',
+        },
+        {
+          text: 'Yes',
+          onPress: () => navigation.navigate('Welcome'),
+        },
+      ],
+    );
+    return true;
+  };
 
   // Navigate to the phone call app
   const makeCall = () => {
@@ -197,9 +219,11 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
             <View className="flex flex-row space-x-8">
               <Pressable
                 onPress={() => {
-                  navigation.navigate('ChatScreen', {
-                    phone: taskerDetails.phone,
-                  });
+                  user === undefined
+                    ? HandleUserLogin()
+                    : navigation.navigate('ChatScreen', {
+                        phone: taskerDetails.phone,
+                      });
                 }}>
                 <FontAwesome
                   name="message"
@@ -327,11 +351,13 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
             title={t('Book Now')}
             loading={loading}
             onPress={() => {
-              setLoading(true);
-              navigation.navigate('Scheduling', {
-                taskerID: route.params.taskerID,
-              });
-              setLoading(false);
+              user === undefined
+                ? HandleUserLogin()
+                : (setLoading(true),
+                  navigation.navigate('Scheduling', {
+                    taskerID: route.params.taskerID,
+                  }),
+                  setLoading(false));
             }}
             secondary
           />
