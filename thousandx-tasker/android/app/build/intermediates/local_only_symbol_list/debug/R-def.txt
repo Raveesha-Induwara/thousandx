@@ -1,0 +1,30 @@
+R_DEF: Internal format may change without notice
+local
+drawable rn_edit_text_material
+font poppins
+font poppins_black
+font poppins_blackitalic
+font poppins_bold
+font poppins_bolditalic
+font poppins_extrabold
+font poppins_extrabolditalic
+font poppins_extralight
+font poppins_extralightitalic
+font poppins_italic
+font poppins_light
+font poppins_lightitalic
+font poppins_medium
+font poppins_mediumitalic
+font poppins_regular
+font poppins_semibold
+font poppins_semibolditalic
+font poppins_thin
+font poppins_thinitalic
+integer react_native_dev_server_port
+integer react_native_inspector_proxy_port
+mipmap ic_launcher
+mipmap ic_launcher_background
+mipmap ic_launcher_foreground
+mipmap ic_launcher_monochrome
+string app_name
+style AppTheme
