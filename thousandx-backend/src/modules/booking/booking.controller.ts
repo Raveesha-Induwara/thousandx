@@ -24,12 +24,12 @@ export class BookingController {
     return this.bookingService.create(createBookingDto);
   }
 
-  @Patch(":id")
+  @Patch("update/:id")
   @ApiOperation({ summary: "Update booking details" })
   async updateBookingDetails(
     @Param("id") id: string,
     @Body() request: UpdateBookingDto,
-  ): Promise<Booking> {
+  ): Promise<Booking>{
     return this.bookingService.updateBookingDetails(id, request);
   }
 
@@ -101,7 +101,10 @@ export class BookingController {
 
   @Get("tasker/:id")
   @ApiOperation({ summary: "Get booking by id with client details" })
-  async getBookingByIdWithClient(@Param("id") id: string): Promise<Booking> {
+  async getBookingByIdWithClient(
+    @Param("id")
+    id: string,
+  ):Promise<Booking> {
     return this.bookingService.findByIdWithClient(id);
   }
 

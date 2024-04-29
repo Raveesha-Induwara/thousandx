@@ -16,6 +16,7 @@ import {TabNavigator} from './TabNavigator';
 import {TestScreen} from '../screens/Test/TestScreen';
 import {useTranslation} from 'react-i18next';
 import {ChatScreen} from '../screens/chat/ChatScreen';
+import BookingInvoiceScreen from '../screens/booking-invoice/BookingInvoiceScreen';
 import {EditProfileScreen} from '../screens/profile/EditProfile';
 import {FinancialDetailsScreen} from '../screens/profile/FinancialDetailsScreen';
 import {EditFinancialDetailsScreen} from '../screens/profile/EditFinancialDetails';
@@ -23,6 +24,7 @@ import LanguageSelectionScreen from '../screens/profile/LanguageSelectionScreen'
 import {PersonalDetailsScreen} from '../screens/profile/PersonalDetailsScreen';
 import {ReviewScreen} from '../screens/profile/ReviewScreen';
 import {ServiceDetailsScreen} from '../screens/profile/ServiceDetails';
+import {TaskDetailsScreen} from '../screens/task-details/TaskDetailsScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -119,6 +121,14 @@ export const RootNavigator: React.FC = () => {
           }}
         />
         <Stack.Screen
+          name="TaskDetails"
+          component={TaskDetailsScreen}
+          options={{
+            headerTitle: 'Task Details',
+          }}
+        />
+
+        <Stack.Screen
           name="ChatScreen"
           component={ChatScreen}
           options={{
@@ -130,6 +140,13 @@ export const RootNavigator: React.FC = () => {
           component={EditProfileScreen}
           options={{
             title: t('Edit Profile'),
+          }}
+        />
+        <Stack.Screen
+          name="BookingInvoice"
+          component={BookingInvoiceScreen}
+          options={{
+            title: t('Invoice'),
           }}
         />
         <Stack.Screen

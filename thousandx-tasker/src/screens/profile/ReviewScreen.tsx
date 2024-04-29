@@ -135,7 +135,7 @@ export const ReviewScreen: Screen<'Reviews'> = () => {
         />
 
         {/* Top Tab Navigator */}
-        <View className="flex-1 mt-6" style={{marginHorizontal: RPW(6)}}>
+        <View className="flex-1 mt-5" style={{marginHorizontal: RPW(6)}}>
           <Tab.Navigator
             initialRouteName={t('About')}
             initialLayout={{width: RPW(100), height: RPH(50)}}
@@ -160,11 +160,11 @@ export const ReviewScreen: Screen<'Reviews'> = () => {
               tabBarPressOpacity: 0.2,
             }}>
             <Tab.Screen
-              name={t('Top')}
+              name={t('Top Reviews')}
               component={() => renderReviewList(topReviews)}
             />
             <Tab.Screen
-              name={t('All')}
+              name={t('All reviews')}
               component={() => renderReviewList(reviewList)}
             />
           </Tab.Navigator>
