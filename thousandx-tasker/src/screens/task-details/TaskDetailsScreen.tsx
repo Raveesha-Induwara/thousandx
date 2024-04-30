@@ -91,7 +91,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
     try {
       var today = new Date();
       const todayDate = today.toISOString().split('T')[0];
-      await connection.patch(`bookings/${route.params.taskId}`, {
+      await connection.patch(`bookings/update/${route.params.taskId}`, {
         isAccepted: true,
         acceptedDate: todayDate,
       });

@@ -8,7 +8,7 @@ import {
   ActivityIndicator,
   BackHandler,
 } from 'react-native';
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {Text, Image} from '../../components/rneui';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useTranslation} from 'react-i18next';
@@ -18,6 +18,7 @@ import {useNav} from '../../navigation/RootNavigation';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useMasterData} from '../../common/MasterData';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {useFocusEffect} from '@react-navigation/native';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -60,7 +61,7 @@ export const ProfileScreen = () => {
   }, [connection, user._id]);
 
   // Get user details from the database
-  useEffect(() => {
+  const fetchDataFromDB = useCallback(() => {
     try {
       //Get the current saved profile pic if available
       const res = connection.get(`tasker/${user._id}`);
@@ -74,6 +75,13 @@ export const ProfileScreen = () => {
       console.log(e);
     }
   }, [connection, user._id]);
+
+  // Fetch data focus to the screen
+  useFocusEffect(
+    useCallback(() => {
+      fetchDataFromDB();
+    }, [fetchDataFromDB]),
+  );
 
   // clear app data and local storage
   const clearAppData = async function () {
@@ -121,17 +129,24 @@ export const ProfileScreen = () => {
             </View>
             <View className="flex flex-row space-x-10 pt-10">
               <View className="pl-7">
-                <Image
-                  source={{uri: image}}
-                  className="w-24 h-24 rounded-full"
-                />
+                {image === undefined ? (
+                  <Image
+                    source={require('../../assets/app-images/emptyProfile.jpg')}
+                    className="w-24 h-24 rounded-full"
+                  />
+                ) : (
+                  <Image
+                    source={{uri: image}}
+                    className="w-24 h-24 rounded-full"
+                  />
+                )}
               </View>
               <View className="flex flex-col">
                 <Text className="text-lg font-bold text-primaryWhite">
                   {details.firstName} {details.lastName}
                 </Text>
                 <Text className="text-base text-primaryWhite">
-                  {details.subServiceCategory === ''
+                  {details.subServiceCategory === undefined
                     ? 'Service Type'
                     : details.subServiceCategory}
                 </Text>
