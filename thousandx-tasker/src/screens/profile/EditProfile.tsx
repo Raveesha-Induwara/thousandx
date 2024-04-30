@@ -125,7 +125,7 @@ export const EditProfileScreen: Screen<'EditProfile'> = () => {
           keyboardShouldPersistTaps={'handled'}
           showsVerticalScrollIndicator={false}
           style={{marginHorizontal: RPW(2)}}>
-          <View className="mt-12 items-center justify-center flex-1 ">
+          <View className="mt-6 items-center justify-center flex-1 ">
             {/* Profile picture section */}
             <TouchableOpacity className="items-center justify-center">
               {image !== undefined ? (
@@ -159,7 +159,7 @@ export const EditProfileScreen: Screen<'EditProfile'> = () => {
           </View>
 
           {/* Usr input fields */}
-          <View className="content-center px-7">
+          <View className="mt-3 content-center px-7">
             <Form form={form} onFinish={submit}>
               <Form.Items
                 className="bg-primaryYellow"
