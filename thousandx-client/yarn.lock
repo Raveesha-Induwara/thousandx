@@ -10046,6 +10046,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-native-image-picker@npm:^7.1.2":
+  version: 7.1.2
+  resolution: "react-native-image-picker@npm:7.1.2"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: 3621e2462b4026ba2d3e0d71179161a09bf744b09ed53cf62944356971fc6204e06845298d99e69437517a51b5b7b434318e16018e62e14a3031976b67e801a3
+  languageName: node
+  linkType: hard
+
 "react-native-iphone-x-helper@npm:1.3.1":
   version: 1.3.1
   resolution: "react-native-iphone-x-helper@npm:1.3.1"
@@ -11671,6 +11681,7 @@ __metadata:
     react-native-gesture-handler: "npm:^2.15.0"
     react-native-gifted-chat: "npm:^2.4.0"
     react-native-image-crop-picker: "npm:^0.40.2"
+    react-native-image-picker: "npm:^7.1.2"
     react-native-maps: "npm:^1.10.3"
     react-native-onboarding-swiper: "npm:^1.2.0"
     react-native-pager-view: "npm:^6.2.3"
