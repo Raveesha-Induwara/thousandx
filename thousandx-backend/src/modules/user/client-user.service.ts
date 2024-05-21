@@ -16,7 +16,7 @@ import { IsEmailOptions } from "validator";
 export class ClientService {
   constructor(
     @InjectModel(Client.name)
-    private readonly clientUserModel: Model<ClientDocument>
+    private readonly clientUserModel: Model<ClientDocument>,
   ) {}
 
   async findUsers(): Promise<Client[]> {
@@ -33,6 +33,19 @@ export class ClientService {
       firstName: existingUser.firstName,
       lastName: existingUser.lastName,
       email: existingUser.email,
+      profilePic: existingUser.profilePic,
+    };
+  }
+  async getUserChatCard(phone: string): Promise<object> {
+    const existingUser = await this.clientUserModel
+      .findOne({ phone: phone })
+      .exec();
+    if (!existingUser) {
+      throw new BadRequestException("This mobile number is not registered.");
+    }
+    return {
+      firstName: existingUser.firstName,
+      lastName: existingUser.lastName,
       profilePic: existingUser.profilePic,
     };
   }
