@@ -204,21 +204,13 @@ export const HomeScreen = ({}) => {
 
           {/* Search bar */}
           <View className="mt-4 flex-grow" style={{marginHorizontal: RPW(6)}}>
-            {/* When click the search bar go to new search screen */}
-            <TouchableOpacity
-              onPress={() => {
-                navigation.navigate('Explore', {
-                  mainCategory: 'All',
-                });
-              }}>
-              {/* Call the search bar component */}
-              <SearchBarComponent />
-            </TouchableOpacity>
+            {/* Call the search bar component */}
+            <SearchBarComponent />
           </View>
 
           {/* Offers Scroller */}
           <Text
-            className="mt-10 text-base font-medium text-primaryBlack"
+            className="mt-5 text-base font-medium text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Special offers')}
           </Text>
