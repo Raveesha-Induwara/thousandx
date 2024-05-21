@@ -11,7 +11,7 @@ module.exports = {
           DEFAULT: '#4169e1',
         },
         primaryBlack: {
-          DEFAULT: '#000',
+          DEFAULT: '#050505',
         },
         secondaryBlack: {
           DEFAULT: '#2C2B2B',
@@ -36,6 +36,9 @@ module.exports = {
         },
         SecondaryBlue: {
           DEFAULT: '#EFEFFA',
+        },
+        SecondaryGreen: {
+          DEFAULT: '#00889C',
         },
       },
       flex: {

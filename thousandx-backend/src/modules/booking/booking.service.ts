@@ -15,14 +15,17 @@ import {
   ClientDocument,
 } from "../db-module/schemas/client-user.schema";
 
+import { BookingInvoice, BookingInvoiceDocument } from "../db-module/schemas/booking-invoice.schema";
+
 @Injectable()
 export class BookingService {
   constructor(
     @InjectModel(Booking.name)
     private bookingModel: mongoose.Model<BookingDocument>,
+    @InjectModel(BookingInvoice.name)
+    private invoiceModel: mongoose.Model<BookingInvoiceDocument>,
     @InjectModel(Tasker.name)
     private taskerModel: mongoose.Model<TaskerDocument>,
-
     @InjectModel(Client.name)
     private clientModel: mongoose.Model<ClientDocument>,
     private readonly counterService: CounterService,
@@ -73,14 +76,23 @@ export class BookingService {
   }
 
   //client App
-  //get all listed ongoing bookings with tasker document
-  async findAllOngoingWithTasker(id: string): Promise<Booking[]> {
+  //get all listed ongoing accepted bookings with tasker document
+  async findAllOngoingAcceptedWithTasker(id: string): Promise<Booking[]> {
     const bookings = await this.bookingModel
-      .find({ status: "ongoing", clientID: id })
+      .find({ status: "ongoing", clientID: id , isAccepted: true})
       .populate("taskerID", "", this.taskerModel)
       .exec();
     return bookings.map((d) => d.toJSON());
   }
+
+    //get all listed ongoing pending bookings with tasker document
+    async findAllOngoingPendingWithTasker(id: string): Promise<Booking[]> {
+      const bookings = await this.bookingModel
+        .find({ status: "ongoing", clientID: id , isAccepted: false})
+        .populate("taskerID", "", this.taskerModel)
+        .exec();
+      return bookings.map((d) => d.toJSON());
+    }
 
   //get all listed completed bookings with tasker document
   async findAllCompletedWithTasker(id: string): Promise<Booking[]> {
@@ -104,6 +116,7 @@ export class BookingService {
     const Booking = await this.bookingModel
       .findOne({ _id: id })
       .populate("taskerID", "", this.taskerModel)
+      .populate("invoiceID", "", this.invoiceModel)
       .exec();
     return Booking.toJSON();
   }

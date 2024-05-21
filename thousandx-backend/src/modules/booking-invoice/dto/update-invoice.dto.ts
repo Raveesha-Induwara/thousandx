@@ -1,5 +1,5 @@
 
-import {IsArray, IsOptional, IsString} from "class-validator";
+import {IsArray, IsNumber, IsOptional, IsString} from "class-validator";
 
 export class UpdateInvoiceDto{
 
@@ -15,9 +15,9 @@ export class UpdateInvoiceDto{
     @IsOptional()
     taskerID:string;
 
-    @IsString()
+    @IsNumber()
     @IsOptional()
-    totalPrice:string;
+    totalPrice:number;
 
     @IsOptional()
     @IsArray()

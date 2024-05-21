@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-import {IsArray, IsString} from "class-validator";
+import {IsArray, IsNumber, IsString} from "class-validator";
 
 export class CreateInvoiceDto{
 
@@ -15,9 +15,9 @@ export class CreateInvoiceDto{
     @ApiProperty()
     taskerID:string;
 
-    @IsString()
+    @IsNumber()
     @ApiProperty()
-    totalPrice:string;
+    subTotalPrice:number;
 
     @ApiProperty()
     @IsArray()
@@ -25,7 +25,6 @@ export class CreateInvoiceDto{
         itemName:string,
         Quantity:string,
         unitPrice:string,
-        totalPrice:string
     }]
 
 }

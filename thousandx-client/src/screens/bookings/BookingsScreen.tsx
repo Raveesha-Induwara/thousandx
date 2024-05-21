@@ -1,236 +1,200 @@
 import * as React from 'react';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import {Colors} from '../../utils/Colors';
-import {ActivityIndicator, FlatList, StatusBar, Text, View} from 'react-native';
+import {
+  ActivityIndicator,
+  Alert,
+  FlatList,
+  RefreshControl,
+  SectionList,
+  StatusBar,
+  View,
+} from 'react-native';
+import {ScrollView, Text, Button} from '../../components/rneui';
 import {useCallback, useState} from 'react';
 import {OrderLabel} from '../../components/orderLabel/orderLabel';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useFocusEffect} from '@react-navigation/native';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useTranslation} from 'react-i18next';
+import {useNav} from '../../navigation/RootNavigation';
+
 // import {useTranslation} from 'react-i18next';
 const Tab = createMaterialTopTabNavigator();
 
-//-------------------------------------------top navigation bar
+interface Booking {
+  _id: string;
+  bookingID: string;
+  taskerID: {
+    _id: string;
+    phone: string;
+    firstName: string;
+    lastName: string;
+    district: string;
+    homeTown: string;
+    profilePic: string;
+    serviceType: string;
+    subServiceCategory: string;
+    serviceCategory: string;
+    hourlyRate: number;
+    description: string;
+    noOfReviews: number;
+    averageRate: number;
+    NIC: string;
+    email: string;
+    dob: string;
+    address: string;
+  };
+  jobDescription: string;
+  scheduledDate: string;
+  timeSlot: string;
+  clientAddress: string;
+  status: string;
+  paymentMethod: string;
+  isAccepted: boolean;
+}
 
 export const BookingsScreen: React.FC = () => {
   const {t} = useTranslation();
+  const [acceptedBookings, setAcceptedBookings] = useState<Booking[]>([]);
+  const [pendingBookings, setPendingBookings] = useState<Booking[]>([]);
+  const user = useUser();
+  const connection = useConnection();
+  const [isLoading, setLoading] = useState<boolean>(true);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const navigation = useNav();
+
+  //fetch Data From MongoDB
+  useFocusEffect(
+    useCallback(() => {
+      const fetchData = async () => {
+        //setLoading(true);
+        try {
+          const resAccepted = await connection.get(
+            `bookings/ongoing/client/accepted/${user._id}`,
+          );
+
+          const resPending = await connection.get(
+            `bookings/ongoing/client/pending/${user._id}`,
+          );
+          setAcceptedBookings(resAccepted.data);
+          setPendingBookings(resPending.data);
+          setLoading(false);
+        } catch (error) {
+          console.log('Error', error);
+          Alert.alert('Error', 'Something went wrong');
+        }
+        // finally {
+        //   setLoading(false);
+        // }
+      };
+      fetchData();
+    }, [connection, user._id]),
+  );
+
+  //Refreshing the screen
+
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    const fetchData = async () => {
+      try {
+        const resAccepted = await connection.get(
+          `bookings/ongoing/client/accepted/${user._id}`,
+        );
+
+        const resPending = await connection.get(
+          `bookings/ongoing/client/pending/${user._id}`,
+        );
+        setAcceptedBookings(resAccepted.data);
+        setPendingBookings(resPending.data);
+        setRefreshing(false);
+      } catch (error) {
+        console.log('Error', error);
+        Alert.alert('Error', 'Something went wrong');
+      }
+      // finally {
+      //   setLoading(false);
+      // }
+    };
+    fetchData();
+
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 2000);
+  }, [connection, user._id]);
 
   return (
-    <SafeAreaView className="flex-1 bg-primaryWhite">
-      <StatusBar
-        backgroundColor={Colors.PrimaryWhite}
-        barStyle={'dark-content'}
-      />
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      showsHorizontalScrollIndicator={false}
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+      }>
+      <View className="flex-1 px-5 bg-primaryWhite">
+        {/* Upcoming Bookings section */}
+        <View className="pb-10 mt-5">
+          <View className="flex-row items-center justify-between mb-2">
+            <Text className="text-base font-semibold text-secondaryBlack">
+              Upcoming
+            </Text>
 
-      {/* Top Tab Navigator */}
+            {/* History view button */}
+            <Button
+              title={t('History')}
+              onPress={() => {
+                navigation.navigate('BookingsHistory');
+              }}
+              size="sm"
+              secondary
+            />
+          </View>
+          {acceptedBookings.length === 0 && isLoading == false ? (
+            <View>
+              <Text className="mt-2 text-sm text-center text-primaryGrey">
+                {t('no any accepted booking')}
+              </Text>
+            </View>
+          ) : (
+            <View></View>
+          )}
+          <FlatList
+            keyExtractor={item => item._id}
+            data={acceptedBookings}
+            renderItem={({item}) => <OrderLabel item={item} />}
+            showsVerticalScrollIndicator={false}
+            scrollEnabled={false}
+            refreshing={isLoading}
+            onRefresh={() => {
+              <ActivityIndicator size={'small'} color={Colors.PrimaryBlue} />;
+            }}
+          />
+        </View>
 
-      <View className="flex-1 -mt-5">
-        <Tab.Navigator
-          initialRouteName="Ongoing"
-          screenOptions={{
-            tabBarActiveTintColor: Colors.SecondaryBlue,
-            tabBarLabelStyle: {
-              fontSize: 16,
-              letterSpacing: 0.5,
-              fontWeight: '500',
-              textTransform: 'none',
-            },
-            tabBarInactiveTintColor: Colors.PrimaryBlack,
-            tabBarStyle: {
-              marginTop: 0,
-              elevation: 0,
-            },
-            tabBarIndicatorStyle: {height: 1},
-            tabBarPressColor: Colors.PrimaryLightGrey,
-            tabBarPressOpacity: 0.2,
-          }}>
-          <Tab.Screen name={t('Ongoing')} component={OngoingList} />
-          <Tab.Screen name={t('Completed')} component={CompletedList} />
-          <Tab.Screen name={t('Cancelled')} component={CancelledList} />
-        </Tab.Navigator>
+        {/* Pending Booking Section */}
+        <View className="pb-20 ">
+          <Text className="mb-2 text-base font-semibold text-secondaryBlack">
+            Pending
+          </Text>
+          {pendingBookings.length === 0 && isLoading == false ? (
+            <View>
+              <Text className="mt-2 text-sm text-center text-primaryGrey">
+                {t('no any pending booking')}
+              </Text>
+            </View>
+          ) : (
+            <View></View>
+          )}
+          <FlatList
+            keyExtractor={(item: any) => item._id}
+            data={pendingBookings}
+            renderItem={({item}) => <OrderLabel item={item} />}
+            showsVerticalScrollIndicator={false}
+            scrollEnabled={false}
+            refreshing={refreshing}
+          />
+        </View>
       </View>
-    </SafeAreaView>
+    </ScrollView>
   );
-};
-
-//-------------------------------------------Ongoing orders screen
-
-const OngoingList: React.FC = () => {
-  const [bookings, setBookings] = useState([]);
-  const connection = useConnection();
-  const [isLoading, setLoading] = useState<boolean>(false);
-  const {t} = useTranslation();
-  const user = useUser();
-
-  //fetch Data From MongoDB
-  useFocusEffect(
-    useCallback(() => {
-      const fetchData = async () => {
-        setLoading(true);
-        try {
-          const res = await connection.get(
-            `bookings/ongoing/client/${user._id}`,
-          );
-          setBookings(res.data);
-        } catch (error) {
-          console.log('Error', error);
-        } finally {
-          setLoading(false);
-        }
-      };
-      fetchData();
-    }, [connection, user._id]),
-  );
-
-  //loading view when data set loading
-  if (isLoading) {
-    return (
-      <View className="justify-center flex-1 -mt-10 bg-primaryWhite">
-        <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
-      </View>
-    );
-  } else if (bookings.length === 0) {
-    return (
-      <View className="justify-center flex-1 -mt-10 bg-primaryWhite">
-        <Text className="font-bold text-center text-l">
-          {t('Empty Bookings')}
-        </Text>
-        <Text className="text-sm text-center">
-          {t('no any ongoing booking..')}
-        </Text>
-      </View>
-    );
-  } else {
-    return (
-      <View className="flex-1 pb-20 bg-primaryWhite">
-        <FlatList
-          //keyExtractor={item => item.id}
-          data={bookings}
-          renderItem={({item}) => <OrderLabel item={item} />}
-        />
-      </View>
-    );
-  }
-};
-
-//-------------------------------------------Completed orders screen
-
-const CompletedList: React.FC = () => {
-  const [bookings, setBookings] = useState([]);
-  const [isLoading, setLoading] = useState(true);
-  const connection = useConnection();
-  const {t} = useTranslation();
-  const user = useUser();
-
-  //fetch Data From MongoDB
-  useFocusEffect(
-    useCallback(() => {
-      const fetchData = async () => {
-        setLoading(true);
-        try {
-          const res = await connection.get(
-            `bookings/completed/client/${user._id}`,
-          );
-          setBookings(res.data);
-        } catch (error) {
-          console.log('Error', error);
-        } finally {
-          setLoading(false);
-        }
-      };
-      fetchData();
-    }, [connection, user._id]),
-  );
-
-  //loading view when data set loading
-  if (isLoading) {
-    return (
-      <View className="justify-center flex-1 -mt-10 bg-primaryWhite">
-        <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
-      </View>
-    );
-  } else if (bookings.length === 0) {
-    return (
-      <View className="justify-center flex-1 -mt-10 bg-primaryWhite">
-        <Text className="font-bold text-center text-l">
-          {t('Empty Bookings')}
-        </Text>
-        <Text className="text-sm text-center">
-          {t('no any completed booking..')}
-        </Text>
-      </View>
-    );
-  } else {
-    return (
-      <View className="h-[100vh] bg-primaryWhite">
-        <FlatList
-          //keyExtractor={item => item.id}
-          data={bookings}
-          renderItem={({item}) => <OrderLabel item={item} />}
-        />
-      </View>
-    );
-  }
-};
-
-//-------------------------------------------Cancelled orders screen
-
-const CancelledList: React.FC = () => {
-  const [bookings, setBookings] = useState([]);
-  const [isLoading, setLoading] = useState(true);
-  const connection = useConnection();
-  const {t} = useTranslation();
-  const user = useUser();
-
-  //fetch Data From MongoDB
-  useFocusEffect(
-    useCallback(() => {
-      const fetchData = async () => {
-        setLoading(true);
-        try {
-          const res = await connection.get(
-            `bookings/cancelled/client/${user._id}`,
-          );
-          setBookings(res.data);
-        } catch (error) {
-          console.log('Error', error);
-        } finally {
-          setLoading(false);
-        }
-      };
-      fetchData();
-    }, [connection, user._id]),
-  );
-
-  //loading view when data set loading
-  if (isLoading) {
-    return (
-      <View className="justify-center flex-1 -mt-10 bg-primaryWhite">
-        <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
-      </View>
-    );
-  } else if (bookings.length === 0) {
-    return (
-      <View className="justify-center flex-1 -mt-10 bg-primaryWhite">
-        <Text className="font-bold text-center text-l">
-          {t('Empty Bookings')}
-        </Text>
-        <Text className="text-sm text-center">
-          {t('no any cancelled booking..')}
-        </Text>
-      </View>
-    );
-  } else {
-    return (
-      <View className="h-[100vh] bg-primaryWhite">
-        <FlatList
-          //keyExtractor={item => item.id}
-          data={bookings}
-          renderItem={({item}) => <OrderLabel item={item} />}
-          refreshing={isLoading}
-        />
-      </View>
-    );
-  }
 };

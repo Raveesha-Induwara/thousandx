@@ -6,6 +6,7 @@ import { CreateInvoiceDto } from './dto/create-invoice.dto';
 import { v4 as uuid } from "uuid";
 import { Tasker, TaskerDocument } from '../db-module/schemas/tasker-user.schema';
 import { Client, ClientDocument } from '../db-module/schemas/client-user.schema';
+import { Booking,BookingDocument } from '../db-module/schemas/booking.schema';
 import { CounterService } from '../common/CounterService';
 import { UpdateInvoiceDto } from './dto/update-invoice.dto';
 
@@ -13,6 +14,9 @@ import { UpdateInvoiceDto } from './dto/update-invoice.dto';
 export class BookingInvoiceService {
 
     constructor(
+        @InjectModel(Booking.name)
+        private bookingModel:mongoose.Model<BookingDocument>,
+
         @InjectModel(BookingInvoice.name)
         private bookingInvoiceModel:mongoose.Model<BookingInvoiceDocument>,
 
@@ -24,6 +28,24 @@ export class BookingInvoiceService {
 
         private readonly counterService: CounterService,
     ){}
+
+    //calculate service fee
+    calculateServiceFee(subTotalPrice:number):number{
+        return subTotalPrice * 0.1;
+    }
+
+    //calculate total price
+    calculateTotalPrice(subTotalPrice:number,serviceFee:number,promoDiscount:number):number{
+        return subTotalPrice + serviceFee - promoDiscount;
+    }
+
+    //calculate promo discount
+    calculatePromoDiscount():number{
+        // if(promoCode === "NEWUSER"){
+        //     return subTotalPrice * 0.1;
+        // }
+        return 0;
+    }
 
     //create booking invoice
     async create(request:CreateInvoiceDto):Promise<BookingInvoice>{
@@ -45,11 +67,15 @@ export class BookingInvoiceService {
             bookingID: request.bookingID,
             customerID: request.customerID,
             taskerID: request.taskerID,
-            totalPrice: request.totalPrice,
+            subTotalPrice: request.subTotalPrice,
+            promoDiscount: this.calculatePromoDiscount(),
+            serviceFee: this.calculateServiceFee(request.subTotalPrice),
+            totalPrice:request.subTotalPrice +this.calculateServiceFee(request.subTotalPrice)   - this.calculatePromoDiscount(),
             items: request.items
         };
         console.log(newInvoice);
         const createdInvoice = await this.bookingInvoiceModel.create(newInvoice);
+        await this.bookingModel.findByIdAndUpdate(request.bookingID,{invoiceID:newInvoice._id}).exec();
         return createdInvoice.toJSON();
     }
 
@@ -57,7 +83,8 @@ export class BookingInvoiceService {
     async findById(id:string):Promise<BookingInvoice>{
         const Invoice = await this.bookingInvoiceModel.findById(id)
         .populate("taskerID", "", this.taskerModel)
-        .populate("customerID", "", this.clientModel);
+        .populate("customerID", "", this.clientModel)
+        .populate("bookingID", "", this.bookingModel);
         return Invoice.toJSON();
     }
 

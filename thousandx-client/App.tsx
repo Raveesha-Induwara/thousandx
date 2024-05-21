@@ -48,7 +48,10 @@ const theme = createTheme({
         error?: boolean;
         secondary?: boolean;
         default?: boolean;
+        custom?: boolean;
         secondaryTextColor?: string;
+        customColor?: string;
+        customTextColor?: string;
       },
       themeColor,
     ) => ({
@@ -64,6 +67,8 @@ const theme = createTheme({
           ? themeColor.colors.secondary
           : props.error
           ? themeColor.colors.white
+          : props.custom
+          ? props.customTextColor
           : themeColor.colors.secondary,
         fontSize: props.size === 'sm' ? 14 : 18,
         marginTop: Platform.OS === 'ios' ? 3 : 0,
@@ -78,16 +83,20 @@ const theme = createTheme({
           ? 0
           : props.error
           ? 0
+          : props.custom
+          ? 0
           : 1,
         borderColor: themeColor.colors.secondary,
         backgroundColor: props.primary
           ? themeColor.colors.primary
           : props.secondary
-          ? themeColor.colors.secondary //button color
+          ? themeColor.colors.secondary
           : props.error
           ? themeColor.colors.error
           : props.white
           ? themeColor.colors.white
+          : props.custom
+          ? props.customColor
           : themeColor.colors.white,
       },
     }),

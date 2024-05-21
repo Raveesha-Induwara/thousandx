@@ -38,6 +38,8 @@ import PrivacyPolicyScreen from '../screens/my-profile/PrivacyPolicyScreen.tsx';
 import TermsOfUseScreen from '../screens/my-profile/TermOfUseScreen.tsx';
 import FAQScreen from '../screens/my-profile/FAQScreen.tsx';
 import {RatingScreen} from '../screens/rating/RatingScreen.tsx';
+import {CompletedBookingDetailsScreen} from '../screens/bookingDetails/CompletedBookingDetailsScreen.tsx';
+import {BookingsHistoryScreen} from '../screens/bookings/BookingsHistoryScreen.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -48,6 +50,7 @@ export const RootNavigator: React.FC = () => {
       <Stack.Navigator
         initialRouteName="Splash"
         screenOptions={{
+          animation: 'slide_from_right',
           headerShown: true,
           headerStyle: {
             backgroundColor: Colors.PrimaryWhite,
@@ -56,7 +59,7 @@ export const RootNavigator: React.FC = () => {
           headerTintColor: Colors.PrimaryBlack,
           headerTitleAlign: 'center',
           headerTitleStyle: {
-            fontWeight: 'bold',
+            fontWeight: '500',
             color: Colors.PrimaryBlack,
           },
           //statusBarColor: Colors.PrimaryWhite,
@@ -169,6 +172,20 @@ export const RootNavigator: React.FC = () => {
           }}
         />
         <Stack.Screen
+          name="CompletedBookingDetails"
+          component={CompletedBookingDetailsScreen}
+          options={{
+            title: t('Booking Details '),
+          }}
+        />
+        <Stack.Screen
+          name="BookingsHistory"
+          component={BookingsHistoryScreen}
+          options={{
+            title: t('History'),
+          }}
+        />
+        <Stack.Screen
           name="Scheduling"
           component={SchedulingScreen}
           options={{
@@ -180,7 +197,7 @@ export const RootNavigator: React.FC = () => {
           name="OrderInvoice"
           component={OrderInvoiceScreen}
           options={{
-            title: t('OrderInvoice'),
+            title: t('Invoice'),
           }}
         />
         <Stack.Screen
@@ -266,7 +283,7 @@ export const RootNavigator: React.FC = () => {
           name="RatingScreen"
           component={RatingScreen}
           options={{
-            title: t('Rate the Service'),
+            title: t('Add Review'),
           }}
         />
       </Stack.Navigator>

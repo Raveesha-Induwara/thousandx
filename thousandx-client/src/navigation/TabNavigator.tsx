@@ -33,6 +33,7 @@ export const TabNavigator = () => {
         tabBarActiveTintColor: Colors.PrimaryBlack,
         headerShown: false,
         tabBarStyle: styles.tabBarStyle,
+        
 
         // eslint-disable-next-line react/no-unstable-nested-components
         tabBarIcon: ({focused, color}) => {
@@ -81,7 +82,7 @@ export const TabNavigator = () => {
           headerShadowVisible: true,
           tabBarLabel: t('Bookings'),
           headerTitleAlign: 'center',
-          headerTitleStyle: {fontSize: 22, fontWeight: 'bold'},
+          headerTitleStyle: {fontSize: 22, fontWeight: '500'},
         }}
       />
       <Tab.Screen

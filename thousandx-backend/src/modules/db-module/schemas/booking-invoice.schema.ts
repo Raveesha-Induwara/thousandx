@@ -9,7 +9,7 @@ export class BookingInvoice {
   @Prop({ required: true })
   _id: string;
  
-  @Prop({ required: true })
+  @Prop({ required: true,unique:true })
   invoiceID: string;
 
   @Prop({ required: true })
@@ -24,8 +24,17 @@ export class BookingInvoice {
   // @Prop({required:true,default:Date.now})
   // createdDate:Date;
 
-  @Prop({ required: true })
-  totalPrice: string;
+  @Prop({ required: true , default:0})
+  totalPrice: number;
+
+  @Prop({ required: true ,default:0})
+  subTotalPrice: number;
+
+  @Prop({ required: true ,default:0})
+  promoDiscount: number;
+
+  @Prop({ required: true ,default:0})
+  serviceFee: number;
 
   @Prop({ required: true, default: [] })
   items: [
@@ -33,7 +42,6 @@ export class BookingInvoice {
       itemName: string;
       Quantity: string;
       unitPrice: string;
-      totalPrice: string;
     },
   ];
 }
