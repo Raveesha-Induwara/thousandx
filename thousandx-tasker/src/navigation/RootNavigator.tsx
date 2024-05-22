@@ -1,31 +1,35 @@
 import React from 'react';
-import {NavigationContainer} from '@react-navigation/native';
-import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import {RootStackParamList} from './RootNavigation';
-import {Colors} from '../utils/Colors';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { RootStackParamList } from './RootNavigation';
+import { Colors } from '../utils/Colors';
 //screens
-import {WelcomeScreen} from '../screens/welcome/WelcomeScreen';
-import {SelectRoleScreen} from '../screens/signup/SelectRoleScreen';
-import {SignUpScreen} from '../screens/signup/SignUpScreen';
-import {SignInScreen} from '../screens/signin/SignInScreen';
-import {OnboardingScreen} from '../screens/splash/OnBoardingScreen';
-import {SignUpFormScreen} from '../screens/signup/SignUpFormScreen';
-import {VerificationScreen} from '../screens/mobile-verfication/verificationScreen';
-import {SplashScreen} from '../screens/splash/SplashScreen';
-import {TabNavigator} from './TabNavigator';
-import {TestScreen} from '../screens/Test/TestScreen';
-import {TaskDetailsScreen} from '../screens/task-details/TaskDetailsScreen';
-import {useTranslation} from 'react-i18next';
-import {ChatScreen} from '../screens/chat/ChatScreen';
+import { WelcomeScreen } from '../screens/welcome/WelcomeScreen';
+import { SelectRoleScreen } from '../screens/signup/SelectRoleScreen';
+import { SignUpScreen } from '../screens/signup/SignUpScreen';
+import { SignInScreen } from '../screens/signin/SignInScreen';
+import { OnboardingScreen } from '../screens/splash/OnBoardingScreen';
+import { SignUpFormScreen } from '../screens/signup/SignUpFormScreen';
+import { VerificationScreen } from '../screens/mobile-verfication/verificationScreen';
+import { SplashScreen } from '../screens/splash/SplashScreen';
+import { TabNavigator } from './TabNavigator';
+import { TestScreen } from '../screens/Test/TestScreen';
+import { TaskDetailsScreen } from '../screens/task-details/TaskDetailsScreen';
+import { useTranslation } from 'react-i18next';
+import { ChatScreen } from '../screens/chat/ChatScreen';
+import { ServiceDetailsScreen } from '../screens/profile/ServiceDetails';
+import { ProfileScreen } from '../screens/profile/ProfileScreen';
+import { IndividualServiceDetailsScreen } from '../screens/profile/IndividualServiceDetailsScreen';
+import { BusinessServiceDetailsScreen } from '../screens/profile/BusinessServiceDetailsScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export const RootNavigator: React.FC = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Splash"
+        initialRouteName="Welcome"
         screenOptions={{
           headerShown: true,
           headerStyle: {
@@ -124,6 +128,34 @@ export const RootNavigator: React.FC = () => {
           component={ChatScreen}
           options={{
             title: t('Chat'),
+          }}
+        />
+        <Stack.Screen
+          name="ServiceDetails"
+          component={ServiceDetailsScreen}
+          options={{
+            title: t('Service Details'),
+          }}
+        />
+        <Stack.Screen
+          name="IndividualServiceDetails"
+          component={IndividualServiceDetailsScreen}
+          options={{
+            title: t('Individual Service Details'),
+          }}
+        />
+        <Stack.Screen
+          name="BusinessServiceDetails"
+          component={BusinessServiceDetailsScreen}
+          options={{
+            title: t('Business Service Details'),
+          }}
+        />
+        <Stack.Screen
+          name="Profile"
+          component={ProfileScreen}
+          options={{
+            title: t('Service Details'),
           }}
         />
 

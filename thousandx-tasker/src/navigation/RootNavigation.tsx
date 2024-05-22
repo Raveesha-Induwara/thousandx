@@ -13,7 +13,7 @@ export type RootStackParamList = {
   //   Notification: undefined;
   ChatScreen: {phone: string};
   ChatList: {phone: string};
-  Tab: undefined;
+  Tab: {role: 'individual' | 'business'};
   TaskDetails: {taskId: string};
   Splash: undefined;
   OnBoarding: undefined;
@@ -21,8 +21,14 @@ export type RootStackParamList = {
   SignIn: undefined;
   SignUp: undefined;
   SelectRole: undefined;
+  // TabNavigator: {role: 'individual' | 'business'};
+  Profile: {role: 'individual' | 'business'};
+  IndividualServiceDetails: undefined;
+  BusinessServiceDetails: undefined;
   SignUpForm: {role: 'individual' | 'business'};
   Verification: {phone: string; mode: 'login' | 'signup'};
+  ServiceDetails:undefined;
+
   // };
   // RecoverAccount: undefined;
   // EmailVerification: {mail: string};

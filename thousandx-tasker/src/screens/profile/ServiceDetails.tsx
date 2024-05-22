@@ -77,30 +77,6 @@ export const ServiceDetailsScreen: Screen<'ServiceDetails'> = () => {
     [connection, getMasterDataValue, navigation, user.phone],
   );
 
-  // Back handler function
-  // Stop Going back from Select Area to Login
-  // const handlerBackPress = () => {
-  //   Alert.alert('Exit from App', 'Are you sure want to exit?', [
-  //     {
-  //       text: 'Cancel',
-  //       onPress: () => null,
-  //       style: 'cancel',
-  //     },
-  //     {
-  //       text: 'Exit',
-  //       onPress: () => BackHandler.exitApp(),
-  //     },
-  //   ]);
-  //   return true;
-  // };
-
-  // useFocusEffect(() => {
-  //   BackHandler.addEventListener('hardwareBackPress', handlerBackPress);
-  //   return () => {
-  //     BackHandler.removeEventListener('hardwareBackPress', handlerBackPress);
-  //   };
-  // });
-
   return (
     <SafeAreaView className="flex-1">
       <StatusBar backgroundColor={Colors.PrimaryWhite} />
