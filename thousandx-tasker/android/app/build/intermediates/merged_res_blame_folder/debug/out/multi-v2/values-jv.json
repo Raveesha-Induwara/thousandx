@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "lk.thousandx.tasker.app-mergeDebugResources-35:/values-jv/values-jv.xml",
+            "outputFile": "lk.thousandx.tasker.app-mergeDebugResources-39:/values-jv/values-jv.xml",
             "map": [
                 {
                     "source": "C:\\Users\\avishka\\.gradle\\caches\\transforms-3\\65f520f887f0d0f390437980af8cd371\\transformed\\jetified-react-android-0.73.1-debug\\res\\values-jv\\values-jv.xml",

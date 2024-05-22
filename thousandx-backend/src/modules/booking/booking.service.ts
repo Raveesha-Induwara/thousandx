@@ -124,12 +124,13 @@ export class BookingService {
   }
 
   //Tasker App API
-  //get all listed ongoing bookings
+  //get all listed ongoing booking requests
   async findAllOngoingRequestedWithClient(id: string): Promise<Booking[]> {
     const bookings = await this.bookingModel
       .find({ status: "ongoing", taskerID: id, isAccepted: false })
       .populate("clientID", "", this.clientModel)
       .exec();
+    
     return bookings.map((d) => d.toJSON());
   }
 
@@ -148,6 +149,7 @@ export class BookingService {
       .find({ status: "completed", taskerID: id })
       .populate("clientID", "", this.clientModel)
       .exec();
+      console.log(bookings);
     return bookings.map((d) => d.toJSON());
   }
 
@@ -171,9 +173,18 @@ export class BookingService {
 
   async getAcceptedBookings(id: string, date: string): Promise<Array<Booking>> {
     const bookings = await this.bookingModel
-      .find({ taskerID: id, isAccepted: true, scheduledDate: date })
+      .find({ taskerID: id, isAccepted: true, scheduledDate: date,status: "ongoing"})
       .populate("clientID", "", this.clientModel)
       .exec();
     return bookings.map((d) => d.toJSON());
   }
+
+  //get all listed ongoing bookings schedule date
+  async getOngoingBookingsDates(id:string): Promise<Array<String>> {
+    const bookings = await this.bookingModel
+      .find({ taskerID:id,status: "ongoing",isAccepted: true},{_id:0,scheduledDate:1})
+      .exec();
+    return bookings.map((d) => d.toJSON());
+  }
+
 }

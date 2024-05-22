@@ -1,21 +1,33 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import {
   View,
-  TouchableOpacity,
   StatusBar,
   Dimensions,
   ScrollView,
-  Pressable,
+  ActivityIndicator,
 } from 'react-native';
 import {Image, Text} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
-import i18next from 'i18next';
 import {Colors} from '../../utils/Colors';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import {useState} from 'react';
-import {ReviewDetails} from '../../data/ReviewDetails';
-import Icon from 'react-native-vector-icons/FontAwesome6';
-import StarRating, {StarRatingDisplay} from 'react-native-star-rating-widget';
+import {StarRatingDisplay} from 'react-native-star-rating-widget';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
+import {Screen} from '../../navigation/RootNavigation';
+
+interface review {
+  _id: string;
+  taskerID: string;
+  bookingID: string;
+  clientID: {
+    firstName: string;
+    lastName: string;
+    profilePic: string;
+  };
+  comment: string;
+  rate: number;
+  date: string;
+}
 
 // Get screen dimension
 const screenHeight = Dimensions.get('window').height;
@@ -23,134 +35,141 @@ const screenWidth = Dimensions.get('window').width;
 
 // RPW and RPH are functions to set responsive width and height
 const RPH = (percentage: number) => {
-  return (percentage / 100) * screenWidth;
+  return (percentage / 100) * screenHeight;
 };
 
 const RPW = (percentage: number) => {
   return (percentage / 100) * screenWidth;
 };
 
-const ReviewScreen = () => {
+export const ReviewScreen: Screen<'Reviews'> = () => {
+  const user = useUser();
   const {t} = useTranslation();
-
-  const changeLanguage = (language: string) => {
-    i18next.changeLanguage(language);
-  };
-
+  const connection = useConnection();
   const Tab = createMaterialTopTabNavigator();
-  const [topReviews, setTopReviews] = useState([]);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [topReviews, setTopReviews] = useState<Array<object>>([]);
+  const [reviewList, setReviewList] = useState<Array<object>>([]);
+
+  //console.log('------------', reviewList);
 
   const getTopReviews = (data: any) => {
-    let reviews = data.filter((item: any) => item.rating >= 4);
-    //setTopReviews(reviews);
-    console.log('Top reviews', reviews);
+    let reviews = data.filter((item: any) => item.rate >= 4);
+    setTopReviews(reviews);
     return reviews;
   };
 
-  const AboutList = () => {
+  // Get reviews list
+  useEffect(() => {
+    try {
+      const res = connection.get(`reviews/${user._id}`);
+      res.then(response => {
+        setReviewList(response.data);
+        getTopReviews(response.data);
+      });
+    } catch (e) {
+      console.log(e);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [connection, user._id]);
+
+  const renderReviewList = (list: any) => {
     return (
       <ScrollView
         className="flex-1 h-[100vh] bg-white pt-5 "
         showsVerticalScrollIndicator={false}>
-        {getTopReviews(ReviewDetails).map((item: any) => (
-          <View className="border-b border-black mb-5 p-5">
-            <View className="flex flex-row space-x-2">
-              <Image
-                className="h-6 w-6  rounded-full "
-                source={item.profilePhoto}
-              />
-              <Text className="text-sm font-semibold">{item.clientName}</Text>
-            </View>
-            <View className="pt-2 flex flex-row space-x-1">
-              <Text className="text-sm text-primaryYellow font-bold">
-                {item.rating}
-              </Text>
-              <StarRatingDisplay rating={item.rating} starSize={20} />
-            </View>
-            <Text className="text-sm pt-2">{item.comment}</Text>
-            <View className="flex flex-row justify-between pt-2">
-              <Text className="text-primaryGrey text-xs">{item.time}</Text>
-              <Pressable>
-                <Icon name="heart" color={Colors.SecondaryRed} size={20} />
-              </Pressable>
-            </View>
+        {list.length === 0 ? (
+          <View className="justify-center mt-10">
+            <Text className="text-sm text-center">No any top reviews</Text>
           </View>
-        ))}
+        ) : (
+          list.map((item: review) => (
+            <View className="border-b border-black mb-5 p-5">
+              <View className="flex flex-row">
+                <Image
+                  className="h-10 w-10  rounded-full"
+                  source={{
+                    uri:
+                      item.clientID.profilePic === undefined
+                        ? 'src/assets/app-images/emptyProfile.jpg'
+                        : item.clientID.profilePic,
+                  }}
+                />
+                <View className="justify-center ml-4">
+                  <Text className="text-sm font-semibold">
+                    {item.clientID.firstName} {item.clientID.lastName}
+                  </Text>
+                  <View className="flex flex-row">
+                    <Text className="text-sm text-primaryYellow font-bold">
+                      {item.rate}
+                    </Text>
+                    <StarRatingDisplay rating={item.rate} starSize={20} />
+                  </View>
+                </View>
+              </View>
+              <Text className="text-sm pt-2">{item.comment}</Text>
+              <View className="flex flex-row justify-between pt-2">
+                <Text className="text-primaryGrey text-xs">{item.date}</Text>
+              </View>
+            </View>
+          ))
+        )}
       </ScrollView>
     );
   };
 
-  const Reviews = () => {
+  // Render loading indicator while initial data is loading
+  if (isLoading) {
     return (
-      <ScrollView
-        className="flex-1 h-[100vh] bg-white pt-5 "
-        showsVerticalScrollIndicator={false}>
-        {ReviewDetails.map((item: any) => (
-          <View className="border-b border-black mb-5 p-5">
-            <View className="flex flex-row space-x-2">
-              <Image
-                className="h-6 w-6  rounded-full "
-                source={item.profilePhoto}
-              />
-              <Text className="text-sm font-semibold">{item.clientName}</Text>
-            </View>
-            <View className="pt-2 flex flex-row space-x-1">
-              <Text className="text-sm text-primaryYellow font-bold">
-                {item.rating}
-              </Text>
-              <StarRatingDisplay rating={item.rating} starSize={20} />
-            </View>
-            <Text className="text-sm pt-2">{item.comment}</Text>
-            <View className="flex flex-row justify-between pt-2">
-              <Text className="text-primaryGrey text-xs">{item.time}</Text>
-              <Pressable>
-                <Icon name="heart" color={Colors.SecondaryRed} size={20} />
-              </Pressable>
-            </View>
-          </View>
-        ))}
-      </ScrollView>
-    );
-  };
-
-  return (
-    <View className="flex-1 bg-primaryWhite">
-      <StatusBar
-        barStyle={'dark-content'}
-        backgroundColor={Colors.PrimaryWhite}
-      />
-
-      {/* Top Tab Navigator */}
-      <View className="flex-1 -mt-10 pt-20" style={{marginHorizontal: RPW(5)}}>
-        <Tab.Navigator
-          initialRouteName={t('About')}
-          initialLayout={{width: RPW(100), height: RPH(50)}}
-          screenOptions={{
-            tabBarActiveTintColor: Colors.SecondaryBlue,
-            tabBarLabelStyle: {
-              fontSize: 16,
-              letterSpacing: 0.5,
-              fontWeight: 'bold',
-              textTransform: 'none',
-            },
-            tabBarInactiveTintColor: Colors.PrimaryBlack,
-            tabBarStyle: {
-              marginTop: 0,
-              elevation: 0,
-              shadowColor: Colors.PrimaryWhite,
-            },
-
-            tabBarItemStyle: {},
-            tabBarIndicatorStyle: {height: 1},
-            tabBarPressColor: Colors.PrimaryLightGrey,
-            tabBarPressOpacity: 0.2,
-          }}>
-          <Tab.Screen name={t('Top')} component={AboutList} />
-          <Tab.Screen name={t('All')} component={Reviews} />
-        </Tab.Navigator>
+      <View className="flex-1 justify-center">
+        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
       </View>
-    </View>
-  );
-};
+    );
+  } else {
+    return (
+      <View className="flex-1 bg-primaryWhite">
+        <StatusBar
+          barStyle={'dark-content'}
+          backgroundColor={Colors.PrimaryWhite}
+        />
 
-export default ReviewScreen;
+        {/* Top Tab Navigator */}
+        <View className="flex-1 mt-5" style={{marginHorizontal: RPW(6)}}>
+          <Tab.Navigator
+            initialRouteName={t('About')}
+            initialLayout={{width: RPW(100), height: RPH(50)}}
+            screenOptions={{
+              tabBarActiveTintColor: Colors.SecondaryBlue,
+              tabBarLabelStyle: {
+                fontSize: 16,
+                letterSpacing: 0.5,
+                fontWeight: 'bold',
+                textTransform: 'none',
+              },
+              tabBarInactiveTintColor: Colors.PrimaryBlack,
+              tabBarStyle: {
+                marginTop: 0,
+                elevation: 0,
+                shadowColor: Colors.PrimaryWhite,
+              },
+
+              tabBarItemStyle: {},
+              tabBarIndicatorStyle: {height: 1},
+              tabBarPressColor: Colors.PrimaryLightGrey,
+              tabBarPressOpacity: 0.2,
+            }}>
+            <Tab.Screen
+              name={t('Top Reviews')}
+              component={() => renderReviewList(topReviews)}
+            />
+            <Tab.Screen
+              name={t('All reviews')}
+              component={() => renderReviewList(reviewList)}
+            />
+          </Tab.Navigator>
+        </View>
+      </View>
+    );
+  }
+};

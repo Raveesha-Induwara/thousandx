@@ -22,7 +22,7 @@ import {FinancialDetailsScreen} from '../screens/profile/FinancialDetailsScreen'
 import {EditFinancialDetailsScreen} from '../screens/profile/EditFinancialDetails';
 import LanguageSelectionScreen from '../screens/profile/LanguageSelectionScreen';
 import {PersonalDetailsScreen} from '../screens/profile/PersonalDetailsScreen';
-import ReviewScreen from '../screens/profile/ReviewScreen';
+import {ReviewScreen} from '../screens/profile/ReviewScreen';
 import {ServiceDetailsScreen} from '../screens/profile/ServiceDetails';
 import {TaskDetailsScreen} from '../screens/task-details/TaskDetailsScreen';
 import { TaskHistoryScreen } from '../screens/tasks/TaskHistoryScreen';
@@ -35,7 +35,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Tab"
+        initialRouteName="Splash"
         screenOptions={{
           headerShown: true,
           headerStyle: {

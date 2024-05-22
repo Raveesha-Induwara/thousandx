@@ -1,16 +1,31 @@
 import React, {useState, useEffect} from 'react';
-import {View, StatusBar, ActivityIndicator, Alert} from 'react-native';
-import {GiftedChat, IMessage} from 'react-native-gifted-chat';
+import {
+  View,
+  StatusBar,
+  ActivityIndicator,
+  Alert,
+  TouchableOpacity,
+} from 'react-native';
+import {GiftedChat, IMessage, Actions} from 'react-native-gifted-chat';
 import {initializeApp} from 'firebase/app';
 import {getDatabase, ref, onValue, push, off, get} from 'firebase/database';
+import {
+  getStorage,
+  ref as storageRef,
+  uploadBytes,
+  getDownloadURL,
+} from 'firebase/storage';
 import {useTranslation} from 'react-i18next';
+import {launchImageLibrary, launchCamera} from 'react-native-image-picker';
 import {Screen} from '../../navigation/RootNavigation';
 import {useUser} from '@sezenta/react-native-connection';
 import {Colors} from '../../utils/Colors';
 import firebaseConfig from './firebaseConfig';
+import Icon from 'react-native-vector-icons/AntDesign';
 
 // Initialize Firebase
 const firebaseApp = initializeApp(firebaseConfig);
+const storage = getStorage(firebaseApp);
 
 export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
   const otherUser = route.params.phone;
@@ -20,16 +35,13 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Define chat IDs for both users
     const chatId1 = `${currentUser.phone}/${otherUser}`;
     const chatId2 = `${otherUser}/${currentUser.phone}`;
-    // Reference to messages for both chat IDs
     const messagesRef1 = ref(getDatabase(firebaseApp), `messages/${chatId1}`);
     const messagesRef2 = ref(getDatabase(firebaseApp), `messages/${chatId2}`);
-    // Callback function to handle new messages
+
     const onMessage = (snapshot: any) => {
       if (snapshot.val()) {
-        // Convert Firebase snapshot to an array of messages
         const messageArray: IMessage[] = Object.values(snapshot.val()).map(
           (message: any) => ({
             _id: message.timestamp,
@@ -38,13 +50,14 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
             user: {
               _id: message.senderId,
             },
+            image: message.imageUrl || null,
           }),
         );
-        setMessages(messageArray.reverse()); // Reverse the order of messages array
+        setMessages(messageArray.reverse());
       }
-      setLoading(false); // Set loading to false when messages are loaded
+      setLoading(false);
     };
-    // Set up listeners to track changes in both chat threads
+
     onValue(messagesRef1, onMessage);
     onValue(messagesRef2, onMessage);
 
@@ -53,17 +66,18 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
       off(messagesRef2, 'value');
     };
   }, [currentUser.phone, otherUser]);
-  // Function to send a new message
+
   const onSend = (newMessages: IMessage[] = []) => {
     const newMessage = newMessages[0];
     const messageToSend = {
-      text: newMessage.text,
+      text: newMessage.text || '',
       timestamp:
         newMessage.createdAt instanceof Date
           ? newMessage.createdAt.getTime()
           : newMessage.createdAt,
       senderId: currentUser.phone,
       receiverId: otherUser,
+      imageUrl: newMessage.image || '',
     };
 
     const chatId1 = `${currentUser.phone}/${otherUser}`;
@@ -71,40 +85,33 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
 
     const chatRef1 = ref(getDatabase(firebaseApp), `messages/${chatId1}`);
     const chatRef2 = ref(getDatabase(firebaseApp), `messages/${chatId2}`);
-    // Check if chat exists for the sender
+
     get(chatRef1)
       .then(snapshot1 => {
         if (snapshot1.exists()) {
-          // Chat exists, push message to the existing chat
           push(chatRef1, messageToSend)
             .then(() => console.log('Message sent successfully'))
             .catch(error => {
               console.error('Error sending message:', error);
-              // Display error message if message fails to send
               Alert.alert('Error', 'Failed to send message', [{text: 'OK'}]);
             });
         } else {
-          // Check if chat exists for the receiver
           get(chatRef2)
             .then(snapshot2 => {
               if (snapshot2.exists()) {
-                // Chat exists, push message to the existing chat
                 push(chatRef2, messageToSend)
                   .then(() => console.log('Message sent successfully'))
                   .catch(error => {
                     console.error('Error sending message:', error);
-                    // Display error message if message fails to send
                     Alert.alert('Error', 'Failed to send message', [
                       {text: 'OK'},
                     ]);
                   });
               } else {
-                // Create a new chat node and push the message
                 push(chatRef1, messageToSend)
                   .then(() => console.log('Message sent successfully'))
                   .catch(error => {
                     console.error('Error sending message:', error);
-                    // Display error message if message fails to send
                     Alert.alert('Error', 'Failed to send message', [
                       {text: 'OK'},
                     ]);
@@ -118,6 +125,102 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
       })
       .catch(error => console.error('Error checking sender chat:', error));
   };
+
+  const handleImageUpload = async (uri: string) => {
+    if (!uri) {
+      Alert.alert('Error', 'Invalid image URI', [{text: 'OK'}]);
+      return;
+    }
+
+    const fileName = uri.substring(uri.lastIndexOf('/') + 1);
+    const storageReference = storageRef(storage, `images/${fileName}`);
+
+    try {
+      const response = await fetch(uri);
+      const blob = await response.blob();
+
+      const snapshot = await uploadBytes(storageReference, blob);
+      const downloadURL = await getDownloadURL(snapshot.ref);
+
+      onSend([
+        {
+          _id: new Date().getTime(),
+          text: '',
+          createdAt: new Date(),
+          user: {
+            _id: currentUser.phone,
+          },
+          image: downloadURL,
+        },
+      ]);
+    } catch (error) {
+      console.error('Error uploading image:', error);
+      Alert.alert('Error', 'Failed to upload image', [{text: 'OK'}]);
+    }
+  };
+
+  const pickImage = async () => {
+    console.log('Opening gallery...');
+    launchImageLibrary({mediaType: 'mixed', quality: 0.7}, response => {
+      console.log('Gallery response:', response);
+      if (
+        response.didCancel ||
+        !response.assets ||
+        response.assets.length === 0
+      ) {
+        console.log('No image selected or cancelled');
+        Alert.alert('Error', 'No image selected', [{text: 'OK'}]);
+        return;
+      }
+      if (response.assets[0].uri) {
+        console.log('Selected image URI:', response.assets[0].uri);
+        handleImageUpload(response.assets[0].uri);
+      } else {
+        console.log('Invalid image URI');
+        Alert.alert('Error', 'Invalid image URI', [{text: 'OK'}]);
+      }
+    });
+  };
+
+  //lunch camera should be applied as selection not yet added
+  const takePhoto = async () => {
+    console.log('Opening camera...');
+    launchCamera({mediaType: 'photo', quality: 0.7}, response => {
+      console.log('Camera response:', response);
+      if (
+        response.didCancel ||
+        !response.assets ||
+        response.assets.length === 0
+      ) {
+        console.log('No photo taken or cancelled');
+        Alert.alert('Error', 'No photo taken', [{text: 'OK'}]);
+        return;
+      }
+      if (response.assets[0].uri) {
+        console.log('Taken photo URI:', response.assets[0].uri);
+        handleImageUpload(response.assets[0].uri);
+      } else {
+        console.log('Invalid photo URI');
+        Alert.alert('Error', 'Invalid photo URI', [{text: 'OK'}]);
+      }
+    });
+  };
+
+  const renderActions = (props: any) => (
+    <Actions
+      {...props}
+      options={{
+        'Choose From Library': () => pickImage(),
+        'Take Photo': () => takePhoto(),
+      }}
+      // eslint-disable-next-line react/no-unstable-nested-components
+      icon={() => (
+        <TouchableOpacity onPress={() => pickImage()}>
+          <Icon name="camera" size={28} color={Colors.PrimaryBlack} />
+        </TouchableOpacity>
+      )}
+    />
+  );
 
   if (loading) {
     return (
@@ -140,8 +243,9 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
           _id: currentUser.phone,
         }}
         placeholder={t('Type your message')}
-        alwaysShowSend={true} // Set alwaysShowSend prop to true
-        isTyping={true} // Enable the is typing indicator
+        alwaysShowSend={true}
+        isTyping={true}
+        renderActions={renderActions}
       />
     </View>
   );

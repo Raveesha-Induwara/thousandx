@@ -67,12 +67,19 @@ export const CalenderScreen = () => {
     };
   });
 
+  const dates = [
+    {scheduledDate: '2024-05-01'},
+    {scheduledDate: '2024-05-02'},
+    {scheduledDate: '2024-05-04'},
+  ];
+
   return (
     <ScrollView keyboardShouldPersistTaps={'handled'} className="bg-white">
       <StatusBar
         backgroundColor={Colors.PrimaryWhite}
         barStyle={'dark-content'}
       />
+
       <View className="flex-1 pb-10">
         {/* Calendar component */}
         <Calendar
@@ -88,7 +95,6 @@ export const CalenderScreen = () => {
             },
           }}
         />
-
         {/* render necessary component for a given date */}
         <View className="mt-2 mb-10">
           {/* component to render when there is no schedules for a given date */}

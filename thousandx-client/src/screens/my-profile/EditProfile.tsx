@@ -110,6 +110,7 @@ export const EditProfile = () => {
     },
     [connection, form, navigation, user.phone],
   );
+
   // Render loading indicator while initial data is loading
   if (isLoading) {
     return (

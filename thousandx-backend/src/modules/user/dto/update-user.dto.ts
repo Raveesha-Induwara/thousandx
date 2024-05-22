@@ -97,6 +97,14 @@ export class UpdateTaskerDto {
   @IsOptional()
   @IsString()
   serviceType?: string;
+
+  @IsOptional()
+  @IsString()
+  serviceCategory?: string;
+
+  @IsOptional()
+  @IsString()
+  subServiceCategory?: string;
 }
 
 export class UpdateAdminDto {

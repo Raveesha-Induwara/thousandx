@@ -43,6 +43,10 @@
   "Booking Succesfully Accepted":"Booking Succesfully Accepted",
   "Add Invoice":"Add Invoice",
   "Update":"Update",
-  "Accept Booking":"Accept Booking"
+  "Accept Booking":"Accept Booking",
+    "Full Name": "සම්පූර්ණ නම",
+    "Email": "විද්යුත් තැපැල් ලිපිනය",
+    "Home town": "නගරය",
+    "Reviews & Ratings": ""
   }
 }

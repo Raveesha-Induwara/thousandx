@@ -95,7 +95,7 @@ export const TaskLabel: React.FC<{item: task}> = ({item}) => {
                   alignContent: 'center',
                 }}
               />
-              <Text className="text-sm font-medium text-SecondaryGreen text-primaryGrey">
+              <Text className="text-sm font-medium text-primaryGrey">
                 {' '}
                 {city}{' '}
               </Text>
