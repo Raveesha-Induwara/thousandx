@@ -25,6 +25,8 @@ import {PersonalDetailsScreen} from '../screens/profile/PersonalDetailsScreen';
 import ReviewScreen from '../screens/profile/ReviewScreen';
 import {ServiceDetailsScreen} from '../screens/profile/ServiceDetails';
 import {TaskDetailsScreen} from '../screens/task-details/TaskDetailsScreen';
+import { TaskHistoryScreen } from '../screens/tasks/TaskHistoryScreen';
+import { CompletedTaskDetailsScreen } from '../screens/task-details/CompletedTaskDetailsScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -44,7 +46,7 @@ export const RootNavigator: React.FC = () => {
           headerTintColor: Colors.PrimaryBlack,
           headerTitleAlign: 'center',
           headerTitleStyle: {
-            fontWeight: 'bold',
+            fontWeight: '500',
           },
           //statusBarColor: Colors.PrimaryBlue,
         }}>
@@ -121,9 +123,27 @@ export const RootNavigator: React.FC = () => {
           }}
         />
         <Stack.Screen
+          name="TaskHistory"
+          component={TaskHistoryScreen}
+          options={{
+            animation: 'slide_from_right',
+            headerTitle: 'History',
+          }}
+        />
+        <Stack.Screen
           name="TaskDetails"
           component={TaskDetailsScreen}
           options={{
+            animation: 'slide_from_right',
+            headerTitle: 'Task Details',
+          }}
+        />
+
+<Stack.Screen
+          name="CompletedTaskDetails"
+          component={CompletedTaskDetailsScreen}
+          options={{
+            animation: 'slide_from_right',
             headerTitle: 'Task Details',
           }}
         />
@@ -146,6 +166,7 @@ export const RootNavigator: React.FC = () => {
           name="BookingInvoice"
           component={BookingInvoiceScreen}
           options={{
+            animation: 'slide_from_right',
             title: t('Invoice'),
           }}
         />

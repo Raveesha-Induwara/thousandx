@@ -27,7 +27,7 @@ const ChatDisplayScreen = () => {
 
   useEffect(() => {
     // Fetch chats for the current user from Firebase
-    const chatsRef = ref(getDatabase(), 'messages'); // Reference to the Firebase Realtime Database location for fetching chats of the current user
+    const chatsRef = ref(getDatabase(), `messages`); // Reference to the Firebase Realtime Database location for fetching chats of the current user
     onValue(chatsRef, snapshot => {
       if (snapshot.val()) {
         const chatsData = snapshot.val(); // Extract the data from the snapshot, representing chats for the current user
@@ -95,7 +95,7 @@ const ChatDisplayScreen = () => {
     <TouchableOpacity
       onPress={() => navigateToChat(item.id)}
       onLongPress={() => deleteChat(item.id)}>
-      <View className="bg-primaryWhite p-5 mb-3 rounded-lg border-gray-400 border-2 shadow-black">
+      <View className="p-5 mb-3 border-2 border-gray-400 rounded-lg bg-primaryWhite shadow-black">
         <Text>{item.id}</Text>
         {/* You can display additional information about the chat, such as the last message */}
       </View>
@@ -105,7 +105,7 @@ const ChatDisplayScreen = () => {
   // Loading state UI
   if (loading) {
     return (
-      <View className="flex-1 justify-center items-center">
+      <View className="items-center justify-center flex-1">
         <ActivityIndicator size="large" color={Colors.PrimaryBlack} />
       </View>
     );
@@ -113,7 +113,7 @@ const ChatDisplayScreen = () => {
 
   // Main UI
   return (
-    <View className="flex-1 bg-primaryWhite pt-3 px-3">
+    <View className="flex-1 px-3 pt-3 bg-primaryWhite">
       <FlatList
         data={chats}
         renderItem={renderChatItem}

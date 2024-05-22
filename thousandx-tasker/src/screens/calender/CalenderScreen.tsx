@@ -14,8 +14,7 @@ import {Calendar} from 'react-native-calendars';
 import {useState} from 'react';
 import {Colors} from '../../utils/Colors';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
-import {AcceptedTaskLabel} from '../../components/task-label/AcceptedLabel';
-
+import {TaskLabel} from '../../components/task-label/TaskLabel';
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
 
@@ -95,7 +94,7 @@ export const CalenderScreen = () => {
           {/* component to render when there is no schedules for a given date */}
           {jobList.length === 0 ? (
             <View
-              className="mt-12 items-center"
+              className="items-center mt-12"
               style={{marginHorizontal: RPW(6)}}>
               <Text>{t('No accepted jobs available!')}</Text>
             </View>
@@ -104,14 +103,14 @@ export const CalenderScreen = () => {
               {/* render the schedules for a given date */}
               <ScrollView>
                 {isLoading ? (
-                  <View className="justify-center items-center ">
+                  <View className="items-center justify-center ">
                     <ActivityIndicator
                       size={'small'}
                       color={Colors.PrimaryBlack}
                     />
                   </View>
                 ) : (
-                  jobList.map((item: any) => <AcceptedTaskLabel item={item} />)
+                  jobList.map((item: any) => <TaskLabel item={item} />)
                 )}
               </ScrollView>
             </View>

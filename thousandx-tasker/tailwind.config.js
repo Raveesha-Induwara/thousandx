@@ -37,6 +37,9 @@ module.exports = {
         SecondaryBlue: {
           DEFAULT: '#EFEFFA',
         },
+        SecondaryGreen: {
+          DEFAULT: '#00889C',
+        },
       },
       flex: {
         0.2: '0.2',

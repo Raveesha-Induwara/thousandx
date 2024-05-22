@@ -29,10 +29,7 @@ export class BookingInvoiceService {
         private readonly counterService: CounterService,
     ){}
 
-    //calculate service fee
-    calculateServiceFee(subTotalPrice:number):number{
-        return subTotalPrice * 0.1;
-    }
+
 
     //calculate total price
     calculateTotalPrice(subTotalPrice:number,serviceFee:number,promoDiscount:number):number{
@@ -69,8 +66,8 @@ export class BookingInvoiceService {
             taskerID: request.taskerID,
             subTotalPrice: request.subTotalPrice,
             promoDiscount: this.calculatePromoDiscount(),
-            serviceFee: this.calculateServiceFee(request.subTotalPrice),
-            totalPrice:request.subTotalPrice +this.calculateServiceFee(request.subTotalPrice)   - this.calculatePromoDiscount(),
+            serviceFee:request.serviceFee,
+            totalPrice:request.subTotalPrice + request.serviceFee  - this.calculatePromoDiscount(),
             items: request.items
         };
         console.log(newInvoice);

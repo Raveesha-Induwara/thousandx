@@ -40,6 +40,9 @@
     "First name is required": "මුල් නම අවශ්ය වේ",
     "Last name is required": "අවසාන නම අවශ්ය වේ",
     "Accepted":"Accepted",
-  "Booking Succesfully Accepted":"Booking Succesfully Accepted"
+  "Booking Succesfully Accepted":"Booking Succesfully Accepted",
+  "Add Invoice":"Add Invoice",
+  "Update":"Update",
+  "Accept Booking":"Accept Booking"
   }
 }

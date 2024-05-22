@@ -1,31 +1,55 @@
 
-import {IsArray, IsNumber, IsOptional, IsString} from "class-validator";
+import { ApiProperty } from "@nestjs/swagger";
+import {IsArray, IsNumber, IsOptional} from "class-validator";
 
 export class UpdateInvoiceDto{
+    toJSON(): import("../../db-module/schemas/booking-invoice.schema").BookingInvoice | PromiseLike<import("../../db-module/schemas/booking-invoice.schema").BookingInvoice> {
+        throw new Error('Method not implemented.');
+    }
 
-    @IsString()
-    @IsOptional()
-    bookingID:string;
+    // @IsString()
+    // @ApiProperty()
+    // @IsOptional()
+    // bookingID:string;
 
-    @IsString()
-    @IsOptional()
-    customerID:string;
+    // @IsString()
+    // @ApiProperty()
+    // @IsOptional()
+    // customerID:string;
 
-    @IsString()
-    @IsOptional()
-    taskerID:string;
+    // @IsString()
+    // @ApiProperty()
+    // @IsOptional()
+    // taskerID:string;
 
     @IsNumber()
+    @ApiProperty()
     @IsOptional()
-    totalPrice:number;
+    subTotalPrice:number;
+
+    @IsNumber()
+    @ApiProperty()
+    @IsOptional()
+    serviceFee:number;
+
+    
+    @IsNumber()
+    @ApiProperty()
+    @IsOptional()
+    promoDiscount:number;
 
     @IsOptional()
+    @ApiProperty()
     @IsArray()
     items:[{
         itemName:string,
-        Quantity:string,
+        quantity:string,
         unitPrice:string,
-        totalPrice:string
     }]
+
+    @IsNumber()
+    @ApiProperty()
+    @IsOptional()
+    totalPrice:number;
 
 }

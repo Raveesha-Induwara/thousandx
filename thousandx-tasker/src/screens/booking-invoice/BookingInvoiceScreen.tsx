@@ -9,10 +9,23 @@ import {
 import {Button, Text} from '../../components/rneui';
 import Icon from 'react-native-vector-icons/FontAwesome'; // Import the icon library
 import {useTranslation} from 'react-i18next';
-import {Screen} from '../../navigation/RootNavigation';
+import {Screen, useNav} from '../../navigation/RootNavigation';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {ActivityIndicator} from 'react-native';
 import {Colors} from '../../utils/Colors';
+
+interface Invoice {
+  _id: string;
+  invoiceID: string;
+  bookingID: string;
+  customerID: string;
+  taskerID: string;
+  subTotalPrice: number;
+  serviceFee: number;
+  promoDiscount: number;
+  items: [{itemName: string; quantity: string; unitPrice: string}];
+  totalPrice: number;
+}
 
 interface Item {
   name: string;
@@ -23,15 +36,68 @@ interface Item {
 const BookingInvoiceScreen: Screen<'BookingInvoice'> = ({route}) => {
   const {t} = useTranslation();
   const user = useUser();
+  const navigation = useNav();
   // Get current date
   const currentDate = new Date().toLocaleDateString();
-  const [invoiceNo, setInvoiceNo] = useState('');
+  const [Invoice, setInvoice] = useState<Invoice>();
   const [invoice_id, setInvoice_id] = useState(route.params.invoice_id);
   const [items, setItems] = useState<
     {name: string; quantity: string; price: string}[]
   >([]);
   const connection = useConnection();
   const [isLoading, setIsLoading] = useState(true);
+
+  //Fetch Invoice Data
+  useEffect(() => {
+    if (invoice_id) {
+      const fetchInvoice = async () => {
+        try {
+          const invoice = await connection.get(
+            `booking/invoice/tasker/${invoice_id}`,
+          );
+          setItems(invoice.data.items);
+          setInvoice(invoice.data);
+          setInvoice_id(invoice.data._id);
+          setIsLoading(false);
+        } catch (e) {
+          console.error(e);
+          Alert.alert(t('Try Again'), t('Failed to get invoice data'));
+        }
+      };
+      fetchInvoice();
+    } else {
+      setIsLoading(false);
+    }
+  }, [invoice_id]);
+
+  //update invoice
+
+  const updateInvoice = async () => {
+    setIsLoading(true);
+    try {
+      const requestBody = JSON.stringify({
+        items: items,
+        serviceFee: parseFloat(calculateServiceFee()),
+        subTotalPrice: parseFloat(calculateSubTotal()),
+        totalPrice: parseFloat(calculateTotalPrice()),
+      });
+      const updatedInvoice = await connection.patch(
+        `booking/invoice/update/${invoice_id}`,
+        requestBody,
+      );
+      setIsLoading(false);
+      Alert.alert(
+        t('Invoice Updated'),
+        t('invoice has been updated successfully'),
+      );
+      navigation.goBack();
+      //console.log(updatedInvoice);
+    } catch (e) {
+      setIsLoading(false);
+      console.error(e);
+      Alert.alert(t('Try Again'), t('Failed to update invoice'));
+    }
+  };
 
   // Function to add an item
   const addItem = () => {
@@ -52,53 +118,8 @@ const BookingInvoiceScreen: Screen<'BookingInvoice'> = ({route}) => {
     setItems(updatedItems);
   };
 
-  //Fetch Invoice Data
-  useEffect(() => {
-    if (invoice_id) {
-      const fetchInvoice = async () => {
-        try {
-          const invoice = await connection.get(
-            `booking/invoice/tasker/${invoice_id}`,
-          );
-          setItems(invoice.data.items);
-          setInvoiceNo(invoice.data.invoiceID);
-          setInvoice_id(invoice.data._id);
-          setIsLoading(false);
-        } catch (e) {
-          console.error(e);
-          Alert.alert(t('Try Again'), t('Failed to fetch invoice data'));
-        }
-      };
-      fetchInvoice();
-    } else {
-      setIsLoading(false);
-    }
-  }, [invoice_id]);
-
-  //update invoice
-
-  const updateInvoice = async () => {
-    setIsLoading(true);
-    try {
-      const updatedInvoice = await connection.patch(
-        `booking/invoice/update/${invoice_id}`,
-        {
-          items: items,
-          totalPrice: calculateTotal(),
-        },
-      );
-      setIsLoading(false);
-      Alert.alert(t('Invoice Updated'), t('Invoice has been updated'));
-      //console.log(updatedInvoice);
-    } catch (e) {
-      setIsLoading(false);
-      console.error(e);
-      Alert.alert(t('Try Again'), t('Failed to update invoice'));
-    }
-  };
-
-  // Function to calculate total price
-  const calculateTotal = () => {
+  // Function to calculate sub total price
+  const calculateSubTotal = () => {
     return items
       .reduce(
         (total, item) =>
@@ -108,28 +129,56 @@ const BookingInvoiceScreen: Screen<'BookingInvoice'> = ({route}) => {
       .toFixed(2);
   };
 
+  // Function to calculate service fee
+  const calculateServiceFee = () => {
+    return (parseFloat(calculateSubTotal()) * 0.1).toFixed(2);
+  };
+
+  // Function to calculate promo discount
+  const calculatePromoDiscount = () => {
+    return (Invoice?.promoDiscount ?? 0).toFixed(2);
+  };
+
+  // Function to calculate total price
+  const calculateTotalPrice = () => {
+    return (
+      parseFloat(calculateSubTotal()) +
+      parseFloat(calculateServiceFee()) -
+      parseFloat(calculatePromoDiscount())
+    ).toFixed(2);
+  };
+
   //Function to send invoice
   const sendInvoice = async () => {
     setIsLoading(true);
+
+    const requestBody = JSON.stringify({
+      bookingID: route.params.booking_id,
+      customerID: route.params.customer_id,
+      taskerID: user._id,
+      subTotalPrice: parseFloat(calculateSubTotal()),
+      serviceFee: parseFloat(calculateServiceFee()),
+      totalPrice: parseFloat(calculateTotalPrice()),
+      items: items,
+    });
+
     try {
-      const createdInvoice = await connection.post('booking/invoice/create', {
-        bookingID: route.params.booking_id,
-        customerID: route.params.customer_id,
-        taskerID: user._id,
-        totalPrice: calculateTotal(),
-        items: items,
-      });
+      const createdInvoice = await connection.post(
+        'booking/invoice/create',
+        requestBody,
+      );
 
       await connection.patch(`bookings/update/${route.params.booking_id}`, {
         invoiceID: createdInvoice.data._id,
       });
       setIsLoading(false);
-      setInvoiceNo(createdInvoice.data.invoiceID);
+      setInvoice(createdInvoice.data.invoiceID);
       setInvoice_id(createdInvoice.data._id);
       Alert.alert(
         t('Invoice Sent'),
-        t('Invoice has been sent to the customer'),
+        t('invoice has been sent to the customer successfully'),
       );
+      navigation.goBack();
     } catch (e) {
       setIsLoading(false);
       console.error(e);
@@ -156,7 +205,7 @@ const BookingInvoiceScreen: Screen<'BookingInvoice'> = ({route}) => {
             <Text className="font-bold text-right text-black">
               {t('Invoice No')}
             </Text>
-            <Text className="text-right">{invoiceNo}</Text>
+            <Text className="text-right">{Invoice?.invoiceID}</Text>
           </View>
         </View>
 
@@ -207,29 +256,61 @@ const BookingInvoiceScreen: Screen<'BookingInvoice'> = ({route}) => {
           ))}
         </ScrollView>
 
-        <View className="flex-row items-center justify-between mb-4 mr-2">
-          {/* <TouchableOpacity
-          onPress={addItem}
-          className="items-center w-1/2 p-2 mr-2 bg-blue-500 rounded">
-          <Text className="text-black">{t('Add Item')}</Text>
-        </TouchableOpacity> */}
-          <Button title={t('Add Item')} onPress={addItem} />
+        <View className="flex-row justify-between mb-4 mr-2">
+          <View className="items-start flex-1 basis-2/3">
+            {/* Sub total */}
+            <View className="flex-row justify-between w-full mt-2">
+              <Text className="text-base font-medium text-secondaryBlack">
+                Subtotal
+              </Text>
+              <Text className="text-base font-medium ">
+                {t('Rs')} {calculateSubTotal()}
+              </Text>
+            </View>
 
-          <View className="items-end flex-1">
-            <Text className="font-bold text-black">{t('TOTAL')}</Text>
-            <Text className="mt-1 text-lg text-black">
-              {t('Rs')} {calculateTotal()}
-            </Text>
+            {/* service fee */}
+            <View className="flex-row justify-between w-full mt-2">
+              <Text className="text-base font-medium text-secondaryBlack">
+                Service fee
+              </Text>
+              <Text className="text-base font-medium ">
+                {calculateServiceFee()}
+              </Text>
+            </View>
+
+            {/* promo discount */}
+            <View className="flex-row justify-between w-full mt-2">
+              <Text className="text-base font-medium text-secondaryBlack">
+                Promo
+              </Text>
+              <Text className="text-base font-medium ">
+                {calculatePromoDiscount()}
+              </Text>
+            </View>
+
+            {/* Total */}
+            <View className="flex-row justify-between w-full mt-2 mb-14">
+              <Text className="text-base font-medium text-secondaryBlack ">
+                Total
+              </Text>
+              <Text className="text-base font-medium text-secondaryBlack">
+                Rs. {calculateTotalPrice()}
+              </Text>
+            </View>
+          </View>
+          <View className="ml-2">
+            <Button title={t('Add Item')} onPress={addItem} size="sm" />
           </View>
         </View>
-
+        {}
         <View className="flex-row mb-2 ">
-          {invoiceNo ? (
+          {Invoice?._id ? (
             <View className="flex-1">
               <Button
                 title={t('Update Invoice')}
                 secondary
                 onPress={updateInvoice}
+                disabled={route.params.bookingStatus === 'completed'}
               />
             </View>
           ) : (
@@ -238,6 +319,7 @@ const BookingInvoiceScreen: Screen<'BookingInvoice'> = ({route}) => {
                 title={t('Send Invoice')}
                 secondary
                 onPress={sendInvoice}
+                disabled={calculateTotalPrice() === 'NaN' || items.length === 0}
               />
             </View>
           )}

@@ -56,7 +56,7 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
         else console.log('Cancelled Booking');
       }}>
       <View className="p-4 mx-2 my-2 border border-gray-400 rounded-md shadow-sm">
-        <View className="flex-row flex-1">
+        <View className="flex-row ">
           <View className="px-2 basis-1/6">
             {item.isAccepted ? (
               <Feather

@@ -50,7 +50,6 @@ export const RootNavigator: React.FC = () => {
       <Stack.Navigator
         initialRouteName="Splash"
         screenOptions={{
-          animation: 'slide_from_right',
           headerShown: true,
           headerStyle: {
             backgroundColor: Colors.PrimaryWhite,
@@ -168,6 +167,7 @@ export const RootNavigator: React.FC = () => {
           name="BookingDetails"
           component={BookingDetailsScreen}
           options={{
+            animation: 'slide_from_right',
             title: t('Booking Details'),
           }}
         />
@@ -175,6 +175,7 @@ export const RootNavigator: React.FC = () => {
           name="CompletedBookingDetails"
           component={CompletedBookingDetailsScreen}
           options={{
+            animation: 'slide_from_right',
             title: t('Booking Details '),
           }}
         />
@@ -182,6 +183,7 @@ export const RootNavigator: React.FC = () => {
           name="BookingsHistory"
           component={BookingsHistoryScreen}
           options={{
+            animation: 'slide_from_right',
             title: t('History'),
           }}
         />
@@ -197,6 +199,7 @@ export const RootNavigator: React.FC = () => {
           name="OrderInvoice"
           component={OrderInvoiceScreen}
           options={{
+            animation: 'slide_from_right',
             title: t('Invoice'),
           }}
         />
@@ -218,6 +221,7 @@ export const RootNavigator: React.FC = () => {
           name="CompletedOrder"
           component={CompletedOrderScreen}
           options={{
+            animation: 'slide_from_right',
             title: t('Booking Completed'),
             headerShown: false,
           }}
@@ -283,6 +287,7 @@ export const RootNavigator: React.FC = () => {
           name="RatingScreen"
           component={RatingScreen}
           options={{
+            animation: 'slide_from_right',
             title: t('Add Review'),
           }}
         />

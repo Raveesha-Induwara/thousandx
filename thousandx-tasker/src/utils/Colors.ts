@@ -8,6 +8,7 @@ export enum Colors {
   PrimaryBlack = '#050505',
   SecondaryGrey = '#575959',
   SecondaryRed = '#C62B3B',
+  SecondaryGreen='#00889C',
 }
 
 export enum FontFamily {

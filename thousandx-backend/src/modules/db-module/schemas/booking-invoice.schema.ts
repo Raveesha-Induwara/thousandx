@@ -24,8 +24,6 @@ export class BookingInvoice {
   // @Prop({required:true,default:Date.now})
   // createdDate:Date;
 
-  @Prop({ required: true , default:0})
-  totalPrice: number;
 
   @Prop({ required: true ,default:0})
   subTotalPrice: number;
@@ -40,10 +38,13 @@ export class BookingInvoice {
   items: [
     {
       itemName: string;
-      Quantity: string;
+      quantity: string;
       unitPrice: string;
     },
   ];
+
+  @Prop({ required: true , default:0})
+  totalPrice: number;
 }
 
 export const BookingInvoiceSchema =

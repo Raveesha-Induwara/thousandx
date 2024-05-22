@@ -33,6 +33,8 @@ export class BookingController {
     return this.bookingService.updateBookingDetails(id, request);
   }
 
+
+
   //client app
 
   @Get("ongoing/client/accepted/:id")
@@ -81,14 +83,24 @@ export class BookingController {
 
   //tasker app
 
-  @Get("ongoing/tasker/:id")
+  @Get("ongoing/tasker/requested/:id")
   @ApiOperation({
-    summary: "Get all listed Ongoing bookings of user to tasker app",
+    summary: "Get all listed requested bookings of user to tasker app",
   })
-  async getAllOngoingBookingsWithClient(
+  async getAllOngoingRequestedBookingsWithClient(
     @Param("id") id: string,
   ): Promise<Booking[]> {
-    return this.bookingService.findAllOngoingWithClient(id);
+    return this.bookingService.findAllOngoingRequestedWithClient(id);
+  }
+
+  @Get("ongoing/tasker/accepted/:id")
+  @ApiOperation({
+    summary: "Get all listed Ongoing accepted bookings of user to tasker app",
+  })
+  async getAllOngoingAcceptedBookingsWithClient(
+    @Param("id") id: string,
+  ): Promise<Booking[]> {
+    return this.bookingService.findAllOngoingAcceptedWithClient(id);
   }
 
   @Get("completed/tasker/:id")

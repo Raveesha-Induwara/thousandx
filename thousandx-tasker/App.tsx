@@ -23,25 +23,24 @@ const theme = createTheme({
     white: '#fff',
     black: '#000',
     grey0: '#767676',
-    error: '#C62B3B',
-    // info: '#BDFEF2',
+    error: '#FFA500',
+    //info: '#BDFEF2',
     background: '#fff',
   },
   darkColors: {
-    primary: '#38A188',
-    secondary: '#EFFAF8',
+    primary: '#001899',
+    secondary: '#4169e1',
     white: '#fff',
     black: '#000',
     grey0: '#767676',
     error: '#C62B3B',
-    // info: '#BDFEF2',
-    background: '#000',
+    //info: '#BDFEF2',
+    background: '#fff',
   },
   mode: 'light',
   components: {
     Button: (
       props: ButtonProps & {
-        primary?: boolean;
         white?: boolean;
         error?: boolean;
         secondary?: boolean;
@@ -54,39 +53,27 @@ const theme = createTheme({
         fontFamily: FONT_FAMILY,
         fontWeight: '500',
         lineHeight: 25,
-        color: props.primary
-          ? themeColor.colors.white
-          : props.secondary
+        color: props.secondary
           ? props.secondaryTextColor || themeColor.colors.white
           : props.white
           ? themeColor.colors.secondary
           : props.error
           ? themeColor.colors.white
-          : themeColor.colors.secondary,
+          : themeColor.colors.white,
         fontSize: props.size === 'sm' ? 14 : 18,
         marginTop: Platform.OS === 'ios' ? 3 : 0,
       },
       buttonStyle: {
         borderRadius: 0,
-        borderWidth: props.primary
-          ? 0
-          : props.secondary
-          ? 0
-          : props.white
-          ? 0
-          : props.error
-          ? 0
-          : 1,
+        borderWidth: 0,
         borderColor: themeColor.colors.secondary,
-        backgroundColor: props.primary
-          ? themeColor.colors.primary
-          : props.secondary
+        backgroundColor: props.secondary
           ? themeColor.colors.secondary
           : props.error
           ? themeColor.colors.error
           : props.white
           ? themeColor.colors.white
-          : themeColor.colors.white,
+          : themeColor.colors.secondary,
       },
     }),
     ButtonGroup: {

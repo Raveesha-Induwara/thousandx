@@ -55,7 +55,7 @@ export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
     setLoading(true);
     try {
       // Prepare request body
-      const requestBody = JSON.stringify({
+        const requestBody = JSON.stringify({
         taskerID: route.params.taskerId,
         bookingID: route.params.bookingId,
         clientID: user._id,

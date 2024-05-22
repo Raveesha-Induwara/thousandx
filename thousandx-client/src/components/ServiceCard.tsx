@@ -51,17 +51,17 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
   return (
     <TouchableOpacity
       onPress={() => navigation.navigate('TaskerProfile', {taskerID})}>
-      <View className="mb-1 py-4 px-3 bg-primaryWhite border border-primaryGrey">
+      <View className="px-3 py-4 mb-1 border bg-primaryWhite border-primaryGrey">
         <View className="flex-row">
           <Image
             source={require('../assets/app-images/emptyProfile.jpg')}
             style={styles.Image}
           />
           <View className="ml-5">
-            <Text className="mt-1 text-sm text-primaryBlack font-medium">
+            <Text className="mt-1 text-sm font-medium text-primaryBlack">
               {firstName} {lastName}
             </Text>
-            <Text className="text-sm text-secondaryBlue font-normal">
+            <Text className="text-sm font-normal text-secondaryBlue">
               {subCategory}
             </Text>
           </View>
@@ -69,7 +69,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
 
         <View className="mt-2">
           {/* Reviews & Rating */}
-          <View className="mt-2 ml-3 flex-row">
+          <View className="flex-row mt-2 ml-3">
             <View className="flex-row items-center">
               <FontAwesome name="star" size={18} color={Colors.PrimaryYellow} />
               <Text className="ml-2 text-sm font-medium text-primaryYellow">
@@ -83,7 +83,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
           </View>
 
           {/* Location & hourly rate */}
-          <View className="mt-2 ml-3 flex-row items-center">
+          <View className="flex-row items-center mt-2 ml-3">
             {/* Hourly rate */}
             <View className="flex-row basis-1/2">
               <EvilIcons

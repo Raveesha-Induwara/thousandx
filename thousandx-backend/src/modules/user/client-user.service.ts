@@ -50,6 +50,7 @@ export class ClientService {
     if (existingUser.address.length == 0) {
       return "No address available";
     }
+    
     //remove element from array
     existingUser.address.splice(index, 1);
     let updateAddress = { address: existingUser.address };

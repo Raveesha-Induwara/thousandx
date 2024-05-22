@@ -161,7 +161,7 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
             </View>
             <View className="basis-2/3">
               <Text className="text-base font-medium text-primaryGrey ">
-                {invoice.createdAt}
+                {invoice.createdAt}.split('T')[0]
               </Text>
             </View>
           </View>
@@ -235,7 +235,7 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
               </Text>
             </View>
             <View className="basis-2/3">
-              <Text className="text-base font-medium text-primaryGrey text-secondaryBlack">
+              <Text className="text-base font-medium text-primaryGrey ">
                 {invoice.taskerID.phone}
               </Text>
             </View>
