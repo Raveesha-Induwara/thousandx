@@ -7,18 +7,17 @@ import {
   IsString,
   Length,
 } from "class-validator";
-import { Double } from "mongodb";
 
-export class CreateClientDto {
-  @ApiProperty()
-  @IsString()
-  name: string;
+// export class CreateClientDto {
+//   @ApiProperty()
+//   @IsString()
+//   name: string;
 
-  @ApiProperty()
-  @Length(10, 12)
-  @IsMobilePhone()
-  phone: string;
-}
+//   @ApiProperty()
+//   @Length(10, 12)
+//   @IsMobilePhone()
+//   phone: string;
+// }
 
 export class CreateTaskerDto {
   @ApiProperty()

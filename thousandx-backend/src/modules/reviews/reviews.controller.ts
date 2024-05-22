@@ -17,8 +17,14 @@ export class ReviewsController {
 
   @Get("/:id")
   @ApiOperation({ summary: "Get all reviews for a tasker" })
-  async getReviewCount(@Param("id") id: string): Promise<Array<Reviews>> {
+  async getReviewsList(@Param("id") id: string): Promise<Array<Reviews>> {
     return this.reviewService.getReviewsList(id);
+  }
+
+  @Get("/booking/:id")
+  @ApiOperation({ summary: "Get all reviews for a specific booking" })
+  async getReviews(@Param("id") id: string): Promise<Array<Reviews>> {
+    return this.reviewService.getReviews(id);
   }
 
   @Get("average_rate/:id")
