@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {
   View,
   TouchableOpacity,
@@ -6,43 +6,75 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {Text} from '../../components/rneui';
+import {Image, Text} from '../../components/rneui';
 import {getDatabase, ref, onValue, remove} from 'firebase/database';
-import {useNavigation} from '@react-navigation/native';
 import {Colors} from '../../utils/Colors';
-import {useUser} from '@sezenta/react-native-connection';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
+import {useNav} from '../../navigation/RootNavigation';
+import {useFocusEffect} from '@react-navigation/native';
+import moment from 'moment';
 
 // Define interface for chat item
 interface ChatItem {
   id: string;
   messages: any; // Replace 'any' with a more specific type if possible
+  latestTimestamp: number; // Timestamp of the latest message
+  lastMessageText: string;
+  lastMessageImage: string | null;
+}
+
+interface UserInfo {
+  name: string;
+  profilePic: string;
 }
 
 const ChatDisplayScreen = () => {
   const [chats, setChats] = useState<ChatItem[]>([]); // Specify type for chats state
-  const navigation = useNavigation();
+  const [usersInfo, setUsersInfo] = useState<{[key: string]: UserInfo}>({});
+  const navigation = useNav();
   const [loading, setLoading] = useState(true); // Loading state
   const user = useUser();
   const currentUser: string = user.phone; // The current user's ID
+  const connection = useConnection();
 
   useEffect(() => {
-    // Fetch chats for the current user from Firebase
-    const chatsRef = ref(getDatabase(), `messages/${currentUser}`); // Reference to the Firebase Realtime Database location for fetching chats of the current user
+    const chatsRef = ref(getDatabase(), `messages/${currentUser}`); // Reference to the Firebase Realtime Database location for fetching chats
     onValue(chatsRef, snapshot => {
       if (snapshot.val()) {
-        const chatsData = snapshot.val(); // Extract the data from the snapshot, representing chats for the current user
-        const chatsArray = Object.keys(chatsData).map(otherUserId => ({
-          id: otherUserId,
-          messages: chatsData[otherUserId],
-        })); // Map the chat data into an array of objects containing the user ID and corresponding messages
+        const chatsData = snapshot.val(); // Extract the data from the snapshot, representing chats
+        const chatsArray: ChatItem[] = [];
+
+        // Iterate over each chat partner's data
+        Object.keys(chatsData).forEach(partnerId => {
+          const messages = chatsData[partnerId];
+          const latestMessage: any = Object.values(messages).sort(
+            (a: any, b: any) => b.timestamp - a.timestamp,
+          )[0];
+          const latestTimestamp = latestMessage.timestamp;
+          const lastMessageText = latestMessage.text || '';
+          const lastMessageImage = latestMessage.imageUrl || null;
+
+          const chatItem: ChatItem = {
+            id: partnerId, // The chat partner's ID
+            messages, // Messages between the current user and the chat partner
+            latestTimestamp, // Latest message timestamp
+            lastMessageText, // Last message text
+            lastMessageImage, // Last message image
+          };
+          // Push the chat item to the chats array
+          chatsArray.push(chatItem);
+        });
+
+        // Sort chats array by latest timestamp
+        chatsArray.sort((a, b) => b.latestTimestamp - a.latestTimestamp);
+
         setChats(chatsArray);
-        console.log('----', chats);
+        setLoading(false); // Set loading to false when chats are loaded
       } else {
         setChats([]);
+        setLoading(false); // Set loading to false when no chats are available
       }
-      setLoading(false); // Set loading to false when chats are loaded
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser]);
 
   // Function to navigate to the chat screen
@@ -68,7 +100,6 @@ const ChatDisplayScreen = () => {
           text: 'Delete',
           onPress: () => {
             // Delete chat from Firebase Realtime Database
-            const currentUser = user.phone; // Replace 'user1' with the current user's ID
             const chatRef = ref(
               getDatabase(),
               `messages/${currentUser}/${otherUserId}`,
@@ -77,6 +108,10 @@ const ChatDisplayScreen = () => {
               .then(() => {
                 console.log(
                   `Chat with user ${otherUserId} deleted successfully`,
+                );
+                // Update local state after successful deletion
+                setChats(prevChats =>
+                  prevChats.filter(chat => chat.id !== otherUserId),
                 );
               })
               .catch(error => {
@@ -90,14 +125,84 @@ const ChatDisplayScreen = () => {
     );
   };
 
+  // Get user name and email
+  const fetchDataFromDB = useCallback(
+    async (otherUserId: string) => {
+      try {
+        // Fetch user data from the database using otherUserId
+        const res = await connection.get(`client/chat/${otherUserId}`); // Use otherUserId
+        // Extract user name and profile picture from the response
+        const userName = `${res.data.firstName} ${res.data.lastName}`;
+        const profilePic = res.data.profilePic;
+        // Update usersInfo state with the fetched user information
+        setUsersInfo(prevUsersInfo => ({
+          ...prevUsersInfo,
+          [otherUserId]: {name: userName || otherUserId, profilePic},
+        }));
+      } catch (e) {
+        // Log error if fetching data fails
+        console.log('Error ', e);
+      }
+    },
+    [connection],
+  );
+
+  // Fetch data
+  useFocusEffect(
+    useCallback(() => {
+      // Loop through each chat item to fetch user data
+      chats.forEach(chat => {
+        fetchDataFromDB(chat.id); // Pass the other user's ID
+      });
+    }, [chats, fetchDataFromDB]), // Add fetchDataFromDB to the dependency array
+  );
+
   // Function to render each chat item as a card
   const renderChatItem = ({item}: {item: ChatItem}) => (
     <TouchableOpacity
       onPress={() => navigateToChat(item.id)}
       onLongPress={() => deleteChat(item.id)}>
-      <View className="bg-primaryWhite p-5 mb-3 rounded-lg border-gray-400 border-2 shadow-black">
-        <Text>{item.id}</Text>
-        {/* You can display additional information about the chat, such as the last message */}
+      <View className="bg-primaryWhite p-2 mb-1 rounded-lg border-b-2 border-gray-200">
+        <View className="flex-row items-center justify-between">
+          <View className="flex-row items-center">
+            <View className="p-2 rounded-lg">
+              {/* Display user profile picture */}
+              {usersInfo[item.id]?.profilePic ? (
+                <Image
+                  source={{uri: usersInfo[item.id].profilePic}}
+                  className="w-14 h-14 rounded-full"
+                />
+              ) : (
+                // Display default profile picture if not available
+                <Image
+                  source={require('../../assets/app-images/emptyProfile.jpg')}
+                  className="w-14 h-14 rounded-full"
+                />
+              )}
+            </View>
+
+            <View className="flex-1 ml-3">
+              <Text className="font-semibold">
+                {/* Display user name */}
+                {usersInfo[item.id]?.name || item.id}
+              </Text>
+
+              {item.lastMessageImage ? (
+                // Display 'Image' if the last message is an image
+                <Text className="text-gray-500">Image</Text>
+              ) : (
+                // Display last message text or 'No message available' if no message
+                <Text className="text-gray-500">
+                  {item.lastMessageText || 'No message available'}
+                </Text>
+              )}
+            </View>
+            {/* Display time since the last message */}
+            <Text className="text-gray-500 pb-6">
+              {moment(item.latestTimestamp).fromNow()}
+            </Text>
+          </View>
+        </View>
       </View>
     </TouchableOpacity>
   );

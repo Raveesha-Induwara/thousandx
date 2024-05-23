@@ -1,5 +1,6 @@
 import {
   ActivityIndicator,
+  BackHandler,
   Image,
   StatusBar,
   TouchableOpacity,
@@ -7,18 +8,15 @@ import {
 } from 'react-native';
 import {Text} from '../../components/rneui';
 import React, {useCallback, useState} from 'react';
-import {
-  NavigationProp,
-  useFocusEffect,
-  useNavigation,
-} from '@react-navigation/native';
+import {useFocusEffect} from '@react-navigation/native';
 import {Colors} from '../../utils/Colors';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {ScrollView} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
-import {RootStackParamList} from '../../navigation/RootNavigation';
+import {useNav} from '../../navigation/RootNavigation';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {t} from 'i18next';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Define the props for profile navigation item
 interface ProfileNavItemProps {
@@ -31,6 +29,7 @@ interface ProfileNavItemProps {
 interface LogoutButtonProps {
   onPress: () => void;
 }
+
 // Component for profile navigation item
 const ProfileNavItem: React.FC<ProfileNavItemProps> = ({
   icon,
@@ -47,6 +46,7 @@ const ProfileNavItem: React.FC<ProfileNavItemProps> = ({
     <AntDesign name="right" size={20} color={Colors.PrimaryBlack} />
   </TouchableOpacity>
 );
+
 // Component for logout button
 const LogoutButton: React.FC<LogoutButtonProps> = ({onPress}) => (
   <TouchableOpacity
@@ -56,11 +56,12 @@ const LogoutButton: React.FC<LogoutButtonProps> = ({onPress}) => (
     <Text className="ml-3 text-base text-red-600">{t('Logout')}</Text>
   </TouchableOpacity>
 );
+
 // Profile component
 const Profile = () => {
   // Set status bar color
   StatusBar.setBackgroundColor(Colors.PrimaryBlue);
-  const navigation = useNavigation<NavigationProp<RootStackParamList>>();
+  const navigation = useNav();
   const {t} = useTranslation();
   const connection = useConnection();
   const user = useUser();
@@ -96,15 +97,20 @@ const Profile = () => {
       fetchDataFromDB();
     }, [fetchDataFromDB]),
   );
-  // Function to navigate to a specific screen
-  const navigateTo = (screenName: keyof RootStackParamList) => () => {
-    navigation.navigate(screenName);
+
+  // clear app data and local storage
+  const clearAppData = async function () {
+    try {
+      const keys = await AsyncStorage.getAllKeys();
+      await AsyncStorage.multiRemove(keys);
+      await AsyncStorage.clear();
+    } catch (error) {
+      console.error('Error clearing app data.');
+    } finally {
+      BackHandler.exitApp();
+    }
   };
-  // Function to handle logout
-  const handleLogout = () => {
-    // Handle logout logic here
-    navigation.navigate('Welcome');
-  };
+
   // Render loading indicator if data is loading, otherwise render profile details
   if (isLoading) {
     return (
@@ -160,7 +166,9 @@ const Profile = () => {
                 <AntDesign name="user" size={20} color={Colors.PrimaryBlack} />
               }
               text={t('Edit Profile')}
-              onPress={navigateTo('EditProfileScreen')}
+              onPress={() => {
+                navigation.navigate('EditProfileScreen');
+              }}
             />
             <ProfileNavItem
               icon={
@@ -171,14 +179,18 @@ const Profile = () => {
                 />
               }
               text={t('Manage Address')}
-              onPress={navigateTo('AddressManage')}
+              onPress={() => {
+                navigation.navigate('AddressManage');
+              }}
             />
             <ProfileNavItem
               icon={
                 <AntDesign name="earth" size={20} color={Colors.PrimaryBlack} />
               }
               text={t('Language')}
-              onPress={navigateTo('LanguageSelectionScreen')}
+              onPress={() => {
+                navigation.navigate('LanguageSelectionScreen');
+              }}
             />
             <ProfileNavItem
               icon={
@@ -189,7 +201,9 @@ const Profile = () => {
                 />
               }
               text={t('Settings')}
-              onPress={navigateTo('Setting')}
+              onPress={() => {
+                navigation.navigate('Setting');
+              }}
             />
             <ProfileNavItem
               icon={
@@ -200,7 +214,9 @@ const Profile = () => {
                 />
               }
               text={t('Help & FAQ')}
-              onPress={navigateTo('FAQScreen')}
+              onPress={() => {
+                navigation.navigate('FAQScreen');
+              }}
             />
             <ProfileNavItem
               icon={
@@ -211,7 +227,9 @@ const Profile = () => {
                 />
               }
               text={t('Privacy and Policy')}
-              onPress={navigateTo('PrivacyPolicyScreen')}
+              onPress={() => {
+                navigation.navigate('PrivacyPolicyScreen');
+              }}
             />
             <ProfileNavItem
               icon={
@@ -222,9 +240,11 @@ const Profile = () => {
                 />
               }
               text={t('Terms of use')}
-              onPress={navigateTo('TermOfUseScreen')}
+              onPress={() => {
+                navigation.navigate('TermOfUseScreen');
+              }}
             />
-            <LogoutButton onPress={handleLogout} />
+            <LogoutButton onPress={clearAppData} />
           </ScrollView>
         </ScrollView>
       </>

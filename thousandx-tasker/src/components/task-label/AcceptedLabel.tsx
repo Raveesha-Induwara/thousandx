@@ -64,13 +64,22 @@ export const AcceptedTaskLabel: React.FC<{item: TaskLabelProps}> = ({item}) => {
     <TouchableOpacity
       onPress={() => navigation.navigate('TaskDetails', {taskId: item._id})}>
       <View
-        className="mb-1 py-4 px-3 bg-primaryWhite border border-primaryGrey"
+        className="px-3 py-4 mb-1 border bg-primaryWhite border-primaryGrey"
         style={{marginHorizontal: RPW(6)}}>
         <View className="flex-row items-center">
-          <Image
-            source={{uri: item.clientID.profilePic}}
-            style={styles.Image}
-          />
+          {/* Profile Pic & Name */}
+          {item.clientID.profilePic ? (
+            <Image
+              source={{uri: item.clientID.profilePic}}
+              style={styles.Image}
+            />
+          ) : (
+            <Image
+              source={require('../../assets/app-images/emptyProfile.jpg')}
+              style={styles.Image}
+            />
+          )}
+
           <View className="ml-5">
             <Text className="text-base font-semibold text-secondaryBlue">
               {item.clientID.firstName} {item.clientID.lastName}
@@ -98,7 +107,7 @@ export const AcceptedTaskLabel: React.FC<{item: TaskLabelProps}> = ({item}) => {
 
         <View className="mt-2">
           {/* Location & hourly rate */}
-          <View className="mt-2 ml-3 flex-row items-center">
+          <View className="flex-row items-center mt-2 ml-3">
             {/* Hourly rate */}
             <View className="flex-row basis-1/2">
               <EvilIcons

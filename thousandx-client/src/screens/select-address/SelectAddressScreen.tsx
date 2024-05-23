@@ -210,8 +210,4 @@ const styles = StyleSheet.create({
     height: RPH(10),
     marginTop: RPH(82),
   },
-  checkboxContainer: {
-    marginLeft: -10,
-    marginVertical: 0,
-  },
 });

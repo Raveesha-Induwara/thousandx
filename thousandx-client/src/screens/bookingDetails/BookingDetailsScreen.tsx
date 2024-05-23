@@ -242,7 +242,6 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                       bookingId: route.params.bookingId,
                       taskerId: booking.taskerID._id,
                     });
-                    console.log('Add reviews');
                   }}
                 />
               ) : (

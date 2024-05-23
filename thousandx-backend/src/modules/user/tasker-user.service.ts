@@ -27,7 +27,8 @@ export class TaskerService {
           serviceCategory: 1,
           subServiceCategory: 1,
           noOfReviews: 1,
-          rating: 1,
+          averageRate: 1,
+          profilePic: 1,
         },
       )
       .exec();
@@ -90,7 +91,7 @@ export class TaskerService {
       homeTown: request.homeTown,
       serviceCategory: request.serviceCategory,
       subServiceCategory: request.subServiceCategory,
-      rating: request.rating,
+      averageRate: request.rating,
       noOfReviews: request.noOfReviews,
     };
 

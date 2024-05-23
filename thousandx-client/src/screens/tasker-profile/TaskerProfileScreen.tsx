@@ -6,16 +6,19 @@ import {
   Pressable,
   Linking,
   ActivityIndicator,
+  StyleSheet,
+  Alert,
 } from 'react-native';
 import {Image, Text, Button} from '../../components/rneui';
 import React, {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
-import Icon from 'react-native-vector-icons/FontAwesome6';
+import Icon from 'react-native-vector-icons/FontAwesome';
+import FontAwesome from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {ReviewDetails} from '../../data/ReviewDetails';
-import {useConnection} from '@sezenta/react-native-connection';
+import {StarRatingDisplay} from 'react-native-star-rating-widget';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useMasterData} from '../../common/MasterData';
 
 // Get screen dimension
@@ -35,6 +38,7 @@ const RPH = (percentage: number) => {
 export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
   const navigation = useNav();
   const {t} = useTranslation();
+  const user = useUser();
   const connection = useConnection();
   const {getMasterDataValue} = useMasterData();
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -49,10 +53,11 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
     description: '',
     serviceCategory: '',
     subServiceCategory: '',
+    profilePic: '',
     noOfReviews: 0,
-    rating: 0,
+    averageRate: 0,
   });
-  //const [serviceDetails, setServiceDetails] = useState({});
+  const [reviewList, setReviewList] = useState<Array<object>>([]);
 
   // Get tasker profile data
   useEffect(() => {
@@ -61,11 +66,44 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
       res.then(response => {
         setTaskerDetails(response.data);
       });
-      setIsLoading(false);
     } catch (e) {
       console.log('Error ', e);
     }
   }, [connection, route.params.taskerID]);
+
+  // Get reviews list
+  useEffect(() => {
+    try {
+      const res = connection.get(`reviews/${route.params.taskerID}`);
+      res.then(response => {
+        setReviewList(response.data);
+      });
+    } catch (e) {
+      console.log(e);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [connection, route.params.taskerID]);
+
+  // Check whether user is already login or not
+  const HandleUserLogin = () => {
+    Alert.alert(
+      'Log into the app first.',
+      'Do you wish to register or log in to 1000X?',
+      [
+        {
+          text: 'No',
+          onPress: () => null,
+          style: 'cancel',
+        },
+        {
+          text: 'Yes',
+          onPress: () => navigation.navigate('Welcome'),
+        },
+      ],
+    );
+    return true;
+  };
 
   // Navigate to the phone call app
   const makeCall = () => {
@@ -76,39 +114,59 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
 
   const AboutList = () => {
     return (
-      <ScrollView className="flex-1 bg-white pt-5">
-        <Text className="text-sm">
-          {taskerDetails.description === undefined
-            ? 'No description added'
-            : taskerDetails.description}
-        </Text>
-      </ScrollView>
+      <View className="flex-1 bg-white">
+        {taskerDetails.description === undefined ? (
+          <Text className="text-sm mt-10 text-center">
+            No description added
+          </Text>
+        ) : (
+          <Text className="text-sm mt-10">{taskerDetails.description}</Text>
+        )}
+      </View>
     );
   };
 
   const Reviews = () => {
     return (
       <ScrollView
-        className="flex-1 h-[100vh] bg-white pt-5 "
+        className="flex-1 bg-white pt-5 "
         showsVerticalScrollIndicator={false}>
-        {ReviewDetails.map((item: any) => (
-          <View className="border-b border-black mb-5 p-5">
-            <View className="flex flex-row space-x-2">
-              <Image
-                className="h-6 w-6  rounded-full "
-                source={item.profilePhoto}
-              />
-              <Text className="text-sm font-semibold">{item.clientName}</Text>
-            </View>
-            <Text className="text-sm pt-2">{item.comment}</Text>
-            <View className="flex flex-row justify-between pt-2">
-              <Text className="text-primaryGrey text-xs">{item.time}</Text>
-              <Pressable>
-                <Icon name="heart" color={Colors.SecondaryRed} size={20} />
-              </Pressable>
-            </View>
+        {reviewList.length === 0 ? (
+          <View className="justify-center mt-10">
+            <Text className="text-sm text-center">No any reviews</Text>
           </View>
-        ))}
+        ) : (
+          reviewList.map((item: any) => (
+            <View className="border-b border-black mb-5 p-5">
+              <View className="flex flex-row">
+                {item.clientID.profilePic === undefined ? (
+                  <Image
+                    source={require('../../assets/app-images/emptyProfile.jpg')}
+                    style={styles.Image}
+                  />
+                ) : (
+                  <Image
+                    source={{uri: item.clientID.profilePic}}
+                    style={styles.Image}
+                  />
+                )}
+                <View className="justify-center ml-4">
+                  <Text className="text-sm font-semibold">
+                    {item.clientID.firstName} {item.clientID.lastName}
+                  </Text>
+                  <View className="flex flex-row">
+                    <Text className="text-sm mr-1 text-primaryYellow font-bold">
+                      {item.rate}
+                    </Text>
+                    <StarRatingDisplay rating={item.rate} starSize={20} />
+                  </View>
+                </View>
+              </View>
+              <Text className="text-sm pt-2">{item.comment}</Text>
+              <Text className="mt-2 text-primaryGrey text-xs">{item.date}</Text>
+            </View>
+          ))
+        )}
       </ScrollView>
     );
   };
@@ -123,24 +181,30 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
     return (
       <SafeAreaView className="flex-1 bg-white">
         <View className="my-5 flex-1 pb-2" style={{marginHorizontal: RPW(6)}}>
+          {/* Takser details top section */}
           <View className="flex flex-row justify-between ">
             <View className="flex flex-row justify-start space-x-3">
               <View>
-                <Image
-                  className="h-20 w-20  rounded-full "
-                  source={require('../../assets/app-images/tasker.jpg')}
-                />
+                {taskerDetails.profilePic === undefined ? (
+                  <Image
+                    source={require('../../assets/app-images/emptyProfile.jpg')}
+                    style={{width: RPW(18), height: RPW(18), borderRadius: 50}}
+                  />
+                ) : (
+                  <Image
+                    source={{uri: taskerDetails.profilePic}}
+                    style={{width: RPW(18), height: RPW(18), borderRadius: 50}}
+                  />
+                )}
               </View>
               <View className="flex flex-col">
-                <Text className="font-semibold text-sm">
+                <Text className="font-semibold text-base">
                   {taskerDetails.firstName} {taskerDetails.lastName}
                 </Text>
-                <View className="flex flex-row space-x-2">
-                  <View className="pt-1">
-                    <Icon name="star" color={Colors.PrimaryYellow} />
-                  </View>
-                  <Text className="text-primaryYellow text-sm">
-                    {taskerDetails.rating}
+                <View className="my-1 flex flex-row space-x-3 items-center">
+                  <Icon name="star" size={18} color={Colors.PrimaryYellow} />
+                  <Text className="text-primaryYellow text-base font-medium">
+                    {taskerDetails.averageRate}
                   </Text>
                   <Text className="text-primaryBlue text-sm">
                     {taskerDetails.noOfReviews} Reviews
@@ -152,26 +216,37 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
               </View>
             </View>
 
-            <View className="flex flex-row space-x-5">
+            <View className="flex flex-row space-x-8">
               <Pressable
                 onPress={() => {
-                  navigation.navigate('ChatScreen', {
-                    phone: taskerDetails.phone,
-                  });
+                  user === undefined
+                    ? HandleUserLogin()
+                    : navigation.navigate('ChatScreen', {
+                        phone: taskerDetails.phone,
+                      });
                 }}>
-                <Icon name="message" color={Colors.SecondaryBlue} size={20} />
+                <FontAwesome
+                  name="message"
+                  color={Colors.SecondaryBlue}
+                  size={20}
+                />
               </Pressable>
               <Pressable onPress={makeCall}>
-                <Icon name="phone" color={Colors.SecondaryBlue} size={20} />
+                <FontAwesome
+                  name="phone"
+                  color={Colors.SecondaryBlue}
+                  size={20}
+                />
               </Pressable>
             </View>
           </View>
 
-          <View className="pt-10 flex flex-col">
-            <View className="flex flex-row space-x-12 justify-center">
-              <View className="flex flex-row space-x-3 align-middle">
+          {/* Tasker details middle section */}
+          <View className="mt-10 flex flex-row flex-wrap">
+            <View className="basis-1/2">
+              <View className="flex flex-row mb-8 space-x-3">
                 <View className="pt-2">
-                  <Icon
+                  <FontAwesome
                     name="location-dot"
                     size={20}
                     color={Colors.SecondaryBlue}
@@ -185,29 +260,13 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                 </View>
               </View>
 
-              <View>
-                <View className="flex flex-row space-x-3">
-                  <View className="pt-2">
-                    <Icon
-                      name="toolbox"
-                      size={20}
-                      color={Colors.SecondaryBlue}
-                    />
-                  </View>
-                  <View className="flex flex-col">
-                    <Text className="text-sm">{t('service')}</Text>
-                    <Text className="text-sm font-medium">
-                      {taskerDetails.subServiceCategory}
-                    </Text>
-                  </View>
-                </View>
-              </View>
-            </View>
-
-            <View className="flex flex-row space-x-12 justify-center pt-8">
-              <View className="flex flex-row space-x-3 align-middle">
+              <View className="flex flex-row mb-5 space-x-3">
                 <View className="pt-2">
-                  <Icon name="tags" size={20} color={Colors.SecondaryBlue} />
+                  <FontAwesome
+                    name="tags"
+                    size={20}
+                    color={Colors.SecondaryBlue}
+                  />
                 </View>
                 <View className="flex flex-col">
                   <Text className="text-sm">{t('price')}</Text>
@@ -217,29 +276,45 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                   </Text>
                 </View>
               </View>
+            </View>
 
-              <View>
-                <View className="flex flex-row space-x-3">
-                  <View className="pt-2">
-                    <Icon
-                      name="list-check"
-                      size={20}
-                      color={Colors.SecondaryBlue}
-                    />
-                  </View>
-                  <View className="flex flex-col">
-                    <Text className="text-sm">{t('jobs done')}</Text>
-                    <Text className="text-sm font-medium">
-                      10 {/* {taskerDetails.taskerInfo[0].completedJobCount} */}
-                    </Text>
-                  </View>
+            <View className="basis-1/2 items-center">
+              <View className="flex flex-row mb-8 space-x-3">
+                <View className="pt-2">
+                  <FontAwesome
+                    name="toolbox"
+                    size={20}
+                    color={Colors.SecondaryBlue}
+                  />
+                </View>
+                <View className="flex flex-col">
+                  <Text className="text-sm">{t('service')}</Text>
+                  <Text className="text-sm font-medium">
+                    {taskerDetails.subServiceCategory}
+                  </Text>
+                </View>
+              </View>
+
+              <View className="flex flex-row mb-5 space-x-3">
+                <View className="pt-2">
+                  <FontAwesome
+                    name="list-check"
+                    size={20}
+                    color={Colors.SecondaryBlue}
+                  />
+                </View>
+                <View className="flex flex-col">
+                  <Text className="text-sm">{t('jobs done')}</Text>
+                  <Text className="text-sm font-medium">
+                    10 {/* {taskerDetails.taskerInfo[0].completedJobCount} */}
+                  </Text>
                 </View>
               </View>
             </View>
           </View>
 
           {/* Top Tab Navigator */}
-          <View className="flex-1 -mt-10 pt-20">
+          <View className="flex-1 mt-2">
             <Tab.Navigator
               initialRouteName={t('About')}
               initialLayout={{width: RPW(100), height: RPH(50)}}
@@ -276,11 +351,13 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
             title={t('Book Now')}
             loading={loading}
             onPress={() => {
-              setLoading(true);
-              navigation.navigate('Scheduling', {
-                taskerID: route.params.taskerID,
-              });
-              setLoading(false);
+              user === undefined
+                ? HandleUserLogin()
+                : (setLoading(true),
+                  navigation.navigate('Scheduling', {
+                    taskerID: route.params.taskerID,
+                  }),
+                  setLoading(false));
             }}
             secondary
           />
@@ -289,3 +366,12 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
     );
   }
 };
+
+const styles = StyleSheet.create({
+  Image: {
+    width: RPW(10),
+    height: RPW(10),
+    borderRadius: 50,
+    resizeMode: 'cover',
+  },
+});

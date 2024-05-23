@@ -1,10 +1,10 @@
-#Sat Apr 27 15:11:16 IST 2024
-base.0=C\:\\Users\\IPK Computer X\\Documents\\GitHub\\thousandx\\thousandx-tasker\\android\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
-base.1=C\:\\Users\\IPK Computer X\\Documents\\GitHub\\thousandx\\thousandx-tasker\\android\\app\\build\\intermediates\\dex\\debug\\mergeLibDexDebug\\0\\classes.dex
-base.2=C\:\\Users\\IPK Computer X\\Documents\\GitHub\\thousandx\\thousandx-tasker\\android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
-base.3=C\:\\Users\\IPK Computer X\\Documents\\GitHub\\thousandx\\thousandx-tasker\\android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\10\\classes.dex
-base.4=C\:\\Users\\IPK Computer X\\Documents\\GitHub\\thousandx\\thousandx-tasker\\android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\14\\classes.dex
-base.5=C\:\\Users\\IPK Computer X\\Documents\\GitHub\\thousandx\\thousandx-tasker\\android\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes2.dex
+#Wed May 22 23:10:43 IST 2024
+base.0=D\:\\1000x-project\\thousandx\\thousandx-tasker\\android\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
+base.1=D\:\\1000x-project\\thousandx\\thousandx-tasker\\android\\app\\build\\intermediates\\dex\\debug\\mergeLibDexDebug\\0\\classes.dex
+base.2=D\:\\1000x-project\\thousandx\\thousandx-tasker\\android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
+base.3=D\:\\1000x-project\\thousandx\\thousandx-tasker\\android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\10\\classes.dex
+base.4=D\:\\1000x-project\\thousandx\\thousandx-tasker\\android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\14\\classes.dex
+base.5=D\:\\1000x-project\\thousandx\\thousandx-tasker\\android\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes2.dex
 path.0=classes.dex
 path.1=0/classes.dex
 path.2=0/classes.dex

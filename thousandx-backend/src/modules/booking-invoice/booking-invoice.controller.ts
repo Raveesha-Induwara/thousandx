@@ -1,8 +1,9 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { BookingInvoiceService } from './booking-invoice.service';
 import { CreateInvoiceDto } from './dto/create-invoice.dto';
 import { BookingInvoice } from '../db-module/schemas/booking-invoice.schema';
+import { UpdateInvoiceDto } from './dto/update-invoice.dto';
 
 @ApiTags('Booking-Invoice')
 @Controller('booking/invoice')
@@ -27,4 +28,24 @@ export class BookingInvoiceController {
     ):Promise<BookingInvoice>{
          return this.bookingInvoiceService.findById(id);
     }
+
+    @Get('tasker/:id')
+    @ApiOperation({summary:'Get invoice by id'})
+    async getBookingByIdWithoutPopulate(
+        @Param('id')
+        id:string,
+    ):Promise<BookingInvoice>{
+         return this.bookingInvoiceService.findByIdWithoutPopulate(id);
+    }
+
+    @Patch('update/:id')
+    @ApiOperation({summary:'Update invoice details'})
+    async updateInvoiceDetails(
+        @Param("id")
+        id: string,
+        @Body()
+        request: UpdateInvoiceDto,
+      ): Promise<BookingInvoice>{
+        return this.bookingInvoiceService.updateInvoiceDetails(id, request);
+      }
 }

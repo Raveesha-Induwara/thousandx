@@ -34,7 +34,7 @@ interface task {
 }
 
 //orderLabel component
-const orderLabel: React.FC<{item: task}> = ({item}) => {
+const taskLabel: React.FC<{item: task}> = ({item}) => {
   let TextColor: string;
   let accepted;
   const navigation = useNav();
@@ -61,7 +61,7 @@ const orderLabel: React.FC<{item: task}> = ({item}) => {
         {/* tasker profile photo container */}
 
         <View className="bg-center bg-contain basis-1/3">
-          {item.clientID.profilePic ? (
+          {item.clientID.profilePic  ? (
             <Image
               source={{uri: item.clientID.profilePic}}
               style={{width: 80, height: 80, borderRadius: 40}}
@@ -124,4 +124,4 @@ const orderLabel: React.FC<{item: task}> = ({item}) => {
   );
 };
 
-export default orderLabel;
+export default taskLabel;

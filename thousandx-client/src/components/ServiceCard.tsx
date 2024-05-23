@@ -2,7 +2,6 @@ import {
   View,
   TouchableOpacity,
   Image,
-  //ImageProps,
   StyleSheet,
   Dimensions,
 } from 'react-native';
@@ -11,18 +10,17 @@ import React from 'react';
 import {Colors} from '../utils/Colors';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import EvilIcons from 'react-native-vector-icons/EvilIcons';
-import {Double} from 'react-native/Libraries/Types/CodegenTypes';
 import {useNav} from '../navigation/RootNavigation';
 import {useMasterData} from '../common/MasterData';
 
 interface ServiceCardProps {
-  taskerID: string;
+  _id: string;
   firstName: string;
   lastName: string;
-  subCategory: string;
-  //image_link: ImageProps;
+  subServiceCategory: string;
+  profilePic: string;
   homeTown: string;
-  rating: Double;
+  averageRate: number;
   noOfReviews: number;
 }
 
@@ -34,35 +32,32 @@ const RPW = (percentage: number) => {
   return (percentage / 100) * screenWidth;
 };
 
-export const ServiceCard: React.FC<ServiceCardProps> = ({
-  taskerID,
-  firstName,
-  lastName,
-  subCategory,
-  //image_link,
-  homeTown,
-  rating,
-  noOfReviews,
-}) => {
+export const ServiceCard: React.FC<{item: ServiceCardProps}> = ({item}) => {
   const navigation = useNav();
   const {getMasterDataValue} = useMasterData();
-  const city = getMasterDataValue(homeTown);
+  const city = getMasterDataValue(item.homeTown);
 
   return (
     <TouchableOpacity
-      onPress={() => navigation.navigate('TaskerProfile', {taskerID})}>
+      onPress={() =>
+        navigation.navigate('TaskerProfile', {taskerID: item._id})
+      }>
       <View className="mb-1 py-4 px-3 bg-primaryWhite border border-primaryGrey">
         <View className="flex-row">
-          <Image
-            source={require('../assets/app-images/emptyProfile.jpg')}
-            style={styles.Image}
-          />
+          {item.profilePic === undefined ? (
+            <Image
+              source={require('../assets/app-images/emptyProfile.jpg')}
+              style={styles.Image}
+            />
+          ) : (
+            <Image source={{uri: item.profilePic}} style={styles.Image} />
+          )}
           <View className="ml-5">
             <Text className="mt-1 text-sm text-primaryBlack font-medium">
-              {firstName} {lastName}
+              {item.firstName} {item.lastName}
             </Text>
             <Text className="text-sm text-secondaryBlue font-normal">
-              {subCategory}
+              {item.subServiceCategory}
             </Text>
           </View>
         </View>
@@ -73,11 +68,11 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
             <View className="flex-row items-center">
               <FontAwesome name="star" size={18} color={Colors.PrimaryYellow} />
               <Text className="ml-2 text-sm font-medium text-primaryYellow">
-                {rating}
+                {item.averageRate}
               </Text>
             </View>
             <Text className="ml-10 text-sm font-semibold text-SecondaryGrey">
-              {noOfReviews}
+              {item.noOfReviews}
               <Text className="text-SecondaryGrey"> Reviews</Text>
             </Text>
           </View>

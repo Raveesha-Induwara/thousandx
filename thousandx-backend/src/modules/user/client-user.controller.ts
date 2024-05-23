@@ -27,6 +27,12 @@ export class ClientController {
   async getAddress(@Param("phone") phone: string): Promise<Array<string>> {
     return this.usersService.getAddress(phone);
   }
+  //Get the particular client chat details
+  @Get("chat/:phone")
+  @ApiOperation({ summary: "Get client chat name image" })
+  async getUserChatCard(@Param("phone") phone: string): Promise<object> {
+    return this.usersService.getUserChatCard(phone);
+  }
   //update a particular client address
   @Patch("/address/:phone")
   @ApiOperation({ summary: "Update client address" })

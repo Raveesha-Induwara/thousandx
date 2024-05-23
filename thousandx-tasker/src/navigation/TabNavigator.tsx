@@ -7,10 +7,9 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Colors} from '../utils/Colors';
 import {CalenderScreen} from '../screens/calender/CalenderScreen';
 import {useTranslation} from 'react-i18next';
-import { TaskScreen } from '../screens/Tasks/TaskScreen';
+import {TaskScreen} from '../screens/tasks/TaskScreen';
 import {ProfileScreen} from '../screens/profile/ProfileScreen';
 import ChatDisplayScreen from '../screens/chat/ChatDisplayScreen';
-import { Screen } from './RootNavigation';
 
 // Get screen dimension
 const screenHeight = Dimensions.get('window').height;
@@ -20,12 +19,9 @@ const RPH = (percentage: number) => {
   return (percentage / 100) * screenHeight;
 };
 
-
-
 const Tab = createBottomTabNavigator();
 
-export const TabNavigator: Screen<'Tab'> = ({route}) => {
-  const {role} = route.params;
+export const TabNavigator = () => {
   const {t} = useTranslation();
   return (
     <Tab.Navigator
@@ -96,9 +92,9 @@ export const TabNavigator: Screen<'Tab'> = ({route}) => {
       <Tab.Screen
         name={t('Profile')}
         component={ProfileScreen}
-        initialParams={{ role }} // Pass the role parameter
         options={{
           tabBarLabel: t('Profile'),
+          headerShown: false,
         }}
       />
     </Tab.Navigator>
@@ -120,3 +116,4 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
+

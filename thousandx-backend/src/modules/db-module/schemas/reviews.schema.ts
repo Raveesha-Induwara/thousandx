@@ -1,32 +1,31 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { HydratedDocument } from "mongoose";
+import mongoose, { HydratedDocument } from "mongoose";
 
-export type ReviewDocument = HydratedDocument<Reviews>;
+export type ReviewsDocument = HydratedDocument<Reviews>;
 
+// Parent Schema
 @Schema({ collection: "review" })
 export class Reviews {
-  @Prop({ required: true })
+  @Prop({ unique:true, required: true })
   _id: string;
 
-  @Prop({ unique: true, required: true })
+  @Prop({ required: true, type: mongoose.Schema.Types.String, ref: "Tasker" })
   taskerID: string;
 
-  @Prop({ required: false, default: 0 })
-  averageRate?: number;
+  @Prop({ required: true, type: mongoose.Schema.Types.String, ref: "Booking" })
+  bookingID: string;
 
-  @Prop({ required: false, default: 0 })
-  completeJobCount?: number;
+  @Prop({ required: true, type: mongoose.Schema.Types.String, ref: "Client" })
+  clientID: string;
 
-  @Prop({ required: true, default: [] })
-  reviews: [
-    {
-      bookingID: string;
-      clientID: string;
-      comment: string;
-        rate: string;
-        date: string;
-    },
-  ];
+  @Prop({ required: true })
+  comment: string;
+
+  @Prop({ required: true })
+  rate: number;
+
+  @Prop({ required: true })
+  date: string;
 }
 
 export const ReviewsSchema = SchemaFactory.createForClass(Reviews);

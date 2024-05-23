@@ -106,9 +106,9 @@ export const SelectRoleScreen: Screen<'SelectRole'> = () => {
           onPress={() => {
             if (isButtonEnabled) {
               if (isChecked1) {
-                navigation.navigate('Tab', {role: 'individual'});
+                navigation.navigate('SignUpForm', {role: 'individual'});
               } else {
-                navigation.navigate('Tab', {role: 'business'});
+                navigation.navigate('SignUpForm', {role: 'business'} );
               }
             }
           }}

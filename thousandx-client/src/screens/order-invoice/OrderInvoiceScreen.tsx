@@ -44,13 +44,13 @@ const invoiceInit = {
     address: null,
     dob: null,
   },
-  totalPrice: 0,
+  totalPrice: null,
   items: [
     {
       itemName: null,
-      Quantity: 0,
-      unitPrice: 0,
-      totalPrice: 0,
+      Quantity: null,
+      unitPrice: null,
+      totalPrice: null,
     },
   ],
   createdAt: null,
@@ -62,6 +62,14 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
   const [isLoading, setLoading] = useState(true);
   const connection = useConnection();
   const {t} = useTranslation();
+  
+  //calculate item total
+  const calculateItemTotal = (item:any) => {
+    const unitPrice = parseFloat(item.unitPrice);
+    const quantity = parseInt(item.Quantity,10);
+    const total = unitPrice * quantity;
+    return total;
+  }
 
   //fetch Data From MongoDB
   useFocusEffect(
@@ -162,7 +170,7 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
                   <Text style={styles.itemDetails}>
                     {item.Quantity} x Rs.{item.unitPrice}
                   </Text>
-                  <Text style={styles.itemTotal}>Rs.{item.totalPrice}</Text>
+                  <Text style={styles.itemTotal}>Rs.{calculateItemTotal(item)}</Text>
                 </View>
               ))}
             </View>

@@ -34,11 +34,11 @@ const RPH = (percentage: number) => {
 
 export const ServiceDetailsScreen: Screen<'ServiceDetails'> = () => {
   const navigation = useNav();
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const user = useUser();
   const [form] = Form.useForm();
   const connection = useConnection();
-  const { getMasterDataValue } = useMasterData();
+  const {getMasterDataValue} = useMasterData();
   const [loading, setLoading] = useState<boolean>(false);
   const [isChecked1, setIsChecked1] = useState<boolean>(false);
   const [isChecked2, setIsChecked2] = useState<boolean>(false);
@@ -56,17 +56,17 @@ export const ServiceDetailsScreen: Screen<'ServiceDetails'> = () => {
   // Update the client district and city
   const submit = useCallback(
     async (values: any) => {
-      const district = getMasterDataValue(values.district);
-      const city = getMasterDataValue(values.city);
+      const mainServiceType = getMasterDataValue(values.main_service_type);
+      const subServiceType = getMasterDataValue(values.sub_service_type);
       setLoading(true);
       try {
-        const res = connection.patch(`client/${user.phone}`, {
-          district: district,
-          homeTown: city,
+        const res = connection.patch(`tasker/${user._id}`, {
+          serviceCategory: mainServiceType,
+          subServiceCategory: subServiceType,
         });
         res.then(response => {
-          console.log(response.data);
           navigation.navigate('Tab');
+          console.log(response.data);
         });
       } catch (e) {
         console.log('Error ', e);
@@ -74,7 +74,7 @@ export const ServiceDetailsScreen: Screen<'ServiceDetails'> = () => {
         setLoading(false);
       }
     },
-    [connection, getMasterDataValue, navigation, user.phone],
+    [connection, getMasterDataValue, navigation, user._id],
   );
 
   return (
@@ -82,74 +82,81 @@ export const ServiceDetailsScreen: Screen<'ServiceDetails'> = () => {
       <StatusBar backgroundColor={Colors.PrimaryWhite} />
       <ScrollView
         showsVerticalScrollIndicator={false}
-        style={{ backgroundColor: Colors.PrimaryWhite }}>
-        <View style={{ marginHorizontal: RPW(8), marginVertical: RPH(3) }}>
-
+        style={{backgroundColor: Colors.PrimaryWhite}}>
+        <View style={{marginHorizontal: RPW(6), marginVertical: RPH(4)}}>
           {/* Call drop down component */}
-          <View className="flex-grow my-3">
+          <View className="flex-grow">
             <Form form={form} onFinish={submit}>
               <Form.Items
                 schema={[
                   {
-                    id: 'district',
-                    name: t('Main Service Category'),
+                    id: 'main_service_type',
+                    name: 'Main Service Category',
                     type: 'enum',
-                    props: { type: 'District' },
+                    props: {type: 'Main Service Category'},
                     options: {
                       rules: [
-                        { required: true, message: t('Main Service Category is required') },
+                        {
+                          required: true,
+                          message: 'Main Service Category is required',
+                        },
                       ],
                     },
                   },
                   {
-                    id: 'city',
-                    name: t('Sub Category'),
+                    id: 'sub_service_type',
+                    name: 'Sub Category',
                     type: 'enum',
-                    props: { type: 'City' },
+                    props: {type: 'Sub Service Category'},
                     options: {
-                      rules: [{ required: true, message: t('Sub Category is required') }],
+                      rules: [
+                        {required: true, message: 'Sub Category is required'},
+                      ],
                     },
                   },
                   {
                     id: 'regNumber',
                     type: 'string',
-                    name: t('Business Registration Numer'),
-                    props: { placeholder: t('Business Registration Numer') },
+                    name: 'Business Registration Number',
+                    props: {placeholder: 'Business Registration Number'},
                     options: {
                       rules: [
-                        { required: true, message: t('Business Registration Numer is required') },
+                        {
+                          required: false,
+                          message: 'Business Registration Number is required',
+                        },
                       ],
                     },
                   },
                   {
                     id: 'location',
                     type: 'string',
-                    name: t('Business Location'),
-                    props: { placeholder: t('Business Location') },
+                    name: 'Business Location',
+                    props: {placeholder: 'Business Location'},
                     options: {
                       rules: [
-                        { required: true, message: t('Business Location is required') },
+                        {
+                          required: false,
+                          message: 'Business Location is required',
+                        },
                       ],
                     },
                   },
                   {
                     id: 'price',
                     type: 'number',
-                    name: t('Pricing Rate (Rs.)'),
-                    props: { placeholder: t('Pricing Rate') },
+                    name: 'Pricing Rate (Rs.)',
+                    props: {placeholder: 'Pricing Rate'},
                     options: {
-                      rules: [
-                        { required: false, },
-                      ],
+                      rules: [{required: false}],
                     },
                   },
                 ]}
               />
             </Form>
 
-            <View className='flex-row'>
+            <View className="flex-row">
               <CheckBox
-                className="my-1 text-lg font-semibold"
                 checked={isChecked1}
                 onPress={handleCheck1}
                 title={t('Daily')}
@@ -167,7 +174,6 @@ export const ServiceDetailsScreen: Screen<'ServiceDetails'> = () => {
                 }
               />
             </View>
-
           </View>
 
           <View className="mt-5">
@@ -183,11 +189,3 @@ export const ServiceDetailsScreen: Screen<'ServiceDetails'> = () => {
     </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({
-  Image: {
-    marginTop: -30,
-    width: RPW(80),
-    resizeMode: 'contain',
-  },
-});

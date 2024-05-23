@@ -77,7 +77,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
       status: 'cancelled',
     };
     try {
-      await connection.patch(`bookings/${route.params.taskId}`, {
+      await connection.patch(`bookings/update/${route.params.taskId}`, {
         isAccepted: false,
       });
     } catch (e) {
@@ -91,7 +91,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
     try {
       var today = new Date();
       const todayDate = today.toISOString().split('T')[0];
-      await connection.patch(`bookings/${route.params.taskId}`, {
+      await connection.patch(`bookings/update/${route.params.taskId}`, {
         isAccepted: true,
         acceptedDate: todayDate,
       });
@@ -104,10 +104,14 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
     }
   };
 
-  // };
-  // const goToOrderInvoiceScreen = () => {
-  //   navigation.navigate('OrderInvoice', {invoiceId: booking.invoiceId});
-  // };
+  // Function to navigate to Booking Invoice Screen
+  const goToBookingInvoiceScreen = () => {
+    navigation.navigate('BookingInvoice', {
+      booking_id: task._id,
+      customer_id: task.clientID._id,
+      invoice_id: task.invoiceID,
+    });
+  };
 
   // Alert function
   const alertBeforeCancel = () => {
@@ -258,18 +262,18 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
 
             <View className="flex-1 mt-2">
               {task.isAccepted ? (
-                task.InvoiceID ? (
+                task.invoiceID ? (
                   <View>
                     <Button
-                      title={t('View Invoice')}
-                      //onPress={goToOrderInvoiceScreen}
+                      title={t('Edit Invoice')}
+                      onPress={goToBookingInvoiceScreen}
                       secondary
                     />
                   </View>
                 ) : (
                   <Button
                     title={t('Add Invoice')}
-                    //onPress={goToOrderInvoiceScreen}
+                    onPress={goToBookingInvoiceScreen}
                     secondary
                   />
                 )

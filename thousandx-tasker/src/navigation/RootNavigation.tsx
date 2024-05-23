@@ -8,12 +8,12 @@ export type RootStackParamList = {
   //   Scheduling: undefined;
   //   AddressManage: undefined;
   //   TrackService: {bookingId: string};
-  //   OrderInvoice: {invoiceId: string};
+       BookingInvoice: {booking_id: string, customer_id: string,invoice_id:string};
   //   LanguageSelectionScreen: undefined;
   //   Notification: undefined;
   ChatScreen: {phone: string};
   ChatList: {phone: string};
-  Tab: {role: 'individual' | 'business'};
+  Tab: undefined;
   TaskDetails: {taskId: string};
   Splash: undefined;
   OnBoarding: undefined;
@@ -21,21 +21,25 @@ export type RootStackParamList = {
   SignIn: undefined;
   SignUp: undefined;
   SelectRole: undefined;
-  // TabNavigator: {role: 'individual' | 'business'};
-  Profile: {role: 'individual' | 'business'};
+  // Profile: {role: 'individual' | 'business'};
   IndividualServiceDetails: undefined;
   BusinessServiceDetails: undefined;
   SignUpForm: {role: 'individual' | 'business'};
   Verification: {phone: string; mode: 'login' | 'signup'};
-  ServiceDetails:undefined;
-
-  // };
+  EditProfile: undefined;
+  FinancialDetails: undefined;
+  EditFinancialDetails: undefined;
+  LanguageSelectionScreen: undefined;
+  PersonalDetails: undefined;
+  Reviews: undefined;
+  ServiceDetails: undefined;
+  //   TrackService: {bookingId: string};
+  //   OrderInvoice: {invoiceId: string};
+  //   Notification: undefined;
   // RecoverAccount: undefined;
   // EmailVerification: {mail: string};
   // ResetMobile: undefined;
-  // Review: undefined;
-  //   ChatScreen: undefined;
-  //   PaymentMethod: undefined;
+  // PaymentMethod: undefined;
   Test: undefined;
 };
 
