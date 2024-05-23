@@ -1,4 +1,5 @@
-import {View, Text, StyleSheet, ActivityIndicator} from 'react-native';
+import {View, StyleSheet, ActivityIndicator} from 'react-native';
+import {Text} from '../../components/rneui';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import React, {useCallback, useState} from 'react';
 import {Screen} from '../../navigation/RootNavigation';
@@ -9,8 +10,21 @@ import {useConnection} from '@sezenta/react-native-connection';
 import {useTranslation} from 'react-i18next';
 
 const invoiceInit = {
-  invoiceId: null,
-  bookingID: null,
+  invoiceID: null,
+  bookingID: {
+    _id: null,
+    bookingID: null,
+    invoiceID: null,
+    taskerID: null,
+    customerID: null,
+    status: null,
+    jobDescription: null,
+    scheduledDate: null,
+    timeSlot: null,
+    clientAddress: null,
+    paymentMethod: null,
+    isAccepted: null,
+  },
   taskerID: {
     _id: null,
     phone: null,
@@ -44,6 +58,9 @@ const invoiceInit = {
     address: null,
     dob: null,
   },
+  promoDiscount: null,
+  serviceFee: null,
+  subTotalPrice: null,
   totalPrice: null,
   items: [
     {
@@ -62,14 +79,14 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
   const [isLoading, setLoading] = useState(true);
   const connection = useConnection();
   const {t} = useTranslation();
-  
+
   //calculate item total
-  const calculateItemTotal = (item:any) => {
+  const calculateItemTotal = (item: any) => {
     const unitPrice = parseFloat(item.unitPrice);
-    const quantity = parseInt(item.Quantity,10);
+    const quantity = parseInt(item.Quantity, 10);
     const total = unitPrice * quantity;
     return total;
-  }
+  };
 
   //fetch Data From MongoDB
   useFocusEffect(
@@ -100,140 +117,202 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
     );
   } else {
     return (
-      <SafeAreaView className="flex-1 bg-primaryWhite">
-        <ScrollView>
-          <View className="flex-1 px-6 -mt-5">
-            
-            {/* invoice info */}
-            <View className="justify-between mt-8">
-              <View className="flex-row">
-                <Text style={styles.label}>{'Invoice Number'}:</Text>
-                <Text style={styles.text}>{invoice.invoiceId}</Text>
-              </View>
-              <View className="flex-row mt-1">
-                <Text style={styles.label}>{t('Booking ID')}:</Text>
-                <Text style={styles.text}>{invoice.bookingID}</Text>
-              </View>
-              <View className="flex-row mt-1">
-                <Text style={styles.label}>{t('Date')}:</Text>
-                <Text style={styles.text}>{invoice.createdAt}</Text>
-              </View>
-            </View>
-
-            {/* Customer Info */}
-            <View className="mt-2 border-t-[1px] border-colors-PrimaryBlack" />
-            <View className="mt-5">
-              <Text style={styles.subtitle}>{t('Customer Information')}</Text>
-              <View className="flex-row my-2">
-                <Text style={styles.label}>{t('Name')}:</Text>
-                <Text style={styles.text}>
-                  {invoice.customerID.firstName} {invoice.customerID.lastName}
-                </Text>
-              </View>
-              <View className="flex-row my-2">
-                <Text style={styles.label}>No:</Text>
-                <Text style={styles.text}>{invoice.customerID.phone}</Text>
-              </View>
-              <View className="flex-row my-2">
-                <Text style={styles.label}>{t('Address')}:</Text>
-                <Text style={styles.text}>{invoice.customerID.address}</Text>
-              </View>
-            </View>
-
-            {/* Tasker Info */}
-            <View className="mt-2 border-t-[1px] border-colors-PrimaryBlack" />
-            <View className="mt-5">
-              <Text style={styles.subtitle}>{t('Tasker Information')}</Text>
-              <View className="flex-row my-2">
-                <Text style={styles.label}>{t('Name')}:</Text>
-                <Text style={styles.text}>
-                  {invoice.taskerID.firstName} {invoice.taskerID.lastName}
-                </Text>
-              </View>
-              <View className="flex-row my-2">
-                <Text style={styles.label}>No:</Text>
-                <Text style={styles.text}>{invoice.taskerID.phone}</Text>
-              </View>
-              <View className="flex-row my-2">
-                <Text style={styles.label}>{t('Address')}:</Text>
-                <Text style={styles.text}>{invoice.taskerID.address}</Text>
-              </View>
-            </View>
-
-            {/* Item info */}
-            <View className="border-t-[1px] border-colors-PrimaryBlack mt-2" />
-            <View className="mt-5">
-              <Text style={styles.subtitle}>{t('Invoice Items')}</Text>
-              {invoice.items.map((item, index) => (
-                <View style={styles.item} key={index}>
-                  <Text style={styles.itemName}>{item.itemName}</Text>
-                  <Text style={styles.itemDetails}>
-                    {item.Quantity} x Rs.{item.unitPrice}
-                  </Text>
-                  <Text style={styles.itemTotal}>Rs.{calculateItemTotal(item)}</Text>
-                </View>
-              ))}
-            </View>
-
-            {/* Total Amount */}
-            <View className="border-t-[1px] border-colors-PrimaryBlack mt-2" />
-            <View style={styles.totalContainer}>
-              <Text style={styles.total}>{t('Total')}:</Text>
-              <Text style={styles.total}>Rs.{invoice.totalPrice}</Text>
-            </View>
-          </View>
-        </ScrollView>
-        <View className="px-5 mb-5">
+      <ScrollView className="flex-1 px-5 pt-2 bg-primaryWhite">
+        <View className="flex-row justify-center my-2">
+          <Text className="text-sm font-semibold text-SecondaryGreen">
+            {'Invoice Id'}:
+          </Text>
+          <Text className="text-sm font-semibold text-SecondaryGreen">
+            {' '}
+            {invoice.invoiceID}
+          </Text>
+        </View>
+        <View className="absolute right-0">
           <Button
-            title={'Make Payement'}
-            onPress={() => console.log('Proceed Payement process')}
+            title={t(' Save ')}
+            onPress={() => {
+              console.log('download Invoice');
+            }}
+            size="sm"
             secondary
           />
         </View>
-      </SafeAreaView>
+
+        {/* Booking details */}
+
+        <View className="pb-1 mt-2 mb-2 border-b-2 border-gray-200">
+          <View className="flex-row my-2 ">
+            <View className=" basis-1/3">
+              <Text className="text-sm font-semibold text-secondaryBlack">
+                {t('booking ID')}:{' '}
+              </Text>
+            </View>
+            <View className="basis-2/3">
+              <Text className="text-base font-medium text-primaryGrey">
+                {invoice.bookingID.bookingID}
+              </Text>
+            </View>
+          </View>
+          <View className="flex-row my-2">
+            <View className="basis-1/3">
+              <Text className="text-sm font-semibold text-secondaryBlack">
+                {t('date')}:{' '}
+              </Text>
+            </View>
+            <View className="basis-2/3">
+              <Text className="text-base font-medium text-primaryGrey ">
+                {invoice.createdAt}
+              </Text>
+            </View>
+          </View>
+        </View>
+
+        {/* Customer Info */}
+        <View className="pb-1 mb-1 border-b-2 border-gray-200">
+          <Text className="my-1 text-lg font-bold text-secondaryBlack">
+            {t('Customer Information')}
+          </Text>
+          <View className="flex-row my-2">
+            <View className="basis-1/3">
+              <Text className="text-sm font-semibold text-secondaryBlack">
+                {t('name')}:
+              </Text>
+            </View>
+            <View className="basis-2/3">
+              <Text className="text-base font-medium text-primaryGrey">
+                {invoice.customerID.firstName} {invoice.customerID.lastName}
+              </Text>
+            </View>
+          </View>
+          <View className="flex-row my-2">
+            <View className="basis-1/3">
+              <Text className="text-sm font-semibold text-secondaryBlack">
+                no:
+              </Text>
+            </View>
+            <View className="basis-2/3">
+              <Text className="text-base font-medium text-primaryGrey">
+                {invoice.customerID.phone}
+              </Text>
+            </View>
+          </View>
+          <View className="flex-row my-2">
+            <View className="basis-1/3">
+              <Text className="text-sm font-semibold text-secondaryBlack">
+                {t('address')}:
+              </Text>
+            </View>
+            <View className="basis-2/3">
+              <Text className="text-base font-medium text-primaryGrey">
+                {invoice.customerID.address}
+              </Text>
+            </View>
+          </View>
+        </View>
+
+        {/* Tasker Info */}
+
+        <View className="pb-1 my-1 border-b-2 border-gray-200">
+          <Text className="mb-1 text-lg font-bold text-secondaryBlack">
+            {t('Tasker Information')}
+          </Text>
+          <View className="flex-row my-2">
+            <View className="basis-1/3">
+              <Text className="text-sm font-semibold text-secondaryBlack">
+                {t('name')}:
+              </Text>
+            </View>
+            <View className="basis-2/3">
+              <Text className="text-base font-medium text-primaryGrey">
+                {invoice.taskerID.firstName} {invoice.taskerID.lastName}
+              </Text>
+            </View>
+          </View>
+          <View className="flex-row my-2">
+            <View className="basis-1/3">
+              <Text className="text-sm font-semibold text-secondaryBlack">
+                no:
+              </Text>
+            </View>
+            <View className="basis-2/3">
+              <Text className="text-base font-medium text-primaryGrey text-secondaryBlack">
+                {invoice.taskerID.phone}
+              </Text>
+            </View>
+          </View>
+          <View className="flex-row my-2">
+            <View className="basis-1/3">
+              <Text className="text-sm font-semibold text-secondaryBlack">
+                {t('address')}:
+              </Text>
+            </View>
+            <View className="basis-2/3">
+              <Text className="text-base font-medium text-primaryGrey">
+                {invoice.taskerID.address}
+              </Text>
+            </View>
+          </View>
+        </View>
+
+        {/* Item info */}
+
+        <View className="mt-5 border-b-2 border-gray-500">
+          <Text className="text-lg font-bold text-secondaryBlack">
+            {t('Invoice Items')}
+          </Text>
+          {invoice.items.map((item, index) => (
+            <View className="flex-row justify-between my-5" key={index}>
+              <Text className="text-base font-medium">{item.itemName}</Text>
+              <Text className="text-base">
+                {item.Quantity} x Rs.{item.unitPrice}
+              </Text>
+              <Text className="text-base font-medium">
+                {calculateItemTotal(item)}
+              </Text>
+            </View>
+          ))}
+        </View>
+
+        {/* Sub total */}
+        <View className="flex-row justify-between mt-2">
+          <Text className="text-base font-medium text-secondaryBlack">
+            Subtotal
+          </Text>
+          <Text className="text-base font-medium ">
+            {invoice.subTotalPrice}
+          </Text>
+        </View>
+
+        {/* service fee */}
+        <View className="flex-row justify-between mt-2">
+          <Text className="text-base font-medium text-secondaryBlack">
+            Service fee
+          </Text>
+          <Text className="text-base font-medium ">{invoice.serviceFee}</Text>
+        </View>
+
+        {/* promo discount */}
+        <View className="flex-row justify-between mt-2">
+          <Text className="text-base font-medium text-secondaryBlack">
+            Promo
+          </Text>
+          <Text className="text-base font-medium ">
+            -{invoice.promoDiscount}
+          </Text>
+        </View>
+
+        {/* Total */}
+        <View className="flex-row justify-between mt-2 mb-14">
+          <Text className="text-base font-medium text-secondaryBlack">
+            Total
+          </Text>
+          <Text className="text-base font-bold text-secondaryBlack">
+            Rs. {invoice.totalPrice}
+          </Text>
+        </View>
+      </ScrollView>
     );
   }
 };
-
-const styles = StyleSheet.create({
-  label: {
-    color: Colors.PrimaryBlack,
-    fontWeight: 'bold',
-  },
-  text: {
-    color: 'grey',
-    marginLeft: 5,
-    fontWeight: '600',
-  },
-
-  subtitle: {
-    color: Colors.PrimaryBlack,
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginBottom: 10,
-  },
-  item: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginVertical: 5,
-  },
-  itemName: {
-    fontSize: 16,
-  },
-  itemDetails: {},
-  itemTotal: {
-    fontWeight: 'bold',
-  },
-  totalContainer: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    marginTop: 20,
-  },
-  total: {
-    color: Colors.PrimaryBlack,
-    fontSize: 18,
-    fontWeight: 'bold',
-  },
-});
 
 export default OrderInvoiceScreen;
