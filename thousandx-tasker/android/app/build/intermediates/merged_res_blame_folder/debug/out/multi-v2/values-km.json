@@ -4,24 +4,7 @@
             "outputFile": "lk.thousandx.tasker.app-mergeDebugResources-39:/values-km/values-km.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\avishka\\.gradle\\caches\\transforms-3\\65f520f887f0d0f390437980af8cd371\\transformed\\jetified-react-android-0.73.1-debug\\res\\values-km\\values-km.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,128,234,322,405,477,547,631,697,766,842,919,1002,1082,1153,1230,1312,1389,1472,1554,1630,1701,1771,1864,1943,2017,2096",
-                        "endColumns": "72,105,87,82,71,69,83,65,68,75,76,82,79,70,76,81,76,82,81,75,70,69,92,78,73,78,76",
-                        "endOffsets": "123,229,317,400,472,542,626,692,761,837,914,997,1077,1148,1225,1307,1384,1467,1549,1625,1696,1766,1859,1938,2012,2091,2168"
-                    },
-                    "to": {
-                        "startLines": "33,39,40,44,65,67,68,70,84,85,86,124,125,126,127,129,130,131,132,133,134,135,136,138,139,140,141",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "3007,3472,3578,3958,6421,6563,6633,6779,7798,7867,7943,11006,11089,11169,11240,11401,11483,11560,11643,11725,11801,11872,11942,12136,12215,12289,12368",
-                        "endColumns": "72,105,87,82,71,69,83,65,68,75,76,82,79,70,76,81,76,82,81,75,70,69,92,78,73,78,76",
-                        "endOffsets": "3075,3573,3661,4036,6488,6628,6712,6840,7862,7938,8015,11084,11164,11235,11312,11478,11555,11638,11720,11796,11867,11937,12030,12210,12284,12363,12440"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\avishka\\.gradle\\caches\\transforms-3\\e7cb4214b2ca84b468920829a69f1aba\\transformed\\jetified-play-services-base-18.3.0\\res\\values-km\\values.xml",
+                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\transforms-3\\e7cb4214b2ca84b468920829a69f1aba\\transformed\\jetified-play-services-base-18.3.0\\res\\values-km\\values.xml",
                     "from": {
                         "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
                         "startColumns": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
@@ -38,24 +21,24 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\avishka\\.gradle\\caches\\transforms-3\\13659b94c66de92d98d7f8af61234b95\\transformed\\core-1.9.0\\res\\values-km\\values-km.xml",
+                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\transforms-3\\347373a76a492559304517f6f2a9d872\\transformed\\jetified-play-services-basement-18.3.0\\res\\values-km\\values.xml",
                     "from": {
-                        "startLines": "2",
-                        "startColumns": "4",
-                        "startOffsets": "55",
-                        "endColumns": "100",
-                        "endOffsets": "151"
+                        "startLines": "4",
+                        "startColumns": "0",
+                        "startOffsets": "195",
+                        "endColumns": "144",
+                        "endOffsets": "339"
                     },
                     "to": {
-                        "startLines": "137",
+                        "startLines": "53",
                         "startColumns": "4",
-                        "startOffsets": "12035",
-                        "endColumns": "100",
-                        "endOffsets": "12131"
+                        "startOffsets": "5040",
+                        "endColumns": "148",
+                        "endOffsets": "5184"
                     }
                 },
                 {
-                    "source": "C:\\Users\\avishka\\.gradle\\caches\\transforms-3\\d3a8a24834f295d8078f18b8298041f7\\transformed\\material-1.9.0\\res\\values-km\\values-km.xml",
+                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\transforms-3\\d3a8a24834f295d8078f18b8298041f7\\transformed\\material-1.9.0\\res\\values-km\\values-km.xml",
                     "from": {
                         "startLines": "2,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -74,7 +57,24 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\avishka\\.gradle\\caches\\transforms-3\\b3627ca143232ec2ceb6e319eb18971d\\transformed\\appcompat-1.6.1\\res\\values-km\\values-km.xml",
+                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\transforms-3\\13659b94c66de92d98d7f8af61234b95\\transformed\\core-1.9.0\\res\\values-km\\values-km.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "100",
+                        "endOffsets": "151"
+                    },
+                    "to": {
+                        "startLines": "137",
+                        "startColumns": "4",
+                        "startOffsets": "12035",
+                        "endColumns": "100",
+                        "endOffsets": "12131"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\transforms-3\\b3627ca143232ec2ceb6e319eb18971d\\transformed\\appcompat-1.6.1\\res\\values-km\\values-km.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -91,20 +91,20 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\avishka\\.gradle\\caches\\transforms-3\\347373a76a492559304517f6f2a9d872\\transformed\\jetified-play-services-basement-18.3.0\\res\\values-km\\values.xml",
+                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\transforms-3\\65f520f887f0d0f390437980af8cd371\\transformed\\jetified-react-android-0.73.1-debug\\res\\values-km\\values-km.xml",
                     "from": {
-                        "startLines": "4",
-                        "startColumns": "0",
-                        "startOffsets": "195",
-                        "endColumns": "144",
-                        "endOffsets": "339"
+                        "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,128,234,322,405,477,547,631,697,766,842,919,1002,1082,1153,1230,1312,1389,1472,1554,1630,1701,1771,1864,1943,2017,2096",
+                        "endColumns": "72,105,87,82,71,69,83,65,68,75,76,82,79,70,76,81,76,82,81,75,70,69,92,78,73,78,76",
+                        "endOffsets": "123,229,317,400,472,542,626,692,761,837,914,997,1077,1148,1225,1307,1384,1467,1549,1625,1696,1766,1859,1938,2012,2091,2168"
                     },
                     "to": {
-                        "startLines": "53",
-                        "startColumns": "4",
-                        "startOffsets": "5040",
-                        "endColumns": "148",
-                        "endOffsets": "5184"
+                        "startLines": "33,39,40,44,65,67,68,70,84,85,86,124,125,126,127,129,130,131,132,133,134,135,136,138,139,140,141",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "3007,3472,3578,3958,6421,6563,6633,6779,7798,7867,7943,11006,11089,11169,11240,11401,11483,11560,11643,11725,11801,11872,11942,12136,12215,12289,12368",
+                        "endColumns": "72,105,87,82,71,69,83,65,68,75,76,82,79,70,76,81,76,82,81,75,70,69,92,78,73,78,76",
+                        "endOffsets": "3075,3573,3661,4036,6488,6628,6712,6840,7862,7938,8015,11084,11164,11235,11312,11478,11555,11638,11720,11796,11867,11937,12030,12210,12284,12363,12440"
                     }
                 }
             ]

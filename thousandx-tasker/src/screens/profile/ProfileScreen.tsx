@@ -8,17 +8,17 @@ import {
   ActivityIndicator,
   BackHandler,
 } from 'react-native';
-import React, {useCallback, useEffect, useState} from 'react';
-import {Text, Image} from '../../components/rneui';
-import {SafeAreaView} from 'react-native-safe-area-context';
-import {useTranslation} from 'react-i18next';
+import React, { useCallback, useEffect, useState } from 'react';
+import { Text, Image } from '../../components/rneui';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
 import Icon from 'react-native-vector-icons/FontAwesome6';
-import {Colors} from '../../utils/Colors';
-import {useNav} from '../../navigation/RootNavigation';
-import {useConnection, useUser} from '@sezenta/react-native-connection';
-import {useMasterData} from '../../common/MasterData';
+import { Colors } from '../../utils/Colors';
+import { Screen, useNav } from '../../navigation/RootNavigation';
+import { useConnection, useUser } from '@sezenta/react-native-connection';
+import { useMasterData } from '../../common/MasterData';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {useFocusEffect} from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -28,12 +28,16 @@ const RPW = (percentage: number) => {
   return (percentage / 100) * screenWidth;
 };
 
+//Screen<'Profile'>
 export const ProfileScreen = () => {
+
+  // const {role} = route.params;
+
   const user = useUser();
-  const navigation = useNav(); // Navigation instance
-  const {t} = useTranslation(); // Translation function
+  const navigation = useNav(); // Navigation in stance
+  const { t } = useTranslation(); // Translation function
   const connection = useConnection();
-  const {getMasterDataValue} = useMasterData();
+  const { getMasterDataValue } = useMasterData();
   const [isLoading, setIsLoading] = useState<boolean>(true); // Loading state for initial data fetch
   const [image, setImage] = useState<string>();
   const [avgRate, setAvgRate] = useState<number>();
@@ -46,6 +50,7 @@ export const ProfileScreen = () => {
     homeTown: '',
     email: '',
     subServiceCategory: '',
+    serviceType: '',
   });
 
   // Get average rating value
@@ -101,6 +106,19 @@ export const ProfileScreen = () => {
     return (
       <View className="flex-1 justify-center">
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
+        {/* <TouchableOpacity
+      onPress={() => {
+        
+          if (role == 'individual') {
+            navigation.navigate('IndividualServiceDetails');
+          } else {
+            navigation.navigate('BusinessServiceDetails');
+          }
+        
+      }}
+      >
+        <Text>ServiceDetails</Text>
+      </TouchableOpacity> */}
       </View>
     );
   } else {
@@ -136,7 +154,7 @@ export const ProfileScreen = () => {
                   />
                 ) : (
                   <Image
-                    source={{uri: image}}
+                    source={{ uri: image }}
                     className="w-24 h-24 rounded-full"
                   />
                 )}
@@ -193,7 +211,7 @@ export const ProfileScreen = () => {
             </View>
           </View>
           <View
-            style={{marginHorizontal: RPW(6), marginBottom: RPW(50)}}
+            style={{ marginHorizontal: RPW(6), marginBottom: RPW(50) }}
             className="pt-10 pb-50">
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
@@ -246,7 +264,10 @@ export const ProfileScreen = () => {
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
               onPress={() => {
-                navigation.navigate('ServiceDetails');
+                if (details.serviceType === 'individual') {
+                  navigation.navigate('IndividualServiceDetails')
+                }
+                else { navigation.navigate('BusinessServiceDetails') }
               }}>
               <View className="w-9 items-center">
                 <Icon
@@ -298,7 +319,7 @@ export const ProfileScreen = () => {
 
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
-              onPress={() => {}}>
+              onPress={() => { }}>
               <View className="w-9 items-center">
                 <Icon name="gear" size={20} color={Colors.SecondaryBlue} />
               </View>

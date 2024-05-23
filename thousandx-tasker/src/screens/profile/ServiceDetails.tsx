@@ -1,17 +1,22 @@
 import {
   View,
+  Image,
   ScrollView,
   Dimensions,
   StatusBar,
   SafeAreaView,
+  StyleSheet,
+  BackHandler,
+  Alert,
 } from 'react-native';
-import React, {useCallback, useState} from 'react';
-import {Colors} from '../../utils/Colors';
-import {Screen, useNav} from '../../navigation/RootNavigation';
-import {useTranslation} from 'react-i18next';
-import {Button, CheckBox} from '../../components/rneui';
-import {useConnection, useUser} from '@sezenta/react-native-connection';
-import {useMasterData} from '../../common/MasterData.tsx';
+import React, { useCallback, useState } from 'react';
+import { Colors } from '../../utils/Colors';
+import { Screen, useNav } from '../../navigation/RootNavigation';
+import { useTranslation } from 'react-i18next';
+import { Text, Button, CheckBox } from '../../components/rneui';
+import { useFocusEffect } from '@react-navigation/native';
+import { useConnection, useUser } from '@sezenta/react-native-connection';
+import { useMasterData } from '../../common/MasterData.tsx';
 import Form from '../../components/form';
 import Icon from 'react-native-vector-icons/AntDesign';
 

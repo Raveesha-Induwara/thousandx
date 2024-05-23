@@ -1,8 +1,8 @@
 import React from 'react';
-import {NavigationContainer} from '@react-navigation/native';
-import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import {RootStackParamList} from './RootNavigation';
-import {Colors} from '../utils/Colors';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { RootStackParamList } from './RootNavigation';
+import { Colors } from '../utils/Colors';
 //screens
 import {WelcomeScreen} from '../screens/welcome/WelcomeScreen';
 import {SelectRoleScreen} from '../screens/signup/SelectRoleScreen';
@@ -24,6 +24,9 @@ import LanguageSelectionScreen from '../screens/profile/LanguageSelectionScreen'
 import {PersonalDetailsScreen} from '../screens/profile/PersonalDetailsScreen';
 import {ReviewScreen} from '../screens/profile/ReviewScreen';
 import {ServiceDetailsScreen} from '../screens/profile/ServiceDetails';
+import { ProfileScreen } from '../screens/profile/ProfileScreen';
+import { IndividualServiceDetailsScreen } from '../screens/profile/IndividualServiceDetailsScreen';
+import { BusinessServiceDetailsScreen } from '../screens/profile/BusinessServiceDetailsScreen';
 import {TaskDetailsScreen} from '../screens/task-details/TaskDetailsScreen';
 import { TaskHistoryScreen } from '../screens/tasks/TaskHistoryScreen';
 import { CompletedTaskDetailsScreen } from '../screens/task-details/CompletedTaskDetailsScreen';
@@ -31,11 +34,11 @@ import { CompletedTaskDetailsScreen } from '../screens/task-details/CompletedTas
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export const RootNavigator: React.FC = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Splash"
+        initialRouteName="Welcome"
         screenOptions={{
           headerShown: true,
           headerStyle: {
@@ -208,6 +211,34 @@ export const RootNavigator: React.FC = () => {
           component={ServiceDetailsScreen}
           options={{title: t('Service Details'), animation: 'slide_from_right'}}
         />
+        {/* <Stack.Screen
+          name="ServiceDetails"
+          component={ServiceDetailsScreen}
+          options={{
+            title: t('Service Details'),
+          }}
+        /> */}
+        <Stack.Screen
+          name="IndividualServiceDetails"
+          component={IndividualServiceDetailsScreen}
+          options={{
+            title: t('Individual Service Details'),
+          }}
+        />
+        <Stack.Screen
+          name="BusinessServiceDetails"
+          component={BusinessServiceDetailsScreen}
+          options={{
+            title: t('Business Service Details'),
+          }}
+        />
+        {/* <Stack.Screen
+          name="Profile"
+          component={ProfileScreen}
+          options={{
+            title: t('Service Details'),
+          }}
+        /> */}
 
         {/* <Stack.Screen
           name="RecoverAccount"

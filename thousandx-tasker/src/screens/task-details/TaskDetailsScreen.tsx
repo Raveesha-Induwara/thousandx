@@ -18,6 +18,7 @@ import {useConnection} from '@sezenta/react-native-connection';
 import {Button} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
 import {useMasterData} from '../../common/MasterData';
+import StarRating from 'react-native-star-rating-widget';
 
 interface ButtonProps {
   primary?: boolean;

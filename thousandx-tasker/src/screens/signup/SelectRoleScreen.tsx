@@ -108,7 +108,7 @@ export const SelectRoleScreen: Screen<'SelectRole'> = () => {
               if (isChecked1) {
                 navigation.navigate('SignUpForm', {role: 'individual'});
               } else {
-                navigation.navigate('SignUpForm', {role: 'business'});
+                navigation.navigate('SignUpForm', {role: 'business'} );
               }
             }
           }}
