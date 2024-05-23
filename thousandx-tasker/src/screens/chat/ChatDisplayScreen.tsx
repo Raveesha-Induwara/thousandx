@@ -151,7 +151,7 @@ const ChatDisplayScreen = () => {
     [connection],
   );
 
-  // Fetch data
+  // Fetch data for chat card
   useFocusEffect(
     useCallback(() => {
       // Loop through each chat item to fetch user data
@@ -160,6 +160,21 @@ const ChatDisplayScreen = () => {
       });
     }, [chats, fetchDataFromDB]), // Add fetchDataFromDB to the dependency array
   );
+
+  // Function to format the last message time
+  const formatLastMessageTime = (timestamp: number) => {
+    const now = moment();
+    const messageTime = moment(timestamp);
+    const diffDays = now.diff(messageTime, 'days');
+
+    if (diffDays < 1) {
+      return messageTime.fromNow(); // e.g., "a few seconds ago"
+    } else if (diffDays === 1) {
+      return 'Yesterday';
+    } else {
+      return messageTime.format('YYYY-MM-DD'); // e.g., "2024-05-31"
+    }
+  };
 
   // Function to render each chat item as a card
   const renderChatItem = ({item}: {item: ChatItem}) => (
@@ -203,7 +218,7 @@ const ChatDisplayScreen = () => {
             </View>
             {/* Display time since the last message */}
             <Text className="text-gray-500 pb-6">
-              {moment(item.latestTimestamp).fromNow()}
+              {formatLastMessageTime(item.latestTimestamp)}
             </Text>
           </View>
         </View>

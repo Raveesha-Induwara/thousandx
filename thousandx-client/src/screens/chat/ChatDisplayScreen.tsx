@@ -6,7 +6,7 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {Image, Text} from '../../components/rneui';
+import {Image, Text} from '../../components/rneui'; // Make sure this is correct
 import {getDatabase, ref, onValue, remove} from 'firebase/database';
 import {Colors} from '../../utils/Colors';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
@@ -130,7 +130,9 @@ const ChatDisplayScreen = () => {
     async (otherUserId: string) => {
       try {
         // Fetch user data from the database using otherUserId
-        const res = await connection.get(`client/chat/${otherUserId}`); // Use otherUserId
+        const res = await connection.get(
+          `tasker/tasker-details/${otherUserId}`,
+        ); // Use otherUserId
         // Extract user name and profile picture from the response
         const userName = `${res.data.firstName} ${res.data.lastName}`;
         const profilePic = res.data.profilePic;
@@ -156,6 +158,21 @@ const ChatDisplayScreen = () => {
       });
     }, [chats, fetchDataFromDB]), // Add fetchDataFromDB to the dependency array
   );
+
+  // Function to format the last message time
+  const formatLastMessageTime = (timestamp: number) => {
+    const now = moment();
+    const messageTime = moment(timestamp);
+    const diffDays = now.diff(messageTime, 'days');
+
+    if (diffDays < 1) {
+      return messageTime.fromNow(); // e.g., "a few seconds ago"
+    } else if (diffDays === 1) {
+      return 'Yesterday';
+    } else {
+      return messageTime.format('YYYY-MM-DD'); // e.g., "2024-05-31"
+    }
+  };
 
   // Function to render each chat item as a card
   const renderChatItem = ({item}: {item: ChatItem}) => (
@@ -199,7 +216,7 @@ const ChatDisplayScreen = () => {
             </View>
             {/* Display time since the last message */}
             <Text className="text-gray-500 pb-6">
-              {moment(item.latestTimestamp).fromNow()}
+              {formatLastMessageTime(item.latestTimestamp)}
             </Text>
           </View>
         </View>
