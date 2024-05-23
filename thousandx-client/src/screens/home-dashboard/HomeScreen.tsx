@@ -265,7 +265,7 @@ export const HomeScreen = ({}) => {
                 scrollEnabled={false}
                 showsHorizontalScrollIndicator={false}
                 data={categoryData}
-                keyExtractor={(item: any) => item.category_id}
+                keyExtractor={(item: any) => item._id}
                 renderItem={_renderCategories}
               />
             </View>

@@ -55,8 +55,7 @@ export const SearchBarComponent = () => {
           leftIconContainerStyle={styles.SearchIcon}
           onSubmitEditing={() => {
             navigation.navigate('Explore', {
-              mainCategory: searchText.length > 0 ? searchText : 'All',
-              subCategory: searchText.length > 0 ? searchText : 'All',
+              searchText: searchText.length > 0 ? searchText : 'All',
             });
             setSearchText('');
           }}
