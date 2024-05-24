@@ -6,7 +6,7 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {Image, Text} from '../../components/rneui'; // Make sure this is correct
+import {Image, ScrollView, Text} from '../../components/rneui'; // Make sure this is correct
 import {getDatabase, ref, onValue, remove} from 'firebase/database';
 import {Colors} from '../../utils/Colors';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
@@ -235,13 +235,16 @@ const ChatDisplayScreen = () => {
 
   // Main UI
   return (
-    <View className="flex-1 bg-primaryWhite pt-3 px-3">
+    <ScrollView
+      className="flex-grow bg-primaryWhite pt-3 px-3"
+      showsVerticalScrollIndicator={false}>
       <FlatList
         data={chats}
         renderItem={renderChatItem}
         keyExtractor={item => item.id}
+        scrollEnabled={false}
       />
-    </View>
+    </ScrollView>
   );
 };
 
