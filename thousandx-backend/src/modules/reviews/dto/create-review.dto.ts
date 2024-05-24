@@ -22,3 +22,17 @@ export class CreateReviewDto {
   @IsNumber()
   rate: number;
 }
+
+export class UpdateReviewDto {
+  @ApiProperty()
+  @IsString()
+  _id: string;
+
+  @ApiProperty()
+  @IsString()
+  comment: string;
+
+  @ApiProperty()
+  @IsNumber()
+  rate: number;
+}

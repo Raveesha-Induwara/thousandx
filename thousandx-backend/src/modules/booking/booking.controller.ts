@@ -143,7 +143,7 @@ export class BookingController {
   @ApiOperation({ summary: "Get all ongoing bookings dates" })
   async getOngoingBookingsDates(
     @Param("id") id: string,
-  ): Promise<Array<Booking>> {
+  ): Promise<Array<String>> {
     return this.bookingService.getOngoingBookingsDates(id);
   }
 }

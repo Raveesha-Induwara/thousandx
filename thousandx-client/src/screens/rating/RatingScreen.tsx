@@ -46,7 +46,7 @@ export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
         // }
       };
       fetchData();
-    }, [connection, route.params.bookingId]),
+    }, [connection, route.params.taskerId]),
   );
 
   // Function to handle submit button press
@@ -55,13 +55,13 @@ export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
     setLoading(true);
     try {
       // Prepare request body
-        const requestBody = JSON.stringify({
+      const requestBody = JSON.stringify({
         taskerID: route.params.taskerId,
         bookingID: route.params.bookingId,
         clientID: user._id,
         comment: comment,
-        rate: rating.toString(),
-        date: new Date().toLocaleDateString(),
+        rate: rating,
+        //date: new Date().toLocaleDateString(),
       });
 
       // Make POST request to submit review
