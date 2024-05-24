@@ -42,7 +42,6 @@ interface Booking {
 
 //orderLabel component
 export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
-  let TextColor: string;
   const navigation = useNav();
   const {t} = useTranslation();
 
@@ -64,19 +63,13 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
               <Feather
                 name="user-check"
                 size={24}
-                style={{
-                  color: Colors.SecondaryBlue,
-                  alignContent: 'center',
-                }}
+                color={Colors.SecondaryBlue}
               />
             ) : (
               <AntDesign
                 name="questioncircleo"
                 size={24}
-                style={{
-                  color: Colors.SecondaryBlue,
-                  alignContent: 'center',
-                }}
+                color={Colors.SecondaryBlue}
               />
             )}
           </View>
@@ -133,19 +126,11 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
 
             {/* Tasker Ratings */}
             <Text className="text-sm">
-              <AntDesign
-                name="star"
-                size={14}
-                style={{
-                  width: 18,
-                  height: 18,
-                  color: Colors.PrimaryYellow,
-                  alignContent: 'center',
-                }}
-              />
-              <Text className="font-bold text-yellow-500">
+              <AntDesign name="star" size={14} color={Colors.PrimaryYellow} />
+              <Text className="font-bold text-SecondaryYellow">
                 {' '}
-                {item.taskerID.averageRate.toFixed(1)}{' '}
+                {item.taskerID.averageRate.toFixed(1)}
+                {'  '}
               </Text>
               <Text className="text-xs ">
                 ({item.taskerID.noOfReviews} Reviews)

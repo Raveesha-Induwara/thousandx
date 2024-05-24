@@ -66,17 +66,8 @@ interface task {
 }
 
 interface review {
-  _id: string;
-  bookingID: string;
-  taskerID: string;
-  clientID: {
-    firstName: string;
-    lastName: string;
-    profilePic: string;
-  };
   comment: string;
   rate: number;
-  date: string;
 }
 
 export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
@@ -87,7 +78,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
   const connection = useConnection();
   const {getMasterDataValue} = useMasterData();
   const [booking, setBooking] = useState<any>([]);
-  const [review, setReview] = useState<review>();
+  const [review, setReview] = useState<Array<review>>([]);
   const [isLoading, setLoading] = useState(true);
 
   //fetch Data From MongoDB
@@ -100,10 +91,10 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
             `bookings/tasker/${route.params.taskId}`,
           );
           setBooking(res.data);
-          // const feedback = await connection.get(
-          //   `reviews/booking/${booking._id}`,
-          // );
-          // setReview(feedback.data);
+          const feedback = await connection.get(
+            `reviews/booking/${booking._id}`,
+          );
+          setReview(feedback.data);
 
           setLoading(false);
         } catch (error) {
@@ -112,8 +103,10 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
         }
       };
       fetchData();
-    }, [connection, route.params.taskId]),
+    }, [booking._id, connection, route.params.taskId]),
   );
+
+  console.log('--------------', review);
 
   //cancell booking function
   const cancelTask = async () => {
@@ -196,7 +189,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                 maxStars={5}
                 emptyStar={'star-o'}
                 disabled={true}
-                rating={review ? review.rate : 0}
+                rating={review.length > 0 ? review[0].rate : 0}
                 fullStarColor="orange"
                 starStyle={{marginHorizontal: 5}}
               />
@@ -221,7 +214,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                   Reviews
                 </Text>
                 <Text className="mt-1 text-sm text-primaryGrey">
-                  {review ? review.comment : 'No reviews yet'}
+                  {review.length > 0 ? review[0].comment : 'No reviews yet'}
                 </Text>
               </View>
             </View>

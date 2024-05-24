@@ -222,7 +222,10 @@ export const CompletedBookingDetailsScreen: Screen<
             </TouchableOpacity>
 
             {/* Rebook this order */}
-            <TouchableOpacity onPress={() => console.log('Rebook this')}>
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate('Scheduling', booking.taskerID._id)
+              }>
               <View className="items-center justify-center ">
                 <View className="p-2 border rounded-full border-secondaryBlue">
                   <AntDesign
@@ -242,7 +245,12 @@ export const CompletedBookingDetailsScreen: Screen<
             </TouchableOpacity>
 
             {/* Chat */}
-            <TouchableOpacity onPress={() => console.log('Chat')}>
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate('ChatScreen', {
+                  phone: booking.taskerID.phone,
+                })
+              }>
               <View className="items-center justify-center ">
                 <View className="p-2 border rounded-full border-secondaryBlue">
                   <Ionicons

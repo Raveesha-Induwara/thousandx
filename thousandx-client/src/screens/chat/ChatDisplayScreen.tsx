@@ -179,7 +179,7 @@ const ChatDisplayScreen = () => {
     <TouchableOpacity
       onPress={() => navigateToChat(item.id)}
       onLongPress={() => deleteChat(item.id)}>
-      <View className="bg-primaryWhite p-2 mb-1 rounded-lg border-b-2 border-gray-200">
+      <View className="p-2 mb-1 border-b-2 border-gray-200 rounded-lg bg-primaryWhite">
         <View className="flex-row items-center justify-between">
           <View className="flex-row items-center">
             <View className="p-2 rounded-lg">
@@ -187,19 +187,19 @@ const ChatDisplayScreen = () => {
               {usersInfo[item.id]?.profilePic !== 'undefined' ? (
                 <Image
                   source={{uri: usersInfo[item.id]?.profilePic}}
-                  className="w-14 h-14 rounded-full"
+                  className="rounded-full w-14 h-14"
                 />
               ) : (
                 // Display default profile picture if not available
                 <Image
                   source={require('../../assets/app-images/emptyProfile.jpg')}
-                  className="w-14 h-14 rounded-full"
+                  className="rounded-full w-14 h-14"
                 />
               )}
             </View>
 
             <View className="flex-1 ml-3">
-              <Text className="font-semibold">
+              <Text className="font-medium text-secondaryBlack">
                 {/* Display user name */}
                 {usersInfo[item.id]?.name || item.id}
               </Text>
@@ -215,7 +215,7 @@ const ChatDisplayScreen = () => {
               )}
             </View>
             {/* Display time since the last message */}
-            <Text className="text-gray-500 pb-6">
+            <Text className="pb-6 text-gray-500">
               {formatLastMessageTime(item.latestTimestamp)}
             </Text>
           </View>
@@ -227,7 +227,7 @@ const ChatDisplayScreen = () => {
   // Loading state UI
   if (loading) {
     return (
-      <View className="flex-1 justify-center items-center">
+      <View className="items-center justify-center flex-1 bg-white">
         <ActivityIndicator size="large" color={Colors.PrimaryBlack} />
       </View>
     );
@@ -236,7 +236,7 @@ const ChatDisplayScreen = () => {
   // Main UI
   return (
     <ScrollView
-      className="flex-grow bg-primaryWhite pt-3 px-3"
+      className="flex-grow px-3 pt-3 bg-primaryWhite"
       showsVerticalScrollIndicator={false}>
       <FlatList
         data={chats}

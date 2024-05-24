@@ -22,7 +22,7 @@ export class ReviewsController {
   }
 
   @Get("/booking/:id")
-  @ApiOperation({ summary: "Get all reviews for a specific booking" })
+  @ApiOperation({ summary: "Get review for a booking" })
   async getReviews(@Param("id") id: string): Promise<Array<Reviews>> {
     return this.reviewService.getReviews(id);
   }

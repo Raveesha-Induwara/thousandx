@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import {ScrollView, Text, Button} from '../../components/rneui';
 import {useCallback, useState} from 'react';
-import {OrderLabel} from '../../components/orderLabel/orderLabel';
+import {OrderLabel} from '../../components/orderLabel/OrderLabel';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useFocusEffect} from '@react-navigation/native';
 import {useConnection, useUser} from '@sezenta/react-native-connection';

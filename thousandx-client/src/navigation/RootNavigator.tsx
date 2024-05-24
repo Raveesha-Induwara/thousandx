@@ -61,12 +61,18 @@ export const RootNavigator: React.FC = () => {
             fontWeight: '500',
             color: Colors.PrimaryBlack,
           },
-          //statusBarColor: Colors.PrimaryWhite,
+          statusBarColor: Colors.PrimaryWhite,
+          statusBarStyle: 'dark',
         }}>
         <Stack.Screen
           name="Tab"
           component={TabNavigator}
-          options={{animation: 'slide_from_bottom', headerShown: false}}
+          options={{
+            animation: 'slide_from_bottom',
+            headerShown: false,
+            statusBarColor: Colors.SecondaryBlue,
+            statusBarStyle: 'light',
+          }}
         />
         <Stack.Screen name="Profile" component={ProfileScreen} />
         <Stack.Screen
@@ -192,6 +198,7 @@ export const RootNavigator: React.FC = () => {
           component={SchedulingScreen}
           options={{
             title: t('Date & Time'),
+            animation: 'slide_from_right',
           }}
         />
 
@@ -215,6 +222,7 @@ export const RootNavigator: React.FC = () => {
           component={PaymentMethodScreen}
           options={{
             title: t('Payment Method'),
+            animation: 'slide_from_right',
           }}
         />
         <Stack.Screen
@@ -231,6 +239,7 @@ export const RootNavigator: React.FC = () => {
           component={SelectAddressScreen}
           options={{
             title: t('Select Address'),
+            animation: 'slide_from_right',
           }}
         />
         <Stack.Screen
@@ -245,6 +254,7 @@ export const RootNavigator: React.FC = () => {
           component={TaskerProfileScreen}
           options={{
             title: t('Tasker Profile'),
+            animation: 'slide_from_right',
           }}
         />
         <Stack.Screen

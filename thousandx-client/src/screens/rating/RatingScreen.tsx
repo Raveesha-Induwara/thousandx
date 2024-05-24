@@ -7,6 +7,7 @@ import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {Screen} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
+import { Colors } from '../../utils/Colors';
 
 export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
   const [rating, setRating] = useState(0);
@@ -36,6 +37,13 @@ export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
         try {
           const res = await connection.get(`tasker/${route.params.taskerId}`);
           setTasker(res.data);
+          const review = await connection.get(
+            `reviews/booking/${route.params.bookingId}`,
+          );
+          if (review.data.length > 0) {
+            setRating(review.data[0].rate);
+            setComment(review.data[0].comment);
+          }
           setLoading(false);
         } catch (error) {
           console.log('Error', error);
@@ -52,16 +60,17 @@ export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
   // Function to handle submit button press
 
   const handleSubmit = useCallback(async () => {
+    console.log('Rating:', rating);
     setLoading(true);
     try {
       // Prepare request body
-        const requestBody = JSON.stringify({
+      const requestBody = JSON.stringify({
         taskerID: route.params.taskerId,
         bookingID: route.params.bookingId,
         clientID: user._id,
         comment: comment,
-        rate: rating.toString(),
-        date: new Date().toLocaleDateString(),
+        rate: rating,
+        //date: new Date().toLocaleDateString(),
       });
 
       // Make POST request to submit review
@@ -127,7 +136,7 @@ export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
             selectedStar={(selectedRating: number) =>
               handleRatingChange(selectedRating)
             }
-            fullStarColor="orange"
+            fullStarColor={Colors.PrimaryYellow}
             starStyle={{marginHorizontal: 10}}
           />
         </View>

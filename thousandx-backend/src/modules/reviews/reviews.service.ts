@@ -2,13 +2,16 @@ import { Injectable, NotFoundException } from "@nestjs/common";
 import { Reviews, ReviewsDocument } from "../db-module/schemas/reviews.schema";
 import mongoose, { Model } from "mongoose";
 import { InjectModel } from "@nestjs/mongoose";
-import { CreateReviewDto } from "./dto/create-review.dto";
+import { CreateReviewDto, UpdateReviewDto } from "./dto/create-review.dto";
 import { v4 as uuid } from "uuid";
 import {
   Tasker,
   TaskerDocument,
 } from "../db-module/schemas/tasker-user.schema";
-import { Client, ClientDocument } from "../db-module/schemas/client-user.schema";
+import {
+  Client,
+  ClientDocument,
+} from "../db-module/schemas/client-user.schema";
 
 @Injectable()
 export class ReviewsService {
@@ -49,20 +52,32 @@ export class ReviewsService {
   async addReview(request: CreateReviewDto): Promise<any> {
     var today = new Date();
     const todayDate = today.toISOString().split("T")[0];
+    const review = await this.reviewsModel
+      .find({ bookingID: request.bookingID })
+      .exec();
 
-    const newReview: Reviews = {
-      _id: uuid(),
-      taskerID: request.taskerID,
-      bookingID: request.bookingID,
-      clientID: request.clientID,
-      comment: request.comment,
-      rate: request.rate,
-      date: todayDate,
-    };
-    await this.reviewsModel.create(newReview);
+    if (review.length > 0) {
+      const updateReviewDto: UpdateReviewDto = {
+        _id: review[0]._id,
+        comment: request.comment,
+        rate: request.rate,
+      };
+      this.updateReview(updateReviewDto);
+    } else {
+      const newReview: Reviews = {
+        _id: uuid(),
+        taskerID: request.taskerID,
+        bookingID: request.bookingID,
+        clientID: request.clientID,
+        comment: request.comment,
+        rate: request.rate,
+        date: todayDate,
+      };
+      await this.reviewsModel.create(newReview);
 
-    this.updateAverageRating(request.taskerID);
-    return "SUCCESS";
+      this.updateAverageRating(request.taskerID);
+      return "SUCCESS";
+    }
   }
 
   async getReviewsList(id: string): Promise<Array<Reviews>> {
@@ -79,13 +94,13 @@ export class ReviewsService {
 
   async getReviews(id: string): Promise<Array<Reviews>> {
     const reviewList = await this.reviewsModel
-      .find({ bookingID: id })
-      .populate(
-        "clientID",
-        { _id: 0, firstName: 1, lastName: 1, profilePic: 1 },
-        this.clientModel,
-      )
+      .find({ bookingID: id }, { _id: 0, rate: 1, comment: 1 })
       .exec();
+    // .populate(
+    //   "clientID",
+    //   { _id: 0, firstName: 1, lastName: 1, profilePic: 1 },
+    //   this.clientModel,
+    // )
     return reviewList.map((d) => d.toJSON());
   }
 
@@ -98,5 +113,18 @@ export class ReviewsService {
       throw new NotFoundException("Invalid Tasker ID");
     }
     return existingTasker.averageRate;
+  }
+
+  async updateReview(updateReviewDto: UpdateReviewDto): Promise<String> {
+    const review = await this.reviewsModel
+      .findOne({ _id: updateReviewDto._id })
+      .exec();
+    if (!review) {
+      throw new NotFoundException("Invalid Review ID");
+    }
+    await this.reviewsModel
+      .findByIdAndUpdate(updateReviewDto._id, updateReviewDto, { new: true })
+      .exec();
+    return "SUCCESS";
   }
 }
