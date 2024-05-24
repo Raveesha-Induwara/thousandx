@@ -9,7 +9,7 @@ import {
   Alert,
   StyleSheet,
 } from 'react-native';
-import {Image, Text, Button} from '../../components/rneui';
+import {Image, Text, Button} from '../../components/rneui'
 import React, {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';

@@ -30,7 +30,7 @@ export class Booking {
   @Prop({ required: true })
   scheduledDate: string;
 
-  @Prop({ required: true })
+  @Prop({ required: false })
   timeSlot: string;
 
   @Prop({ required: false })

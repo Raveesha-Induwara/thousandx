@@ -186,7 +186,7 @@ const ChatDisplayScreen = () => {
               {/* Display user profile picture */}
               {usersInfo[item.id]?.profilePic !== 'undefined' ? (
                 <Image
-                  source={{uri: usersInfo[item.id].profilePic}}
+                  source={{uri: usersInfo[item.id]?.profilePic}}
                   className="w-14 h-14 rounded-full"
                 />
               ) : (

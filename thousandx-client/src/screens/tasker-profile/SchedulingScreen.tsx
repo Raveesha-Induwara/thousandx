@@ -1,21 +1,22 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import {
   Dimensions,
-  FlatList,
-  Keyboard,
   ScrollView,
   StatusBar,
-  TextInput,
   View,
   KeyboardAvoidingView,
+  TouchableOpacity,
+  Alert,
 } from 'react-native';
-import {Text, Button} from '../../components/rneui';
-import React from 'react';
+import {Text, Button, Input} from '../../components/rneui';
+import React, {useCallback} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Calendar} from 'react-native-calendars';
 import {useState} from 'react';
 import {Colors} from '../../utils/Colors';
-import TimeSlots from '../../data/TimeSlots';
+import Icon from 'react-native-vector-icons/FontAwesome6';
+import {useUser, useConnection} from '@sezenta/react-native-connection';
+import {useFocusEffect} from '@react-navigation/native';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -23,55 +24,91 @@ const screenWidth = Dimensions.get('window').width;
 const RPW = (percentage: number) => {
   return (percentage / 100) * screenWidth;
 };
-
 // Define the SchedulingScreen component
 export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
+  const {
+    taskerID,
+    date,
+    time,
+    description,
+    address: initialAddress,
+    paymentMethod: selectedPaymentMethod,
+  } = route.params;
+  const user = useUser();
+  const connection = useConnection();
   var today = new Date();
-  const todayDate = today.toISOString().split('T')[0];
+  //const todayDate = today.toISOString().split('T')[0];
   const navigation = useNav();
   const {t} = useTranslation();
   const [loading, setLoading] = useState<boolean>(false);
-  const [selectDate, setSelectDate] = useState<string>(todayDate);
-  //const [selectTimeSlot, setSelectTimeSlot] = useState<string>('');
-  const [slots, setSlots] = useState([]);
   const [text, onChangeText] = useState<string>('');
-  const [error, setError] = useState<boolean>(false);
+  const [timeValue, onChangeTimeValue] = useState<string>('');
+  const [error, setError] = useState<boolean>(false); // to handle empty text error
+  const [paymentError, setPaymentError] = useState<boolean>(false); // to handle payment being undefined
+  const [addressError, setAddressError] = useState<boolean>(false);
+  const [dateError, setDateError] = useState<boolean>(false);
+  const [clientAddress, setClientAddress] = useState<string | undefined>(
+    initialAddress,
+  );
+  const [method, setMethod] = useState<string | undefined>(
+    selectedPaymentMethod,
+  );
+  const [selectedDate, setSelectedDate] = useState(''); //to handle the date selected from the calander
 
-  // Get time slot list for a given date
-  const getTimeSlotList = () => {
-    TimeSlots.forEach((element: any) => {
-      element.date === selectDate ? setSlots(element.slotsp) : setSlots([]);
-    });
-    console.log('==========', slots);
-  };
 
-  // Confirm button handler method
-  const submit = () => {
-    return text === ''
-      ? setError(true)
-      : (setLoading(true),
-        Keyboard.dismiss(),
-        navigation.navigate('SelectAddress', {
-          taskerID: route.params.taskerID,
-          date: selectDate,
-          time: '3.30',
-          description: text,
-        }),
-        setLoading(false));
-  };
+  //manage keeping the values of address and payment when re rendering
+  useFocusEffect(
+    useCallback(() => {
+      if (initialAddress) {
+        setAddressError(false);
+        setClientAddress(initialAddress);
+      }
 
-  // Time slots render method
-  const renderTimeSlots = ({item}: any) => {
-    return slots.length === 0 ? (
-      <Text className="text-base text-primaryGrey">
-        {t('No Time slots available!')}
-      </Text>
-    ) : (
-      <View className="mr-3">
-        <Button default title={item.name} />
-      </View>
-    );
-  };
+      if (selectedPaymentMethod) {
+        setPaymentError(false);
+        setMethod(selectedPaymentMethod);
+      }
+    }, [initialAddress, selectedPaymentMethod]),
+  );
+  const submit = useCallback(async () => {
+    {
+      text === '' ? setError(true) : setError(false),
+        method === undefined ? setPaymentError(true) : setPaymentError(false);
+      clientAddress === undefined
+        ? setAddressError(true)
+        : setAddressError(false);
+      selectedDate === '' ? setDateError(true) : setDateError(false);
+    }
+    try {
+      setLoading(true);
+      const res = await connection.post('bookings/new', {
+        clientID: user._id,
+        taskerID: taskerID,
+        jobDescription: description,
+        scheduledDate: date,
+        timeSlot: timeValue,
+        clientAddress: clientAddress,
+        paymentMethod: method,
+      });
+      navigation.navigate('CompletedOrder', {
+        orderID: res.data.bookingID,
+      });
+    } catch (e) {
+      Alert.alert('Booking not successfull, try again');
+    } finally {
+      setLoading(false);
+    }
+  }, [
+    clientAddress,
+    connection,
+    date,
+    description,
+    navigation,
+    method,
+    taskerID,
+    time,
+    user._id,
+  ]);
 
   return (
     <KeyboardAvoidingView className="flex-1 bg-primaryWhite">
@@ -80,17 +117,17 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
         barStyle={'dark-content'}
       />
       <ScrollView showsVerticalScrollIndicator={false}>
-        <View className="my-5 pb-10" style={{marginHorizontal: RPW(6)}}>
+        <View className="my-5 pb-5" style={{marginHorizontal: RPW(6)}}>
           {/* Calendar component */}
-          <View>
+          <View className="mx-3">
+            
             <Calendar
               onDayPress={day => {
-                //console.log('calander day', day);
-                setSelectDate(day.dateString);
-                getTimeSlotList();
+                setSelectedDate(day.dateString);
+                setDateError(false);
               }}
               markedDates={{
-                [selectDate]: {
+                [selectedDate]: {
                   selected: true,
                   disableTouchEvent: true,
                   selectedColor: 'orange',
@@ -98,62 +135,157 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
               }}
             />
 
-            {/* Time Slots */}
-            <View className="ml-5 my-5 ">
-              <Text className="text-base font-medium text-primaryBlack">
-                {t('Available time slots')}
-              </Text>
+            <View className="flex flex-row space-x-2 mt-10">
+              <View className="pt-1">
+                <Icon name="calendar-days" size={20} />
+              </View>
 
-              {/* Render time slots */}
-              <View className="mt-5">
-                <FlatList
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                  data={slots}
-                  renderItem={renderTimeSlots}
-                />
+              <View>
+                <View className="flex-row space-x-2">
+                  <Text className="text-base font-medium text-primaryBlack">
+                    {t('Date')}
+                  </Text>
+                  {dateError === true ? (
+                    <Text className="text-red-500">{t('(required)')}</Text>
+                  ) : null}
+                </View>
+                {selectedDate === '' ? (
+                  <Text className="text-gray-400">{t('Select Date')}</Text>
+                ) : (
+                  <Text className="text-primaryGrey">{selectedDate}</Text>
+                )}
               </View>
             </View>
 
-            {/* Task description input */}
-            <View className="mx-5 mt-5">
-              <Text className="text-base font-medium text-primaryBlack">
-                {t('Task Description')}
-              </Text>
-              <TextInput
-                className="mt-3 p-2 text-base text-primaryBlack border rounded-md"
-                inputMode="text"
-                placeholder={t('Enter your job details')}
-                numberOfLines={8}
-                multiline={true}
-                maxLength={200}
-                value={text}
-                onChangeText={onChangeText}
-                onChange={() => setError(false)}
+            <View>
+              <View className="flex flex-row space-x-2 mt-10">
+                <View className="pt-1">
+                  <Icon name="clock" size={20} />
+                </View>
+                <View className="flex-grow">
+                  <Text className="text-base font-medium text-primaryBlack">
+                    {t('Time')}
+                  </Text>
+                </View>
+              </View>
+              <Input
+                placeholder="Enter time"
+                value={timeValue}
+                onChangeText={onChangeTimeValue}
               />
             </View>
 
-            {/* Display error message */}
-            {error ? (
+            {/* Task description input */}
+            <View className=" mt-10">
+              <Text className="text-base font-medium text-primaryBlack">
+                {t('Task Description')}
+              </Text>
               <View>
-                <Text className="mx-5 mt-2 text-red-500">
-                  {t('Task description is required')}
-                </Text>
+              <Input
+                placeholder="Enter your job details"
+                value={text}
+                onChangeText={onChangeText}
+                multiline={true}
+                numberOfLines={4}
+                maxLength={200}
+              />
               </View>
-            ) : null}
+            </View>
+            <View>
+              {/* Display error message */}
+              {error ? (
+                <View>
+                  <Text className=" mt-2 text-red-500">
+                    {t('Task description is required')}
+                  </Text>
+                </View>
+              ) : null}
+            </View>
+
+            <View className=" mt-10 flex flex-row justify-between">
+              <View className="flex flex-row space-x-2">
+                <View className="pt-1">
+                  <Icon name="money-bill" size={20} />
+                </View>
+
+                <View>
+                  <Text className="text-base font-medium text-primaryBlack">
+                    {t('Payment Method')}
+                  </Text>
+                  {paymentError ? (
+                    <Text className="text-red-500">
+                      {t('Payment method is required')}
+                    </Text>
+                  ) : (
+                    <Text className="text-primaryGrey">{method}</Text>
+                  )}
+                </View>
+              </View>
+
+              <TouchableOpacity
+                onPress={() => {
+                  try {
+                    navigation.navigate('PaymentMethod', {
+                      taskerID: taskerID,
+                      date: selectedDate,
+                      time: '',
+                      description: text,
+                    });
+                  } catch (error) {
+                    console.log(error);
+                  }
+                }}>
+                <Icon name="plus" size={25} />
+              </TouchableOpacity>
+            </View>
+
+            <View className=" mt-10 flex flex-row justify-between">
+              <View className="flex flex-row space-x-3">
+                <View className="pt-1">
+                  <Icon name="location-dot" size={20} />
+                </View>
+
+                <View>
+                  <Text className="text-base font-medium text-primaryBlack">
+                    {t('Address')}
+                  </Text>
+                  {addressError ? (
+                    <Text className="text-red-500">
+                      {t('Address is required')}
+                    </Text>
+                  ) : (
+                    <Text className="text-primaryGrey ">{clientAddress}</Text>
+                  )}
+                </View>
+              </View>
+              <TouchableOpacity
+                onPress={() => {
+                  try {
+                    navigation.navigate('SelectAddress', {
+                      taskerID: route.params.taskerID,
+                      date: selectedDate,
+                      time: timeValue,
+                      description: text,
+                    });
+                  } catch (error) {
+                    console.log(error);
+                  }
+                }}>
+                <Icon name="plus" size={25} />
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
+        {/* Confirm booking button */}
+        <View className="mb-5" style={{marginHorizontal: RPW(8)}}>
+          <Button
+            title={t('Confirm Booking')}
+            loading={loading}
+            secondary
+            onPress={submit}
+          />
+        </View>
       </ScrollView>
-
-      {/* Confirm booking button */}
-      <View className="mb-5" style={{marginHorizontal: RPW(8)}}>
-        <Button
-          title={t('Confirm Booking')}
-          loading={loading}
-          secondary
-          onPress={submit}
-        />
-      </View>
     </KeyboardAvoidingView>
   );
 };
