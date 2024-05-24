@@ -42,18 +42,19 @@ interface Booking {
 
 //orderLabel component
 export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
-  let TextColor: string;
   const navigation = useNav();
   const {t} = useTranslation();
 
   return (
     <TouchableOpacity
       onPress={() => {
-        if (item.status === 'ongoing')
+        if (item.status === 'ongoing') {
           navigation.navigate('BookingDetails', {bookingId: item._id});
-        else if (item.status === 'completed')
+        } else if (item.status === 'completed') {
           navigation.navigate('CompletedBookingDetails', {bookingId: item._id});
-        else console.log('Cancelled Booking');
+        } else {
+          console.log('Cancelled Booking');
+        }
       }}>
       <View className="p-4 mx-2 my-2 border border-gray-400 rounded-md shadow-sm">
         <View className="flex-row ">
@@ -62,19 +63,13 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
               <Feather
                 name="user-check"
                 size={24}
-                style={{
-                  color: Colors.SecondaryBlue,
-                  alignContent: 'center',
-                }}
+                color={Colors.SecondaryBlue}
               />
             ) : (
               <AntDesign
                 name="questioncircleo"
                 size={24}
-                style={{
-                  color: Colors.SecondaryBlue,
-                  alignContent: 'center',
-                }}
+                color={Colors.SecondaryBlue}
               />
             )}
           </View>
@@ -98,7 +93,7 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
           </View>
 
           {/* Booking Cost */}
-          <View className="flex-row items-center justify-center"></View>
+          <View className="flex-row items-center justify-center" />
         </View>
 
         <View className="flex-row mt-2">
@@ -131,19 +126,11 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
 
             {/* Tasker Ratings */}
             <Text className="text-sm">
-              <AntDesign
-                name="star"
-                size={14}
-                style={{
-                  width: 18,
-                  height: 18,
-                  color: Colors.PrimaryYellow,
-                  alignContent: 'center',
-                }}
-              />
-              <Text className="font-bold text-yellow-500">
+              <AntDesign name="star" size={14} color={Colors.PrimaryYellow} />
+              <Text className="font-bold text-SecondaryYellow">
                 {' '}
-                {item.taskerID.averageRate.toFixed(1)}{' '}
+                {item.taskerID.averageRate.toFixed(1)}
+                {'  '}
               </Text>
               <Text className="text-xs ">
                 ({item.taskerID.noOfReviews} Reviews)

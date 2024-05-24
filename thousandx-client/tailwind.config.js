@@ -4,42 +4,19 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primaryBlue: {
-          DEFAULT: '#001899',
-        },
-        secondaryBlue: {
-          DEFAULT: '#4169e1',
-        },
-        primaryBlack: {
-          DEFAULT: '#050505',
-        },
-        secondaryBlack: {
-          DEFAULT: '#2C2B2B',
-        },
-        primaryYellow: {
-          DEFAULT: '#FDD400',
-        },
-        primaryWhite: {
-          DEFAULT: '#FFFFFF',
-        },
-        primaryGrey: {
-          DEFAULT: '#3C3E46',
-        },
-        primaryLightGrey: {
-          DEFAULT: '#EFEFFA',
-        },
-        SecondaryGrey: {
-          DEFAULT: '#575959',
-        },
-        ThirdGrey: {
-          DEFAULT: '#EEEEEE',
-        },
-        SecondaryBlue: {
-          DEFAULT: '#EFEFFA',
-        },
-        SecondaryGreen: {
-          DEFAULT: '#00889C',
-        },
+        primaryBlue: '#001899',
+        secondaryBlue: '#4169e1',
+        primaryBlack: '#050505',
+        secondaryBlack: '#2C2B2B',
+        primaryYellow: '#FDD400',
+        primaryWhite: '#FFFFFF',
+        primaryGrey: '#3C3E46',
+        primaryLightGrey: '#EFEFFA',
+        SecondaryGrey: '#575959',
+        ThirdGrey: '#EEEEEE',
+        SecondaryBlue: '#EFEFFA',
+        SecondaryGreen: '#00889C',
+        SecondaryYellow: '#EAB308',
       },
       flex: {
         0.2: '0.2',
