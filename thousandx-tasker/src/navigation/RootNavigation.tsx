@@ -2,7 +2,12 @@ import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {FC, PropsWithChildren} from 'react';
 import {RouteProp, useNavigation} from '@react-navigation/native';
 export type RootStackParamList = {
-       BookingInvoice: {booking_id: string, customer_id: string,invoice_id:string,bookingStatus:string};
+  BookingInvoice: {
+    booking_id: string;
+    customer_id: string;
+    invoice_id: string;
+    bookingStatus: string;
+  };
   ChatScreen: {phone: string};
   ChatList: {phone: string};
   Tab: undefined;
