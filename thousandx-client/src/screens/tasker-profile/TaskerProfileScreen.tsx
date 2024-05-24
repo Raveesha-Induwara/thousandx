@@ -6,8 +6,8 @@ import {
   Pressable,
   Linking,
   ActivityIndicator,
-  StyleSheet,
   Alert,
+  StyleSheet,
 } from 'react-native';
 import {Image, Text, Button} from '../../components/rneui';
 import React, {useEffect, useState} from 'react';

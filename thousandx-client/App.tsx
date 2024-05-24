@@ -74,7 +74,7 @@ const theme = createTheme({
         marginTop: Platform.OS === 'ios' ? 3 : 0,
       },
       buttonStyle: {
-        borderRadius: 0,
+        borderRadius: 5,
         borderWidth: props.primary
           ? 0
           : props.secondary

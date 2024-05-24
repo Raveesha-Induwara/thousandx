@@ -68,7 +68,23 @@ export class ReviewsService {
   async getReviewsList(id: string): Promise<Array<Reviews>> {
     const reviewList = await this.reviewsModel
       .find({ taskerID: id })
-      .populate("clientID", {_id: 0, firstName: 1, lastName: 1, profilePic: 1}, this.clientModel)
+      .populate(
+        "clientID",
+        { _id: 0, firstName: 1, lastName: 1, profilePic: 1 },
+        this.clientModel,
+      )
+      .exec();
+    return reviewList.map((d) => d.toJSON());
+  }
+
+  async getReviews(id: string): Promise<Array<Reviews>> {
+    const reviewList = await this.reviewsModel
+      .find({ bookingID: id })
+      .populate(
+        "clientID",
+        { _id: 0, firstName: 1, lastName: 1, profilePic: 1 },
+        this.clientModel,
+      )
       .exec();
     return reviewList.map((d) => d.toJSON());
   }

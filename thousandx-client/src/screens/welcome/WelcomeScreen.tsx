@@ -63,8 +63,7 @@ export const WelcomeScreen: React.FC = () => {
               secondary
               onPress={() => {
                 navigation.navigate('Explore', {
-                  mainCategory: 'All',
-                  subCategory: 'All',
+                  searchText: 'All',
                 });
               }}
             />

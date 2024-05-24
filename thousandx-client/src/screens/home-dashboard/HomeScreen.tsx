@@ -20,7 +20,7 @@ import {SearchBarComponent} from '../../components/Searchbar';
 import {useBottomTabBarHeight} from '@react-navigation/bottom-tabs';
 import {CardSlider} from '../../components/CardSlider';
 import {useFocusEffect} from '@react-navigation/native';
-import {useConnection} from '@sezenta/react-native-connection';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
 import classNames from 'classnames';
 import {Text} from '../../components/rneui';
 
@@ -45,6 +45,7 @@ const getServicesList = (category: string, data: any) => {
 export const HomeScreen = ({}) => {
   const navigation = useNav();
   const {t} = useTranslation();
+  const user = useUser();
   const connection = useConnection();
   const tabBarHeight = useBottomTabBarHeight();
   const [isLoading, setLoading] = useState<boolean>(true);
@@ -52,6 +53,7 @@ export const HomeScreen = ({}) => {
   const [categoryData, setCategoryData] = useState<any>([]);
   const [taskerList, setTaskerList] = useState<Array<object>>([]);
   const [taskerData, setTaskerData] = useState<Array<object>>([]);
+  const [address, setAddress] = useState<Array<string>>([]);
 
   // Rerender the services according to the selected category
   useEffect(() => {
@@ -82,6 +84,18 @@ export const HomeScreen = ({}) => {
       console.log('Error ', e);
     }
   }, [connection]);
+
+  // Get client address
+  useEffect(() => {
+    try {
+      const res = connection.get(`client/address/${user.phone}`);
+      res.then(response => {
+        setAddress(response.data);
+      });
+    } catch (e) {
+      console.log('Error ', e);
+    }
+  }, [connection, user.phone]);
 
   // Back handler function
   // Stop Going back from Home to Login
@@ -147,12 +161,12 @@ export const HomeScreen = ({}) => {
           showsVerticalScrollIndicator={false}>
           {/* Header bar */}
           <View
-            className="bg-secondaryBlue flex-1 flex-row px-8 pt-8 pb-5 items-center justify-items-end"
+            className="bg-secondaryBlue flex-row px-8 pt-8 pb-5 items-center justify-between"
             style={{paddingHorizontal: RPW(6)}}>
-            <View className="flex-grow">
+            <View className="flex-0.9">
               <TouchableOpacity>
-                <View className="flex-1 flex-row items-center">
-                  <View className="pr-2">
+                <View className="flex-row items-center">
+                  <View className="mr-2">
                     <FontAwesome6
                       name="location-dot"
                       size={25}
@@ -161,27 +175,18 @@ export const HomeScreen = ({}) => {
                   </View>
 
                   <View>
-                    <View className="flex-row items-center">
-                      <Text className="text-base text-white font-medium pr-2">
-                        Kottawa
-                      </Text>
-
-                      <FontAwesome
-                        name="angle-down"
-                        size={30}
-                        color={Colors.PrimaryYellow}
-                      />
-                    </View>
-
+                    {/* <Text className="text-base text-white font-medium pr-2">
+                      Kottawa
+                    </Text> */}
                     <Text className="text-sm text-white font-medium">
-                      456,Hokandara East
+                      {address}
                     </Text>
                   </View>
                 </View>
               </TouchableOpacity>
             </View>
 
-            <View className="flex-row">
+            <View className="float-right">
               <TouchableOpacity
                 onPress={() => {
                   navigation.navigate('Notification');
@@ -204,21 +209,13 @@ export const HomeScreen = ({}) => {
 
           {/* Search bar */}
           <View className="mt-4 flex-grow" style={{marginHorizontal: RPW(6)}}>
-            {/* When click the search bar go to new search screen */}
-            <TouchableOpacity
-              onPress={() => {
-                navigation.navigate('Explore', {
-                  mainCategory: 'All',
-                });
-              }}>
-              {/* Call the search bar component */}
-              <SearchBarComponent />
-            </TouchableOpacity>
+            {/* Call the search bar component */}
+            <SearchBarComponent />
           </View>
 
           {/* Offers Scroller */}
           <Text
-            className="mt-10 text-base font-medium text-primaryBlack"
+            className="mt-5 text-base font-medium text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Special offers')}
           </Text>
@@ -268,7 +265,7 @@ export const HomeScreen = ({}) => {
                 scrollEnabled={false}
                 showsHorizontalScrollIndicator={false}
                 data={categoryData}
-                keyExtractor={(item: any) => item.category_id}
+                keyExtractor={(item: any) => item._id}
                 renderItem={_renderCategories}
               />
             </View>

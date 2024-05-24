@@ -1,6 +1,5 @@
-import {View, StyleSheet, ActivityIndicator} from 'react-native';
+import {View, ActivityIndicator} from 'react-native';
 import {Text} from '../../components/rneui';
-import {SafeAreaView} from 'react-native-safe-area-context';
 import React, {useCallback, useState} from 'react';
 import {Screen} from '../../navigation/RootNavigation';
 import {Button, ScrollView} from '../../components/rneui';

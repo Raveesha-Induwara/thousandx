@@ -17,7 +17,7 @@ export type RootStackParamList = {
   Tab: undefined;
   Notification: undefined;
 
-  Explore: {mainCategory?: string; subCategory?: string};
+  Explore: {searchText?: string};
   Splash: undefined;
   OnBoarding: undefined;
   Welcome: undefined;

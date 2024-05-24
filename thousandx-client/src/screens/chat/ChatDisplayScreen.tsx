@@ -184,7 +184,7 @@ const ChatDisplayScreen = () => {
           <View className="flex-row items-center">
             <View className="p-2 rounded-lg">
               {/* Display user profile picture */}
-              {usersInfo[item.id]?.profilePic ? (
+              {usersInfo[item.id]?.profilePic !== 'undefined' ? (
                 <Image
                   source={{uri: usersInfo[item.id].profilePic}}
                   className="w-14 h-14 rounded-full"
