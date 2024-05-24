@@ -7,6 +7,7 @@ import {
   ImageBackground,
   ActivityIndicator,
   Image,
+  Linking,
 } from 'react-native';
 import {Text} from '../../components/rneui';
 import React, {useCallback, useState} from 'react';
@@ -411,14 +412,26 @@ export const CompletedBookingDetailsScreen: Screen<
 
             {/* Contact icons */}
             <View className="flex flex-row-reverse items-center basis-2/6">
-              <TouchableOpacity className="m-2 ">
+              <TouchableOpacity
+                className="m-2 "
+                onPress={() => {
+                  let phone = String(booking.taskerID.phone);
+                  let formattedPhoneNumber = `tel:${phone}`;
+                  Linking.openURL(formattedPhoneNumber);
+                }}>
                 <AntDesign
                   name="phone"
                   size={22}
                   style={{color: Colors.SecondaryBlue}}
                 />
               </TouchableOpacity>
-              <TouchableOpacity className="m-2 mr-3">
+              <TouchableOpacity
+                className="m-2 mr-3"
+                onPress={() => {
+                  navigation.navigate('ChatScreen', {
+                    phone: booking.taskerID.phone,
+                  });
+                }}>
                 <AntDesign
                   name="message1"
                   size={22}

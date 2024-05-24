@@ -1,4 +1,4 @@
-import {View, TouchableOpacity, Image} from 'react-native';
+import {View, TouchableOpacity, Image, Linking} from 'react-native';
 import React from 'react';
 import {Text} from '../rneui';
 import {useNav} from '../../navigation/RootNavigation';
@@ -46,11 +46,13 @@ export const TaskLabel: React.FC<{item: task}> = ({item}) => {
   return (
     <TouchableOpacity
       onPress={() => {
-        if (item.status === 'ongoing')
+        if (item.status === 'ongoing') {
           navigation.navigate('TaskDetails', {taskId: item._id});
-        else if (item.status === 'completed')
+        } else if (item.status === 'completed') {
           navigation.navigate('CompletedTaskDetails', {taskId: item._id});
-        else console.log('Cancelled Booking');
+        } else {
+          console.log('Cancelled Booking');
+        }
       }}>
       <View className="p-4 mx-2 my-2 border border-gray-400 rounded-md shadow-sm">
         <View className="flex-row mt-2">
@@ -104,14 +106,26 @@ export const TaskLabel: React.FC<{item: task}> = ({item}) => {
 
           {/* Contact icons */}
           <View className="flex flex-row-reverse items-center flex-grow">
-            <TouchableOpacity className="m-2 ">
+            <TouchableOpacity
+              className="m-2 "
+              onPress={() => {
+                let phone = String(item.clientID.phone);
+                let formattedPhoneNumber = `tel:${phone}`;
+                Linking.openURL(formattedPhoneNumber);
+              }}>
               <AntDesign
                 name="phone"
                 size={22}
                 style={{color: Colors.SecondaryBlue}}
               />
             </TouchableOpacity>
-            <TouchableOpacity className="m-2 mr-3">
+            <TouchableOpacity
+              className="m-2 mr-3"
+              onPress={() => {
+                navigation.navigate('ChatScreen', {
+                  phone: item.clientID.phone,
+                });
+              }}>
               <AntDesign
                 name="message1"
                 size={22}
@@ -122,7 +136,7 @@ export const TaskLabel: React.FC<{item: task}> = ({item}) => {
         </View>
 
         <View className="flex-row">
-          <View className="px-2 basis-1/6"></View>
+          <View className="px-2 basis-1/6" />
 
           {/* Booking Details */}
           <View className="justify-center mt-2 text-left basis-5/6">
@@ -142,7 +156,7 @@ export const TaskLabel: React.FC<{item: task}> = ({item}) => {
           </View>
 
           {/* Booking Cost */}
-          <View className="flex-row items-center justify-center"></View>
+          <View className="flex-row items-center justify-center" />
         </View>
       </View>
     </TouchableOpacity>

@@ -5,6 +5,7 @@ import {
   Alert,
   ActivityIndicator,
   Image,
+  Linking,
 } from 'react-native';
 import {Text} from '../../components/rneui';
 import React, {useCallback, useState} from 'react';
@@ -346,14 +347,26 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
 
             {/* Contact icons */}
             <View className="flex flex-row-reverse items-center basis-2/6">
-              <TouchableOpacity className="m-2 ">
+              <TouchableOpacity
+                className="m-2 "
+                onPress={() => {
+                  let phone = String(booking.clientID.phone);
+                  let formattedPhoneNumber = `tel:${phone}`;
+                  Linking.openURL(formattedPhoneNumber);
+                }}>
                 <AntDesign
                   name="phone"
                   size={22}
                   style={{color: Colors.SecondaryBlue}}
                 />
               </TouchableOpacity>
-              <TouchableOpacity className="m-2 mr-3">
+              <TouchableOpacity
+                className="m-2 mr-3"
+                onPress={() => {
+                  navigation.navigate('ChatScreen', {
+                    phone: booking.clientID.phone,
+                  });
+                }}>
                 <AntDesign
                   name="message1"
                   size={22}
@@ -390,20 +403,21 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                     <Button
                       title={t('Invoice')}
                       onPress={() => {
-                        if (booking.invoiceID)
+                        if (booking.invoiceID) {
                           navigation.navigate('BookingInvoice', {
                             bookingStatus: booking.status,
                             booking_id: booking._id,
                             customer_id: booking.clientID._id,
                             invoice_id: booking.invoiceID._id,
                           });
-                        else
+                        } else {
                           navigation.navigate('BookingInvoice', {
                             bookingStatus: booking.status,
                             booking_id: booking._id,
                             customer_id: booking.clientID._id,
                             invoice_id: '',
                           });
+                        }
                       }}
                       size="sm"
                       secondary
@@ -466,7 +480,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
             </View>
           </View>
           <View className="flex-row pb-3 m-2 border-b-2 border-gray-200">
-            <View className=" basis-1/12"></View>
+            <View className=" basis-1/12" />
             <View className="flex-row justify-between pl-2 mt-2 basis-11/12">
               <Text className="text-sm font-medium text-primaryGrey">
                 Pay with

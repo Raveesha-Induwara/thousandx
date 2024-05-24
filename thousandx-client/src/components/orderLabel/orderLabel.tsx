@@ -1,4 +1,4 @@
-import {View, TouchableOpacity, Image} from 'react-native';
+import {View, TouchableOpacity, Image, Linking} from 'react-native';
 import React from 'react';
 import {Text} from '../rneui';
 import {useNav} from '../../navigation/RootNavigation';
@@ -49,11 +49,13 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
   return (
     <TouchableOpacity
       onPress={() => {
-        if (item.status === 'ongoing')
+        if (item.status === 'ongoing') {
           navigation.navigate('BookingDetails', {bookingId: item._id});
-        else if (item.status === 'completed')
+        } else if (item.status === 'completed') {
           navigation.navigate('CompletedBookingDetails', {bookingId: item._id});
-        else console.log('Cancelled Booking');
+        } else {
+          console.log('Cancelled Booking');
+        }
       }}>
       <View className="p-4 mx-2 my-2 border border-gray-400 rounded-md shadow-sm">
         <View className="flex-row ">
@@ -98,7 +100,7 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
           </View>
 
           {/* Booking Cost */}
-          <View className="flex-row items-center justify-center"></View>
+          <View className="flex-row items-center justify-center" />
         </View>
 
         <View className="flex-row mt-2">
@@ -153,14 +155,26 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
 
           {/* Contact icons */}
           <View className="flex flex-row-reverse items-center flex-grow">
-            <TouchableOpacity className="m-2 ">
+            <TouchableOpacity
+              className="m-2 "
+              onPress={() => {
+                let phone = String(item.taskerID.phone);
+                let formattedPhoneNumber = `tel:${phone}`;
+                Linking.openURL(formattedPhoneNumber);
+              }}>
               <AntDesign
                 name="phone"
                 size={22}
                 style={{color: Colors.SecondaryBlue}}
               />
             </TouchableOpacity>
-            <TouchableOpacity className="m-2 mr-3">
+            <TouchableOpacity
+              className="m-2 mr-3"
+              onPress={() => {
+                navigation.navigate('ChatScreen', {
+                  phone: item.taskerID.phone,
+                });
+              }}>
               <AntDesign
                 name="message1"
                 size={22}
