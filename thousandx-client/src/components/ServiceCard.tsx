@@ -44,7 +44,7 @@ export const ServiceCard: React.FC<{item: ServiceCardProps}> = ({item}) => {
         )}
 
         {/* Tasker Details */}
-        <View className="ml-5 flex-1">
+        <View className="ml-4 flex-1">
           <Text className="mt-1 text-base text-secondaryBlack font-semibold">
             {item.firstName} {item.lastName}
           </Text>
@@ -53,10 +53,10 @@ export const ServiceCard: React.FC<{item: ServiceCardProps}> = ({item}) => {
           </Text>
 
           {/* Reviews & Rating */}
-          <View className="mt-1 flex-row">
+          <View className="mt-1 flex-row items-center">
             <View className="flex-row items-center">
               <AntDesign name="star" size={16} color={Colors.PrimaryYellow} />
-              <Text className="ml-2 text-sm font-bold text-SecondaryYellow">
+              <Text className="ml-2 text-base font-bold text-SecondaryYellow">
                 {item.averageRate}
               </Text>
             </View>

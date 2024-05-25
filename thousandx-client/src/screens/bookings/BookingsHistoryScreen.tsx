@@ -1,5 +1,4 @@
 import * as React from 'react';
-import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import {Colors} from '../../utils/Colors';
 import {
   ActivityIndicator,
@@ -16,10 +15,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useTranslation} from 'react-i18next';
 import {Screen} from '../../navigation/RootNavigation';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-
-// import {useTranslation} from 'react-i18next';
-const Tab = createMaterialTopTabNavigator();
+import AntDesign from 'react-native-vector-icons/AntDesign'
 
 interface Booking {
   _id: string;
@@ -52,7 +48,7 @@ interface Booking {
   paymentMethod: string;
   isAccepted: boolean;
 }
-export const BookingsHistoryScreen: Screen<'BookingsHistory'> = ({route}) => {
+export const BookingsHistoryScreen: Screen<'BookingsHistory'> = ({}) => {
   const {t} = useTranslation();
   const [completedBookings, setcompletedBookings] = useState<Booking[]>([]);
   const [cancelledBookings, setCancelledBookings] = useState<Booking[]>([]);
@@ -132,14 +128,7 @@ export const BookingsHistoryScreen: Screen<'BookingsHistory'> = ({route}) => {
       <View className="flex-1 px-5 bg-primaryWhite">
         <View className="pb-10 mt-5">
           <View className="flex-row items-center mb-2">
-            <AntDesign
-              name="checkcircleo"
-              size={20}
-              style={{
-                color: 'green',
-                alignContent: 'center',
-              }}
-            />
+            <AntDesign name="checkcircleo" size={20} color={'green'} />
             <Text className="ml-2 text-base font-semibold text-secondaryBlack">
               Completed
             </Text>
@@ -151,7 +140,7 @@ export const BookingsHistoryScreen: Screen<'BookingsHistory'> = ({route}) => {
               </Text>
             </View>
           ) : (
-            <View></View>
+            <View />
           )}
           <FlatList
             //keyExtractor={item => item.id}
@@ -168,14 +157,7 @@ export const BookingsHistoryScreen: Screen<'BookingsHistory'> = ({route}) => {
 
         <View className="pb-20 ">
           <View className="flex-row items-center mb-2">
-            <MaterialIcons
-              name="cancel"
-              size={22}
-              style={{
-                color: 'red',
-                alignContent: 'center',
-              }}
-            />
+            <MaterialIcons name="cancel" size={22} color={'red'} />
             <Text className="ml-2 text-base font-semibold text-secondaryBlack">
               Cancelled
             </Text>
@@ -187,7 +169,7 @@ export const BookingsHistoryScreen: Screen<'BookingsHistory'> = ({route}) => {
               </Text>
             </View>
           ) : (
-            <View></View>
+            <View />
           )}
           <FlatList
             keyExtractor={(item: any) => item._id}

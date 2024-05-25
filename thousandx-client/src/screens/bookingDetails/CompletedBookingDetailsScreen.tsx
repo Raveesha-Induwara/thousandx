@@ -507,7 +507,7 @@ export const CompletedBookingDetailsScreen: Screen<
             </View>
           </View>
           <View className="flex-row pb-3 m-2 border-b-2 border-gray-200">
-            <View className=" basis-1/12"></View>
+            <View className=" basis-1/12" />
             <View className="flex-row justify-between pl-2 mt-2 basis-11/12">
               <Text className="text-sm font-medium text-primaryGrey">
                 Pay with

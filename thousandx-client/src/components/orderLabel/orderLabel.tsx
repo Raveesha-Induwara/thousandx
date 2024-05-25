@@ -43,7 +43,6 @@ interface Booking {
 //orderLabel component
 export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
   const navigation = useNav();
-  // const {t} = useTranslation();
 
   return (
     <TouchableOpacity
@@ -98,7 +97,7 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
 
         <View className="flex-row mt-2">
           {/* Tasker Detail Label */}
-          <View className="items-center justify-center p-2 basis-1/6">
+          <View className="items-center justify-center mr-1 basis-1/6">
             {/* tasker profile photo  */}
             {item.taskerID.profilePic ? (
               <Image

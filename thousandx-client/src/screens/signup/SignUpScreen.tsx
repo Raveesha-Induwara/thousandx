@@ -111,7 +111,7 @@ export const SignUpScreen: React.FC = () => {
         </Form>
       </ScrollView>
       {/* Button */}
-      <View className="mb-8" style={{marginHorizontal: RPW(8)}}>
+      <View className="mb-8" style={{marginHorizontal: RPW(6)}}>
         <Button
           loading={loading}
           title={t('Request OTP')}

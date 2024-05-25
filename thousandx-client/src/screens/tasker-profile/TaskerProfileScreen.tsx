@@ -13,7 +13,7 @@ import {Image, Text, Button} from '../../components/rneui';
 import React, {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
-import Icon from 'react-native-vector-icons/FontAwesome';
+import Icon from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
 import {SafeAreaView} from 'react-native-safe-area-context';
@@ -201,18 +201,18 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                 <Text className="text-base font-semibold">
                   {taskerDetails.firstName} {taskerDetails.lastName}
                 </Text>
-                <View className="flex flex-row items-center my-1 space-x-3">
-                  <Icon name="star" size={18} color={Colors.PrimaryYellow} />
-                  <Text className="text-base font-medium text-SecondaryYellow">
+                <Text className="text-sm font-medium text-primaryGrey">
+                  {taskerDetails.serviceCategory}
+                </Text>
+                <View className="flex flex-row items-center my-1 space-x-2">
+                  <Icon name="star" size={16} color={Colors.PrimaryYellow} />
+                  <Text className="text-base font-bold text-SecondaryYellow">
                     {taskerDetails.averageRate}
                   </Text>
-                  <Text className="text-sm text-primaryBlue">
+                  <Text className="text-sm text-secondaryBlue">
                     {'('} {taskerDetails.noOfReviews} Reviews {')'}
                   </Text>
                 </View>
-                <Text className="text-sm font-medium">
-                  {taskerDetails.serviceCategory}
-                </Text>
               </View>
             </View>
 
