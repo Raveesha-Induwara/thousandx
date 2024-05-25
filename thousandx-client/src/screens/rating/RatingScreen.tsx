@@ -7,7 +7,7 @@ import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {Screen} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
-import { Colors } from '../../utils/Colors';
+import {Colors} from '../../utils/Colors';
 
 export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
   const [rating, setRating] = useState(0);
@@ -35,8 +35,15 @@ export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
       const fetchData = async () => {
         setLoading(true);
         try {
-          const res = await connection.get(`tasker/${route.params.taskerId}`);
+          const res = await connection.get(
+            `tasker/personal_details/${route.params.taskerId}`,
+          );
           setTasker(res.data);
+          setLoading(false);
+        } catch (error) {
+          console.log('Error', error);
+          Alert.alert('Error', 'something went wrong');
+        } finally {
           const review = await connection.get(
             `reviews/booking/${route.params.bookingId}`,
           );
@@ -44,14 +51,7 @@ export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
             setRating(review.data[0].rate);
             setComment(review.data[0].comment);
           }
-          setLoading(false);
-        } catch (error) {
-          console.log('Error', error);
-          Alert.alert('Error', 'something went wrong');
         }
-        // finally {
-        //   setLoading(false);
-        // }
       };
       fetchData();
     }, [connection, route.params.taskerId]),
