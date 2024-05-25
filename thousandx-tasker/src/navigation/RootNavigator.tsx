@@ -23,7 +23,6 @@ import {EditFinancialDetailsScreen} from '../screens/profile/EditFinancialDetail
 import LanguageSelectionScreen from '../screens/profile/LanguageSelectionScreen';
 import {PersonalDetailsScreen} from '../screens/profile/PersonalDetailsScreen';
 import {ReviewScreen} from '../screens/profile/ReviewScreen';
-import {ServiceDetailsScreen} from '../screens/profile/ServiceDetails';
 import {IndividualServiceDetailsScreen} from '../screens/profile/IndividualServiceDetailsScreen';
 import {BusinessServiceDetailsScreen} from '../screens/profile/BusinessServiceDetailsScreen';
 import {TaskDetailsScreen} from '../screens/task-details/TaskDetailsScreen';
@@ -204,11 +203,6 @@ export const RootNavigator: React.FC = () => {
           name="Reviews"
           component={ReviewScreen}
           options={{title: t('Reviews & Ratings')}}
-        />
-        <Stack.Screen
-          name="ServiceDetails"
-          component={ServiceDetailsScreen}
-          options={{title: t('Service Details'), animation: 'slide_from_right'}}
         />
         <Stack.Screen
           name="IndividualServiceDetails"
