@@ -80,8 +80,8 @@ export const IndividualServiceDetailsScreen: Screen<
         : values.serviceCharge + ' Hourly';
       try {
         const res = connection.patch(`tasker/${user._id}`, {
-          district: values.mainCategory,
-          homeTown: values.subCategory,
+          serviceCategory: values.mainCategory,
+          subServiceCategory: values.subCategory,
           serviceCharge: price,
         });
         res.then(() => {

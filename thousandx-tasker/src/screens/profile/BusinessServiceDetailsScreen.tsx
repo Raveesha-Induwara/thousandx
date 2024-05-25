@@ -4,7 +4,6 @@ import {
   Dimensions,
   StatusBar,
   SafeAreaView,
-  StyleSheet,
 } from 'react-native';
 import React, {useCallback, useState} from 'react';
 import {Colors} from '../../utils/Colors';
@@ -12,7 +11,7 @@ import {Screen, useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import {Button, CheckBox} from '../../components/rneui';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
-import {useMasterData} from '../../common/MasterData.tsx';
+//import {useMasterData} from '../../common/MasterData.tsx';
 import Form from '../../components/form';
 import Icon from 'react-native-vector-icons/AntDesign';
 
@@ -36,31 +35,33 @@ export const BusinessServiceDetailsScreen: Screen<
   const user = useUser();
   const [form] = Form.useForm();
   const connection = useConnection();
-  const {getMasterDataValue} = useMasterData();
+  //const {getMasterDataValue} = useMasterData();
   const [loading, setLoading] = useState<boolean>(false);
-  const [isChecked1, setIsChecked1] = useState<boolean>(false);
-  const [isChecked2, setIsChecked2] = useState<boolean>(false);
+  const [isDaily, setIsDaily] = useState<boolean>(false);
+  const [isHourly, setIsHourly] = useState<boolean>(false);
 
   const handleCheck1 = () => {
-    setIsChecked1(true);
-    setIsChecked2(false);
+    setIsDaily(true);
+    setIsHourly(false);
   };
 
   const handleCheck2 = () => {
-    setIsChecked1(false);
-    setIsChecked2(true);
+    setIsDaily(false);
+    setIsHourly(true);
   };
 
   // Update the client district and city
   const submit = useCallback(
     async (values: any) => {
-      const district = getMasterDataValue(values.district);
-      const city = getMasterDataValue(values.city);
       setLoading(true);
+      const price = isDaily
+        ? values.serviceCharge + ' Daily'
+        : values.serviceCharge + ' Hourly';
       try {
-        const res = connection.patch(`client/${user.phone}`, {
-          district: district,
-          homeTown: city,
+        const res = connection.patch(`tasker/business/${user._id}`, {
+          district: values.district,
+          homeTown: values.city,
+          serviceCharge: price,
         });
         res.then(response => {
           console.log(response.data);
@@ -72,7 +73,7 @@ export const BusinessServiceDetailsScreen: Screen<
         setLoading(false);
       }
     },
-    [connection, getMasterDataValue, navigation, user.phone],
+    [connection, isDaily, navigation, user._id],
   );
 
   return (
@@ -163,16 +164,18 @@ export const BusinessServiceDetailsScreen: Screen<
                       rules: [
                         {
                           required: true,
-                          message: t('Business Registration Numer is required'),
+                          message: t(
+                            'Business Registration Number is required',
+                          ),
                         },
                       ],
                     },
                   },
                   {
-                    id: 'price',
+                    id: 'serviceCharge',
                     type: 'number',
-                    name: t('Pricing Rate (Rs.)'),
-                    props: {placeholder: t('Pricing Rate')},
+                    name: t('Service Charge (Rs.)'),
+                    props: {placeholder: t('Service Charge')},
                     options: {
                       rules: [{required: false}],
                     },
@@ -184,7 +187,7 @@ export const BusinessServiceDetailsScreen: Screen<
             <View className="flex-row">
               <CheckBox
                 className="my-1 text-lg font-semibold"
-                checked={isChecked1}
+                checked={isDaily}
                 onPress={handleCheck1}
                 title={t('Daily')}
                 checkedIcon={
@@ -193,7 +196,7 @@ export const BusinessServiceDetailsScreen: Screen<
               />
 
               <CheckBox
-                checked={isChecked2}
+                checked={isHourly}
                 onPress={handleCheck2}
                 title={t('Hourly')}
                 checkedIcon={
@@ -217,10 +220,10 @@ export const BusinessServiceDetailsScreen: Screen<
   );
 };
 
-const styles = StyleSheet.create({
-  Image: {
-    marginTop: -30,
-    width: RPW(80),
-    resizeMode: 'contain',
-  },
-});
+// const styles = StyleSheet.create({
+//   Image: {
+//     marginTop: -30,
+//     width: RPW(80),
+//     resizeMode: 'contain',
+//   },
+// });
