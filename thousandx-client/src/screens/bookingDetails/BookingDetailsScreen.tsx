@@ -105,10 +105,13 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
   //cancell booking function
   const cancelBooking = async () => {
     try {
-      await connection.patch(`bookings/${route.params.bookingId}`, {
+      await connection.patch(`bookings/update/${route.params.bookingId}`, {
         status: 'cancelled',
       });
+      Alert.alert(t('Success'), t('Booking cancelled successfully'));
+      navigation.goBack();
     } catch (e) {
+      Alert.alert(t('Error'), t('Something went wrong'));
       console.log('Error', e);
     } finally {
       setLoading(false);
@@ -128,7 +131,6 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
         text: t('Yes'),
         onPress: () => {
           cancelBooking();
-          navigation.goBack();
         },
       },
     ]);
