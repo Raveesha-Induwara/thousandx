@@ -1,4 +1,4 @@
-import {View, TouchableOpacity, Image, Linking} from 'react-native';
+import {View, TouchableOpacity, Image, Linking, StyleSheet} from 'react-native';
 import React from 'react';
 import {Text} from '../rneui';
 import {useNav} from '../../navigation/RootNavigation';
@@ -57,7 +57,7 @@ export const TaskLabel: React.FC<{item: task}> = ({item}) => {
         <View className="flex-row mt-2">
           {/* client Detail Label */}
 
-          <View className="items-center justify-center p-2 basis-1/6">
+          <View className="items-center justify-center mr-1 basis-1/6">
             {/* client profile photo  */}
 
             {item.clientID.profilePic ? (
@@ -69,15 +69,12 @@ export const TaskLabel: React.FC<{item: task}> = ({item}) => {
               <Image
                 source={require('../../assets/app-images/emptyProfile.jpg')}
                 className="w-12 h-12 rounded-full"
-                style={{
-                  borderColor: 'gray',
-                  borderWidth: 1,
-                }}
+                style={styles.Image}
               />
             )}
           </View>
 
-          <View className="justify-center text-left ">
+          <View className="justify-center text-left">
             <Text className="text-sm  mb-[5px] text-SecondaryGrey">
               {' '}
               {item.clientID.firstName} {item.clientID.lastName}
@@ -132,7 +129,7 @@ export const TaskLabel: React.FC<{item: task}> = ({item}) => {
           <View className="px-2 basis-1/6" />
 
           {/* Booking Details */}
-          <View className="justify-center mt-2 text-left basis-5/6">
+          <View className="justify-center ml-1 mt-2 text-left basis-5/6">
             {/* <Text className="text-base font-semibold text-secondaryBlack">
               {' '}
               {user.serviceCategory},{user.subServiceCategory}
@@ -155,3 +152,10 @@ export const TaskLabel: React.FC<{item: task}> = ({item}) => {
     </TouchableOpacity>
   );
 };
+
+const styles = StyleSheet.create({
+  Image: {
+    borderWidth: 1,
+    borderColor: 'gray',
+  },
+});

@@ -1,26 +1,19 @@
 import * as React from 'react';
-import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import {Colors} from '../../utils/Colors';
 import {
   ActivityIndicator,
   Alert,
   FlatList,
   RefreshControl,
-  SectionList,
-  StatusBar,
   View,
 } from 'react-native';
 import {ScrollView, Text, Button} from '../../components/rneui';
 import {useCallback, useState} from 'react';
 import {OrderLabel} from '../../components/orderLabel/OrderLabel';
-import {SafeAreaView} from 'react-native-safe-area-context';
 import {useFocusEffect} from '@react-navigation/native';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useTranslation} from 'react-i18next';
 import {useNav} from '../../navigation/RootNavigation';
-
-// import {useTranslation} from 'react-i18next';
-const Tab = createMaterialTopTabNavigator();
 
 interface Booking {
   _id: string;
@@ -149,14 +142,14 @@ export const BookingsScreen: React.FC = () => {
               secondary
             />
           </View>
-          {acceptedBookings.length === 0 && isLoading == false ? (
+          {acceptedBookings.length === 0 && isLoading === false ? (
             <View>
               <Text className="mt-2 text-sm text-center text-primaryGrey">
                 {t('no any accepted booking')}
               </Text>
             </View>
           ) : (
-            <View></View>
+            <View />
           )}
           <FlatList
             keyExtractor={item => item._id}
@@ -176,14 +169,14 @@ export const BookingsScreen: React.FC = () => {
           <Text className="mb-2 text-base font-semibold text-secondaryBlack">
             Pending
           </Text>
-          {pendingBookings.length === 0 && isLoading == false ? (
+          {pendingBookings.length === 0 && isLoading === false ? (
             <View>
               <Text className="mt-2 text-sm text-center text-primaryGrey">
                 {t('no any pending booking')}
               </Text>
             </View>
           ) : (
-            <View></View>
+            <View />
           )}
           <FlatList
             keyExtractor={(item: any) => item._id}

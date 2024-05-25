@@ -7,7 +7,7 @@ import {
   RefreshControl,
   View,
 } from 'react-native';
-import {ScrollView, Text, Button} from '../../components/rneui';
+import {ScrollView, Text} from '../../components/rneui';
 import {useCallback, useState} from 'react';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {useFocusEffect} from '@react-navigation/native';
@@ -43,7 +43,7 @@ interface task {
   isAccepted: boolean;
 }
 
-export const TaskHistoryScreen: Screen<'TaskHistory'> = ({route}) => {
+export const TaskHistoryScreen: Screen<'TaskHistory'> = ({}) => {
   const {t} = useTranslation();
   const [completedBookings, setcompletedBookings] = useState<task[]>([]);
   const [cancelledBookings, setCancelledBookings] = useState<task[]>([]);
@@ -123,14 +123,7 @@ export const TaskHistoryScreen: Screen<'TaskHistory'> = ({route}) => {
       <View className="flex-1 px-5 bg-primaryWhite">
         <View className="pb-10 mt-5">
           <View className="flex-row items-center mb-2">
-            <AntDesign
-              name="checkcircleo"
-              size={20}
-              style={{
-                color: 'green',
-                alignContent: 'center',
-              }}
-            />
+            <AntDesign name="checkcircleo" size={20} color={'green'} />
             <Text className="ml-2 text-base font-semibold text-secondaryBlack">
               Completed
             </Text>
@@ -142,7 +135,7 @@ export const TaskHistoryScreen: Screen<'TaskHistory'> = ({route}) => {
               </Text>
             </View>
           ) : (
-            <View></View>
+            <View />
           )}
           <FlatList
             keyExtractor={item => item._id}
@@ -159,14 +152,7 @@ export const TaskHistoryScreen: Screen<'TaskHistory'> = ({route}) => {
 
         <View className="pb-20 ">
           <View className="flex-row items-center mb-2">
-            <MaterialIcons
-              name="cancel"
-              size={22}
-              style={{
-                color: 'red',
-                alignContent: 'center',
-              }}
-            />
+            <MaterialIcons name="cancel" size={22} color={'red'} />
             <Text className="ml-2 text-base font-semibold text-secondaryBlack">
               Cancelled
             </Text>
@@ -178,7 +164,7 @@ export const TaskHistoryScreen: Screen<'TaskHistory'> = ({route}) => {
               </Text>
             </View>
           ) : (
-            <View></View>
+            <View />
           )}
           <FlatList
             keyExtractor={(item: any) => item._id}

@@ -136,14 +136,14 @@ export const TaskScreen = () => {
               error
             />
           </View>
-          {bookingRequests.length === 0 && isLoading == false ? (
+          {bookingRequests.length === 0 && isLoading === false ? (
             <View>
               <Text className="mt-2 text-sm text-center text-primaryGrey">
                 {t('no any booking request')}
               </Text>
             </View>
           ) : (
-            <View></View>
+            <View />
           )}
           <FlatList
             keyExtractor={item => item._id}
@@ -163,14 +163,14 @@ export const TaskScreen = () => {
           <Text className="mb-2 text-base font-semibold text-secondaryBlack">
             Upcoming
           </Text>
-          {acceptedBookings.length === 0 && isLoading == false ? (
+          {acceptedBookings.length === 0 && isLoading === false ? (
             <View>
               <Text className="mt-2 text-sm text-center text-primaryGrey">
                 {t('no any accepted booking')}
               </Text>
             </View>
           ) : (
-            <View></View>
+            <View />
           )}
           <FlatList
             keyExtractor={(item: any) => item._id}

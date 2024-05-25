@@ -6,6 +6,7 @@ import {
   ActivityIndicator,
   Image,
   Linking,
+  StyleSheet,
 } from 'react-native';
 import {Text} from '../../components/rneui';
 import React, {useCallback, useState} from 'react';
@@ -297,10 +298,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                 <Image
                   source={require('../../assets/app-images/emptyProfile.jpg')}
                   className="w-12 h-12 rounded-full"
-                  style={{
-                    borderColor: 'gray',
-                    borderWidth: 1,
-                  }}
+                  style={styles.Image}
                 />
               )}
             </View>
@@ -473,3 +471,10 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
     );
   }
 };
+
+const styles = StyleSheet.create({
+  Image: {
+    borderWidth: 1,
+    borderColor: 'gray',
+  },
+});
