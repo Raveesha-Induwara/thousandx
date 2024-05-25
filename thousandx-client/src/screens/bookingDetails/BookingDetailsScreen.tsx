@@ -19,6 +19,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import {useConnection} from '@sezenta/react-native-connection';
 import {Button} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
+import {useMasterData} from '../../common/MasterData';
 //import {useMasterData} from '../../common/MasterData';
 
 // interface Booking {
@@ -75,7 +76,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
   const {t} = useTranslation();
   const navigation = useNav();
   const connection = useConnection();
-  //const {getMasterDataValue} = useMasterData();
+  const {getMasterDataValue} = useMasterData();
   const [booking, setBooking] = useState<any>([]);
   const [isLoading, setLoading] = useState(true);
 
@@ -195,8 +196,8 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                 Booking details
               </Text>
               <Text className="mt-2 text-sm font-medium text-primaryGrey">
-                {booking.taskerID.serviceCategory},{' '}
-                {booking.taskerID.subServiceCategory}
+                {getMasterDataValue(booking.taskerID.serviceCategory)},{' '}
+                {getMasterDataValue(booking.taskerID.subServiceCategory)}
               </Text>
               <Text className="mt-2 text-sm leading-6 text-justify text-primaryGrey">
                 {booking.jobDescription}

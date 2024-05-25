@@ -23,6 +23,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import classNames from 'classnames';
 import {Text} from '../../components/rneui';
+import {useMasterData} from '../../common/MasterData';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -30,37 +31,21 @@ const RPW = (percentage: number) => {
   return (percentage / 100) * screenWidth;
 };
 
-// Change the service card data set according to category state
-const getServicesList = (category: string, data: any) => {
-  if (category === 'All') {
-    return data;
-  } else {
-    let serviceList: Array<object> = data.filter(
-      (item: any) => item.serviceCategory === category,
-    );
-    return serviceList;
-  }
-};
-
 export const HomeScreen = ({}) => {
   const navigation = useNav();
   const {t} = useTranslation();
   const user = useUser();
   const connection = useConnection();
+  const {getMasterDataValue} = useMasterData();
   const tabBarHeight = useBottomTabBarHeight();
   const [isLoading, setLoading] = useState<boolean>(true);
   const [category, setCategory] = useState('All');
-  const [categoryData, setCategoryData] = useState<any>([]);
+  const [categoryData, setCategoryData] = useState<Array<Object>>();
   const [taskerList, setTaskerList] = useState<Array<object>>([]);
   const [taskerData, setTaskerData] = useState<Array<object>>([]);
   const [address, setAddress] = useState<Array<string>>([]);
 
-  // Rerender the services according to the selected category
-  useEffect(() => {
-    setTaskerList(getServicesList(category, taskerData));
-  }, [category, taskerData]);
-
-  //Get main categories from DB
+  // Get main categories from DB
   useEffect(() => {
     try {
       const res = connection.get('service-category');
@@ -72,6 +57,16 @@ export const HomeScreen = ({}) => {
       console.log('Error ', e);
     }
   }, [connection]);
+
+  // Get main category list from master data
+  // useEffect(() => {
+  //   const data = getMasterDataType('Main Service Category');
+  //   const array: Array<Object> = [];
+  //   Object.values(data).forEach(values => {
+  //     array.push(values);
+  //   });
+  //   setCategoryData(array);
+  // }, [getMasterDataType]);
 
   // Get service providers profile data from DB
   useEffect(() => {
@@ -85,12 +80,25 @@ export const HomeScreen = ({}) => {
     }
   }, [connection]);
 
+  // Update service providers data set according to category state
+  useEffect(() => {
+    if (category === 'All') {
+      setTaskerList(taskerData);
+    } else {
+      let serviceList: Array<object> = taskerData.filter(
+        (item: any) => getMasterDataValue(item.serviceCategory) === category,
+      );
+      setTaskerList(serviceList);
+    }
+  }, [category, getMasterDataValue, taskerData]);
+
   // Get client address
   useEffect(() => {
     try {
       const res = connection.get(`client/address/${user.phone}`);
       res.then(response => {
         setAddress(response.data);
+        setLoading(false);
       });
     } catch (e) {
       console.log('Error ', e);

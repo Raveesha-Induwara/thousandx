@@ -16,6 +16,7 @@ interface ServiceCardProps {
   subServiceCategory: string;
   profilePic: string;
   homeTown: string;
+  serviceCharge: string;
   averageRate: number;
   noOfReviews: number;
 }
@@ -49,7 +50,7 @@ export const ServiceCard: React.FC<{item: ServiceCardProps}> = ({item}) => {
             {item.firstName} {item.lastName}
           </Text>
           <Text className="text-sm text-primaryGrey font-medium">
-            {item.subServiceCategory}
+            {getMasterDataValue(item.subServiceCategory)}
           </Text>
 
           {/* Reviews & Rating */}
@@ -74,9 +75,14 @@ export const ServiceCard: React.FC<{item: ServiceCardProps}> = ({item}) => {
           <View className="mt-1 flex-row justify-between">
             {/* Hourly rate */}
             <View>
-              <Text className="ml-1 text-sm font-normal text-primaryBlack">
-                Rs: 3000
-              </Text>
+              {item.serviceCharge !== undefined ? (
+                <Text className="ml-1 text-sm font-normal text-primaryBlack">
+                  Rs: {item.serviceCharge}
+                </Text>
+              ) : (
+                <Text className="-mt-4" />
+              )}
+
               {/* Location */}
               <View className="mt-1 flex-row">
                 <EvilIcons

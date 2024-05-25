@@ -53,16 +53,18 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
     description: '',
     serviceCategory: '',
     subServiceCategory: '',
+    serviceCharge: '',
     profilePic: '',
     noOfReviews: 0,
     averageRate: 0,
+    completeJobs: 0,
   });
   const [reviewList, setReviewList] = useState<Array<object>>([]);
 
   // Get tasker profile data
   useEffect(() => {
     try {
-      const res = connection.get(`tasker/${route.params.taskerID}`);
+      const res = connection.get(`tasker/all_details/${route.params.taskerID}`);
       res.then(response => {
         setTaskerDetails(response.data);
       });
@@ -202,7 +204,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                   {taskerDetails.firstName} {taskerDetails.lastName}
                 </Text>
                 <Text className="text-sm font-medium text-primaryGrey">
-                  {taskerDetails.serviceCategory}
+                  {getMasterDataValue(taskerDetails.serviceCategory)}
                 </Text>
                 <View className="flex flex-row items-center my-1 space-x-2">
                   <Icon name="star" size={16} color={Colors.PrimaryYellow} />
@@ -260,6 +262,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                 </View>
               </View>
 
+              {/* service charge */}
               <View className="flex flex-row mb-5 space-x-3">
                 <View className="pt-2">
                   <FontAwesome
@@ -270,14 +273,20 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                 </View>
                 <View className="flex flex-col">
                   <Text className="text-sm">{t('price')}</Text>
-                  <Text className="text-sm font-medium">
-                    can be negotiable{' '}
-                    {/* {taskerDetails.taskerInfo[0].price} */}
-                  </Text>
+                  {taskerDetails.serviceCharge !== undefined ? (
+                    <Text className="text-sm font-medium">
+                      {taskerDetails.serviceCharge}
+                    </Text>
+                  ) : (
+                    <Text className="text-sm font-medium">
+                      can be negotiable
+                    </Text>
+                  )}
                 </View>
               </View>
             </View>
 
+            {/* sub service category */}
             <View className="items-center basis-1/2">
               <View className="flex flex-row mb-8 space-x-3">
                 <View className="pt-2">
@@ -290,11 +299,12 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                 <View className="flex flex-col">
                   <Text className="text-sm">{t('service')}</Text>
                   <Text className="text-sm font-medium">
-                    {taskerDetails.subServiceCategory}
+                    {getMasterDataValue(taskerDetails.subServiceCategory)}
                   </Text>
                 </View>
               </View>
 
+              {/* completed job count */}
               <View className="flex flex-row mb-5 space-x-3">
                 <View className="pt-2">
                   <FontAwesome
@@ -306,7 +316,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                 <View className="flex flex-col">
                   <Text className="text-sm">{t('jobs done')}</Text>
                   <Text className="text-sm font-medium">
-                    10 {/* {taskerDetails.taskerInfo[0].completedJobCount} */}
+                    {taskerDetails.completeJobs}
                   </Text>
                 </View>
               </View>
