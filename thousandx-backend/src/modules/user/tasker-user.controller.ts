@@ -28,6 +28,12 @@ export class TaskerController {
     return this.taskerService.findTasker(category, location);
   }
 
+  @Get("all_details/:id")
+  @ApiOperation({ summary: "Get all details of a tasker" })
+  async getDetails(@Param("id") id: string): Promise<Tasker> {
+    return this.taskerService.getDetails(id);
+  }
+
   @Get("personal_details/:id")
   @ApiOperation({ summary: "Get personal details of a tasker" })
   async getPersonalDetails(@Param("id") id: string): Promise<Tasker> {

@@ -1,14 +1,8 @@
-import {
-  BadRequestException,
-  Injectable,
-  NotFoundException,
-} from "@nestjs/common";
-import { v4 as uuid } from "uuid";
+import { Injectable, NotFoundException } from "@nestjs/common";
 import { Model } from "mongoose";
 import { InjectModel } from "@nestjs/mongoose";
 import { Tasker } from "../db-module/schemas/tasker-user.schema";
 import { TaskerDocument } from "../db-module/schemas/tasker-user.schema";
-import { CreateTaskerDto } from "./dto/create-user.dto";
 import { UpdateTaskerDto } from "./dto/update-user.dto";
 
 @Injectable()
@@ -33,6 +27,7 @@ export class TaskerService {
           noOfReviews: 1,
           averageRate: 1,
           profilePic: 1,
+          serviceCharge: 1,
         },
       )
       .exec();
@@ -53,6 +48,14 @@ export class TaskerService {
         .exec();
       return taskerDoc.map((d) => d.toJSON());
     }
+  }
+
+  async getDetails(id: string): Promise<Tasker> {
+    const tasker = await this.taskerModel.findOne({ _id: id }).exec();
+    if (!tasker) {
+      throw new NotFoundException("Invalid Tasker ID");
+    }
+    return tasker.toJSON();
   }
 
   async getPersonalDetails(id: string): Promise<Tasker> {
@@ -80,7 +83,13 @@ export class TaskerService {
     const tasker = await this.taskerModel
       .findOne(
         { _id: id },
-        { _id: 0, serviceCategory: 1, subServiceCategory: 1, serviceType: 1, serviceCharge: 1 },
+        {
+          _id: 0,
+          serviceCategory: 1,
+          subServiceCategory: 1,
+          serviceType: 1,
+          serviceCharge: 1,
+        },
       )
       .exec();
     if (!tasker) {
