@@ -229,7 +229,6 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
       </View>
     );
   }
-
   return (
     <View className="flex-1 bg-primaryWhite">
       <StatusBar

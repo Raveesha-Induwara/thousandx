@@ -3,10 +3,9 @@ import React from 'react';
 import {Text} from '../rneui';
 import {useNav} from '../../navigation/RootNavigation';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import Feather from 'react-native-vector-icons/Feather';
 import {Colors} from '../../utils/Colors';
-import {useTranslation} from 'react-i18next';
-import {useUser} from '@sezenta/react-native-connection';
+// import {useTranslation} from 'react-i18next';
+// import {useUser} from '@sezenta/react-native-connection';
 import {useMasterData} from '../../common/MasterData';
 
 // interface for bookings' data set
@@ -38,8 +37,8 @@ interface task {
 //orderLabel component
 export const TaskLabel: React.FC<{item: task}> = ({item}) => {
   const navigation = useNav();
-  const {t} = useTranslation();
-  const user = useUser();
+  // const {t} = useTranslation();
+  // const user = useUser();
 
   const {getMasterDataValue} = useMasterData();
   const city = getMasterDataValue(item.clientID.homeTown);
@@ -64,17 +63,16 @@ export const TaskLabel: React.FC<{item: task}> = ({item}) => {
             {item.clientID.profilePic ? (
               <Image
                 source={{uri: item.clientID.profilePic}}
-                style={{
-                  width: '100%',
-                  height: 'auto',
-                  aspectRatio: 1,
-                  borderRadius: 40,
-                }}
+                className="w-12 h-12 rounded-full"
               />
             ) : (
               <Image
                 source={require('../../assets/app-images/emptyProfile.jpg')}
-                style={{width: 80, height: 80, borderRadius: 40}}
+                className="w-12 h-12 rounded-full"
+                style={{
+                  borderColor: 'gray',
+                  borderWidth: 1,
+                }}
               />
             )}
           </View>
@@ -90,12 +88,7 @@ export const TaskLabel: React.FC<{item: task}> = ({item}) => {
               <AntDesign
                 name="enviromento"
                 size={14}
-                style={{
-                  width: 18,
-                  height: 18,
-                  color: Colors.SecondaryGreen,
-                  alignContent: 'center',
-                }}
+                color={Colors.SecondaryGreen}
               />
               <Text className="text-sm font-medium text-primaryGrey">
                 {' '}

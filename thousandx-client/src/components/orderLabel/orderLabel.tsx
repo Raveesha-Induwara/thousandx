@@ -5,7 +5,7 @@ import {useNav} from '../../navigation/RootNavigation';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Feather from 'react-native-vector-icons/Feather';
 import {Colors} from '../../utils/Colors';
-import {useTranslation} from 'react-i18next';
+// import {useTranslation} from 'react-i18next';
 
 // interface for bookings' data set
 interface Booking {
@@ -43,7 +43,7 @@ interface Booking {
 //orderLabel component
 export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
   const navigation = useNav();
-  const {t} = useTranslation();
+  // const {t} = useTranslation();
 
   return (
     <TouchableOpacity
@@ -103,17 +103,16 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
             {item.taskerID.profilePic ? (
               <Image
                 source={{uri: item.taskerID.profilePic}}
-                style={{
-                  width: '100%',
-                  height: 'auto',
-                  aspectRatio: 1,
-                  borderRadius: 40,
-                }}
+                className="w-12 h-12 rounded-full"
               />
             ) : (
               <Image
                 source={require('../../assets/app-images/emptyProfile.jpg')}
-                style={{width: 80, height: 80, borderRadius: 40}}
+                className="w-12 h-12 rounded-full"
+                style={{
+                  borderColor: 'gray',
+                  borderWidth: 1,
+                }}
               />
             )}
           </View>

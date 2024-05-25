@@ -19,65 +19,64 @@ import {useConnection} from '@sezenta/react-native-connection';
 import {Button} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
 import {useMasterData} from '../../common/MasterData';
-import StarRating from 'react-native-star-rating-widget';
 
-interface ButtonProps {
-  primary?: boolean;
-  white?: boolean;
-  error?: boolean;
-  secondary?: boolean;
-  default?: boolean;
-  secondaryTextColor?: string;
-  custom?: boolean;
-  customColor?: string;
-  customTextColor?: string;
-  size?: 'sm' | 'md' | 'lg';  // assuming size is part of the props
-  title: string;
-  onPress: () => void;
-}
-interface task {
-  _id: string;
-  bookingID: string;
-  invoiceID: {
-    _id: string;
-    invoiceId: string;
-    bookingID: string;
-    taskerID: string;
-    customerID: string;
-    totalPrice: number;
-    subTotalPrice: number;
-    serviceFee: number;
-    promoDiscount: number;
-    items: [
-      {
-        itemName: string;
-        Quantity: string;
-        unitPrice: string;
-        totalPrice: string;
-      },
-    ];
-  };
-  taskerID: string;
-  clientID: {
-    _id: string;
-    phone: string;
-    status: string;
-    address: [string];
-    district: string;
-    homeTown: string;
-    profilePic: string;
-    email: string;
-    firstName: string;
-    lastName: string;
-  };
-  jobDescription: string;
-  scheduledDate: string;
-  timeSlot: string;
-  clientAddress: string;
-  status: string;
-  paymentMethod: string;
-  isAccepted: boolean;
-}
+// interface ButtonProps {
+//   primary?: boolean;
+//   white?: boolean;
+//   error?: boolean;
+//   secondary?: boolean;
+//   default?: boolean;
+//   secondaryTextColor?: string;
+//   custom?: boolean;
+//   customColor?: string;
+//   customTextColor?: string;
+//   size?: 'sm' | 'md' | 'lg'; // assuming size is part of the props
+//   title: string;
+//   onPress: () => void;
+// }
+// interface task {
+//   _id: string;
+//   bookingID: string;
+//   invoiceID: {
+//     _id: string;
+//     invoiceId: string;
+//     bookingID: string;
+//     taskerID: string;
+//     customerID: string;
+//     totalPrice: number;
+//     subTotalPrice: number;
+//     serviceFee: number;
+//     promoDiscount: number;
+//     items: [
+//       {
+//         itemName: string;
+//         Quantity: string;
+//         unitPrice: string;
+//         totalPrice: string;
+//       },
+//     ];
+//   };
+//   taskerID: string;
+//   clientID: {
+//     _id: string;
+//     phone: string;
+//     status: string;
+//     address: [string];
+//     district: string;
+//     homeTown: string;
+//     profilePic: string;
+//     email: string;
+//     firstName: string;
+//     lastName: string;
+//   };
+//   jobDescription: string;
+//   scheduledDate: string;
+//   timeSlot: string;
+//   clientAddress: string;
+//   status: string;
+//   paymentMethod: string;
+//   isAccepted: boolean;
+// }
 
 export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
   const {t} = useTranslation();
@@ -212,7 +211,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                 error
               />
             ) : (
-              <View></View>
+              <View />
             )}
           </View>
         </View>
@@ -225,10 +224,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
               <AntDesign
                 name="filetext1"
                 size={20}
-                style={{
-                  color: Colors.SecondaryBlue,
-                  alignContent: 'center',
-                }}
+                color={Colors.SecondaryBlue}
               />
             </View>
 
@@ -253,7 +249,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
               <Ionicons
                 name="location-outline"
                 size={20}
-                style={{color: Colors.SecondaryBlue, alignContent: 'center'}}
+                color={Colors.SecondaryBlue}
               />
             </View>
             <View className="justify-center pl-2 text-left basis-11/12">
@@ -271,10 +267,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
               <AntDesign
                 name="clockcircleo"
                 size={18}
-                style={{
-                  color: Colors.SecondaryBlue,
-                  alignContent: 'center',
-                }}
+                color={Colors.SecondaryBlue}
               />
             </View>
 
@@ -294,17 +287,16 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
             {task.clientID.profilePic ? (
               <Image
                 source={{uri: task.clientID.profilePic}}
-                style={{
-                  width: '100%',
-                  height: 'auto',
-                  aspectRatio: 1,
-                  borderRadius: 40,
-                }}
+                className="w-12 h-12 rounded-full"
               />
             ) : (
               <Image
                 source={require('../../assets/app-images/emptyProfile.jpg')}
-                style={{width: 80, height: 80, borderRadius: 40}}
+                className="w-12 h-12 rounded-full"
+                style={{
+                  borderColor: 'gray',
+                  borderWidth: 1,
+                }}
               />
             )}
           </View>
@@ -320,12 +312,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
               <AntDesign
                 name="enviromento"
                 size={14}
-                style={{
-                  width: 18,
-                  height: 18,
-                  color: Colors.SecondaryGreen,
-                  alignContent: 'center',
-                }}
+                color={Colors.SecondaryGreen}
               />
               <Text className="text-sm font-medium text-primaryGrey">
                 {' '}
@@ -374,10 +361,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
               <FontAwesome
                 name="dollar"
                 size={20}
-                style={{
-                  color: Colors.SecondaryBlue,
-                  alignContent: 'center',
-                }}
+                color={Colors.SecondaryBlue}
               />
             </View>
 
@@ -392,20 +376,21 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                   <Button
                     title={t('Invoice')}
                     onPress={() => {
-                      if (task.invoiceID)
+                      if (task.invoiceID) {
                         navigation.navigate('BookingInvoice', {
                           bookingStatus: task.status,
                           booking_id: task._id,
                           customer_id: task.clientID._id,
                           invoice_id: task.invoiceID._id,
                         });
-                      else
+                      } else {
                         navigation.navigate('BookingInvoice', {
                           bookingStatus: task.status,
                           booking_id: task._id,
                           customer_id: task.clientID._id,
                           invoice_id: '',
                         });
+                      }
                     }}
                     size="sm"
                   />
@@ -467,7 +452,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
           </View>
         </View>
         <View className="flex-row pb-3 m-2 border-b-2 border-gray-200">
-          <View className=" basis-1/12"></View>
+          <View className=" basis-1/12" />
           <View className="flex-row justify-between pl-2 mt-2 basis-11/12">
             <Text className="text-sm font-medium text-primaryGrey">
               Pay with
@@ -491,8 +476,9 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
               title={t('Accept Booking')}
               secondary
               onPress={() => {
-                if (task.invoiceID) acceptTask();
-                else {
+                if (task.invoiceID) {
+                  acceptTask();
+                } else {
                   Alert.alert('Try Again', 'please send invoice before accept');
                   navigation.navigate('BookingInvoice', {
                     bookingStatus: task.status,

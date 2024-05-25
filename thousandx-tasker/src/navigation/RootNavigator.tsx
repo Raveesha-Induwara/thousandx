@@ -210,13 +210,6 @@ export const RootNavigator: React.FC = () => {
           component={ServiceDetailsScreen}
           options={{title: t('Service Details'), animation: 'slide_from_right'}}
         />
-        {/* <Stack.Screen
-          name="ServiceDetails"
-          component={ServiceDetailsScreen}
-          options={{
-            title: t('Service Details'),
-          }}
-        /> */}
         <Stack.Screen
           name="IndividualServiceDetails"
           component={IndividualServiceDetailsScreen}
@@ -231,13 +224,6 @@ export const RootNavigator: React.FC = () => {
             title: t('Business Service Details'),
           }}
         />
-        {/* <Stack.Screen
-          name="Profile"
-          component={ProfileScreen}
-          options={{
-            title: t('Service Details'),
-          }}
-        /> */}
 
         {/* <Stack.Screen
           name="RecoverAccount"

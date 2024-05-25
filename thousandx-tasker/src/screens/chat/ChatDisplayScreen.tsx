@@ -189,13 +189,17 @@ const ChatDisplayScreen = () => {
               {usersInfo[item.id]?.profilePic ? (
                 <Image
                   source={{uri: usersInfo[item.id].profilePic}}
-                  className="w-14 h-14 rounded-full"
+                  className="w-12 h-12 rounded-full"
                 />
               ) : (
                 // Display default profile picture if not available
                 <Image
                   source={require('../../assets/app-images/emptyProfile.jpg')}
-                  className="w-14 h-14 rounded-full"
+                  className="w-12 h-12 rounded-full"
+                  style={{
+                    borderColor: 'gray',
+                    borderWidth: 1,
+                  }}
                 />
               )}
             </View>
