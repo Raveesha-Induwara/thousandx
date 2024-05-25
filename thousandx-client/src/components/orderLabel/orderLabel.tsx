@@ -5,7 +5,7 @@ import {useNav} from '../../navigation/RootNavigation';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Feather from 'react-native-vector-icons/Feather';
 import {Colors} from '../../utils/Colors';
-// import {useTranslation} from 'react-i18next';
+import {useMasterData} from '../../common/MasterData';
 
 // interface for bookings' data set
 interface Booking {
@@ -43,6 +43,7 @@ interface Booking {
 //orderLabel component
 export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
   const navigation = useNav();
+  const {getMasterDataValue} = useMasterData();
 
   return (
     <TouchableOpacity
@@ -77,8 +78,8 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
           <View className="justify-center text-left basis-5/6">
             <Text className="text-base font-semibold text-secondaryBlack">
               {' '}
-              {item.taskerID.serviceCategory},{' '}
-              {item.taskerID.subServiceCategory}
+              {getMasterDataValue(item.taskerID.serviceCategory)},{' '}
+              {getMasterDataValue(item.taskerID.subServiceCategory)}
             </Text>
             <Text className="text-[13px] text-primaryGrey">
               {' '}
