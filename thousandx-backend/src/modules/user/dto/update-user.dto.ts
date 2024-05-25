@@ -79,8 +79,8 @@ export class UpdateTaskerDto {
   dob?: Date;
 
   @IsOptional()
-  @IsNumber()
-  hourlyRate?: number;
+  @IsString()
+  serviceCharge?: string;
 
   @IsOptional()
   @IsString()

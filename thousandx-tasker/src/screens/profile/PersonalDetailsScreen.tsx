@@ -33,6 +33,7 @@ export const PersonalDetailsScreen: Screen<'PersonalDetails'> = () => {
   const [details, setDetails] = useState({
     firstName: '',
     lastName: '',
+    NIC: '',
     homeTown: '',
     email: '',
   });
@@ -74,6 +75,12 @@ export const PersonalDetailsScreen: Screen<'PersonalDetails'> = () => {
               <Text className="text-SecondaryGrey">
                 {details.firstName} {details.lastName}
               </Text>
+            </View>
+            <View className="flex flex-col mb-7">
+              <Text className="text-base font-bold text-SecondaryGrey">
+                {t('NIC')}
+              </Text>
+              <Text className="text-SecondaryGrey">{details.NIC}</Text>
             </View>
             <View className="flex flex-col mb-7">
               <Text className="text-base font-bold text-SecondaryGrey">

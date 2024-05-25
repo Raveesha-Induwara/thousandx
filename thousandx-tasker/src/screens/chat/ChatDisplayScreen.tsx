@@ -5,6 +5,7 @@ import {
   FlatList,
   Alert,
   ActivityIndicator,
+  StyleSheet,
 } from 'react-native';
 import {Image, ScrollView, Text} from '../../components/rneui';
 import {getDatabase, ref, onValue, remove} from 'firebase/database';
@@ -196,10 +197,7 @@ const ChatDisplayScreen = () => {
                 <Image
                   source={require('../../assets/app-images/emptyProfile.jpg')}
                   className="w-12 h-12 rounded-full"
-                  style={{
-                    borderColor: 'gray',
-                    borderWidth: 1,
-                  }}
+                  style={styles.Image}
                 />
               )}
             </View>
@@ -233,7 +231,7 @@ const ChatDisplayScreen = () => {
   // Loading state UI
   if (loading) {
     return (
-      <View className="flex-1 justify-center items-center">
+      <View className="flex-1 justify-center items-center bg-white">
         <ActivityIndicator size="large" color={Colors.PrimaryBlack} />
       </View>
     );
@@ -253,5 +251,12 @@ const ChatDisplayScreen = () => {
     </ScrollView>
   );
 };
+
+const styles = StyleSheet.create({
+  Image: {
+    borderWidth: 1,
+    borderColor: 'gray',
+  },
+});
 
 export default ChatDisplayScreen;

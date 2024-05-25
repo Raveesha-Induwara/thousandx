@@ -39,6 +39,7 @@ export const EditProfileScreen: Screen<'EditProfile'> = () => {
   const [details, setDetails] = useState({
     firstName: '',
     lastName: '',
+    NIC: '',
     homeTown: '',
     email: '',
   });
@@ -100,6 +101,7 @@ export const EditProfileScreen: Screen<'EditProfile'> = () => {
         await connection.patch(`tasker/${user._id}`, {
           firstName: values.firstName,
           lastName: values.lastName,
+          NIC: values.nic,
           email: values.email,
         });
         navigation.goBack();
@@ -170,12 +172,12 @@ export const EditProfileScreen: Screen<'EditProfile'> = () => {
               initialValues={{
                 firstName: details.firstName,
                 lastName: details.lastName,
+                nic: details.NIC,
                 city: details.homeTown,
                 email: details.email,
               }}
               onFinish={submit}>
               <Form.Items
-                className="bg-primaryYellow"
                 schema={[
                   {
                     id: 'firstName',
@@ -198,6 +200,17 @@ export const EditProfileScreen: Screen<'EditProfile'> = () => {
                     options: {
                       rules: [
                         {required: true, message: t('Last Name is required')},
+                      ],
+                    },
+                  },
+                  {
+                    id: 'nic',
+                    type: 'text',
+                    name: t('NIC number'),
+                    props: {placeholder: t('NIC number')},
+                    options: {
+                      rules: [
+                        {required: true, message: t('NIC number is required')},
                       ],
                     },
                   },

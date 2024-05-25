@@ -162,7 +162,7 @@ export const ProfileScreen = () => {
                 <Text className="text-base text-primaryWhite">
                   {serviceDetails.subServiceCategory === undefined
                     ? 'Service Type'
-                    : serviceDetails.subServiceCategory}
+                    : getMasterDataValue(serviceDetails.subServiceCategory)}
                 </Text>
                 <View className="flex flex-row space-x-5">
                   <View className="pr-5 border-r-2 border-primaryWhite flex flex-row space-x-2">

@@ -63,6 +63,7 @@ export class TaskerService {
           _id: 0,
           firstName: 1,
           lastName: 1,
+          NIC: 1,
           email: 1,
           homeTown: 1,
           profilePic: 1,
@@ -79,7 +80,7 @@ export class TaskerService {
     const tasker = await this.taskerModel
       .findOne(
         { _id: id },
-        { _id: 0, serviceCategory: 1, subServiceCategory: 1, serviceType: 1 },
+        { _id: 0, serviceCategory: 1, subServiceCategory: 1, serviceType: 1, serviceCharge: 1 },
       )
       .exec();
     if (!tasker) {

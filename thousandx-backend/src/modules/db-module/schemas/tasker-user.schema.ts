@@ -37,7 +37,7 @@ export class Tasker {
   subServiceCategory?: string;
 
   @Prop({ required: false })
-  hourlyRate?: number;
+  serviceCharge?: string;
 
   @Prop({ required: false })
   description?: string;
@@ -63,9 +63,6 @@ export class Tasker {
 
   @Prop({ required: false })
   address?: string;
-
-  @Prop({ required: false })
-  dob?: Date;
 }
 
 export const TaskerSchema = SchemaFactory.createForClass(Tasker);
