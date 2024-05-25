@@ -17,6 +17,7 @@ import {useNav} from '../../navigation/RootNavigation';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {t} from 'i18next';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {useBottomTabBarHeight} from '@react-navigation/bottom-tabs';
 
 // Define the props for profile navigation item
 interface ProfileNavItemProps {
@@ -59,11 +60,11 @@ const LogoutButton: React.FC<LogoutButtonProps> = ({onPress}) => (
 
 // Profile component
 const Profile = () => {
-  // Set status bar color
   const navigation = useNav();
   const {t} = useTranslation();
   const connection = useConnection();
   const user = useUser();
+  const tabBarHeight = useBottomTabBarHeight();
   const [name, setName] = useState<string>();
   const [email, setEmail] = useState<string>();
   const [image, setImage] = useState<string>();
@@ -124,7 +125,9 @@ const Profile = () => {
           barStyle={'dark-content'}
           backgroundColor={Colors.SecondaryBlue}
         />
-        <ScrollView className="bg-primaryWhite">
+        <ScrollView
+          className="bg-primaryWhite"
+          showsVerticalScrollIndicator={false}>
           {/* <HeaderMyProfile /> */}
           <View className="flex-row items-center justify-center flex-initial pt-12 bg-secondaryBlue">
             <Text className="text-xl font-bold text-white ">
@@ -159,7 +162,10 @@ const Profile = () => {
             </View>
           </View>
 
-          <ScrollView className="p-5 bg-primaryWhite-DEFAULT">
+          <ScrollView
+            className="p-5 mb-5 bg-primaryWhite-DEFAULT"
+            showsVerticalScrollIndicator={false}
+            style={{marginBottom: tabBarHeight}}>
             <ProfileNavItem
               icon={
                 <AntDesign name="user" size={20} color={Colors.PrimaryBlack} />

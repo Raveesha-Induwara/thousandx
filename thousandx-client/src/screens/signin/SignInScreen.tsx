@@ -65,7 +65,7 @@ export const SignInScreen = () => {
       <ScrollView
         showsVerticalScrollIndicator={false}
         style={{
-          marginHorizontal: RPW(8),
+          marginHorizontal: RPW(6),
           marginTop: RPH(10),
         }}>
         <View className="my-8 items-center">

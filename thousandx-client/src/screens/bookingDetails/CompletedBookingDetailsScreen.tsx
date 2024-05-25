@@ -3,16 +3,14 @@ import {
   ScrollView,
   TouchableOpacity,
   Alert,
-  StatusBar,
-  ImageBackground,
   ActivityIndicator,
   Image,
   Linking,
+  StyleSheet,
 } from 'react-native';
 import {Text} from '../../components/rneui';
 import React, {useCallback, useState} from 'react';
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {SafeAreaView} from 'react-native-safe-area-context';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -23,59 +21,57 @@ import {useFocusEffect} from '@react-navigation/native';
 import {useConnection} from '@sezenta/react-native-connection';
 import {Button} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
-import {useMasterData} from '../../common/MasterData';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import {RatingScreen} from '../rating/RatingScreen';
+//import {useMasterData} from '../../common/MasterData';
 
-interface Booking {
-  _id: string;
-  bookingID: string;
-  invoiceID: {
-    invoiceId: string;
-    bookingID: string;
-    taskerID: string;
-    customerID: string;
-    totalPrice: number;
-    subTotalPrice: number;
-    serviceFee: number;
-    promoDiscount: number;
-    items: [
-      {
-        itemName: string;
-        Quantity: string;
-        unitPrice: string;
-        totalPrice: string;
-      },
-    ];
-  };
-  taskerID: {
-    _id: string;
-    phone: string;
-    firstName: string;
-    lastName: string;
-    district: string;
-    homeTown: string;
-    profilePic: string;
-    serviceType: string;
-    subServiceCategory: string;
-    serviceCategory: string;
-    hourlyRate: number;
-    description: string;
-    noOfReviews: number;
-    averageRate: number;
-    NIC: string;
-    email: string;
-    dob: string;
-    address: string;
-  };
-  jobDescription: string;
-  scheduledDate: string;
-  timeSlot: string;
-  clientAddress: string;
-  status: string;
-  paymentMethod: string;
-  isAccepted: boolean;
-}
+// interface Booking {
+//   _id: string;
+//   bookingID: string;
+//   invoiceID: {
+//     invoiceId: string;
+//     bookingID: string;
+//     taskerID: string;
+//     customerID: string;
+//     totalPrice: number;
+//     subTotalPrice: number;
+//     serviceFee: number;
+//     promoDiscount: number;
+//     items: [
+//       {
+//         itemName: string;
+//         Quantity: string;
+//         unitPrice: string;
+//         totalPrice: string;
+//       },
+//     ];
+//   };
+//   taskerID: {
+//     _id: string;
+//     phone: string;
+//     firstName: string;
+//     lastName: string;
+//     district: string;
+//     homeTown: string;
+//     profilePic: string;
+//     serviceType: string;
+//     subServiceCategory: string;
+//     serviceCategory: string;
+//     hourlyRate: number;
+//     description: string;
+//     noOfReviews: number;
+//     averageRate: number;
+//     NIC: string;
+//     email: string;
+//     dob: string;
+//     address: string;
+//   };
+//   jobDescription: string;
+//   scheduledDate: string;
+//   timeSlot: string;
+//   clientAddress: string;
+//   status: string;
+//   paymentMethod: string;
+//   isAccepted: boolean;
+// }
 
 export const CompletedBookingDetailsScreen: Screen<
   'CompletedBookingDetails'
@@ -83,7 +79,7 @@ export const CompletedBookingDetailsScreen: Screen<
   const {t} = useTranslation();
   const navigation = useNav();
   const connection = useConnection();
-  const {getMasterDataValue} = useMasterData();
+  //const {getMasterDataValue} = useMasterData();
   const [booking, setBooking] = useState<any>([]);
   const [isLoading, setLoading] = useState(true);
 
@@ -112,36 +108,36 @@ export const CompletedBookingDetailsScreen: Screen<
   );
 
   //cancell booking function
-  const cancelBooking = async () => {
-    try {
-      await connection.patch(`bookings/${route.params.bookingId}`, {
-        status: 'cancelled',
-      });
-    } catch (e) {
-      console.log('Error', e);
-    } finally {
-      setLoading(false);
-    }
-  };
+  // const cancelBooking = async () => {
+  //   try {
+  //     await connection.patch(`bookings/${route.params.bookingId}`, {
+  //       status: 'cancelled',
+  //     });
+  //   } catch (e) {
+  //     console.log('Error', e);
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
 
   // Alert function before cancel booking
-  const alertBeforeCancel = () => {
-    Alert.alert(t('cancell ?'), t('do you want to cancell this booking'), [
-      {
-        text: t('No'),
-        onPress: () => {
-          console.log('No');
-        },
-      },
-      {
-        text: t('Yes'),
-        onPress: () => {
-          cancelBooking();
-          navigation.goBack();
-        },
-      },
-    ]);
-  };
+  // const alertBeforeCancel = () => {
+  //   Alert.alert(t('cancell ?'), t('do you want to cancell this booking'), [
+  //     {
+  //       text: t('No'),
+  //       onPress: () => {
+  //         console.log('No');
+  //       },
+  //     },
+  //     {
+  //       text: t('Yes'),
+  //       onPress: () => {
+  //         cancelBooking();
+  //         navigation.goBack();
+  //       },
+  //     },
+  //   ]);
+  // };
 
   //loading view when data set loading
   if (isLoading) {
@@ -209,10 +205,7 @@ export const CompletedBookingDetailsScreen: Screen<
                   <SimpleLineIcons
                     name="star"
                     size={25}
-                    style={{
-                      color: Colors.SecondaryBlue,
-                      alignContent: 'center',
-                    }}
+                    color={Colors.SecondaryBlue}
                   />
                 </View>
                 <Text className="mt-1 text-sm font-medium text-secondaryBlack">
@@ -231,10 +224,7 @@ export const CompletedBookingDetailsScreen: Screen<
                   <AntDesign
                     name="reload1"
                     size={25}
-                    style={{
-                      color: Colors.SecondaryBlue,
-                      alignContent: 'center',
-                    }}
+                    color={Colors.SecondaryBlue}
                   />
                 </View>
 
@@ -256,10 +246,7 @@ export const CompletedBookingDetailsScreen: Screen<
                   <Ionicons
                     name="chatbubble-ellipses-outline"
                     size={25}
-                    style={{
-                      color: Colors.SecondaryBlue,
-                      alignContent: 'center',
-                    }}
+                    color={Colors.SecondaryBlue}
                   />
                 </View>
 
@@ -285,10 +272,7 @@ export const CompletedBookingDetailsScreen: Screen<
                   <MaterialIcons
                     name="download"
                     size={25}
-                    style={{
-                      color: Colors.SecondaryBlue,
-                      alignContent: 'center',
-                    }}
+                    color={Colors.SecondaryBlue}
                   />
                 </View>
 
@@ -306,10 +290,7 @@ export const CompletedBookingDetailsScreen: Screen<
                 <AntDesign
                   name="filetext1"
                   size={20}
-                  style={{
-                    color: Colors.SecondaryBlue,
-                    alignContent: 'center',
-                  }}
+                  color={Colors.SecondaryBlue}
                 />
               </View>
 
@@ -334,7 +315,7 @@ export const CompletedBookingDetailsScreen: Screen<
                 <Ionicons
                   name="location-outline"
                   size={20}
-                  style={{color: Colors.SecondaryBlue, alignContent: 'center'}}
+                  color={Colors.SecondaryBlue}
                 />
               </View>
               <View className="justify-center pl-2 text-left basis-11/12">
@@ -352,10 +333,7 @@ export const CompletedBookingDetailsScreen: Screen<
                 <AntDesign
                   name="clockcircleo"
                   size={18}
-                  style={{
-                    color: Colors.SecondaryBlue,
-                    alignContent: 'center',
-                  }}
+                  color={Colors.SecondaryBlue}
                 />
               </View>
 
@@ -375,17 +353,13 @@ export const CompletedBookingDetailsScreen: Screen<
               {booking.taskerID.profilePic ? (
                 <Image
                   source={{uri: booking.taskerID.profilePic}}
-                  style={{
-                    width: '100%',
-                    height: 'auto',
-                    aspectRatio: 1,
-                    borderRadius: 40,
-                  }}
+                  className="w-12 h-12 rounded-full"
                 />
               ) : (
                 <Image
                   source={require('../../assets/app-images/emptyProfile.jpg')}
-                  style={{width: 80, height: 80, borderRadius: 40}}
+                  className="w-12 h-12 rounded-full"
+                  style={styles.Image}
                 />
               )}
             </View>
@@ -398,16 +372,7 @@ export const CompletedBookingDetailsScreen: Screen<
 
               {/* Tasker Ratings */}
               <Text className="text-sm">
-                <AntDesign
-                  name="star"
-                  size={14}
-                  style={{
-                    width: 18,
-                    height: 18,
-                    color: Colors.PrimaryYellow,
-                    alignContent: 'center',
-                  }}
-                />
+                <AntDesign name="star" size={14} color={Colors.PrimaryYellow} />
                 <Text className="font-bold text-yellow-500">
                   {' '}
                   {booking.taskerID.averageRate.toFixed(1)}{' '}
@@ -458,10 +423,7 @@ export const CompletedBookingDetailsScreen: Screen<
                 <FontAwesome
                   name="dollar"
                   size={20}
-                  style={{
-                    color: Colors.SecondaryBlue,
-                    alignContent: 'center',
-                  }}
+                  color={Colors.SecondaryBlue}
                 />
               </View>
 
@@ -560,3 +522,10 @@ export const CompletedBookingDetailsScreen: Screen<
     );
   }
 };
+
+const styles = StyleSheet.create({
+  Image: {
+    borderWidth: 1,
+    borderColor: 'gray',
+  },
+});

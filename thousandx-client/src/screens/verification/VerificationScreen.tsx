@@ -67,7 +67,12 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
     <SafeAreaView className="flex-1">
       {/* Main container */}
       <KeyboardAvoidingView
-        style={{marginHorizontal: RPW(8), marginVertical: RPH(10)}}>
+        className="flex-1"
+        style={{
+          backgroundColor: Colors.PrimaryWhite,
+          paddingHorizontal: RPW(6),
+          paddingVertical: RPH(6),
+        }}>
         <View>
           <TouchableOpacity
             onPress={() => {

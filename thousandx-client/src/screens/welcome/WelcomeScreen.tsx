@@ -44,10 +44,10 @@ export const WelcomeScreen: React.FC = () => {
       {/* Main container */}
       <View
         style={{
-          marginHorizontal: RPW(10),
+          marginHorizontal: RPW(6),
         }}>
         {/* Image */}
-        <View className="items-center">
+        <View className="mt-5 items-center">
           <Image
             source={require('../../assets/app-images/mobile_search.png')}
             style={styles.imageStyle}
@@ -55,7 +55,7 @@ export const WelcomeScreen: React.FC = () => {
         </View>
 
         {/* Call button component */}
-        <View className="-mt-20">
+        <View>
           <View className="my-2">
             <Button
               loading={false}
@@ -80,7 +80,7 @@ export const WelcomeScreen: React.FC = () => {
           </View>
         </View>
 
-        <View className="flex-row mx-1 my-5 justify-between">
+        <View className="flex-row mx-1 mt-5 justify-between">
           <TouchableOpacity onPress={() => changeLanguage('si')}>
             <Text className="text-lg font-normal text-secondaryBlack">
               {t('Sinhala')}
@@ -94,17 +94,17 @@ export const WelcomeScreen: React.FC = () => {
         </View>
 
         <View
-          className="relative mx-auto flex-row flex-wrap justify-center"
+          className="mb-5 basis-1 flex-row flex-wrap justify-center"
           style={{marginTop: RPH(8)}}>
-          <Text className="basis-9/12 text-lg font-normal text-secondaryBlack">
+          <Text className="text-lg font-normal text-secondaryBlack">
             {t('Already have an account?')}
           </Text>
           <TouchableOpacity
             onPress={() => {
               navigation.navigate('SignIn');
             }}>
-            <Text className="basis-4/12 text-lg font-semibold text-secondaryBlue">
-              {'   '}
+            <Text className="text-lg font-semibold text-secondaryBlue">
+              {'  '}
               {t('Login')}
             </Text>
           </TouchableOpacity>
@@ -116,7 +116,8 @@ export const WelcomeScreen: React.FC = () => {
 
 const styles = StyleSheet.create({
   imageStyle: {
-    width: RPW(70),
+    height: RPH(50),
     resizeMode: 'contain',
+    overflow: 'hidden',
   },
 });

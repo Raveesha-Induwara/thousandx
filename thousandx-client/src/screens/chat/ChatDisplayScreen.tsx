@@ -5,6 +5,7 @@ import {
   FlatList,
   Alert,
   ActivityIndicator,
+  StyleSheet,
 } from 'react-native';
 import {Image, ScrollView, Text} from '../../components/rneui'; // Make sure this is correct
 import {getDatabase, ref, onValue, remove} from 'firebase/database';
@@ -187,13 +188,14 @@ const ChatDisplayScreen = () => {
               {usersInfo[item.id]?.profilePic !== 'undefined' ? (
                 <Image
                   source={{uri: usersInfo[item.id]?.profilePic}}
-                  className="rounded-full w-14 h-14"
+                  className="rounded-full w-12 h-12"
                 />
               ) : (
                 // Display default profile picture if not available
                 <Image
                   source={require('../../assets/app-images/emptyProfile.jpg')}
-                  className="rounded-full w-14 h-14"
+                  className="w-12 h-12 rounded-full"
+                  style={styles.Image}
                 />
               )}
             </View>
@@ -247,5 +249,12 @@ const ChatDisplayScreen = () => {
     </ScrollView>
   );
 };
+
+const styles = StyleSheet.create({
+  Image: {
+    borderWidth: 1,
+    borderColor: 'gray',
+  },
+});
 
 export default ChatDisplayScreen;

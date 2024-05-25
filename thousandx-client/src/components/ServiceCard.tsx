@@ -1,4 +1,4 @@
-import {View, Image, StyleSheet, Dimensions} from 'react-native';
+import {View, Image, StyleSheet} from 'react-native';
 import {Text} from './rneui';
 import React from 'react';
 import {Colors} from '../utils/Colors';
@@ -20,14 +20,6 @@ interface ServiceCardProps {
   noOfReviews: number;
 }
 
-// Get screen dimension
-const screenWidth = Dimensions.get('window').width;
-
-// RPW is functions to set responsive width
-const RPW = (percentage: number) => {
-  return (percentage / 100) * screenWidth;
-};
-
 export const ServiceCard: React.FC<{item: ServiceCardProps}> = ({item}) => {
   const navigation = useNav();
   const {t} = useTranslation();
@@ -41,10 +33,14 @@ export const ServiceCard: React.FC<{item: ServiceCardProps}> = ({item}) => {
         {item.profilePic === undefined ? (
           <Image
             source={require('../assets/app-images/emptyProfile.jpg')}
+            className="w-12 h-12 rounded-full"
             style={styles.Image}
           />
         ) : (
-          <Image source={{uri: item.profilePic}} style={styles.Image} />
+          <Image
+            source={{uri: item.profilePic}}
+            className="w-12 h-12 rounded-full"
+          />
         )}
 
         {/* Tasker Details */}
@@ -112,9 +108,7 @@ export const ServiceCard: React.FC<{item: ServiceCardProps}> = ({item}) => {
 
 const styles = StyleSheet.create({
   Image: {
-    width: RPW(12),
-    height: RPW(12),
-    borderRadius: 50,
-    resizeMode: 'cover',
+    borderWidth: 1,
+    borderColor: 'gray',
   },
 });
