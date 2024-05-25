@@ -36,18 +36,22 @@ export const EditProfileScreen: Screen<'EditProfile'> = () => {
   const [loading, setLoading] = useState<boolean>(false); // Loading state
   const [isLoading, setIsLoading] = useState<boolean>(true); // Loading state for initial data fetch
   const [image, setImage] = useState<string>();
+  const [details, setDetails] = useState({
+    firstName: '',
+    lastName: '',
+    homeTown: '',
+    email: '',
+  });
 
   // Get user details from the database
   useEffect(() => {
     try {
       //Get the current saved profile pic if available
-      const res = connection.get(`tasker/${user._id}`);
+      const res = connection.get(`tasker/personal_details/${user._id}`);
       res.then(response => {
-        const imageURL = response.data.profilePic;
-        setImage(imageURL); //set image to the database saved s3 image url
-        //etDetails(response.data);
+        setImage(response.data.profilePic); //set image to the database saved s3 image url
+        setDetails(response.data);
         setIsLoading(false);
-        //console.log('---------', details.firstName);
       });
     } catch (e) {
       console.log(e);
@@ -120,11 +124,12 @@ export const EditProfileScreen: Screen<'EditProfile'> = () => {
     );
   } else {
     return (
-      <KeyboardAvoidingView className="flex-0 bg-primaryWhite">
-        <ScrollView
-          keyboardShouldPersistTaps={'handled'}
-          showsVerticalScrollIndicator={false}
-          style={{marginHorizontal: RPW(2)}}>
+      <ScrollView
+        className="flex bg-primaryWhite"
+        keyboardShouldPersistTaps={'handled'}
+        showsVerticalScrollIndicator={false}
+        style={{paddingHorizontal: RPW(6)}}>
+        <KeyboardAvoidingView>
           <View className="mt-6 items-center justify-center flex-1 ">
             {/* Profile picture section */}
             <TouchableOpacity className="items-center justify-center">
@@ -159,8 +164,16 @@ export const EditProfileScreen: Screen<'EditProfile'> = () => {
           </View>
 
           {/* Usr input fields */}
-          <View className="mt-3 content-center px-7">
-            <Form form={form} onFinish={submit}>
+          <View className="my-3 content-center">
+            <Form
+              form={form}
+              initialValues={{
+                firstName: details.firstName,
+                lastName: details.lastName,
+                city: details.homeTown,
+                email: details.email,
+              }}
+              onFinish={submit}>
               <Form.Items
                 className="bg-primaryYellow"
                 schema={[
@@ -215,7 +228,7 @@ export const EditProfileScreen: Screen<'EditProfile'> = () => {
           </View>
 
           {/* Button */}
-          <View className="mb-8" style={{marginHorizontal: RPW(8)}}>
+          <View className="mb-8">
             <Button
               title={'Save changes'}
               loading={loading}
@@ -226,8 +239,8 @@ export const EditProfileScreen: Screen<'EditProfile'> = () => {
               }}
             />
           </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
+        </KeyboardAvoidingView>
+      </ScrollView>
     );
   }
 };

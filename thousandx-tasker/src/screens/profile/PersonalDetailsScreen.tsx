@@ -31,11 +31,8 @@ export const PersonalDetailsScreen: Screen<'PersonalDetails'> = () => {
   const {getMasterDataValue} = useMasterData();
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [details, setDetails] = useState({
-    phone: '',
-    status: '',
     firstName: '',
     lastName: '',
-    district: '',
     homeTown: '',
     email: '',
   });
@@ -44,7 +41,7 @@ export const PersonalDetailsScreen: Screen<'PersonalDetails'> = () => {
   useEffect(() => {
     try {
       //Get the current saved profile pic if available
-      const res = connection.get(`tasker/${user._id}`);
+      const res = connection.get(`tasker/personal_details/${user._id}`);
       res.then(response => {
         setDetails(response.data);
         setIsLoading(false);
@@ -57,7 +54,7 @@ export const PersonalDetailsScreen: Screen<'PersonalDetails'> = () => {
   // Render loading indicator while initial data is loading
   if (isLoading) {
     return (
-      <View className="flex-1 justify-center">
+      <View className="flex-1 justify-center bg-white">
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
       </View>
     );

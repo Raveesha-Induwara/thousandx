@@ -8,17 +8,18 @@ import {
   ActivityIndicator,
   BackHandler,
 } from 'react-native';
-import React, { useCallback, useEffect, useState } from 'react';
-import { Text, Image } from '../../components/rneui';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useTranslation } from 'react-i18next';
+import React, {useCallback, useEffect, useState} from 'react';
+import {Text, Image} from '../../components/rneui';
+import {SafeAreaView} from 'react-native-safe-area-context';
+import {useTranslation} from 'react-i18next';
 import Icon from 'react-native-vector-icons/FontAwesome6';
-import { Colors } from '../../utils/Colors';
-import { Screen, useNav } from '../../navigation/RootNavigation';
-import { useConnection, useUser } from '@sezenta/react-native-connection';
-import { useMasterData } from '../../common/MasterData';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import {Colors} from '../../utils/Colors';
+import {useNav} from '../../navigation/RootNavigation';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
+import {useMasterData} from '../../common/MasterData';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useFocusEffect } from '@react-navigation/native';
+import {useFocusEffect} from '@react-navigation/native';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -30,27 +31,24 @@ const RPW = (percentage: number) => {
 
 //Screen<'Profile'>
 export const ProfileScreen = () => {
-
-  // const {role} = route.params;
-
   const user = useUser();
   const navigation = useNav(); // Navigation in stance
-  const { t } = useTranslation(); // Translation function
+  const {t} = useTranslation(); // Translation function
   const connection = useConnection();
-  const { getMasterDataValue } = useMasterData();
+  const {getMasterDataValue} = useMasterData();
   const [isLoading, setIsLoading] = useState<boolean>(true); // Loading state for initial data fetch
-  const [image, setImage] = useState<string>();
   const [avgRate, setAvgRate] = useState<number>();
   const [details, setDetails] = useState({
-    phone: '',
-    status: '',
     firstName: '',
     lastName: '',
-    district: '',
     homeTown: '',
     email: '',
-    subServiceCategory: '',
+    profilePic: '', //set image to the database saved s3 image url
+  });
+  const [serviceDetails, setServiceDetails] = useState({
     serviceType: '',
+    serviceCategory: '',
+    subServiceCategory: '',
   });
 
   // Get average rating value
@@ -65,17 +63,22 @@ export const ProfileScreen = () => {
     }
   }, [connection, user._id]);
 
-  // Get user details from the database
+  // Get personal details and service details from db if available
   const fetchDataFromDB = useCallback(() => {
     try {
-      //Get the current saved profile pic if available
-      const res = connection.get(`tasker/${user._id}`);
-      res.then(response => {
-        const imageURL = response.data.profilePic;
-        setImage(imageURL); //set image to the database saved s3 image url
+      const personalDetails = connection.get(
+        `tasker/personal_details/${user._id}`,
+      );
+      const service_details = connection.get(
+        `tasker/service_details/${user._id}`,
+      );
+      personalDetails.then(response => {
         setDetails(response.data);
-        setIsLoading(false);
       });
+      service_details.then(response => {
+        setServiceDetails(response.data);
+      });
+      setIsLoading(false);
     } catch (e) {
       console.log(e);
     }
@@ -104,21 +107,8 @@ export const ProfileScreen = () => {
   // Render loading indicator while initial data is loading
   if (isLoading) {
     return (
-      <View className="flex-1 justify-center">
+      <View className="flex-1 justify-center bg-white">
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
-        {/* <TouchableOpacity
-      onPress={() => {
-        
-          if (role == 'individual') {
-            navigation.navigate('IndividualServiceDetails');
-          } else {
-            navigation.navigate('BusinessServiceDetails');
-          }
-        
-      }}
-      >
-        <Text>ServiceDetails</Text>
-      </TouchableOpacity> */}
       </View>
     );
   } else {
@@ -130,8 +120,12 @@ export const ProfileScreen = () => {
         />
         <ScrollView
           keyboardShouldPersistTaps={'handled'}
-          className=" bg-white h-screen pb-100">
-          <View className="bg-secondaryBlue static flex-col pt-5 pb-10 pr-5">
+          className=" bg-white h-screen pb-100"
+          showsVerticalScrollIndicator={false}>
+          {/* Upper Part */}
+          <View
+            className="bg-secondaryBlue static flex-col pt-5 pb-10 pr-5"
+            style={{paddingHorizontal: RPW(6)}}>
             <View className="flex flex-row justify-end space-x-5">
               <Pressable>
                 <Icon name="bell" size={20} color={Colors.PrimaryWhite} />
@@ -145,28 +139,30 @@ export const ProfileScreen = () => {
                 />
               </Pressable>
             </View>
-            <View className="flex flex-row space-x-10 pt-10">
-              <View className="pl-7">
-                {image === undefined ? (
+            <View className="flex flex-row pt-10 justify-around">
+              {/* Profile Image */}
+              <View>
+                {details.profilePic === undefined ? (
                   <Image
                     source={require('../../assets/app-images/emptyProfile.jpg')}
                     className="w-24 h-24 rounded-full"
                   />
                 ) : (
                   <Image
-                    source={{ uri: image }}
+                    source={{uri: details.profilePic}}
                     className="w-24 h-24 rounded-full"
                   />
                 )}
               </View>
-              <View className="flex flex-col">
+              {/* Tasker Details */}
+              <View>
                 <Text className="text-lg font-bold text-primaryWhite">
                   {details.firstName} {details.lastName}
                 </Text>
                 <Text className="text-base text-primaryWhite">
-                  {details.subServiceCategory === undefined
+                  {serviceDetails.subServiceCategory === undefined
                     ? 'Service Type'
-                    : details.subServiceCategory}
+                    : serviceDetails.subServiceCategory}
                 </Text>
                 <View className="flex flex-row space-x-5">
                   <View className="pr-5 border-r-2 border-primaryWhite flex flex-row space-x-2">
@@ -183,19 +179,17 @@ export const ProfileScreen = () => {
                     </Text>
                   </View>
 
-                  <View className="flex flex-row space-x-2">
-                    <View className="pt-1">
-                      <Icon
-                        name="star"
-                        color={Colors.PrimaryYellow}
-                        size={10}
-                      />
-                    </View>
+                  <View className="flex flex-row space-x-2 items-center">
+                    <AntDesign
+                      name="star"
+                      color={Colors.PrimaryYellow}
+                      size={14}
+                    />
                     <Text className="text-primaryWhite text-sm">{avgRate}</Text>
                   </View>
                 </View>
 
-                <View className="flex flex-row justify-end pt-5">
+                <View className="flex flex-row pt-5">
                   <Pressable
                     onPress={() => {
                       navigation.navigate('Reviews');
@@ -210,9 +204,12 @@ export const ProfileScreen = () => {
               </View>
             </View>
           </View>
+
+          {/* Lower Part */}
           <View
-            style={{ marginHorizontal: RPW(6), marginBottom: RPW(50) }}
-            className="pt-10 pb-50">
+            style={{marginHorizontal: RPW(2), marginBottom: RPW(50)}}
+            className="pt-10">
+            {/* Personal Details */}
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
               onPress={() => {
@@ -235,6 +232,7 @@ export const ProfileScreen = () => {
               </View>
             </TouchableOpacity>
 
+            {/* Financial Details */}
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
               onPress={() => {
@@ -261,13 +259,15 @@ export const ProfileScreen = () => {
               </View>
             </TouchableOpacity>
 
+            {/* Service Details */}
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
               onPress={() => {
-                if (details.serviceType === 'individual') {
-                  navigation.navigate('IndividualServiceDetails')
+                if (serviceDetails.serviceType === 'individual') {
+                  navigation.navigate('IndividualServiceDetails');
+                } else {
+                  navigation.navigate('BusinessServiceDetails');
                 }
-                else { navigation.navigate('BusinessServiceDetails') }
               }}>
               <View className="w-9 items-center">
                 <Icon
@@ -290,6 +290,7 @@ export const ProfileScreen = () => {
               </View>
             </TouchableOpacity>
 
+            {/* Contact Us */}
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
               onPress={() => {
@@ -317,9 +318,10 @@ export const ProfileScreen = () => {
               </View>
             </TouchableOpacity>
 
+            {/* Settings */}
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
-              onPress={() => { }}>
+              onPress={() => {}}>
               <View className="w-9 items-center">
                 <Icon name="gear" size={20} color={Colors.SecondaryBlue} />
               </View>
@@ -337,6 +339,7 @@ export const ProfileScreen = () => {
               </View>
             </TouchableOpacity>
 
+            {/* Language */}
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
               onPress={() => {
@@ -359,6 +362,7 @@ export const ProfileScreen = () => {
               </View>
             </TouchableOpacity>
 
+            {/* Log out */}
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5"
               onPress={clearAppData}>

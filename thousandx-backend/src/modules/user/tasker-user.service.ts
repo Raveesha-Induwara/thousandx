@@ -1,4 +1,8 @@
-import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from "@nestjs/common";
 import { v4 as uuid } from "uuid";
 import { Model } from "mongoose";
 import { InjectModel } from "@nestjs/mongoose";
@@ -38,14 +42,12 @@ export class TaskerService {
   async findTasker(category: string, location: string): Promise<any> {
     if (category == "All" && location == "All island") {
       return this.findAllTasker();
-    }
-    else if (category != "All" && location == "All island") {
+    } else if (category != "All" && location == "All island") {
       const taskerDoc: TaskerDocument[] = await this.taskerModel
         .find({ serviceCategory: category })
         .exec();
       return taskerDoc.map((d) => d.toJSON());
-    }
-    else {
+    } else {
       const taskerDoc: TaskerDocument[] = await this.taskerModel
         .find({ serviceCategory: category, homeTown: location })
         .exec();
@@ -53,8 +55,33 @@ export class TaskerService {
     }
   }
 
-  async findOneTasker(id: string): Promise<Tasker> {
-    const tasker = await this.taskerModel.findOne({ _id: id }).exec();
+  async getPersonalDetails(id: string): Promise<Tasker> {
+    const tasker = await this.taskerModel
+      .findOne(
+        { _id: id },
+        {
+          _id: 0,
+          firstName: 1,
+          lastName: 1,
+          email: 1,
+          homeTown: 1,
+          profilePic: 1,
+        },
+      )
+      .exec();
+    if (!tasker) {
+      throw new NotFoundException("Invalid Tasker ID");
+    }
+    return tasker.toJSON();
+  }
+
+  async getServiceDetails(id: string): Promise<Tasker> {
+    const tasker = await this.taskerModel
+      .findOne(
+        { _id: id },
+        { _id: 0, serviceCategory: 1, subServiceCategory: 1, serviceType: 1 },
+      )
+      .exec();
     if (!tasker) {
       throw new NotFoundException("Invalid Tasker ID");
     }
@@ -69,8 +96,8 @@ export class TaskerService {
     const result = {
       firstName: tasker.firstName,
       lastName: tasker.lastName,
-      profilePic: tasker.profilePic ? tasker.profilePic : 'undefined'
-    }
+      profilePic: tasker.profilePic ? tasker.profilePic : "undefined",
+    };
     return result;
   }
 

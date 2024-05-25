@@ -1,12 +1,6 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post } from "@nestjs/common";
-import {
-  ApiBadRequestResponse,
-  ApiCreatedResponse,
-  ApiOperation,
-  ApiTags,
-} from "@nestjs/swagger";
+import { Body, Controller, Delete, Get, Param, Patch } from "@nestjs/common";
+import { ApiOperation, ApiTags } from "@nestjs/swagger";
 import { TaskerService } from "./tasker-user.service";
-import { CreateTaskerDto } from "./dto/create-user.dto";
 import { UpdateTaskerDto } from "./dto/update-user.dto";
 import { Tasker } from "../db-module/schemas/tasker-user.schema";
 import { Public } from "../auth/decorators/public.decorator";
@@ -27,14 +21,23 @@ export class TaskerController {
   @ApiOperation({
     summary: "Get tasker profiles under relevant category and location",
   })
-  async findTasker(@Param("category") category: string, @Param("location") location: string): Promise<Tasker[]> {
+  async findTasker(
+    @Param("category") category: string,
+    @Param("location") location: string,
+  ): Promise<Tasker[]> {
     return this.taskerService.findTasker(category, location);
   }
 
-  @Get("/:id")
-  @ApiOperation({ summary: "Get details of a tasker" })
-  async findOneTasker(@Param("id") id: string): Promise<Tasker> {
-    return this.taskerService.findOneTasker(id);
+  @Get("personal_details/:id")
+  @ApiOperation({ summary: "Get personal details of a tasker" })
+  async getPersonalDetails(@Param("id") id: string): Promise<Tasker> {
+    return this.taskerService.getPersonalDetails(id);
+  }
+
+  @Get("service_details/:id")
+  @ApiOperation({ summary: "Get service details of a tasker" })
+  async getServiceDetails(@Param("id") id: string): Promise<Tasker> {
+    return this.taskerService.getServiceDetails(id);
   }
 
   @Get("/tasker-details/:phone")
