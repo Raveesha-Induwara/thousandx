@@ -1,6 +1,5 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import {
-  Alert,
   Dimensions,
   StatusBar,
   TouchableOpacity,
@@ -12,7 +11,6 @@ import {useTranslation} from 'react-i18next';
 import {Colors} from '../../utils/Colors';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import classNames from 'classnames';
-import {useUser, useConnection} from '@sezenta/react-native-connection';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -34,58 +32,31 @@ const paymentMethodInfo = [
 
 export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
   const {taskerID, date, time, description, address} = route.params;
-  // console.log(address);
-  const user = useUser();
-  const connection = useConnection();
   const navigation = useNav();
   const {t} = useTranslation();
   const [loading, setLoading] = useState<boolean>(false);
   const [selectedRadio, setSelectedRadio] = useState(paymentMethodInfo[0].id);
+  const [selectedPaymentMethodInfo, setSelectedPaymentMethodInfo] = useState( paymentMethodInfo[0]); //to handle selecting the payment method
   const [showSelectedOptionView, setShowSelectedOptionView] = useState(false);
 
   const toggleView = () => {
     setShowSelectedOptionView(!showSelectedOptionView);
   };
 
-  // Button handler method
-  // const navigationScreen = () => {
-  //   return selectedRadio === 1
-  //     ? navigation.navigate('CompletedOrder')
-  //     : navigation.navigate('CompletedOrder');
-  // };
-
-  // update profile image url in DB
   const submit = useCallback(async () => {
     try {
-      setLoading(true);
-      const res = await connection.post('bookings/new', {
-        clientID: user._id,
+      console.log('selectedPaymentMethodInfo', selectedPaymentMethodInfo);
+      navigation.navigate('Scheduling', {
         taskerID: taskerID,
-        jobDescription: description,
-        scheduledDate: date,
-        timeSlot: time,
-        clientAddress: address,
-        paymentMethod: paymentMethodInfo[selectedRadio].method,
+        date: date,
+        time: time,
+        description: description,
+        paymentMethod: selectedPaymentMethodInfo.method,
       });
-      navigation.navigate('CompletedOrder', {
-        orderID: res.data.bookingID,
-      });
-    } catch (e) {
-      Alert.alert('Booking not successfully try again');
-    } finally {
-      setLoading(false);
+    } catch (error) {
+      console.log(error);
     }
-  }, [
-    address,
-    connection,
-    date,
-    description,
-    navigation,
-    selectedRadio,
-    taskerID,
-    time,
-    user._id,
-  ]);
+  }, [taskerID, date, time, description, selectedPaymentMethodInfo]);
 
   return (
     <View className="flex-1 bg-white">
@@ -101,7 +72,7 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
               size={25}
               color={Colors.PrimaryBlack}
             /> */}
-            <Text className="text-lg font-normal">
+            <Text className="text-base font-semibold text-primaryGrey">
               {t('Choose payment method')}
             </Text>
           </View>
@@ -116,6 +87,7 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
                 key={item.id}
                 onPress={() => {
                   setSelectedRadio(item.id);
+                  setSelectedPaymentMethodInfo(paymentMethodInfo[item.id - 1]);// select the payment method
                   toggleView();
                 }}>
                 <View className="flex flex-row my-3 justify-between items-center">
@@ -158,7 +130,7 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
         {/* Button */}
         <View className="mt-10">
           <Button
-            title={t('Continue')}
+            title={t('Confirm')}
             loading={loading}
             secondary
             onPress={() => {

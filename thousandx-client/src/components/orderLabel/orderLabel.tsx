@@ -1,4 +1,4 @@
-import {View, TouchableOpacity, Image} from 'react-native';
+import {View, TouchableOpacity, Image, Linking} from 'react-native';
 import React from 'react';
 import {Text} from '../rneui';
 import {useNav} from '../../navigation/RootNavigation';
@@ -140,14 +140,26 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
 
           {/* Contact icons */}
           <View className="flex flex-row-reverse items-center flex-grow">
-            <TouchableOpacity className="m-2 ">
+            <TouchableOpacity
+              className="m-2 "
+              onPress={() => {
+                let phone = String(item.taskerID.phone);
+                let formattedPhoneNumber = `tel:${phone}`;
+                Linking.openURL(formattedPhoneNumber);
+              }}>
               <AntDesign
                 name="phone"
                 size={22}
                 style={{color: Colors.SecondaryBlue}}
               />
             </TouchableOpacity>
-            <TouchableOpacity className="m-2 mr-3">
+            <TouchableOpacity
+              className="m-2 mr-3"
+              onPress={() => {
+                navigation.navigate('ChatScreen', {
+                  phone: item.taskerID.phone,
+                });
+              }}>
               <AntDesign
                 name="message1"
                 size={22}

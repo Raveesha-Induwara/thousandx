@@ -5,6 +5,7 @@ import {
   Alert,
   ActivityIndicator,
   Image,
+  Linking,
 } from 'react-native';
 import {Text} from '../../components/rneui';
 import React, {useCallback, useState} from 'react';
@@ -65,17 +66,8 @@ interface task {
 }
 
 interface review {
-  _id: string;
-  bookingID: string;
-  taskerID: string;
-  clientID: {
-    firstName: string;
-    lastName: string;
-    profilePic: string;
-  };
   comment: string;
   rate: number;
-  date: string;
 }
 
 export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
@@ -86,7 +78,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
   const connection = useConnection();
   const {getMasterDataValue} = useMasterData();
   const [booking, setBooking] = useState<any>([]);
-  const [review, setReview] = useState<review>();
+  const [review, setReview] = useState<Array<review>>([]);
   const [isLoading, setLoading] = useState(true);
 
   //fetch Data From MongoDB
@@ -99,10 +91,10 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
             `bookings/tasker/${route.params.taskId}`,
           );
           setBooking(res.data);
-          // const feedback = await connection.get(
-          //   `reviews/booking/${booking._id}`,
-          // );
-          // setReview(feedback.data);
+          const feedback = await connection.get(
+            `reviews/booking/${booking._id}`,
+          );
+          setReview(feedback.data);
 
           setLoading(false);
         } catch (error) {
@@ -111,8 +103,10 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
         }
       };
       fetchData();
-    }, [connection, route.params.taskId]),
+    }, [booking._id, connection, route.params.taskId]),
   );
+
+  console.log('--------------', review);
 
   //cancell booking function
   const cancelTask = async () => {
@@ -195,7 +189,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                 maxStars={5}
                 emptyStar={'star-o'}
                 disabled={true}
-                rating={review ? review.rate : 0}
+                rating={review.length > 0 ? review[0].rate : 0}
                 fullStarColor="orange"
                 starStyle={{marginHorizontal: 5}}
               />
@@ -220,7 +214,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                   Reviews
                 </Text>
                 <Text className="mt-1 text-sm text-primaryGrey">
-                  {review ? review.comment : 'No reviews yet'}
+                  {review.length > 0 ? review[0].comment : 'No reviews yet'}
                 </Text>
               </View>
             </View>
@@ -346,14 +340,26 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
 
             {/* Contact icons */}
             <View className="flex flex-row-reverse items-center basis-2/6">
-              <TouchableOpacity className="m-2 ">
+              <TouchableOpacity
+                className="m-2 "
+                onPress={() => {
+                  let phone = String(booking.clientID.phone);
+                  let formattedPhoneNumber = `tel:${phone}`;
+                  Linking.openURL(formattedPhoneNumber);
+                }}>
                 <AntDesign
                   name="phone"
                   size={22}
                   style={{color: Colors.SecondaryBlue}}
                 />
               </TouchableOpacity>
-              <TouchableOpacity className="m-2 mr-3">
+              <TouchableOpacity
+                className="m-2 mr-3"
+                onPress={() => {
+                  navigation.navigate('ChatScreen', {
+                    phone: booking.clientID.phone,
+                  });
+                }}>
                 <AntDesign
                   name="message1"
                   size={22}
@@ -390,20 +396,21 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                     <Button
                       title={t('Invoice')}
                       onPress={() => {
-                        if (booking.invoiceID)
+                        if (booking.invoiceID) {
                           navigation.navigate('BookingInvoice', {
                             bookingStatus: booking.status,
                             booking_id: booking._id,
                             customer_id: booking.clientID._id,
                             invoice_id: booking.invoiceID._id,
                           });
-                        else
+                        } else {
                           navigation.navigate('BookingInvoice', {
                             bookingStatus: booking.status,
                             booking_id: booking._id,
                             customer_id: booking.clientID._id,
                             invoice_id: '',
                           });
+                        }
                       }}
                       size="sm"
                       secondary
@@ -466,7 +473,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
             </View>
           </View>
           <View className="flex-row pb-3 m-2 border-b-2 border-gray-200">
-            <View className=" basis-1/12"></View>
+            <View className=" basis-1/12" />
             <View className="flex-row justify-between pl-2 mt-2 basis-11/12">
               <Text className="text-sm font-medium text-primaryGrey">
                 Pay with

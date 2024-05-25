@@ -37,7 +37,7 @@ const ProfileNavItem: React.FC<ProfileNavItemProps> = ({
   onPress,
 }) => (
   <TouchableOpacity
-    className="flex-row items-center justify-between bg-primaryWhite-DEFAULT p-2 m-1"
+    className="flex-row items-center justify-between p-2 m-1 bg-primaryWhite-DEFAULT"
     onPress={onPress}>
     <View className="flex-row items-center">
       {icon}
@@ -50,7 +50,7 @@ const ProfileNavItem: React.FC<ProfileNavItemProps> = ({
 // Component for logout button
 const LogoutButton: React.FC<LogoutButtonProps> = ({onPress}) => (
   <TouchableOpacity
-    className="flex-row items-center bg-primaryWhite-DEFAULT p-2 m-1"
+    className="flex-row items-center p-2 m-1 bg-primaryWhite-DEFAULT"
     onPress={onPress}>
     <AntDesign name="logout" size={24} color={Colors.SecondaryRed} />
     <Text className="ml-3 text-base text-red-600">{t('Logout')}</Text>
@@ -60,7 +60,6 @@ const LogoutButton: React.FC<LogoutButtonProps> = ({onPress}) => (
 // Profile component
 const Profile = () => {
   // Set status bar color
-  StatusBar.setBackgroundColor(Colors.PrimaryBlue);
   const navigation = useNav();
   const {t} = useTranslation();
   const connection = useConnection();
@@ -114,7 +113,7 @@ const Profile = () => {
   // Render loading indicator if data is loading, otherwise render profile details
   if (isLoading) {
     return (
-      <View className="flex-1 justify-center">
+      <View className="justify-center flex-1 bg-white">
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
       </View>
     );
@@ -127,14 +126,14 @@ const Profile = () => {
         />
         <ScrollView className="bg-primaryWhite">
           {/* <HeaderMyProfile /> */}
-          <View className="bg-secondaryBlue flex-row pt-12 flex-initial items-center justify-center">
-            <Text className=" text-xl font-bold text-white  ">
+          <View className="flex-row items-center justify-center flex-initial pt-12 bg-secondaryBlue">
+            <Text className="text-xl font-bold text-white ">
               {t('My Profile')}
             </Text>
           </View>
 
           <View className="flex-1 bg-secondaryBlue">
-            <View className="items-center mb-3 pt-5">
+            <View className="items-center pt-5 mb-3">
               {image !== undefined ? (
                 <Image
                   source={{uri: image}}
@@ -154,13 +153,13 @@ const Profile = () => {
               <Text className="text-base font-semibold text-white">{name}</Text>
 
               {/* Email */}
-              <Text className="text-base font-semibold mb-2 text-purple-300">
+              <Text className="mb-2 text-base font-semibold text-purple-300">
                 {email}
               </Text>
             </View>
           </View>
 
-          <ScrollView className="bg-primaryWhite-DEFAULT p-5">
+          <ScrollView className="p-5 bg-primaryWhite-DEFAULT">
             <ProfileNavItem
               icon={
                 <AntDesign name="user" size={20} color={Colors.PrimaryBlack} />

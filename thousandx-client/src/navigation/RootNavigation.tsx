@@ -38,12 +38,20 @@ export type RootStackParamList = {
   RatingScreen: {bookingId: string; taskerId: string};
 
   TaskerProfile: {taskerID: string};
-  Scheduling: {taskerID: string};
+  Scheduling: {
+    taskerID: string;
+    date?: string;
+    time?: string;
+    description?: string;
+    address?: string;
+    paymentMethod?: string
+  };
   SelectAddress: {
     taskerID: string;
     date: string;
     time: string;
     description: string;
+    paymentMethod?: string
   };
   PaymentMethod: {
     taskerID: string;

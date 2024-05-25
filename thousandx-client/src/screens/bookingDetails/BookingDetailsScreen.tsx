@@ -7,6 +7,7 @@ import {
   ImageBackground,
   ActivityIndicator,
   Image,
+  Linking,
 } from 'react-native';
 import {Text} from '../../components/rneui';
 import React, {useCallback, useState} from 'react';
@@ -94,7 +95,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
         } catch (error) {
           console.log('Error', error);
           Alert.alert('Error', 'something went wrong');
-        } 
+        }
         // finally {
         //   setLoading(false);
         // }
@@ -118,7 +119,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
 
   // Alert function before cancel booking
   const alertBeforeCancel = () => {
-    Alert.alert(t('cancell ?'), t('do you want to cancell this booking'), [
+    Alert.alert(t('cancel ?'), t('do you want to cancel this booking'), [
       {
         text: t('No'),
         onPress: () => {
@@ -134,7 +135,10 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
       },
     ]);
   };
-
+  // Navigate to the phone call app
+  const makeCall = () => {
+    
+  };
   //loading view when data set loading
   if (isLoading) {
     return (
@@ -156,7 +160,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
           </Text>
           <View className="absolute right-0">
             <Button
-              title={t('cancell')}
+              title={t('cancel')}
               onPress={() => {
                 if (booking.isAccepted) {
                   Alert.alert(
@@ -299,14 +303,26 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
 
           {/* Contact icons */}
           <View className="flex flex-row-reverse items-center basis-2/6">
-            <TouchableOpacity className="m-2 ">
+            <TouchableOpacity
+              className="m-2 "
+              onPress={() => {
+                let phone = String(booking.taskerID.phone);
+                let formattedPhoneNumber = `tel:${phone}`;
+                Linking.openURL(formattedPhoneNumber);
+              }}>
               <AntDesign
                 name="phone"
                 size={22}
                 style={{color: Colors.SecondaryBlue}}
               />
             </TouchableOpacity>
-            <TouchableOpacity className="m-2 mr-3">
+            <TouchableOpacity
+              className="m-2 mr-3"
+              onPress={() => {
+                navigation.navigate('ChatScreen', {
+                  phone: booking.taskerID.phone,
+                });
+              }}>
               <AntDesign
                 name="message1"
                 size={22}
@@ -412,7 +428,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
           </View>
         </View>
         <View className="flex-row pb-3 m-2 border-b-2 border-gray-200">
-          <View className=" basis-1/12"></View>
+          <View className=" basis-1/12" />
           <View className="flex-row justify-between pl-2 mt-2 basis-11/12">
             <Text className="text-sm font-medium text-primaryGrey">
               Pay with

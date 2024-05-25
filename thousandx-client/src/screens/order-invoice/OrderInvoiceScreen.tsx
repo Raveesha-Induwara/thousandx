@@ -63,9 +63,9 @@ const invoiceInit = {
   totalPrice: null,
   items: [
     {
-      itemName: null,
-      Quantity: null,
-      unitPrice: null,
+      name: null,
+      quantity: null,
+      price: null,
       totalPrice: null,
     },
   ],
@@ -81,8 +81,8 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
 
   //calculate item total
   const calculateItemTotal = (item: any) => {
-    const unitPrice = parseFloat(item.unitPrice);
-    const quantity = parseInt(item.Quantity, 10);
+    const unitPrice = parseFloat(item.price);
+    const quantity = parseInt(item.quantity, 10);
     const total = unitPrice * quantity;
     return total;
   };
@@ -160,7 +160,7 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
             </View>
             <View className="basis-2/3">
               <Text className="text-base font-medium text-primaryGrey ">
-                {invoice.createdAt}.split('T')[0]
+                {invoice.createdAt.split('T')[0]}
               </Text>
             </View>
           </View>
@@ -261,9 +261,9 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
           </Text>
           {invoice.items.map((item, index) => (
             <View className="flex-row justify-between my-5" key={index}>
-              <Text className="text-base font-medium">{item.itemName}</Text>
+              <Text className="text-base font-medium">{item.name}</Text>
               <Text className="text-base">
-                {item.Quantity} x Rs.{item.unitPrice}
+                {item.quantity} x Rs.{item.price}
               </Text>
               <Text className="text-base font-medium">
                 {calculateItemTotal(item)}

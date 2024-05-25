@@ -18,7 +18,7 @@ import {useFocusEffect} from '@react-navigation/native';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
-const screenHeight = Dimensions.get('window').height;
+const screenHeight = Dimensions.get('window').height
 
 // RPW and RPH are functions to set responsive width and height
 const RPW = (percentage: number) => {
@@ -61,13 +61,13 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
     }, [fetchDataFromDB]),
   );
 
-  // Confirm button handler method
+
   const submit = () => {
     return selectedAddress === undefined
       ? setError(true)
       : (setError(false),
         setLoading(true),
-        navigation.navigate('PaymentMethod', {
+        navigation.navigate('Scheduling', {
           taskerID: taskerID,
           date: date,
           time: time,
@@ -90,7 +90,7 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
           barStyle={'dark-content'}
         />
         <View className="flex-1" style={{marginHorizontal: RPW(6)}}>
-          <View className="my-10 flex-row justify-center">
+          <View className="my-10 flex-row space-x-5 items-center">
             <Icon
               name="location-crosshairs"
               size={25}
@@ -105,7 +105,7 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
           <View>
             {addressList.length === 0 ? (
               <Text className="text-lg self-center font-normal">
-                No address added
+                {t('No address added')}
               </Text>
             ) : (
               addressList.map((address, indexNo) => (
@@ -115,13 +115,13 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
                     setSelectedAddress(indexNo);
                     setError(false);
                   }}>
-                  <View className="flex-row my-5 ">
+                  <View className="flex-row my-5 space-x-4">
                     {/* Radio button view */}
-                    <View className="basis-1/6 items-center">
+                    <View className=" items-center">
                       <View className="w-6 h-6 border-2 rounded-full items-center justify-center">
                         <View
                           className={classNames('w-4 h-4 rounded-full', {
-                            'bg-primaryBlue': selectedAddress === indexNo,
+                            'bg-secondaryBlue': selectedAddress === indexNo,
                           })}
                         />
                       </View>
@@ -129,7 +129,6 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
 
                     {/* Displaying text values */}
                     <View className="basis-5/6">
-                      {/* <Text className="font-semibold">{item.value1}</Text> */}
                       <Text className="text-base text-primaryGrey">
                         {address}
                       </Text>
@@ -151,11 +150,11 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
 
           {/* Add address */}
           <TouchableOpacity
-            style={{marginHorizontal: RPW(6)}}
+            style={{marginHorizontal: RPW(2)}}
             onPress={() => {
               navigation.navigate('AddressFormScreen');
             }}>
-            <View className="flex flex-row space-x-5 pt-10">
+            <View className="flex flex-row space-x-4 pt-10">
               <Icon
                 name="location-dot"
                 size={20}
@@ -169,10 +168,10 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
 
           {/* Button Container*/}
           <View
-            className="absolute flex-row w-full"
+            className="absolute flex-1 w-full"
             style={styles.ButtonContainer}>
             {/* Reset button */}
-            <View className="flex-0.5">
+            <View className="">
               <Button
                 loading={loading}
                 title={t('Confirm')}
@@ -183,21 +182,7 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
                 }}
               />
             </View>
-            {/* Apply button */}
-            <View className="flex-0.5 ml-4">
-              <Button
-                title={t('Skip')}
-                secondary
-                onPress={() => {
-                  navigation.navigate('PaymentMethod', {
-                    taskerID: taskerID,
-                    date: date,
-                    time: time,
-                    description: description,
-                  });
-                }}
-              />
-            </View>
+            
           </View>
         </View>
       </View>
