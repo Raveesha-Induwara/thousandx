@@ -15,7 +15,7 @@ import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import {Text, Button, CheckBox} from '../../components/rneui';
 import {useConnection} from '@sezenta/react-native-connection';
-import {useMasterData} from '../../common/MasterData.tsx';
+import {MasterData, useMasterData} from '../../common/MasterData.tsx';
 import {useFocusEffect} from '@react-navigation/native';
 import classNames from 'classnames';
 import Form from '../../components/form/index.ts';
@@ -38,13 +38,13 @@ export const ServiceFilterScreen = () => {
   const navigation = useNav();
   const {t} = useTranslation();
   const connection = useConnection();
-  const {getMasterDataType} = useMasterData();
+  const {getMasterDataValue, getMasterDataType} = useMasterData();
   const [isLoading, setIsLoading] = useState(true);
   const [categoryData, setCategoryData] = useState<Array<Object>>();
   const [subCategoryData, setSubCategoryData] = useState(null);
   const [categorySelect, setCategorySelect] = useState<boolean>(false);
   const [locationSelect, setLocationSelect] = useState<boolean>(true);
-  const [mainCategory, setMainCategory] = useState('Technicians');
+  const [mainCategory, setMainCategory] = useState<any>('43'); // set default main category as Technicians
   const [subCategory, setSubCategory] = useState<any>();
   const [location, setLocation] = useState<any>();
 
@@ -61,7 +61,9 @@ export const ServiceFilterScreen = () => {
   // Get sub categories from DB through api call
   useEffect(() => {
     try {
-      const res = connection.get(`service-category/${mainCategory}`);
+      const res = connection.get(
+        `service-category/${getMasterDataValue(mainCategory)}`,
+      );
       res.then(response => {
         setSubCategoryData(response.data);
         setIsLoading(false);
@@ -69,7 +71,7 @@ export const ServiceFilterScreen = () => {
     } catch (e) {
       console.log('Error ', e);
     }
-  }, [connection, mainCategory]);
+  }, [categoryData, connection, getMasterDataValue, mainCategory]);
 
   // Reading stored value from async storage
   const getData = async () => {
@@ -77,6 +79,7 @@ export const ServiceFilterScreen = () => {
       const main = await AsyncStorage.getItem('mainCategory');
       const sub = await AsyncStorage.getItem('subCategory');
       const area = await AsyncStorage.getItem('location');
+      // console.log('get location=======-----', area);
       if (main != null) {
         setMainCategory(main);
       }
@@ -129,17 +132,17 @@ export const ServiceFilterScreen = () => {
       <View className="mb-5">
         <TouchableOpacity
           onPress={() => {
-            setMainCategory(item.name);
+            setMainCategory(item._id); // set main category id
           }}>
           <View
             className={classNames(
               'py-2 px-2 items-center justify-items-center bg-primaryLightGrey rounded-md',
-              {'bg-secondaryBlue': item.name === mainCategory},
+              {'bg-secondaryBlue': item._id === mainCategory},
             )}>
             {/* Main category name */}
             <Text
               className={classNames('text-base font-medium text-primaryGrey', {
-                'text-primaryWhite': item.name === mainCategory,
+                'text-primaryWhite': item._id === mainCategory,
               })}>
               {item.name}
             </Text>
@@ -155,7 +158,7 @@ export const ServiceFilterScreen = () => {
       <TouchableOpacity
         className="items-start"
         onPress={() => {
-          setSubCategory(item.name);
+          setSubCategory(item.name); // set sub category id
         }}>
         <View className="flex-row items-center">
           {/* Checkbox */}
@@ -196,7 +199,7 @@ export const ServiceFilterScreen = () => {
         />
         <ScrollView
           className="flex-grow bg-primaryWhite"
-          style={{paddingHorizontal: RPW(6)}}>
+          style={{paddingHorizontal: RPW(6), paddingBottom: RPH(10)}}>
           {/* All island location filter checkbox */}
           <View className="mt-5 flex-row items-center justify-between">
             <Text className="mr-4 text-lg font-normal text-primaryBlack">
@@ -233,6 +236,7 @@ export const ServiceFilterScreen = () => {
               {/* Form */}
               <Form
                 form={form}
+                initialValues={{city: location}}
                 onValuesChange={(values: any) => {
                   setLocation(values.city);
                 }}>
@@ -295,9 +299,14 @@ export const ServiceFilterScreen = () => {
               {/* Right side sub category list */}
               <View className="basis-4/6 ml-5">
                 {/* Category Heading */}
-                <View className="mt-5">
+                <View className="mt-5 flex-row">
+                  <MasterData
+                    className="text-base font-semibold text-primaryBlack"
+                    children={mainCategory}
+                  />
                   <Text className="text-base font-semibold text-primaryBlack">
-                    {mainCategory} Category
+                    {' '}
+                    Category
                   </Text>
                 </View>
                 {/* Sub service category list */}
@@ -329,7 +338,7 @@ export const ServiceFilterScreen = () => {
               onPress={() => {
                 removeValue();
                 setSubCategory('All');
-                setMainCategory('Technicians');
+                setMainCategory('43');
                 setCategorySelect(false);
                 setLocationSelect(true);
               }}

@@ -116,7 +116,7 @@ export const WelcomeScreen: React.FC = () => {
 
 const styles = StyleSheet.create({
   imageStyle: {
-    height: RPH(50),
+    height: RPH(60),
     resizeMode: 'contain',
     overflow: 'hidden',
   },

@@ -58,7 +58,7 @@ export class TaskerService {
     return tasker.toJSON();
   }
 
-  async getPersonalDetails(id: string): Promise<Tasker> {
+  async getPersonalDetails(id: string): Promise<object> {
     const tasker = await this.taskerModel
       .findOne(
         { _id: id },
@@ -79,7 +79,7 @@ export class TaskerService {
     return tasker.toJSON();
   }
 
-  async getServiceDetails(id: string): Promise<Tasker> {
+  async getServiceDetails(id: string): Promise<object> {
     const tasker = await this.taskerModel
       .findOne(
         { _id: id },

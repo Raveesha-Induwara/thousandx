@@ -51,7 +51,6 @@ export const HomeScreen = ({}) => {
       const res = connection.get('service-category');
       res.then(response => {
         setCategoryData(response.data);
-        setLoading(false);
       });
     } catch (e) {
       console.log('Error ', e);
@@ -77,6 +76,8 @@ export const HomeScreen = ({}) => {
       });
     } catch (e) {
       console.log('Error ', e);
+    } finally {
+      setLoading(false);
     }
   }, [connection]);
 

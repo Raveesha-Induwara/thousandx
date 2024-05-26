@@ -45,7 +45,7 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
   const [searchText, setSearchText] = useState<any>(route.params.searchText);
   const searchKeyWords: Array<string> = [
     location !== 'All island' ? getMasterDataValue(location) : 'All island',
-    mainCategory,
+    getMasterDataValue(mainCategory),
     subCategory,
   ];
 
@@ -69,9 +69,10 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
         const main = await AsyncStorage.getItem('mainCategory');
         const sub = await AsyncStorage.getItem('subCategory');
         const area = await AsyncStorage.getItem('location');
-        main != null ? setMainCategory(main) : setMainCategory('All');
-        sub != null ? setSubCategory(sub) : setSubCategory('All');
-        area != null ? setLocation(area) : setLocation('All island');
+        main !== null ? setMainCategory(main) : setMainCategory('All');
+        sub !== null ? setSubCategory(sub) : setSubCategory('All');
+        area !== null ? setLocation(area) : setLocation('All island');
+        // console.log('get area -----------', area);
       }
     } catch (e) {
       // error reading value
@@ -81,10 +82,9 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
   // Get service providers profile data from DB
   const fetchDataFromDB = useCallback(() => {
     try {
-      const res = connection.get(`tasker/details/${mainCategory}/${location}`);
+      const res = connection.get(`tasker/filter/${mainCategory}/${location}`);
       res.then(response => {
         setTaskerData(response.data);
-        console.log(response.data);
         setLoading(false);
       });
     } catch (e) {

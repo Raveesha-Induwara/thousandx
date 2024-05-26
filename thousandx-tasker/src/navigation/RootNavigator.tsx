@@ -42,14 +42,14 @@ export const RootNavigator: React.FC = () => {
           headerStyle: {
             backgroundColor: Colors.PrimaryWhite,
           },
-
           headerShadowVisible: true,
           headerTintColor: Colors.PrimaryBlack,
           headerTitleAlign: 'center',
           headerTitleStyle: {
             fontWeight: '500',
           },
-          //statusBarColor: Colors.PrimaryBlue,
+          // statusBarColor: Colors.PrimaryWhite,
+          // statusBarStyle: 'dark',
         }}>
         <Stack.Screen name="Test" component={TestScreen} />
         <Stack.Screen
@@ -121,6 +121,7 @@ export const RootNavigator: React.FC = () => {
           component={TabNavigator}
           options={{
             headerShown: false,
+            statusBarColor: Colors.PrimaryWhite,
           }}
         />
         <Stack.Screen
