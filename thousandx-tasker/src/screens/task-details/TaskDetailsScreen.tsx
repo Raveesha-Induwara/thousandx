@@ -206,7 +206,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
           <View className="absolute right-0">
             {task.isAccepted ? (
               <Button
-                title={t('cancell')}
+                title={t('cancel')}
                 onPress={alertBeforeCancel}
                 size="sm"
                 error

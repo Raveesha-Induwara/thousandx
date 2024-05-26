@@ -33,7 +33,7 @@ export const TabNavigator = () => {
         tabBarActiveTintColor: Colors.PrimaryBlack,
         headerShown: false,
         tabBarStyle: styles.tabBarStyle,
-        // eslint-disable-next-line react/no-unstable-nested-components
+        //eslint-disable-next-line react/no-unstable-nested-components
         tabBarIcon: ({focused, color}) => {
           let iconName;
 

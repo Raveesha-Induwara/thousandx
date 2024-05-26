@@ -195,114 +195,118 @@ const BookingInvoiceScreen: Screen<'BookingInvoice'> = ({route}) => {
     );
   } else {
     return (
-      <View className="flex-1 p-5 bg-primaryWhite ">
-        <View className="flex-row justify-between mb-5 ">
+      <View className="flex-1 p-5 bg-primaryWhite">
+        <ScrollView className="flex" showsVerticalScrollIndicator={false}>
           <View className="flex-1 ">
-            <Text className="font-bold text-black">{t('Invoice Date')}</Text>
-            <Text>{currentDate}</Text>
-          </View>
-          <View className="items-end flex-1 mr-3">
-            <Text className="font-bold text-right text-black">
-              {t('Invoice No')}
-            </Text>
-            <Text className="text-right">{Invoice?.invoiceID}</Text>
-          </View>
-        </View>
-
-        <ScrollView
-          className="mb-5 border-2 border-gray-300 rounded"
-          showsVerticalScrollIndicator={false}>
-          <View className="flex-row items-center justify-between p-2 border-b-2 border-b-gray-200">
-            <Text className="flex-1 font-semibold text-black">
-              {t('Item Name')}
-            </Text>
-            <Text className="flex-1 font-semibold text-black">
-              {t('Quantity')}
-            </Text>
-            <Text className="flex-1 font-semibold text-black">
-              {t('Unit Price')}
-            </Text>
-          </View>
-
-          {items.map((item, index) => (
-            <View
-              key={index}
-              className="flex-row items-center justify-between p-2 border-b-2 border-b-gray-200">
-              <TextInput
-                className="flex-1 p-2 ml-2 text-black border-2 border-gray-200 rounded"
-                value={item.name}
-                onChangeText={text => updateItem(index, 'name', text)}
-              />
-              <TextInput
-                className="flex-1 p-2 ml-2 text-black border-2 border-gray-200 rounded"
-                value={item.quantity}
-                onChangeText={text => updateItem(index, 'quantity', text)}
-                keyboardType="numeric"
-              />
-              <TextInput
-                className="flex-1 p-2 ml-2 text-black border-2 border-gray-200 rounded"
-                value={item.price}
-                onChangeText={text => updateItem(index, 'price', text)}
-                keyboardType="numeric"
-              />
-              <TouchableOpacity
-                onPress={() => removeItem(index)}
-                className="p-2 ml-2 rounded-sm bg-primaryWhite">
-                <Text>
-                  <Icon name="times" size={20} color="black" />
+            <View className="flex-row justify-between mb-5 ">
+              <View className="flex-1 ">
+                <Text className="font-bold text-black">
+                  {t('Invoice Date')}
                 </Text>
-              </TouchableOpacity>
+                <Text>{currentDate}</Text>
+              </View>
+              <View className="items-end flex-1 mr-3">
+                <Text className="font-bold text-right text-black">
+                  {t('Invoice No')}
+                </Text>
+                <Text className="text-right">{Invoice?.invoiceID}</Text>
+              </View>
             </View>
-          ))}
+
+            <View className="mb-5 border-2 border-gray-300 rounded">
+              <View className="flex-row items-center justify-between p-2 ">
+                <Text className="flex-1 font-semibold text-black">
+                  {t('Item Name')}
+                </Text>
+                <Text className="flex-1 font-semibold text-black">
+                  {t('Quantity')}
+                </Text>
+                <Text className="flex-1 font-semibold text-black">
+                  {t('Unit Price')}
+                </Text>
+              </View>
+
+              {items.map((item, index) => (
+                <View
+                  key={index}
+                  className="flex-row items-center justify-between p-2">
+                  <TextInput
+                    className="flex-1 p-2 ml-2 text-black border-2 border-gray-200 rounded"
+                    value={item.name}
+                    onChangeText={text => updateItem(index, 'name', text)}
+                  />
+                  <TextInput
+                    className="flex-1 p-2 ml-2 text-black border-2 border-gray-200 rounded"
+                    value={item.quantity}
+                    onChangeText={text => updateItem(index, 'quantity', text)}
+                    keyboardType="numeric"
+                  />
+                  <TextInput
+                    className="flex-1 p-2 ml-2 text-black border-2 border-gray-200 rounded"
+                    value={item.price}
+                    onChangeText={text => updateItem(index, 'price', text)}
+                    keyboardType="numeric"
+                  />
+                  <TouchableOpacity
+                    onPress={() => removeItem(index)}
+                    className="p-2 ml-2 rounded-sm bg-primaryWhite">
+                    <Text>
+                      <Icon name="times" size={20} color="black" />
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              ))}
+            </View>
+
+            {/* Summary Details */}
+            <View className="flex-row justify-between mt-5 mb-4 mr-2">
+              <View className="items-start flex-1 basis-2/3">
+                {/* Sub total */}
+                <View className="flex-row justify-between w-full mt-2">
+                  <Text className="text-base font-medium text-secondaryBlack">
+                    Subtotal
+                  </Text>
+                  <Text className="text-base font-medium ">
+                    {t('Rs')} {calculateSubTotal()}
+                  </Text>
+                </View>
+
+                {/* service fee */}
+                <View className="flex-row justify-between w-full mt-2">
+                  <Text className="text-base font-medium text-secondaryBlack">
+                    Service fee
+                  </Text>
+                  <Text className="text-base font-medium ">
+                    {calculateServiceFee()}
+                  </Text>
+                </View>
+
+                {/* promo discount */}
+                <View className="flex-row justify-between w-full mt-2">
+                  <Text className="text-base font-medium text-secondaryBlack">
+                    Promo
+                  </Text>
+                  <Text className="text-base font-medium ">
+                    {calculatePromoDiscount()}
+                  </Text>
+                </View>
+
+                {/* Total */}
+                <View className="flex-row justify-between w-full mt-2 mb-14">
+                  <Text className="text-base font-medium text-secondaryBlack ">
+                    Total
+                  </Text>
+                  <Text className="text-base font-medium text-secondaryBlack">
+                    Rs. {calculateTotalPrice()}
+                  </Text>
+                </View>
+              </View>
+              <View className="ml-2">
+                <Button title={t('Add Item')} onPress={addItem} size="sm" />
+              </View>
+            </View>
+          </View>
         </ScrollView>
-
-        <View className="flex-row justify-between mb-4 mr-2">
-          <View className="items-start flex-1 basis-2/3">
-            {/* Sub total */}
-            <View className="flex-row justify-between w-full mt-2">
-              <Text className="text-base font-medium text-secondaryBlack">
-                Subtotal
-              </Text>
-              <Text className="text-base font-medium ">
-                {t('Rs')} {calculateSubTotal()}
-              </Text>
-            </View>
-
-            {/* service fee */}
-            <View className="flex-row justify-between w-full mt-2">
-              <Text className="text-base font-medium text-secondaryBlack">
-                Service fee
-              </Text>
-              <Text className="text-base font-medium ">
-                {calculateServiceFee()}
-              </Text>
-            </View>
-
-            {/* promo discount */}
-            <View className="flex-row justify-between w-full mt-2">
-              <Text className="text-base font-medium text-secondaryBlack">
-                Promo
-              </Text>
-              <Text className="text-base font-medium ">
-                {calculatePromoDiscount()}
-              </Text>
-            </View>
-
-            {/* Total */}
-            <View className="flex-row justify-between w-full mt-2 mb-14">
-              <Text className="text-base font-medium text-secondaryBlack ">
-                Total
-              </Text>
-              <Text className="text-base font-medium text-secondaryBlack">
-                Rs. {calculateTotalPrice()}
-              </Text>
-            </View>
-          </View>
-          <View className="ml-2">
-            <Button title={t('Add Item')} onPress={addItem} size="sm" />
-          </View>
-        </View>
-        {}
         <View className="flex-row mb-2 ">
           {Invoice?._id ? (
             <View className="flex-1">

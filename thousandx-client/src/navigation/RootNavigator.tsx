@@ -71,6 +71,7 @@ export const RootNavigator: React.FC = () => {
             headerShown: false,
             // statusBarColor: Colors.SecondaryBlue,
             // statusBarStyle: 'light',
+            animation: 'slide_from_bottom',
           }}
         />
         <Stack.Screen name="Profile" component={ProfileScreen} />

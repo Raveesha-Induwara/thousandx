@@ -121,10 +121,6 @@ const Profile = () => {
   } else {
     return (
       <>
-        <StatusBar
-          barStyle={'dark-content'}
-          backgroundColor={Colors.SecondaryBlue}
-        />
         <ScrollView
           className="bg-primaryWhite"
           showsVerticalScrollIndicator={false}>
