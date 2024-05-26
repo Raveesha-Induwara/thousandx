@@ -67,7 +67,7 @@ const Profile = () => {
   const tabBarHeight = useBottomTabBarHeight();
   const [name, setName] = useState<string>();
   const [email, setEmail] = useState<string>();
-  const [image, setImage] = useState<string>();
+  const [image, setImage] = useState<any>();
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   // Get user name and email

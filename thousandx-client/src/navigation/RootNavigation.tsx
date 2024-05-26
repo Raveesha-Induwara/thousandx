@@ -44,14 +44,14 @@ export type RootStackParamList = {
     time?: string;
     description?: string;
     address?: string;
-    paymentMethod?: string
+    paymentMethod?: string;
   };
   SelectAddress: {
     taskerID: string;
     date: string;
     time: string;
     description: string;
-    paymentMethod?: string
+    paymentMethod?: string;
   };
   PaymentMethod: {
     taskerID: string;

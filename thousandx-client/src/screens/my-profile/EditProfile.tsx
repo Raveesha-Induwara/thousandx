@@ -37,7 +37,10 @@ export const EditProfile = () => {
   const connection = useConnection(); // Connection hook
   const [loading, setLoading] = useState<boolean>(false); // Loading state
   const [isLoading, setIsLoading] = useState<boolean>(true); // Loading state for initial data fetch
-  const [image, setImage] = useState<string>(); // State to store user image URL
+  const [image, setImage] = useState<any>(); // State to store user image URL
+  const [firstName, setFirstName] = useState<string>();
+  const [lastName, setLastName] = useState<string>();
+  const [email, setEmail] = useState<string>();
 
   // Get user details from the database
   useEffect(() => {
@@ -45,8 +48,10 @@ export const EditProfile = () => {
       //Get the current saved profile pic if available
       const res = connection.get(`client/${user._id}`);
       res.then(response => {
-        const imageURL = response.data.profilePic;
-        setImage(imageURL); //set image to the database saved s3 image url
+        setImage(response.data.profilePic); //set image to the database saved s3 image url
+        setFirstName(response.data.firstName); //set first name to the database saved first name
+        setLastName(response.data.lastName); //set last name to the database saved last name
+        setEmail(response.data.email); //set email to the database saved email
         setIsLoading(false);
       });
     } catch (e) {
@@ -114,7 +119,7 @@ export const EditProfile = () => {
   // Render loading indicator while initial data is loading
   if (isLoading) {
     return (
-      <View className="flex-1 justify-center">
+      <View className="flex-1 justify-center bg-white">
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
       </View>
     );
@@ -165,7 +170,10 @@ export const EditProfile = () => {
 
           {/* User input fields */}
           <View className="content-center px-7">
-            <Form form={form} onFinish={submit}>
+            <Form
+              form={form}
+              initialValues={{firstName, lastName, email}}
+              onFinish={submit}>
               <Form.Items
                 schema={[
                   {

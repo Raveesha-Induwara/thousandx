@@ -61,17 +61,16 @@ export const RootNavigator: React.FC = () => {
             fontWeight: '500',
             color: Colors.PrimaryBlack,
           },
-          statusBarColor: Colors.PrimaryWhite,
-          statusBarStyle: 'dark',
+          // statusBarColor: Colors.PrimaryWhite,
+          // statusBarStyle: 'dark',
         }}>
         <Stack.Screen
           name="Tab"
           component={TabNavigator}
           options={{
-            animation: 'slide_from_bottom',
             headerShown: false,
-            statusBarColor: Colors.SecondaryBlue,
-            statusBarStyle: 'light',
+            // statusBarColor: Colors.SecondaryBlue,
+            // statusBarStyle: 'light',
           }}
         />
         <Stack.Screen name="Profile" component={ProfileScreen} />

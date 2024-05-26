@@ -54,7 +54,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
     serviceCategory: '',
     subServiceCategory: '',
     serviceCharge: '',
-    profilePic: '',
+    profilePic: undefined,
     noOfReviews: 0,
     averageRate: 0,
     completeJobs: 0,
@@ -144,12 +144,13 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                 {item.clientID.profilePic === undefined ? (
                   <Image
                     source={require('../../assets/app-images/emptyProfile.jpg')}
+                    className="w-12 h-12 rounded-full"
                     style={styles.Image}
                   />
                 ) : (
                   <Image
                     source={{uri: item.clientID.profilePic}}
-                    style={styles.Image}
+                    className="w-12 h-12 rounded-full"
                   />
                 )}
                 <View className="justify-center ml-4">
@@ -190,12 +191,13 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                 {taskerDetails.profilePic === undefined ? (
                   <Image
                     source={require('../../assets/app-images/emptyProfile.jpg')}
-                    style={{width: RPW(18), height: RPW(18), borderRadius: 50}}
+                    className="w-14 h-14 rounded-full"
+                    style={styles.Image}
                   />
                 ) : (
                   <Image
                     source={{uri: taskerDetails.profilePic}}
-                    style={{width: RPW(18), height: RPW(18), borderRadius: 50}}
+                    className="w-14 h-14 rounded-full"
                   />
                 )}
               </View>
@@ -379,9 +381,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
 
 const styles = StyleSheet.create({
   Image: {
-    width: RPW(10),
-    height: RPW(10),
-    borderRadius: 50,
-    resizeMode: 'cover',
+    borderWidth: 1,
+    borderBlockColor: 'grey',
   },
 });
