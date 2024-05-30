@@ -1,11 +1,11 @@
-import {View, TouchableOpacity, Image, Linking, StyleSheet} from 'react-native';
+import {View, TouchableOpacity, Image} from 'react-native';
 import React from 'react';
 import {Text} from '../rneui';
 import {useNav} from '../../navigation/RootNavigation';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Feather from 'react-native-vector-icons/Feather';
 import {Colors} from '../../utils/Colors';
-import {useMasterData} from '../../common/MasterData';
+import {useTranslation} from 'react-i18next';
 
 // interface for bookings' data set
 interface Booking {
@@ -42,19 +42,18 @@ interface Booking {
 
 //orderLabel component
 export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
+  let TextColor: string;
   const navigation = useNav();
-  const {getMasterDataValue} = useMasterData();
+  const {t} = useTranslation();
 
   return (
     <TouchableOpacity
       onPress={() => {
-        if (item.status === 'ongoing') {
+        if (item.status === 'ongoing')
           navigation.navigate('BookingDetails', {bookingId: item._id});
-        } else if (item.status === 'completed') {
+        else if (item.status === 'completed')
           navigation.navigate('CompletedBookingDetails', {bookingId: item._id});
-        } else {
-          console.log('Cancelled Booking');
-        }
+        else console.log('Cancelled Booking');
       }}>
       <View className="p-4 mx-2 my-2 border border-gray-400 rounded-md shadow-sm">
         <View className="flex-row ">
@@ -63,13 +62,19 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
               <Feather
                 name="user-check"
                 size={24}
-                color={Colors.SecondaryBlue}
+                style={{
+                  color: Colors.SecondaryBlue,
+                  alignContent: 'center',
+                }}
               />
             ) : (
               <AntDesign
                 name="questioncircleo"
                 size={24}
-                color={Colors.SecondaryBlue}
+                style={{
+                  color: Colors.SecondaryBlue,
+                  alignContent: 'center',
+                }}
               />
             )}
           </View>
@@ -78,8 +83,8 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
           <View className="justify-center text-left basis-5/6">
             <Text className="text-base font-semibold text-secondaryBlack">
               {' '}
-              {getMasterDataValue(item.taskerID.serviceCategory)},{' '}
-              {getMasterDataValue(item.taskerID.subServiceCategory)}
+              {item.taskerID.serviceCategory},{' '}
+              {item.taskerID.subServiceCategory}
             </Text>
             <Text className="text-[13px] text-primaryGrey">
               {' '}
@@ -93,23 +98,27 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
           </View>
 
           {/* Booking Cost */}
-          <View className="flex-row items-center justify-center" />
+          <View className="flex-row items-center justify-center"></View>
         </View>
 
         <View className="flex-row mt-2">
           {/* Tasker Detail Label */}
-          <View className="items-center justify-center mr-1 basis-1/6">
+          <View className="items-center justify-center p-2 basis-1/6">
             {/* tasker profile photo  */}
             {item.taskerID.profilePic ? (
               <Image
                 source={{uri: item.taskerID.profilePic}}
-                className="w-12 h-12 rounded-full"
+                style={{
+                  width: '100%',
+                  height: 'auto',
+                  aspectRatio: 1,
+                  borderRadius: 40,
+                }}
               />
             ) : (
               <Image
                 source={require('../../assets/app-images/emptyProfile.jpg')}
-                className="w-12 h-12 rounded-full"
-                style={styles.Image}
+                style={{width: 80, height: 80, borderRadius: 40}}
               />
             )}
           </View>
@@ -122,11 +131,19 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
 
             {/* Tasker Ratings */}
             <Text className="text-sm">
-              <AntDesign name="star" size={14} color={Colors.PrimaryYellow} />
-              <Text className="font-bold text-SecondaryYellow">
+              <AntDesign
+                name="star"
+                size={14}
+                style={{
+                  width: 18,
+                  height: 18,
+                  color: Colors.PrimaryYellow,
+                  alignContent: 'center',
+                }}
+              />
+              <Text className="font-bold text-yellow-500">
                 {' '}
-                {item.taskerID.averageRate.toFixed(1)}
-                {'  '}
+                {item.taskerID.averageRate.toFixed(1)}{' '}
               </Text>
               <Text className="text-xs ">
                 ({item.taskerID.noOfReviews} Reviews)
@@ -136,26 +153,14 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
 
           {/* Contact icons */}
           <View className="flex flex-row-reverse items-center flex-grow">
-            <TouchableOpacity
-              className="m-2 "
-              onPress={() => {
-                let phone = String(item.taskerID.phone);
-                let formattedPhoneNumber = `tel:${phone}`;
-                Linking.openURL(formattedPhoneNumber);
-              }}>
+            <TouchableOpacity className="m-2 ">
               <AntDesign
                 name="phone"
                 size={22}
                 style={{color: Colors.SecondaryBlue}}
               />
             </TouchableOpacity>
-            <TouchableOpacity
-              className="m-2 mr-3"
-              onPress={() => {
-                navigation.navigate('ChatScreen', {
-                  phone: item.taskerID.phone,
-                });
-              }}>
+            <TouchableOpacity className="m-2 mr-3">
               <AntDesign
                 name="message1"
                 size={22}
@@ -168,10 +173,3 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
     </TouchableOpacity>
   );
 };
-
-const styles = StyleSheet.create({
-  Image: {
-    borderWidth: 1,
-    borderColor: 'gray',
-  },
-});
