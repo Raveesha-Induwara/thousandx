@@ -17,6 +17,8 @@ import {useTranslation} from 'react-i18next';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {Text, Button} from '../../components/rneui';
 import {Colors} from '../../utils/Colors';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import Entypo from 'react-native-vector-icons/Entypo';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -29,11 +31,11 @@ const RPW = (percentage: number) => {
 const AddressDisplayScreen = () => {
   const navigation = useNavigation<NavigationProp<RootStackParamList>>();
   const [addresses, setAddresses] = useState<Array<any>>([]);
-  const [index, setIndex] = useState<number>(0);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const {t} = useTranslation();
   const user = useUser();
   const connection = useConnection();
+  let index : number=0;
 
   // Get user addresses as an array
   const fetchDataFromDB = useCallback(() => {
@@ -56,7 +58,8 @@ const AddressDisplayScreen = () => {
   );
 
   // Delete address
-  const deleteAddress = useCallback(async () => {
+  const deleteAddress = async () => {
+    console.log('IndexNo A', index);
     try {
       await connection.delete(`client/address/${user.phone}/${index}`);
     } catch (e) {
@@ -65,7 +68,7 @@ const AddressDisplayScreen = () => {
     } finally {
       fetchDataFromDB();
     }
-  }, [connection, fetchDataFromDB, index, user.phone]);
+  };
 
   // Delete address function
   function handleDeleteAddress(indexNo: number) {
@@ -78,18 +81,17 @@ const AddressDisplayScreen = () => {
       {
         text: 'Yes',
         onPress: () => {
-          setIndex(indexNo);
+          index = indexNo;
           deleteAddress();
         },
       },
     ]);
     return true;
   }
-
   if (isLoading) {
     return (
-      <View className="flex-1 justify-center bg-primaryWhite">
-        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
+      <View className="justify-center flex-1 bg-primaryWhite">
+        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack}/>
       </View>
     );
   } else {
@@ -99,37 +101,59 @@ const AddressDisplayScreen = () => {
           style={{
             marginHorizontal: RPW(8),
           }}>
-          {/* Save Changes Button */}
-          <View className="my-8">
+          <View className='py-8 '>
+            <View></View>
+          {/* Add Address Button */}
+          <View className="">
             <Button
               title={t('Add Address')}
               secondary
+              size="sm"
               onPress={() => {
                 navigation.navigate('AddressFormScreen');
               }}
             />
+            
+          </View>
+        
           </View>
           {/* Display address list */}
           <ScrollView showsVerticalScrollIndicator={false}>
             {addresses.length === 0 ? (
-              <Text className="text-base self-center">No address added</Text>
+              <Text className="self-center text-base">No address added</Text>
             ) : (
-              addresses.map((address, indexNo) => (
-                <TouchableOpacity
-                  className="flex-row mb-2 px-2 py-2 justify-between items-center bg-primaryLightGrey rounded-lg"
-                  key={index}>
+              addresses.map((address, indexNo) => {
+                return(
+                <TouchableOpacity key={indexNo}>
+                  <View className="flex-row h-auto my-2" >
+                  <View className='justify-center item-center basis-1/12'>
+                    <Entypo name="circle" size={10} color="black" />
+                  </View>
                   {/* Address */}
-                  <Text className="flex-0.7 text-base text-primaryGrey">
-                    {address}
-                  </Text>
+                  <View className="flex-row h-auto basis-9/12">
+                    <Text className="text-base leading-6 text-secondaryBlack">
+                      {address}
+                    </Text>
+                  </View>
+
                   {/* Delete button */}
-                  <Button
-                    title={t('Delete')}
-                    error
-                    onPress={() => handleDeleteAddress(indexNo)}
-                  />
+                  <View className='items-end justify-center h-fit basis-2/12'>
+                    <AntDesign
+                      name="delete"
+                      size={24}
+                      color="red"
+                      onPress={() => {console.log(indexNo);handleDeleteAddress(indexNo)}}
+                      />
+                    {/* <Button
+                      title={t('Delete')}
+                      error
+                      onPress={() => handleDeleteAddress(indexNo)}
+                    /> */}
+                  </View>
+                </View>
                 </TouchableOpacity>
-              ))
+                
+              )})
             )}
           </ScrollView>
         </View>

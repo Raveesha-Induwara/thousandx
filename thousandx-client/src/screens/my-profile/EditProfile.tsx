@@ -119,7 +119,7 @@ export const EditProfile = () => {
   // Render loading indicator while initial data is loading
   if (isLoading) {
     return (
-      <View className="flex-1 justify-center bg-white">
+      <View className="justify-center flex-1 bg-white">
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
       </View>
     );
@@ -127,27 +127,23 @@ export const EditProfile = () => {
     return (
       // Keyboard avoiding view to handle keyboard visibility
       <KeyboardAvoidingView className="flex-1 bg-primaryWhite">
-        <StatusBar
-          barStyle={'dark-content'}
-          backgroundColor={Colors.PrimaryWhite}
-        />
         <ScrollView
           keyboardShouldPersistTaps={'handled'}
           showsVerticalScrollIndicator={false}
           style={{marginHorizontal: RPW(2)}}>
-          <View className="mt-12 items-center justify-center flex-1 ">
+          <View className="items-center justify-center flex-1 mt-12 ">
             {/* Profile picture section */}
             <TouchableOpacity className="items-center justify-center">
               {image !== undefined ? (
                 <Image
                   source={{uri: image}}
-                  className="w-36 h-36 rounded-full"
+                  className="rounded-full w-36 h-36"
                 />
               ) : (
                 //add a default image for the start
                 <Image
                   source={require('../../assets/app-images/emptyProfile.jpg')}
-                  className="w-36 h-36 rounded-full"
+                  className="rounded-full w-36 h-36"
                 />
               )}
               <TouchableOpacity

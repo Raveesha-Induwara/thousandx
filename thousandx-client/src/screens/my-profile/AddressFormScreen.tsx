@@ -32,14 +32,15 @@ export const AddressFormScreen = () => {
   // Update the user address
   const submit = useCallback(
     async (values: any) => {
-      const address =
-        values.name +
-        ' ' +
-        values.lane_1 +
-        ' ' +
-        values.lane_2 +
-        ' ' +
-        values.town;
+      
+      let address = '';
+      
+      if(values.lane_2 === undefined){
+         address = values.name + ' ' + values.lane_1 + ' ' + values.town;
+      }
+      else{
+         address = values.name + ' ' + values.lane_1 + ' ' + values.lane_2 + ' ' + values.town;
+      }
       setLoading(true);
       try {
         await connection.patch(`client/address/${user.phone}`, {
@@ -67,7 +68,7 @@ export const AddressFormScreen = () => {
         style={{marginHorizontal: RPW(2)}}>
         {/* User input fields */}
 
-        <View className="mt-12 flex-1  content-center px-7">
+        <View className="content-center flex-1 mt-12 px-7">
           <Form form={form} onFinish={submit}>
             <Form.Items
               className="bg-primaryYellow"
