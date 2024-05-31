@@ -1,4 +1,4 @@
-import {View, ActivityIndicator} from 'react-native';
+import {View, ActivityIndicator, Alert} from 'react-native';
 import {Text} from '../../components/rneui';
 import React, {useCallback, useState} from 'react';
 import {Screen} from '../../navigation/RootNavigation';
@@ -7,6 +7,7 @@ import {Colors} from '../../utils/Colors';
 import {useFocusEffect} from '@react-navigation/native';
 import {useConnection} from '@sezenta/react-native-connection';
 import {useTranslation} from 'react-i18next';
+import RNHTMLtoPDF from 'react-native-html-to-pdf';
 
 const invoiceInit = {
   invoiceID: null,
@@ -78,6 +79,20 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
   const connection = useConnection();
   const {t} = useTranslation();
 
+  //create pdf
+  
+  const createPDF = async () => {
+    let options = {
+      html: '<h1>PDF TEST</h1>',
+      fileName: 'test',
+      directory: 'Documents',
+    };
+
+    let file = await RNHTMLtoPDF.convert(options)
+    // console.log(file.filePath);
+    Alert.alert('PDF Created', file.filePath);
+  }
+
   //calculate item total
   const calculateItemTotal = (item: any) => {
     const unitPrice = parseFloat(item.unitPrice);
@@ -129,7 +144,7 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
           <Button
             title={t(' Save ')}
             onPress={() => {
-              console.log('download Invoice');
+              createPDF();
             }}
             size="sm"
             secondary
@@ -158,9 +173,18 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
               </Text>
             </View>
             <View className="basis-2/3">
-              <Text className="text-base font-medium text-primaryGrey ">
-                {invoice.createdAt.split('T')[0]}
-              </Text>
+              {
+                invoice.createdAt ? (
+                  <Text className="text-base font-medium text-primaryGrey ">
+                  {String(invoice.createdAt).split('T')[0]}
+                </Text>
+                ):(
+                  <Text className="text-base font-medium text-primaryGrey ">
+                 ''
+                </Text>
+                )
+              }
+            
             </View>
           </View>
         </View>
@@ -314,3 +338,6 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
 };
 
 export default OrderInvoiceScreen;
+
+const htimlContent = `
+`;
