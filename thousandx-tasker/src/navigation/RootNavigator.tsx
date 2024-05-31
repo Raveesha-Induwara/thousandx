@@ -121,7 +121,7 @@ export const RootNavigator: React.FC = () => {
           component={TabNavigator}
           options={{
             headerShown: false,
-            statusBarColor: Colors.PrimaryWhite,
+            // statusBarColor: Colors.PrimaryWhite,
           }}
         />
         <Stack.Screen

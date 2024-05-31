@@ -54,7 +54,7 @@ export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
         }
       };
       fetchData();
-    }, [connection, route.params.taskerId]),
+    }, [connection, route.params.bookingId, route.params.taskerId]),
   );
 
   // Function to handle submit button press

@@ -32,6 +32,7 @@ export const CalenderScreen = () => {
   const [isLoading, setLoading] = useState<boolean>(false);
   const [selectedDate, setSelectedDate] = useState(todayDate); //to handle the date selected from the calander
   const [jobList, setJobList] = useState<Array<any>>([]);
+  const [allTasks, setAllTasks] = useState<Array<any>>([]);
 
   // Get all accepted booking under selected date
   useFocusEffect(
@@ -43,6 +44,10 @@ export const CalenderScreen = () => {
             `bookings/accepted/tasker/${user._id}/${selectedDate}`,
           );
           setJobList(res.data);
+          const res2 = await connection.get(
+            `bookings/ongoing/tasker/accepted/${user._id}`,
+          );
+          setAllTasks(res2.data);
         } catch (error) {
           console.log('Error', error);
         } finally {
@@ -67,11 +72,23 @@ export const CalenderScreen = () => {
     };
   });
 
-  const dates = [
-    {scheduledDate: '2024-05-01'},
-    {scheduledDate: '2024-05-02'},
-    {scheduledDate: '2024-05-04'},
-  ];
+  // const dates = [
+  //   {scheduledDate: '2024-05-01'},
+  //   {scheduledDate: '2024-05-02'},
+  //   {scheduledDate: '2024-05-04'},
+  // ];
+
+  let dates: any = {};
+
+  allTasks.forEach(
+    item =>
+      (dates[item.scheduledDate] = {
+        customStyles: {
+          container: {backgroundColor: Colors.SecondaryBlue, elevation: 2},
+          text: {color: 'white'},
+        },
+      }),
+  );
 
   return (
     <ScrollView keyboardShouldPersistTaps={'handled'} className="bg-white">
@@ -87,21 +104,14 @@ export const CalenderScreen = () => {
           onDayPress={day => {
             setSelectedDate(day.dateString);
           }}
-          markedDates={{
-            [selectedDate]: {
-              selected: true,
-              disableTouchEvent: true,
-              selectedColor: 'orange',
-            },
-          }}
+          markingType="custom"
+          markedDates={dates}
         />
         {/* render necessary component for a given date */}
-        <View className="mt-2 mb-10">
+        <View className="mt-2 mb-10" style={{marginHorizontal: RPW(4)}}>
           {/* component to render when there is no schedules for a given date */}
           {jobList.length === 0 ? (
-            <View
-              className="items-center mt-12"
-              style={{marginHorizontal: RPW(6)}}>
+            <View className="items-center mt-12">
               <Text>{t('No accepted jobs available!')}</Text>
             </View>
           ) : (

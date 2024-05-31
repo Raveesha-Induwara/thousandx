@@ -82,14 +82,14 @@ export class ReviewsService {
 
   async getReviewsList(id: string): Promise<Array<Reviews>> {
     const reviewList = await this.reviewsModel
-      .find({ taskerID: id })
+      .find({ taskerID: id }, {_id: 0, rate: 1, comment: 1, date: 1})
       .populate(
         "clientID",
         { _id: 0, firstName: 1, lastName: 1, profilePic: 1 },
         this.clientModel,
       )
       .exec();
-    return reviewList.map((d) => d.toJSON());
+    return reviewList.reverse().map((d) => d.toJSON());
   }
 
   async getReviews(id: string): Promise<Array<Reviews>> {

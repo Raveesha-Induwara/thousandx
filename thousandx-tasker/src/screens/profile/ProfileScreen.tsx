@@ -52,7 +52,7 @@ export const ProfileScreen = () => {
   });
 
   // Get average rating value
-  useEffect(() => {
+  const getAvgRate = useCallback(async () => {
     try {
       const res = connection.get(`reviews/average_rate/${user._id}`);
       res.then(response => {
@@ -87,6 +87,7 @@ export const ProfileScreen = () => {
   // Fetch data focus to the screen
   useFocusEffect(
     useCallback(() => {
+      getAvgRate();
       fetchDataFromDB();
     }, [fetchDataFromDB]),
   );

@@ -41,6 +41,7 @@ interface task {
 }
 
 export const TaskScreen = () => {
+  const navigation = useNav();
   const {t} = useTranslation();
   const [bookingRequests, setBookingRequests] = useState<task[]>([]);
   const [acceptedBookings, setAcceptedBookings] = useState<task[]>([]);
@@ -49,33 +50,32 @@ export const TaskScreen = () => {
   const [isLoading, setLoading] = useState<boolean>(true);
   const [refreshing, setRefreshing] = useState(false);
 
-  const navigation = useNav();
-
   //fetch Data From MongoDB
+  const fetchData = async () => {
+    //setLoading(true);
+    try {
+      const requestedBookings = await connection.get(
+        `bookings/ongoing/tasker/requested/${user._id}`,
+      );
+
+      const acceptedBookings = await connection.get(
+        `bookings/ongoing/tasker/accepted/${user._id}`,
+      );
+
+      setBookingRequests(requestedBookings.data);
+      setAcceptedBookings(acceptedBookings.data);
+      setLoading(false);
+    } catch (error) {
+      console.log('Error', error);
+      Alert.alert('Error', 'Something went wrong');
+    }
+    // finally {
+    //   setLoading(false);
+    // }
+  };
+
   useFocusEffect(
     useCallback(() => {
-      const fetchData = async () => {
-        //setLoading(true);
-        try {
-          const requestedBookings = await connection.get(
-            `bookings/ongoing/tasker/requested/${user._id}`,
-          );
-
-          const acceptedBookings = await connection.get(
-            `bookings/ongoing/tasker/accepted/${user._id}`,
-          );
-
-          setBookingRequests(requestedBookings.data);
-          setAcceptedBookings(acceptedBookings.data);
-          setLoading(false);
-        } catch (error) {
-          console.log('Error', error);
-          Alert.alert('Error', 'Something went wrong');
-        }
-        // finally {
-        //   setLoading(false);
-        // }
-      };
       fetchData();
     }, [connection, user._id]),
   );
@@ -83,27 +83,6 @@ export const TaskScreen = () => {
   //Refreshing the screen
   const onRefresh = useCallback(() => {
     setRefreshing(true);
-    const fetchData = async () => {
-      try {
-        const requestedBookings = await connection.get(
-          `bookings/ongoing/tasker/requested/${user._id}`,
-        );
-
-        const acceptedBookings = await connection.get(
-          `bookings/ongoing/tasker/accepted/${user._id}`,
-        );
-
-        setBookingRequests(requestedBookings.data);
-        setAcceptedBookings(acceptedBookings.data);
-        setLoading(false);
-      } catch (error) {
-        console.log('Error', error);
-        Alert.alert('Error', 'Something went wrong');
-      }
-      // finally {
-      //   setLoading(false);
-      // }
-    };
     fetchData();
 
     setTimeout(() => {

@@ -31,7 +31,16 @@ export class TaskerService {
         },
       )
       .exec();
-    return taskerDoc.map((d) => d.toJSON());
+
+    let taskerList: TaskerDocument[] = [];
+    taskerDoc.forEach((element) => {
+      try {
+        if (element.serviceCategory != undefined) taskerList.push(element);
+      } catch (error) {
+        console.log(error);
+      }
+    });
+    return taskerList.map((d) => d.toJSON());
   }
 
   async findTasker(category: string, location: string): Promise<any> {
@@ -110,36 +119,6 @@ export class TaskerService {
     };
     return result;
   }
-
-  // async createUser(request: CreateTaskerDto): Promise<Tasker> {
-  //   const user = await this.taskerModel.findOne({
-  //     mobileNo: request.phone,
-  //   });
-  //   if (user) {
-  //     throw new BadRequestException(
-  //       "This mobile number is already registered.",
-  //     );
-  //   }
-  //   // let verifyCode: string = Math.floor(1000 + Math.random() * 9000).toString();
-  //   // createTaskerDto.verificationCode = verifyCode;
-
-  //   const tasker: Tasker = {
-  //     _id: uuid(),
-  //     phone: request.phone,
-  //     status: "Active",
-  //     firstName: request.firstName,
-  //     lastName: request.lastName,
-  //     district: request.district,
-  //     homeTown: request.homeTown,
-  //     serviceCategory: request.serviceCategory,
-  //     subServiceCategory: request.subServiceCategory,
-  //     averageRate: request.rating,
-  //     noOfReviews: request.noOfReviews,
-  //   };
-
-  //   const createdUser = await this.taskerModel.create(tasker);
-  //   return createdUser;
-  // }
 
   async updatedTasker(
     id: string,

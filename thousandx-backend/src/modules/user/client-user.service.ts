@@ -50,27 +50,23 @@ export class ClientService {
     };
   }
 
-  async getAddress(phone: string): Promise<Array<string>> {
-    const existingUser = await this.clientUserModel.findOne({ phone: phone });
+  async getAddress(id: string): Promise<Array<string>> {
+    const existingUser = await this.clientUserModel.findOne({ _id: id });
     if (!existingUser) {
       throw new BadRequestException("This mobile number is not registered.");
     }
     return existingUser.toJSON().address;
   }
 
-  async deleteAddress(phone: string, index: number): Promise<string> {
-    const existingUser = await this.clientUserModel.findOne({ phone: phone });
-    if (existingUser.address.length == 0) {
-      return "No address available";
-    }
-    
+  async deleteAddress(id: string, index: number): Promise<string> {
+    const existingUser = await this.clientUserModel.findOne({ _id: id });
     //remove element from array
     existingUser.address.splice(index, 1);
     let updateAddress = { address: existingUser.address };
 
     // update address list array
     await this.clientUserModel
-      .findByIdAndUpdate(existingUser._id, updateAddress, { new: true })
+      .findByIdAndUpdate(id, updateAddress, { new: true })
       .exec();
     return "Address deleted";
   }
