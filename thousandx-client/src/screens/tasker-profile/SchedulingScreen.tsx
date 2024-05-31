@@ -28,9 +28,9 @@ const RPW = (percentage: number) => {
 export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
   const {
     taskerID,
-    date,
+    date: givenDate,
     time,
-    description,
+    description: givenDescription,
     address: initialAddress,
     paymentMethod: selectedPaymentMethod,
   } = route.params;
@@ -45,7 +45,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
   const [timeValue, onChangeTimeValue] = useState<string>('');
   const [error, setError] = useState<boolean>(false); // to handle empty text error
   const [paymentError, setPaymentError] = useState<boolean>(false); // to handle payment being undefined
-  const [addressError, setAddressError] = useState<boolean>(false);
+  // const [addressError, setAddressError] = useState<boolean>(false);
   const [dateError, setDateError] = useState<boolean>(false);
   const [clientAddress, setClientAddress] = useState<string | undefined>(
     initialAddress,
@@ -55,12 +55,11 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
   );
   const [selectedDate, setSelectedDate] = useState(''); //to handle the date selected from the calander
 
-
   //manage keeping the values of address and payment when re rendering
   useFocusEffect(
     useCallback(() => {
       if (initialAddress) {
-        setAddressError(false);
+        // setAddressError(false);
         setClientAddress(initialAddress);
       }
 
@@ -68,31 +67,38 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
         setPaymentError(false);
         setMethod(selectedPaymentMethod);
       }
-    }, [initialAddress, selectedPaymentMethod]),
+
+      if (givenDate) {
+        setDateError(false);
+        setSelectedDate(givenDate);
+      }
+    }, [initialAddress, selectedPaymentMethod, givenDate]),
   );
   const submit = useCallback(async () => {
     {
-      text === '' ? setError(true) : setError(false),
-        method === undefined ? setPaymentError(true) : setPaymentError(false);
-      clientAddress === undefined
-        ? setAddressError(true)
-        : setAddressError(false);
       selectedDate === '' ? setDateError(true) : setDateError(false);
+      text === '' ? setError(true) : setError(false);
+      method === undefined ? setPaymentError(true) : setPaymentError(false);
+      // clientAddress === undefined
+      //   ? setAddressError(true)
+      //   : setAddressError(false);
     }
     try {
-      setLoading(true);
-      const res = await connection.post('bookings/new', {
-        clientID: user._id,
-        taskerID: taskerID,
-        jobDescription: description,
-        scheduledDate: date,
-        timeSlot: timeValue,
-        clientAddress: clientAddress,
-        paymentMethod: method,
-      });
-      navigation.navigate('CompletedOrder', {
-        orderID: res.data.bookingID,
-      });
+      if (selectedDate && text && method) {
+        setLoading(true);
+        const res = await connection.post('bookings/new', {
+          clientID: user._id,
+          taskerID: taskerID,
+          jobDescription: text,
+          scheduledDate: selectedDate,
+          timeSlot: timeValue,
+          clientAddress: clientAddress,
+          paymentMethod: method,
+        });
+        navigation.navigate('CompletedOrder', {
+          orderID: res.data.bookingID,
+        });
+      }
     } catch (e) {
       Alert.alert('Booking not successfull, try again');
     } finally {
@@ -101,8 +107,8 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
   }, [
     clientAddress,
     connection,
-    date,
-    description,
+    selectedDate,
+    text,
     navigation,
     method,
     taskerID,
@@ -120,7 +126,6 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
         <View className="my-5 pb-5" style={{marginHorizontal: RPW(6)}}>
           {/* Calendar component */}
           <View className="mx-3">
-            
             <Calendar
               onDayPress={day => {
                 setSelectedDate(day.dateString);
@@ -181,14 +186,14 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
                 {t('Task Description')}
               </Text>
               <View>
-              <Input
-                placeholder="Enter your job details"
-                value={text}
-                onChangeText={onChangeText}
-                multiline={true}
-                numberOfLines={4}
-                maxLength={200}
-              />
+                <Input
+                  placeholder="Enter your job details"
+                  value={text}
+                  onChangeText={onChangeText}
+                  multiline={true}
+                  numberOfLines={4}
+                  maxLength={200}
+                />
               </View>
             </View>
             <View>
@@ -249,13 +254,14 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
                   <Text className="text-base font-medium text-primaryBlack">
                     {t('Address')}
                   </Text>
-                  {addressError ? (
+                  {/* {addressError ? (
                     <Text className="text-red-500">
                       {t('Address is required')}
                     </Text>
                   ) : (
                     <Text className="text-primaryGrey ">{clientAddress}</Text>
-                  )}
+                  )} */}
+                  <Text className="text-primaryGrey ">{clientAddress}</Text>
                 </View>
               </View>
               <TouchableOpacity

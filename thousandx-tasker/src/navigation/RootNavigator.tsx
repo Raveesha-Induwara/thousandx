@@ -26,7 +26,7 @@ import {ReviewScreen} from '../screens/profile/ReviewScreen';
 import {IndividualServiceDetailsScreen} from '../screens/profile/IndividualServiceDetailsScreen';
 import {BusinessServiceDetailsScreen} from '../screens/profile/BusinessServiceDetailsScreen';
 import {TaskDetailsScreen} from '../screens/task-details/TaskDetailsScreen';
-import {TaskHistoryScreen} from '../screens/tasks/TaskHistoryScreen';
+import { TaskHistoryScreen } from '../screens/Tasks/TaskHistoryScreen';
 import {CompletedTaskDetailsScreen} from '../screens/task-details/CompletedTaskDetailsScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
