@@ -15,24 +15,28 @@ export class ClientController {
   async findUsers(): Promise<Client[]> {
     return this.usersService.findUsers();
   }
+
   //Get the particular client name and email
   @Get("/:id")
   @ApiOperation({ summary: "Get client name and email using id" })
   async getUserDetails(@Param("id") id: string): Promise<object> {
     return this.usersService.getUserDetails(id);
   }
+
   //Get the particular client address
-  @Get("/address/:phone")
+  @Get("/address/:id")
   @ApiOperation({ summary: "Get client address" })
-  async getAddress(@Param("phone") phone: string): Promise<Array<string>> {
-    return this.usersService.getAddress(phone);
+  async getAddress(@Param("id") id: string): Promise<Array<string>> {
+    return this.usersService.getAddress(id);
   }
+
   //Get the particular client chat details
   @Get("chat/:phone")
   @ApiOperation({ summary: "Get client chat name image" })
   async getUserChatCard(@Param("phone") phone: string): Promise<object> {
     return this.usersService.getUserChatCard(phone);
   }
+
   //update a particular client address
   @Patch("/address/:phone")
   @ApiOperation({ summary: "Update client address" })
@@ -42,14 +46,15 @@ export class ClientController {
   ): Promise<string> {
     return this.usersService.updateUserAddress(phone, request);
   }
+
   //Delete a particular client address
-  @Delete("/address/:phone/:index")
+  @Delete("/address/:id/:index")
   @ApiOperation({ summary: "Delete client address" })
   async deleteAddress(
-    @Param("phone") phone: string,
+    @Param("id") id: string,
     @Param("index") index: number,
   ): Promise<string> {
-    return this.usersService.deleteAddress(phone, index);
+    return this.usersService.deleteAddress(id, index);
   }
 
   @Get("/recover/:email")

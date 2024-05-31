@@ -86,7 +86,7 @@ export const HomeScreen = ({}) => {
   // Get client address
   const fetchAddress = useCallback(async () => {
     try {
-      const res = connection.get(`client/address/${user.phone}`);
+      const res = connection.get(`client/address/${user._id}`);
       res.then(response => {
         setAddress(response.data[0]);
         setLoading(false);
@@ -94,7 +94,7 @@ export const HomeScreen = ({}) => {
     } catch (e) {
       console.log('Error ', e);
     }
-  }, [connection, user.phone]);
+  }, [connection, user._id]);
 
   useEffect(() => {
     fetchMainCategory();

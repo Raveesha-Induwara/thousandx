@@ -28,9 +28,10 @@ const RPW = (percentage: number) => {
 
 const AddressDisplayScreen = () => {
   const navigation = useNavigation<NavigationProp<RootStackParamList>>();
-  const [addresses, setAddresses] = useState<Array<any>>([]);
+  const [addresses, setAddresses] = useState<Array<string>>([]);
   const [index, setIndex] = useState<number>(0);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(false);
   const {t} = useTranslation();
   const user = useUser();
   const connection = useConnection();
@@ -38,7 +39,7 @@ const AddressDisplayScreen = () => {
   // Get user addresses as an array
   const fetchDataFromDB = useCallback(() => {
     try {
-      const res = connection.get(`client/address/${user.phone}`);
+      const res = connection.get(`client/address/${user._id}`);
       res.then(response => {
         setAddresses(response.data);
         setIsLoading(false);
@@ -46,7 +47,7 @@ const AddressDisplayScreen = () => {
     } catch (e) {
       console.log('Error ', e);
     }
-  }, [connection, user.phone]);
+  }, [connection, user._id]);
 
   // Fetch data
   useFocusEffect(
@@ -58,27 +59,30 @@ const AddressDisplayScreen = () => {
   // Delete address
   const deleteAddress = useCallback(async () => {
     try {
-      await connection.delete(`client/address/${user.phone}/${index}`);
+      await connection.delete(`client/address/${user._id}/${index}`);
     } catch (e) {
       Alert.alert('Not Deleted');
-      console.log('Error ', e);
     } finally {
-      fetchDataFromDB();
+      setTimeout(() => {
+        fetchDataFromDB();
+        setLoading(false);
+      }, 3000);
     }
-  }, [connection, fetchDataFromDB, index, user.phone]);
+  }, [connection, fetchDataFromDB, index, user._id]);
 
   // Delete address function
-  function handleDeleteAddress(indexNo: number) {
+  function handleDeleteAddress() {
     Alert.alert('Delete address', 'Are you sure to delete?', [
       {
         text: 'No',
-        onPress: () => null,
+        onPress: () => {
+          setLoading(false);
+        },
         style: 'cancel',
       },
       {
         text: 'Yes',
         onPress: () => {
-          setIndex(indexNo);
           deleteAddress();
         },
       },
@@ -117,7 +121,7 @@ const AddressDisplayScreen = () => {
               addresses.map((address, indexNo) => (
                 <TouchableOpacity
                   className="flex-row mb-2 px-2 py-2 justify-between items-center bg-primaryLightGrey rounded-lg"
-                  key={index}>
+                  key={indexNo}>
                   {/* Address */}
                   <Text className="flex-0.7 text-base text-primaryGrey">
                     {address}
@@ -126,7 +130,13 @@ const AddressDisplayScreen = () => {
                   <Button
                     title={t('Delete')}
                     error
-                    onPress={() => handleDeleteAddress(indexNo)}
+                    size="sm"
+                    loading={indexNo === index ? loading : false}
+                    onPress={() => {
+                      setIndex(indexNo);
+                      setLoading(true);
+                      handleDeleteAddress();
+                    }}
                   />
                 </TouchableOpacity>
               ))
