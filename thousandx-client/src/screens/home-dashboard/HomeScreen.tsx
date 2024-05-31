@@ -7,8 +7,9 @@ import {
   FlatList,
   ScrollView,
   ActivityIndicator,
+  RefreshControl,
 } from 'react-native';
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
@@ -44,9 +45,10 @@ export const HomeScreen = ({}) => {
   const [taskerList, setTaskerList] = useState<Array<object>>([]);
   const [taskerData, setTaskerData] = useState<Array<object>>([]);
   const [address, setAddress] = useState<Array<string>>([]);
+  const [refreshing, setRefreshing] = useState<boolean>(false);
 
   // Get main categories from DB
-  useEffect(() => {
+  const fetchMainCategory = useCallback(async () => {
     try {
       const res = connection.get('service-category');
       res.then(response => {
@@ -68,7 +70,7 @@ export const HomeScreen = ({}) => {
   // }, [getMasterDataType]);
 
   // Get service providers profile data from DB
-  useEffect(() => {
+  const fetchTaskers = useCallback(async () => {
     try {
       const res = connection.get('tasker');
       res.then(response => {
@@ -80,6 +82,25 @@ export const HomeScreen = ({}) => {
       setLoading(false);
     }
   }, [connection]);
+
+  // Get client address
+  const fetchAddress = useCallback(async () => {
+    try {
+      const res = connection.get(`client/address/${user.phone}`);
+      res.then(response => {
+        setAddress(response.data[0]);
+        setLoading(false);
+      });
+    } catch (e) {
+      console.log('Error ', e);
+    }
+  }, [connection, user.phone]);
+
+  useEffect(() => {
+    fetchMainCategory();
+    fetchTaskers();
+    fetchAddress();
+  }, [fetchAddress, fetchMainCategory, fetchTaskers]);
 
   // Update service providers data set according to category state
   useEffect(() => {
@@ -93,18 +114,17 @@ export const HomeScreen = ({}) => {
     }
   }, [category, getMasterDataValue, taskerData]);
 
-  // Get client address
-  useEffect(() => {
-    try {
-      const res = connection.get(`client/address/${user.phone}`);
-      res.then(response => {
-        setAddress(response.data);
-        setLoading(false);
-      });
-    } catch (e) {
-      console.log('Error ', e);
-    }
-  }, [connection, user.phone]);
+  //Refreshing the screen
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    fetchAddress();
+    fetchMainCategory();
+    fetchTaskers();
+
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 2000);
+  }, [fetchAddress, fetchMainCategory, fetchTaskers]);
 
   // Back handler function
   // Stop Going back from Home to Login
@@ -167,7 +187,10 @@ export const HomeScreen = ({}) => {
         />
         <ScrollView
           className="flex-grow bg-primaryWhite"
-          showsVerticalScrollIndicator={false}>
+          showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          }>
           {/* Header bar */}
           <View
             className="bg-secondaryBlue flex-row px-8 pt-8 pb-5 items-center justify-between"
