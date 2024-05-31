@@ -35,12 +35,12 @@ const AddressDisplayScreen = () => {
   const {t} = useTranslation();
   const user = useUser();
   const connection = useConnection();
-  let index : number=0;
+  let index: number = 0;
 
   // Get user addresses as an array
   const fetchDataFromDB = useCallback(() => {
     try {
-      const res = connection.get(`client/address/${user.phone}`);
+      const res = connection.get(`client/address/${user._id}`);
       res.then(response => {
         setAddresses(response.data);
         setIsLoading(false);
@@ -91,7 +91,7 @@ const AddressDisplayScreen = () => {
   if (isLoading) {
     return (
       <View className="justify-center flex-1 bg-primaryWhite">
-        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack}/>
+        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
       </View>
     );
   } else {
@@ -101,21 +101,19 @@ const AddressDisplayScreen = () => {
           style={{
             marginHorizontal: RPW(8),
           }}>
-          <View className='py-8 '>
+          <View className="py-8 ">
             <View></View>
-          {/* Add Address Button */}
-          <View className="">
-            <Button
-              title={t('Add Address')}
-              secondary
-              size="sm"
-              onPress={() => {
-                navigation.navigate('AddressFormScreen');
-              }}
-            />
-            
-          </View>
-        
+            {/* Add Address Button */}
+            <View className="">
+              <Button
+                title={t('Add Address')}
+                secondary
+                size="sm"
+                onPress={() => {
+                  navigation.navigate('AddressFormScreen');
+                }}
+              />
+            </View>
           </View>
           {/* Display address list */}
           <ScrollView showsVerticalScrollIndicator={false}>
@@ -123,37 +121,40 @@ const AddressDisplayScreen = () => {
               <Text className="self-center text-base">No address added</Text>
             ) : (
               addresses.map((address, indexNo) => {
-                return(
-                <TouchableOpacity key={indexNo}>
-                  <View className="flex-row h-auto my-2" >
-                  <View className='justify-center item-center basis-1/12'>
-                    <Entypo name="circle" size={10} color="black" />
-                  </View>
-                  {/* Address */}
-                  <View className="flex-row h-auto basis-9/12">
-                    <Text className="text-base leading-6 text-secondaryBlack">
-                      {address}
-                    </Text>
-                  </View>
+                return (
+                  <TouchableOpacity key={indexNo}>
+                    <View className="flex-row h-auto my-2">
+                      <View className="justify-center item-center basis-1/12">
+                        <Entypo name="circle" size={10} color="black" />
+                      </View>
+                      {/* Address */}
+                      <View className="flex-row h-auto basis-9/12">
+                        <Text className="text-base leading-6 text-secondaryBlack">
+                          {address}
+                        </Text>
+                      </View>
 
-                  {/* Delete button */}
-                  <View className='items-end justify-center h-fit basis-2/12'>
-                    <AntDesign
-                      name="delete"
-                      size={24}
-                      color="red"
-                      onPress={() => {console.log(indexNo);handleDeleteAddress(indexNo)}}
-                      />
-                    {/* <Button
+                      {/* Delete button */}
+                      <View className="items-end justify-center h-fit basis-2/12">
+                        <AntDesign
+                          name="delete"
+                          size={24}
+                          color="red"
+                          onPress={() => {
+                            console.log(indexNo);
+                            handleDeleteAddress(indexNo);
+                          }}
+                        />
+                        {/* <Button
                       title={t('Delete')}
                       error
                       onPress={() => handleDeleteAddress(indexNo)}
                     /> */}
-                  </View>
-                </View>
-                </TouchableOpacity>
-                
-              )})
+                      </View>
+                    </View>
+                  </TouchableOpacity>
+                );
+              })
             )}
           </ScrollView>
         </View>

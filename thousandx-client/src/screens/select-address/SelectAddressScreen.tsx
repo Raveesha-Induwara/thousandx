@@ -18,7 +18,7 @@ import {useFocusEffect} from '@react-navigation/native';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
-const screenHeight = Dimensions.get('window').height
+const screenHeight = Dimensions.get('window').height;
 
 // RPW and RPH are functions to set responsive width and height
 const RPW = (percentage: number) => {
@@ -43,7 +43,7 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
   // Get user addresses as an array
   const fetchDataFromDB = useCallback(() => {
     try {
-      const res = connection.get(`client/address/${user.phone}`);
+      const res = connection.get(`client/address/${user._id}`);
       res.then(response => {
         console.log(response.data);
         setAddressList(response.data);
@@ -61,7 +61,6 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
     }, [fetchDataFromDB]),
   );
 
-
   const submit = () => {
     return selectedAddress === undefined
       ? setError(true)
@@ -78,7 +77,7 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
 
   if (isLoading) {
     return (
-      <View className="flex-1 justify-center">
+      <View className="justify-center flex-1">
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
       </View>
     );
@@ -90,13 +89,13 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
           barStyle={'dark-content'}
         />
         <View className="flex-1" style={{marginHorizontal: RPW(6)}}>
-          <View className="my-10 flex-row space-x-5 items-center">
+          <View className="flex-row items-center my-10 space-x-5">
             <Icon
               name="location-crosshairs"
               size={25}
               color={Colors.PrimaryBlack}
             />
-            <Text className=" ml-3 text-lg font-medium">
+            <Text className="ml-3 text-lg font-medium ">
               {t('Use my current locations')}
             </Text>
           </View>
@@ -104,7 +103,7 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
           {/* Render Address List */}
           <View>
             {addressList.length === 0 ? (
-              <Text className="text-lg self-center font-normal">
+              <Text className="self-center text-lg font-normal">
                 {t('No address added')}
               </Text>
             ) : (
@@ -117,8 +116,8 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
                   }}>
                   <View className="flex-row my-5 space-x-4">
                     {/* Radio button view */}
-                    <View className=" items-center">
-                      <View className="w-6 h-6 border-2 rounded-full items-center justify-center">
+                    <View className="items-center ">
+                      <View className="items-center justify-center w-6 h-6 border-2 rounded-full">
                         <View
                           className={classNames('w-4 h-4 rounded-full', {
                             'bg-secondaryBlue': selectedAddress === indexNo,
@@ -154,7 +153,7 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
             onPress={() => {
               navigation.navigate('AddressFormScreen');
             }}>
-            <View className="flex flex-row space-x-4 pt-10">
+            <View className="flex flex-row pt-10 space-x-4">
               <Icon
                 name="location-dot"
                 size={20}
@@ -182,7 +181,6 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
                 }}
               />
             </View>
-            
           </View>
         </View>
       </View>

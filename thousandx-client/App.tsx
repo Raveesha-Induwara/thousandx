@@ -113,8 +113,9 @@ const theme = createTheme({
     },
     Input: {
       style: {
+        marginHorizontal:6,
+        fontSize: 15,
         fontFamily: FONT_FAMILY,
-        paddingHorizontal: 6,
         marginBottom: Platform.OS === 'ios' ? 10 : 0,
       },
       labelStyle: {
@@ -122,7 +123,7 @@ const theme = createTheme({
         color: '#000',
       },
       errorStyle: {
-        fontSize: 16,
+        fontSize: 15,
       },
     },
     Text: {
