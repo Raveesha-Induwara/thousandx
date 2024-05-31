@@ -21,6 +21,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import {useConnection} from '@sezenta/react-native-connection';
 import {Button} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
+import { useMasterData } from '../../common/MasterData';
 //import {useMasterData} from '../../common/MasterData';
 
 // interface Booking {
@@ -82,6 +83,7 @@ export const CompletedBookingDetailsScreen: Screen<
   //const {getMasterDataValue} = useMasterData();
   const [booking, setBooking] = useState<any>([]);
   const [isLoading, setLoading] = useState(true);
+  const {getMasterDataValue} = useMasterData();
 
   //fetch Data From MongoDB
   useFocusEffect(
@@ -99,45 +101,10 @@ export const CompletedBookingDetailsScreen: Screen<
           console.log('Error', error);
           Alert.alert('Error', 'something went wrong!');
         }
-        // finally {
-        //   setLoading(false);
-        // }
       };
       fetchData();
     }, [connection, route.params.bookingId]),
   );
-
-  //cancell booking function
-  // const cancelBooking = async () => {
-  //   try {
-  //     await connection.patch(`bookings/${route.params.bookingId}`, {
-  //       status: 'cancelled',
-  //     });
-  //   } catch (e) {
-  //     console.log('Error', e);
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // };
-
-  // Alert function before cancel booking
-  // const alertBeforeCancel = () => {
-  //   Alert.alert(t('cancell ?'), t('do you want to cancell this booking'), [
-  //     {
-  //       text: t('No'),
-  //       onPress: () => {
-  //         console.log('No');
-  //       },
-  //     },
-  //     {
-  //       text: t('Yes'),
-  //       onPress: () => {
-  //         cancelBooking();
-  //         navigation.goBack();
-  //       },
-  //     },
-  //   ]);
-  // };
 
   //loading view when data set loading
   if (isLoading) {
@@ -162,7 +129,7 @@ export const CompletedBookingDetailsScreen: Screen<
               <Button
                 title={t('help')}
                 onPress={() => {
-                  console.log('help');
+                  navigation.navigate('FAQScreen');
                 }}
                 size="sm"
                 custom
@@ -299,15 +266,14 @@ export const CompletedBookingDetailsScreen: Screen<
                   Booking details
                 </Text>
                 <Text className="mt-2 text-sm font-medium text-primaryGrey">
-                  {booking.taskerID.serviceCategory},{' '}
-                  {booking.taskerID.subServiceCategory}
+                  {getMasterDataValue(booking.taskerID.serviceCategory)},{' '}
+                  {getMasterDataValue(booking.taskerID.subServiceCategory)}
                 </Text>
                 <Text className="mt-2 text-sm leading-6 text-justify text-primaryGrey">
                   {booking.jobDescription}
                 </Text>
               </View>
             </View>
-
             {/* Address */}
 
             <View className="flex-row mt-2">
@@ -348,6 +314,7 @@ export const CompletedBookingDetailsScreen: Screen<
           {/* Tasker Detail Label */}
 
           <View className="flex-row py-4 border-b-2 border-gray-200">
+            <TouchableOpacity onPress={()=>navigation.navigate('TaskerProfile',{taskerID:booking.taskerID._id})}>
             <View className="items-center justify-center p-2 basis-1/6">
               {/* tasker profile photo  */}
               {booking.taskerID.profilePic ? (
@@ -363,6 +330,8 @@ export const CompletedBookingDetailsScreen: Screen<
                 />
               )}
             </View>
+            </TouchableOpacity>
+          
 
             <View className="justify-center text-left basis-3/6">
               <Text className="text-sm  mb-[5px] text-SecondaryGrey">

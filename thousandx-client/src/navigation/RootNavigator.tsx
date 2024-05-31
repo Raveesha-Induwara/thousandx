@@ -78,17 +78,19 @@ export const RootNavigator: React.FC = () => {
         <Stack.Screen
           name="EditProfileScreen"
           component={EditProfile}
-          options={{title: t('Edit Profile')}}
+          options={{title: t('Edit Profile'), animation: 'slide_from_right'}}
         />
         <Stack.Screen
           name="AddressManage"
           component={AddressManage}
-          options={{title: t('Manage Address')}}
+          options={{title: t('Manage Address'), animation: 'slide_from_right'}}
         />
         <Stack.Screen
           name="LanguageSelectionScreen"
           component={LanguageSelectionScreen}
-          options={{title: t('Language')}}
+          options={{title: t('Language'),
+            animation: 'slide_from_right'
+          }}
         />
         <Stack.Screen name="Splash" component={SplashScreen} />
         <Stack.Screen
@@ -270,6 +272,7 @@ export const RootNavigator: React.FC = () => {
           component={AddressFormScreen}
           options={{
             title: t('Address Form'),
+            animation: 'slide_from_right',
           }}
         />
         <Stack.Screen
@@ -277,6 +280,7 @@ export const RootNavigator: React.FC = () => {
           component={PrivacyPolicyScreen}
           options={{
             title: t('Privacy & Data Policy'),
+            animation: 'slide_from_right',
           }}
         />
         <Stack.Screen
@@ -284,6 +288,7 @@ export const RootNavigator: React.FC = () => {
           component={TermsOfUseScreen}
           options={{
             title: t('Terms of use'),
+            animation: 'slide_from_right',
           }}
         />
         <Stack.Screen
@@ -291,6 +296,7 @@ export const RootNavigator: React.FC = () => {
           component={FAQScreen}
           options={{
             title: t('Help & FAQ'),
+            animation: 'slide_from_right',
           }}
         />
         <Stack.Screen

@@ -1,4 +1,4 @@
-import {View, TouchableOpacity, Image, Linking} from 'react-native';
+import {View, TouchableOpacity, Image, Linking, StyleSheet} from 'react-native';
 import React from 'react';
 import {Text} from '../rneui';
 import {useNav} from '../../navigation/RootNavigation';
@@ -120,7 +120,8 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
             ) : (
               <Image
                 source={require('../../assets/app-images/emptyProfile.jpg')}
-                style={{width: 80, height: 80, borderRadius: 40}}
+                className="w-12 h-12 rounded-full"
+                style={styles.Image}
               />
             )}
           </View>
@@ -179,3 +180,11 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
     </TouchableOpacity>
   );
 };
+
+
+const styles = StyleSheet.create({
+  Image: {
+    borderWidth: 1,
+    borderColor: 'gray',
+  },
+});
