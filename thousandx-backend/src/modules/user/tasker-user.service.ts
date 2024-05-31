@@ -31,7 +31,16 @@ export class TaskerService {
         },
       )
       .exec();
-    return taskerDoc.map((d) => d.toJSON());
+
+    let taskerList: TaskerDocument[] = [];
+    taskerDoc.forEach((element) => {
+      try {
+        if (element.serviceCategory != undefined) taskerList.push(element);
+      } catch (error) {
+        console.log(error);
+      }
+    });
+    return taskerList.map((d) => d.toJSON());
   }
 
   async findTasker(category: string, location: string): Promise<any> {
