@@ -39,31 +39,32 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
   });
 
   return (
-    <View className="flex-1 bg-white">
-      <StatusBar
-        backgroundColor={Colors.PrimaryWhite}
-        barStyle={'dark-content'}
-      />
+    <View className="items-center justify-center flex-1 bg-white">
       <View
-        className="flex-grow"
+        className=""
         style={{marginHorizontal: RPW(6), marginVertical: RPH(20)}}>
         {/* Order details */}
         <View>
-          <View className="pb-8 flex-row justify-center">
-            <Icon name="circle-check" size={175} color={Colors.SecondaryBlue} />
+          <View className="flex-row justify-center pb-8">
+            <Icon
+              name="circle-check"
+              size={150}
+              color={Colors.SecondaryGreen}
+            />
           </View>
 
           <View className="flex-row justify-center">
             <Text className="text-lg font-medium">{t('Booked and Done!')}</Text>
           </View>
-          <View className="mb-5 flex-row justify-center">
+          <View className="flex-row justify-center mb-5">
             <Text className="my-3 text-primaryBlue">
               {t('Order Id : ')} {route.params.orderID}
             </Text>
           </View>
         </View>
-
-        {/* Apply button */}
+      </View>
+      {/* Apply button */}
+      <View className="absolute w-full px-5 bottom-5">
         <Button
           title={t('Done')}
           secondary
