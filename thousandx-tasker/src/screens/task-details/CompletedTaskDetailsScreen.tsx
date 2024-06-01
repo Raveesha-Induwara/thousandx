@@ -309,7 +309,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                 {booking.clientID.firstName} {booking.clientID.lastName}
               </Text>
 
-              {/* Client home town */}
+     
               {/* Client HomeTown */}
               <Text className="text-sm">
                 <AntDesign
@@ -344,6 +344,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                 onPress={() => {
                   navigation.navigate('ChatScreen', {
                     phone: booking.clientID.phone,
+                    name: booking.clientID.firstName + ' ' + booking.clientID.lastName,
                   });
                 }}>
                 <AntDesign

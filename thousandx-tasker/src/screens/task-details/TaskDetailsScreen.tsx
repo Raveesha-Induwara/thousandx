@@ -339,6 +339,8 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
               onPress={() => {
                 navigation.navigate('ChatScreen', {
                   phone: task.clientID.phone,
+                  name: task.clientID.firstName + ' ' + task.clientID.lastName,
+                  imageUrl: task.clientID.profilePic,
                 });
               }}>
               <AntDesign

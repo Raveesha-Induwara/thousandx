@@ -156,7 +156,9 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
 
           {/* Contact icons */}
           <View className="flex flex-row-reverse items-center flex-grow">
-            <TouchableOpacity className="m-2 " onPress={() => {
+            <TouchableOpacity
+              className="m-2 "
+              onPress={() => {
                 let phone = String(item.taskerID.phone);
                 let formattedPhoneNumber = `tel:${phone}`;
                 Linking.openURL(formattedPhoneNumber);
@@ -167,7 +169,15 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
                 style={{color: Colors.SecondaryBlue}}
               />
             </TouchableOpacity>
-            <TouchableOpacity className="m-2 mr-3" onPress={()=>navigation.navigate('ChatScreen',{phone:item.taskerID.phone})}>
+            <TouchableOpacity
+              className="m-2 mr-3"
+              onPress={() =>
+                navigation.navigate('ChatScreen', {
+                  phone: item.taskerID.phone,
+                  name: item.taskerID.firstName + ' ' + item.taskerID.lastName,
+                  imageUrl: item.taskerID.profilePic,
+                })
+              }>
               <AntDesign
                 name="message1"
                 size={22}
@@ -180,7 +190,6 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
     </TouchableOpacity>
   );
 };
-
 
 const styles = StyleSheet.create({
   Image: {

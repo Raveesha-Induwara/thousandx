@@ -246,7 +246,6 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
 
         <View className="flex-row py-4 border-b-2 border-gray-200">
           <View className="items-center justify-center p-2 basis-1/6">
-            
             {/* tasker profile photo  */}
             {booking.taskerID.profilePic ? (
               <Image
@@ -301,6 +300,11 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
               onPress={() => {
                 navigation.navigate('ChatScreen', {
                   phone: booking.taskerID.phone,
+                  name:
+                    booking.taskerID.firstName +
+                    ' ' +
+                    booking.taskerID.lastName,
+                  imageUrl: booking.taskerID.profilePic,
                 });
               }}>
               <AntDesign
