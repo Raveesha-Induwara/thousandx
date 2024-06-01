@@ -32,7 +32,7 @@ export type RootStackParamList = {
   Service_Filter: undefined;
   Setting: undefined;
   AddressFormScreen: undefined;
-  ChatScreen: {phone: string; name: string; imageUrl: string};
+  ChatScreen: {phone: string; name: string; imageUrl: any};
   ChatList: {phone: string};
   Review: undefined;
   RatingScreen: {bookingId: string; taskerId: string};
