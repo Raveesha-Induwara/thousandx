@@ -88,9 +88,7 @@ export const RootNavigator: React.FC = () => {
         <Stack.Screen
           name="LanguageSelectionScreen"
           component={LanguageSelectionScreen}
-          options={{title: t('Language'),
-            animation: 'slide_from_right'
-          }}
+          options={{title: t('Language'), animation: 'slide_from_right'}}
         />
         <Stack.Screen name="Splash" component={SplashScreen} />
         <Stack.Screen
