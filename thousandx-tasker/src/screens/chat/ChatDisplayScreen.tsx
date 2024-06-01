@@ -83,10 +83,14 @@ const ChatDisplayScreen = () => {
   }, [currentUser]);
 
   // Function to navigate to the chat screen
-  const navigateToChat = (otherUserId: string) => {
+  const navigateToChat = (item: ChatItem) => {
     navigation.navigate(
       'ChatScreen',
-      {phone: otherUserId}, // route to the chat screen to identify the relevant receiver,
+      {
+        phone: item.id,
+        name: usersInfo[item.id]?.name || item.id,
+        imageUrl: usersInfo[item.id]?.profilePic,
+      }, // route to the chat screen to identify the relevant receiver,header picture and name
     );
   };
 
@@ -180,7 +184,7 @@ const ChatDisplayScreen = () => {
   // Function to render each chat item as a card
   const renderChatItem = ({item}: {item: ChatItem}) => (
     <TouchableOpacity
-      onPress={() => navigateToChat(item.id)}
+      onPress={() => navigateToChat(item)}
       onLongPress={() => deleteChat(item.id)}>
       <View className="bg-primaryWhite p-2 mb-1 rounded-lg border-b-2 border-gray-200">
         <View className="flex-row items-center justify-between">

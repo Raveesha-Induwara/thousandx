@@ -153,9 +153,6 @@ export const RootNavigator: React.FC = () => {
         <Stack.Screen
           name="ChatScreen"
           component={ChatScreen}
-          options={{
-            title: t('Chat'),
-          }}
         />
         <Stack.Screen
           name="EditProfile"

@@ -78,14 +78,6 @@ const ChatDisplayScreen = () => {
     });
   }, [currentUser]);
 
-  // Function to navigate to the chat screen
-  const navigateToChat = (otherUserId: string) => {
-    navigation.navigate(
-      'ChatScreen',
-      {phone: otherUserId}, // route to the chat screen to identify the relevant receiver,
-    );
-  };
-
   // Function to delete a chat
   const deleteChat = (otherUserId: string) => {
     // Show alert confirmation before deleting the chat
@@ -174,11 +166,21 @@ const ChatDisplayScreen = () => {
       return messageTime.format('YYYY-MM-DD'); // e.g., "2024-05-31"
     }
   };
-
+  // Function to navigate to the chat screen
+  const navigateToChat = (item: ChatItem) => {
+    navigation.navigate(
+      'ChatScreen',
+      {
+        phone: item.id,
+        name: usersInfo[item.id]?.name || item.id,
+        imageUrl: usersInfo[item.id]?.profilePic,
+      }, // route to the chat screen to identify the relevant receiver,header picture and name
+    );
+  };
   // Function to render each chat item as a card
   const renderChatItem = ({item}: {item: ChatItem}) => (
     <TouchableOpacity
-      onPress={() => navigateToChat(item.id)}
+      onPress={() => navigateToChat(item)}
       onLongPress={() => deleteChat(item.id)}>
       <View className="p-2 mb-1 border-b-2 border-gray-200 rounded-lg bg-primaryWhite">
         <View className="flex-row items-center justify-between">

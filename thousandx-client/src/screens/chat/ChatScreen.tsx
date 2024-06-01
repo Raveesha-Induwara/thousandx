@@ -1,10 +1,12 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useLayoutEffect} from 'react';
 import {
   View,
   StatusBar,
   ActivityIndicator,
   Alert,
   TouchableOpacity,
+  Image,
+  Text,
 } from 'react-native';
 import {GiftedChat, IMessage, Actions} from 'react-native-gifted-chat';
 import {initializeApp} from 'firebase/app';
@@ -22,6 +24,7 @@ import {useUser} from '@sezenta/react-native-connection';
 import {Colors} from '../../utils/Colors';
 import firebaseConfig from './firebaseConfig';
 import Icon from 'react-native-vector-icons/AntDesign';
+import {useNavigation} from '@react-navigation/native';
 
 // Initialize Firebase
 const firebaseApp = initializeApp(firebaseConfig);
@@ -33,7 +36,31 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
   const {t} = useTranslation();
   const [messages, setMessages] = useState<IMessage[]>([]);
   const [loading, setLoading] = useState(true);
-
+  const {name, imageUrl} = route.params;
+  const navigation = useNavigation();
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      title: name, // Set the title of the screen to the name of the chat partner
+      // eslint-disable-next-line react/no-unstable-nested-components
+      headerTitle: () => (
+        //containing profile image and name
+        <View className="flex-row items-center ">
+          <Image
+            source={
+              imageUrl === 'undefined'
+                ? require('../../assets/app-images/emptyProfile.jpg')
+                : {uri: imageUrl}
+            }
+            className="rounded-full w-12 h-12"
+          />
+          {/* Name */}
+          <View className="flex-1 ml-3">
+            <Text className="font-medium text-secondaryBlack">{name}</Text>
+          </View>
+        </View>
+      ),
+    });
+  }, [navigation, name, imageUrl]);
   useEffect(() => {
     const chatId1 = `${currentUser.phone}/${otherUser}`;
     const chatId2 = `${otherUser}/${currentUser.phone}`;

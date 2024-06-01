@@ -8,7 +8,7 @@ export type RootStackParamList = {
     invoice_id: string;
     bookingStatus: string;
   };
-  ChatScreen: {phone: string};
+  ChatScreen: {phone: string; name: string; imageUrl: string};
   ChatList: {phone: string};
   Tab: undefined;
   TaskHistory: undefined;

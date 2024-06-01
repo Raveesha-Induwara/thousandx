@@ -244,13 +244,7 @@ export const RootNavigator: React.FC = () => {
             animation: 'slide_from_right',
           }}
         />
-        <Stack.Screen
-          name="ChatScreen"
-          component={ChatScreen}
-          options={{
-            title: t('Chat'),
-          }}
-        />
+        <Stack.Screen name="ChatScreen" component={ChatScreen} />
         <Stack.Screen
           name="TaskerProfile"
           component={TaskerProfileScreen}
