@@ -8,7 +8,7 @@ import {
   Text,
   Image,
 } from 'react-native';
-import {GiftedChat, IMessage, Actions} from 'react-native-gifted-chat';
+import {GiftedChat, IMessage, Actions, Bubble} from 'react-native-gifted-chat';
 import {initializeApp} from 'firebase/app';
 import {getDatabase, ref, onValue, push, off, get} from 'firebase/database';
 import {
@@ -209,7 +209,7 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
     });
   };
 
-  //lunch camera should be applied as selection not yet added
+  // *lunch camera should be applied as selection not yet added
   const takePhoto = async () => {
     console.log('Opening camera...');
     launchCamera({mediaType: 'photo', quality: 0.7}, response => {
@@ -248,6 +248,22 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
       )}
     />
   );
+  // ! Their was left margin come by default to remove it added this bubble property and change left margin
+  const renderBubble = (props: any) => {
+    return (
+      <Bubble
+        {...props}
+        wrapperStyle={{
+          left: {
+            marginLeft: -35, // * Adjust this value to increase space from the left margin
+          },
+          right: {
+            marginRight: 0, // * Adjust this value if you need to change the right margin as well
+          },
+        }}
+      />
+    );
+  };
 
   if (loading) {
     return (
@@ -272,6 +288,8 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
         alwaysShowSend={true}
         isTyping={true}
         renderActions={renderActions}
+        renderBubble={renderBubble} // * left margin removed
+        scrollToBottom={true}
       />
     </View>
   );

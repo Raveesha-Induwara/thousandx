@@ -8,7 +8,7 @@ import {
   Image,
   Text,
 } from 'react-native';
-import {GiftedChat, IMessage, Actions} from 'react-native-gifted-chat';
+import {GiftedChat, IMessage, Actions, Bubble} from 'react-native-gifted-chat';
 import {initializeApp} from 'firebase/app';
 import {getDatabase, ref, onValue, push, off, get} from 'firebase/database';
 import {
@@ -249,6 +249,23 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
     />
   );
 
+  // ! Their was left margin come by default to remove it added this bubble property and change left margin
+  const renderBubble = (props: any) => {
+    return (
+      <Bubble
+        {...props}
+        wrapperStyle={{
+          left: {
+            marginLeft: -35, // * Adjust this value to increase space from the left margin
+          },
+          right: {
+            marginRight: 0, // * Adjust this value if you need to change the right margin as well
+          },
+        }}
+      />
+    );
+  };
+
   if (loading) {
     return (
       <View className="flex-1 justify-center bg-primaryWhite items-center">
@@ -271,8 +288,9 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
         }}
         placeholder={t('Type your message')}
         alwaysShowSend={true}
-        isTyping={true}
         renderActions={renderActions}
+        renderBubble={renderBubble} // * left margin removed
+        scrollToBottom={true}
       />
     </View>
   );
