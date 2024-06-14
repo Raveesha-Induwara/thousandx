@@ -48,7 +48,7 @@ const AddressDisplayScreen = () => {
     } catch (e) {
       console.log('Error ', e);
     }
-  }, [connection, user.phone]);
+  }, [connection, user._id]);
 
   // Fetch data
   useFocusEffect(
@@ -58,17 +58,17 @@ const AddressDisplayScreen = () => {
   );
 
   // Delete address
-  const deleteAddress = async () => {
+  const deleteAddress = useCallback(async () => {
     console.log('IndexNo A', index);
     try {
-      await connection.delete(`client/address/${user.phone}/${index}`);
+      await connection.delete(`client/address/${user._id}/${index}`);
     } catch (e) {
       Alert.alert('Not Deleted');
       console.log('Error ', e);
     } finally {
       fetchDataFromDB();
     }
-  };
+  }, [connection, fetchDataFromDB, index, user._id]);
 
   // Delete address function
   function handleDeleteAddress(indexNo: number) {
@@ -88,6 +88,7 @@ const AddressDisplayScreen = () => {
     ]);
     return true;
   }
+
   if (isLoading) {
     return (
       <View className="justify-center flex-1 bg-primaryWhite">
@@ -102,7 +103,6 @@ const AddressDisplayScreen = () => {
             marginHorizontal: RPW(8),
           }}>
           <View className="py-8 ">
-            <View></View>
             {/* Add Address Button */}
             <View className="">
               <Button
@@ -141,7 +141,6 @@ const AddressDisplayScreen = () => {
                           size={24}
                           color="red"
                           onPress={() => {
-                            console.log(indexNo);
                             handleDeleteAddress(indexNo);
                           }}
                         />

@@ -114,6 +114,8 @@ export const TaskLabel: React.FC<{item: task}> = ({item}) => {
               onPress={() => {
                 navigation.navigate('ChatScreen', {
                   phone: item.clientID.phone,
+                  name: item.clientID.firstName + ' ' + item.clientID.lastName,
+                  imageUrl: item.clientID.profilePic,
                 });
               }}>
               <AntDesign
@@ -129,7 +131,7 @@ export const TaskLabel: React.FC<{item: task}> = ({item}) => {
           <View className="px-2 basis-1/6" />
 
           {/* Booking Details */}
-          <View className="justify-center ml-1 mt-2 text-left basis-5/6">
+          <View className="justify-center mt-2 ml-1 text-left basis-5/6">
             {/* <Text className="text-base font-semibold text-secondaryBlack">
               {' '}
               {user.serviceCategory},{user.subServiceCategory}

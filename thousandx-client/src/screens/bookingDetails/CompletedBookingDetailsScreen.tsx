@@ -21,7 +21,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import {useConnection} from '@sezenta/react-native-connection';
 import {Button} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
-import { useMasterData } from '../../common/MasterData';
+import {useMasterData} from '../../common/MasterData';
 //import {useMasterData} from '../../common/MasterData';
 
 // interface Booking {
@@ -314,24 +314,28 @@ export const CompletedBookingDetailsScreen: Screen<
           {/* Tasker Detail Label */}
 
           <View className="flex-row py-4 border-b-2 border-gray-200">
-            <TouchableOpacity onPress={()=>navigation.navigate('TaskerProfile',{taskerID:booking.taskerID._id})}>
-            <View className="items-center justify-center p-2 basis-1/6">
-              {/* tasker profile photo  */}
-              {booking.taskerID.profilePic ? (
-                <Image
-                  source={{uri: booking.taskerID.profilePic}}
-                  className="w-12 h-12 rounded-full"
-                />
-              ) : (
-                <Image
-                  source={require('../../assets/app-images/emptyProfile.jpg')}
-                  className="w-12 h-12 rounded-full"
-                  style={styles.Image}
-                />
-              )}
-            </View>
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate('TaskerProfile', {
+                  taskerID: booking.taskerID._id,
+                })
+              }>
+              <View className="items-center justify-center p-2 basis-1/6">
+                {/* tasker profile photo  */}
+                {booking.taskerID.profilePic ? (
+                  <Image
+                    source={{uri: booking.taskerID.profilePic}}
+                    className="w-12 h-12 rounded-full"
+                  />
+                ) : (
+                  <Image
+                    source={require('../../assets/app-images/emptyProfile.jpg')}
+                    className="w-12 h-12 rounded-full"
+                    style={styles.Image}
+                  />
+                )}
+              </View>
             </TouchableOpacity>
-          
 
             <View className="justify-center text-left basis-3/6">
               <Text className="text-sm  mb-[5px] text-SecondaryGrey">
@@ -372,6 +376,11 @@ export const CompletedBookingDetailsScreen: Screen<
                 onPress={() => {
                   navigation.navigate('ChatScreen', {
                     phone: booking.taskerID.phone,
+                    name:
+                      booking.taskerID.firstName +
+                      ' ' +
+                      booking.taskerID.lastName,
+                    imageUrl: booking.taskerID.profilePic,
                   });
                 }}>
                 <AntDesign
