@@ -6,9 +6,8 @@ import {
   StatusBar,
   TouchableOpacity,
   ActivityIndicator,
-  BackHandler,
 } from 'react-native';
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import {Text, Image} from '../../components/rneui';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useTranslation} from 'react-i18next';
@@ -18,7 +17,6 @@ import {Colors} from '../../utils/Colors';
 import {useNav} from '../../navigation/RootNavigation';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useMasterData} from '../../common/MasterData';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useFocusEffect} from '@react-navigation/native';
 
 // Get screen dimension
@@ -89,19 +87,17 @@ export const ProfileScreen = () => {
     useCallback(() => {
       getAvgRate();
       fetchDataFromDB();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [fetchDataFromDB]),
   );
 
-  // clear app data and local storage
-  const clearAppData = async function () {
+  // Logout function
+  const logOut = async function () {
     try {
-      const keys = await AsyncStorage.getAllKeys();
-      await AsyncStorage.multiRemove(keys);
-      await AsyncStorage.clear();
+      connection.logout();
+      navigation.navigate('OnBoarding');
     } catch (error) {
       console.error('Error clearing app data.');
-    } finally {
-      BackHandler.exitApp();
     }
   };
 
@@ -366,7 +362,7 @@ export const ProfileScreen = () => {
             {/* Log out */}
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5"
-              onPress={clearAppData}>
+              onPress={logOut}>
               <View className="w-9 items-center">
                 <Icon
                   name="arrow-right-from-bracket"

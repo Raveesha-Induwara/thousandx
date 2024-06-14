@@ -1,11 +1,4 @@
-import {
-  ActivityIndicator,
-  BackHandler,
-  Image,
-  StatusBar,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {ActivityIndicator, Image, TouchableOpacity, View} from 'react-native';
 import {Text} from '../../components/rneui';
 import React, {useCallback, useState} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
@@ -16,7 +9,6 @@ import {useTranslation} from 'react-i18next';
 import {useNav} from '../../navigation/RootNavigation';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {t} from 'i18next';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useBottomTabBarHeight} from '@react-navigation/bottom-tabs';
 
 // Define the props for profile navigation item
@@ -98,16 +90,13 @@ const Profile = () => {
     }, [fetchDataFromDB]),
   );
 
-  // clear app data and local storage
+  // Logout Function
   const clearAppData = async function () {
     try {
-      const keys = await AsyncStorage.getAllKeys();
-      await AsyncStorage.multiRemove(keys);
-      await AsyncStorage.clear();
+      connection.logout();
+      navigation.navigate('OnBoarding');
     } catch (error) {
       console.error('Error clearing app data.');
-    } finally {
-      BackHandler.exitApp();
     }
   };
 
