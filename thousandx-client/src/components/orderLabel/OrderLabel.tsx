@@ -12,7 +12,7 @@ import {useMasterData} from '../../common/MasterData';
 interface Booking {
   _id: string;
   bookingID: string;
-  taskerID: {
+  taskerID?: {
     _id: string;
     phone: string;
     firstName: string;
@@ -55,7 +55,6 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
           navigation.navigate('BookingDetails', {bookingId: item._id});
         else if (item.status === 'completed')
           navigation.navigate('CompletedBookingDetails', {bookingId: item._id});
-        else console.log('Cancelled Booking');
       }}>
       <View className="p-4 mx-2 my-2 border border-gray-400 rounded-md shadow-sm">
         <View className="flex-row ">
@@ -85,8 +84,8 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
           <View className="justify-center text-left basis-5/6">
             <Text className="text-base font-semibold text-secondaryBlack">
               {' '}
-              {getMasterDataValue(item.taskerID.serviceCategory)},{' '}
-              {getMasterDataValue(item.taskerID.subServiceCategory)}
+              {getMasterDataValue(item.taskerID?.serviceCategory)},{' '}
+              {getMasterDataValue(item.taskerID?.subServiceCategory)}
             </Text>
             <Text className="text-[13px] text-primaryGrey">
               {' '}
@@ -107,9 +106,9 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
           {/* Tasker Detail Label */}
           <View className="items-center justify-center p-2 basis-1/6">
             {/* tasker profile photo  */}
-            {item.taskerID.profilePic ? (
+            {item.taskerID?.profilePic ? (
               <Image
-                source={{uri: item.taskerID.profilePic}}
+                source={{uri: item.taskerID?.profilePic}}
                 style={{
                   width: '100%',
                   height: 'auto',
@@ -129,7 +128,7 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
           <View className="justify-center text-left ">
             <Text className="text-sm  mb-[5px] text-SecondaryGrey">
               {' '}
-              {item.taskerID.firstName} {item.taskerID.lastName}
+              {item.taskerID?.firstName} {item.taskerID?.lastName}
             </Text>
 
             {/* Tasker Ratings */}
@@ -146,10 +145,10 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
               />
               <Text className="font-bold text-yellow-500">
                 {' '}
-                {item.taskerID.averageRate.toFixed(1)}{' '}
+                {item.taskerID?.averageRate.toFixed(1)}{' '}
               </Text>
               <Text className="text-xs ">
-                ({item.taskerID.noOfReviews} Reviews)
+                ({item.taskerID?.noOfReviews} Reviews)
               </Text>
             </Text>
           </View>
@@ -159,7 +158,7 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
             <TouchableOpacity
               className="m-2 "
               onPress={() => {
-                let phone = String(item.taskerID.phone);
+                let phone = String(item.taskerID?.phone);
                 let formattedPhoneNumber = `tel:${phone}`;
                 Linking.openURL(formattedPhoneNumber);
               }}>
@@ -171,13 +170,16 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
             </TouchableOpacity>
             <TouchableOpacity
               className="m-2 mr-3"
-              onPress={() =>
-                navigation.navigate('ChatScreen', {
-                  phone: item.taskerID.phone,
-                  name: item.taskerID.firstName + ' ' + item.taskerID.lastName,
-                  imageUrl: item.taskerID.profilePic,
-                })
-              }>
+              onPress={() => {
+                if (item.taskerID?.phone) {
+                  navigation.navigate('ChatScreen', {
+                    phone: item.taskerID.phone,
+                    name:
+                      item.taskerID.firstName + ' ' + item.taskerID.lastName,
+                    imageUrl: item.taskerID?.profilePic,
+                  });
+                }
+              }}>
               <AntDesign
                 name="message1"
                 size={22}
