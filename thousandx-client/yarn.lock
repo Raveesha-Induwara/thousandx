@@ -3379,9 +3379,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-navigation/material-top-tabs@npm:^6.6.12":
-  version: 6.6.12
-  resolution: "@react-navigation/material-top-tabs@npm:6.6.12"
+"@react-navigation/material-top-tabs@npm:^6.6.13":
+  version: 6.6.13
+  resolution: "@react-navigation/material-top-tabs@npm:6.6.13"
   dependencies:
     color: "npm:^4.2.3"
     warn-once: "npm:^0.1.0"
@@ -3391,7 +3391,7 @@ __metadata:
     react-native: "*"
     react-native-pager-view: ">= 4.0.0"
     react-native-tab-view: ">= 3.0.0"
-  checksum: 305a1555296ed084f667a04be56602e41234874b7d09a57ac641fc9da01b8a7026e7a3c35198a8035c672c0d863973afa314038b04f4e0129e5c44ff2eea4edc
+  checksum: 3e7ecd4a90009038977ec032f08bb92fde635099beefb90147479ba298388cb8e63fe822c13f56a3f2bdd3520d949dc005f2515ecef157f8830615547ccef6cf
   languageName: node
   linkType: hard
 
@@ -10118,13 +10118,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-pager-view@npm:^6.2.3":
-  version: 6.2.3
-  resolution: "react-native-pager-view@npm:6.2.3"
+"react-native-pager-view@npm:^6.3.1":
+  version: 6.3.1
+  resolution: "react-native-pager-view@npm:6.3.1"
   peerDependencies:
     react: "*"
     react-native: "*"
-  checksum: a530fc1f967c2fc70c9d5409352ecf3a1d95028ff6016bfae74c52d3168f43b178a9c6bb3e924e3d6cc71e6a842f412da9445f9b4c54b2e80b0a314d284c56f9
+  checksum: eecdf17d91545390222eaafb13e722bf9e53cf9835bd84e9dd4d5f73890cc8425cef7c38471f86959f0faafda8c3ce12ffcd9b39194070419b93dcc4ec60af15
   languageName: node
   linkType: hard
 
@@ -11655,7 +11655,7 @@ __metadata:
     "@react-native/metro-config": "npm:^0.73.2"
     "@react-native/typescript-config": "npm:^0.73.1"
     "@react-navigation/bottom-tabs": "npm:^6.5.11"
-    "@react-navigation/material-top-tabs": "npm:^6.6.12"
+    "@react-navigation/material-top-tabs": "npm:^6.6.13"
     "@react-navigation/native": "npm:^6.1.10"
     "@react-navigation/native-stack": "npm:^6.9.17"
     "@rneui/base": "npm:^4.0.0-rc.8"
@@ -11700,7 +11700,7 @@ __metadata:
     react-native-image-picker: "npm:^7.1.2"
     react-native-maps: "npm:^1.10.3"
     react-native-onboarding-swiper: "npm:^1.2.0"
-    react-native-pager-view: "npm:^6.2.3"
+    react-native-pager-view: "npm:^6.3.1"
     react-native-reanimated: "npm:^3.7.0"
     react-native-safe-area-context: "npm:^4.9.0"
     react-native-screens: "npm:^3.29.0"

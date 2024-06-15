@@ -77,10 +77,7 @@ export const TabNavigator = () => {
         component={BookingsScreen}
         options={{
           headerShown: true,
-          headerShadowVisible: true,
-          tabBarLabel: t('Bookings'),
-          headerTitleAlign: 'center',
-          headerTitleStyle: {fontSize: 22, fontWeight: '500'},
+          headerShadowVisible: false,
         }}
       />
       <Tab.Screen

@@ -10,10 +10,13 @@ import {
 import {ScrollView, Text, Button} from '../../components/rneui';
 import {useCallback, useState} from 'react';
 import {OrderLabel} from '../../components/orderLabel/OrderLabel';
-import {useFocusEffect} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useTranslation} from 'react-i18next';
 import {useNav} from '../../navigation/RootNavigation';
+import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
+
+const Tab = createMaterialTopTabNavigator();
 
 interface Booking {
   _id: string;
@@ -49,44 +52,77 @@ interface Booking {
 
 export const BookingsScreen: React.FC = () => {
   const {t} = useTranslation();
-  const [acceptedBookings, setAcceptedBookings] = useState<Booking[]>([]);
-  const [pendingBookings, setPendingBookings] = useState<Booking[]>([]);
+
+  const navigation = useNav();
+  const headerNavigation = useNavigation();
+
+  headerNavigation.setOptions({
+    headerTitle: () => (
+      <View className="flex-row items-center justify-end w-full">
+        <View className="my-2">
+          {/* History view button */}
+          <Button
+            title={t('History')}
+            onPress={() => {
+              navigation.navigate('BookingsHistory');
+            }}
+            size="sm"
+          />
+        </View>
+      </View>
+    ),
+  });
+
+  return (
+    <Tab.Navigator
+      initialRouteName="Ongoing"
+      screenOptions={{
+        tabBarLabelStyle: {
+          fontFamily: 'Poppins',
+          fontWeight: '500',
+          fontSize: 16,
+          letterSpacing: 0.5,
+          textTransform: 'none',
+        },
+        tabBarPressOpacity: 0,
+        tabBarPressColor: Colors.PrimaryWhite,
+      }}>
+      <Tab.Screen name="Ongoing" component={Ongoing} />
+      <Tab.Screen name="Pending" component={Pending} />
+    </Tab.Navigator>
+  );
+};
+
+// Ongoing Booking List(Accepted)
+
+const Ongoing: React.FC = () => {
   const user = useUser();
   const connection = useConnection();
   const [isLoading, setLoading] = useState<boolean>(true);
+  const {t} = useTranslation();
+  const [acceptedBookings, setAcceptedBookings] = useState<Booking[]>([]);
   const [refreshing, setRefreshing] = useState(false);
-
-  const navigation = useNav();
 
   //fetch Data From MongoDB
   useFocusEffect(
     useCallback(() => {
       const fetchData = async () => {
-        //setLoading(true);
         try {
           const resAccepted = await connection.get(
             `bookings/ongoing/client/accepted/${user._id}`,
           );
-
-          const resPending = await connection.get(
-            `bookings/ongoing/client/pending/${user._id}`,
-          );
           setAcceptedBookings(resAccepted.data);
-          setPendingBookings(resPending.data);
-          setLoading(false);
+          setRefreshing(false);
         } catch (error) {
-          console.log('Error', error);
-          Alert.alert('Error', 'Something went wrong');
+          Alert.alert(
+            'Network Error',
+            'It seems you are not connected to the internet. Please check your connection and try again.',
+          );
         }
-        // finally {
-        //   setLoading(false);
-        // }
       };
       fetchData();
     }, [connection, user._id]),
   );
-
-  //Refreshing the screen
 
   const onRefresh = useCallback(() => {
     setRefreshing(true);
@@ -95,20 +131,14 @@ export const BookingsScreen: React.FC = () => {
         const resAccepted = await connection.get(
           `bookings/ongoing/client/accepted/${user._id}`,
         );
-
-        const resPending = await connection.get(
-          `bookings/ongoing/client/pending/${user._id}`,
-        );
         setAcceptedBookings(resAccepted.data);
-        setPendingBookings(resPending.data);
         setRefreshing(false);
       } catch (error) {
-        console.log('Error', error);
-        Alert.alert('Error', 'Something went wrong');
+        Alert.alert(
+          'Network Error',
+          'It seems you are not connected to the internet. Please check your connection and try again.',
+        );
       }
-      // finally {
-      //   setLoading(false);
-      // }
     };
     fetchData();
 
@@ -126,22 +156,7 @@ export const BookingsScreen: React.FC = () => {
       }>
       <View className="flex-1 px-5 bg-primaryWhite">
         {/* Upcoming Bookings section */}
-        <View className="pb-10 mt-5">
-          <View className="flex-row items-center justify-between mb-2">
-            <Text className="text-base font-semibold text-secondaryBlack">
-              Upcoming
-            </Text>
-
-            {/* History view button */}
-            <Button
-              title={t('History')}
-              onPress={() => {
-                navigation.navigate('BookingsHistory');
-              }}
-              size="sm"
-              secondary
-            />
-          </View>
+        <View className="pb-20 mt-5">
           {acceptedBookings.length === 0 && isLoading === false ? (
             <View>
               <Text className="mt-2 text-sm text-center text-primaryGrey">
@@ -163,12 +178,74 @@ export const BookingsScreen: React.FC = () => {
             }}
           />
         </View>
+      </View>
+    </ScrollView>
+  );
+};
 
+//Pending Booking list (Not Accepted)
+const Pending: React.FC = () => {
+  const user = useUser();
+  const connection = useConnection();
+  const [isLoading, setLoading] = useState<boolean>(true);
+  const {t} = useTranslation();
+  const [pendingBookings, setPendingBookings] = useState<Booking[]>([]);
+  const [refreshing, setRefreshing] = useState(false);
+
+  //fetch Data From MongoDB
+  useFocusEffect(
+    useCallback(() => {
+      const fetchData = async () => {
+        try {
+          const resPending = await connection.get(
+            `bookings/ongoing/client/pending/${user._id}`,
+          );
+          setPendingBookings(resPending.data);
+          setRefreshing(false);
+        } catch (error) {
+          Alert.alert(
+            'Network Error',
+            'It seems you are not connected to the internet. Please check your connection and try again.',
+          );
+        }
+      };
+      fetchData();
+    }, [connection, user._id]),
+  );
+
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    const fetchData = async () => {
+      try {
+        const resPending = await connection.get(
+          `bookings/ongoing/client/pending/${user._id}`,
+        );
+        setPendingBookings(resPending.data);
+        setRefreshing(false);
+      } catch (error) {
+        Alert.alert(
+          'Network Error',
+          'It seems you are not connected to the internet. Please check your connection and try again.',
+        );
+      }
+    };
+    fetchData();
+
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 2000);
+  }, [connection, user._id]);
+
+  return (
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      showsHorizontalScrollIndicator={false}
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+      }>
+      <View className="flex-1 px-5 bg-primaryWhite">
         {/* Pending Booking Section */}
-        <View className="pb-20 ">
-          <Text className="mb-2 text-base font-semibold text-secondaryBlack">
-            Pending
-          </Text>
+        <View className="pb-20 mt-5">
           {pendingBookings.length === 0 && isLoading === false ? (
             <View>
               <Text className="mt-2 text-sm text-center text-primaryGrey">

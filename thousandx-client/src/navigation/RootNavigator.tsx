@@ -190,7 +190,8 @@ export const RootNavigator: React.FC = () => {
           component={BookingsHistoryScreen}
           options={{
             animation: 'slide_from_right',
-            title: t('History'),
+            headerShown: true,
+            headerShadowVisible: false,
           }}
         />
         <Stack.Screen
@@ -199,6 +200,7 @@ export const RootNavigator: React.FC = () => {
           options={{
             title: t('Date & Time'),
             animation: 'slide_from_right',
+            headerShadowVisible: false,
           }}
         />
 
