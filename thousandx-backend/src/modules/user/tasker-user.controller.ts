@@ -52,14 +52,6 @@ export class TaskerController {
     return this.taskerService.getProfileURL(phone);
   }
 
-  // @Post()
-  // @ApiOperation({ summary: "Create a new tasker" })
-  // @ApiCreatedResponse({ description: "Created user object as response" })
-  // @ApiBadRequestResponse({ description: "User cannot register. Try again!" })
-  // async createUser(@Body() createTaskerDto: CreateTaskerDto) {
-  //   return this.taskerService.createUser(createTaskerDto);
-  // }
-
   @Patch(":id")
   @ApiOperation({ summary: "Update tasker details" })
   async updatedTasker(

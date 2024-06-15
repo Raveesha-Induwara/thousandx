@@ -15,7 +15,10 @@ import Utils from "../../common/Utils";
 import { UserType } from "../../enums/user-type.enum";
 import { OtpType } from "../../enums/otp-type.enum";
 import { AuthService } from "./auth.service";
-import { Tasker, TaskerDocument } from "../db-module/schemas/tasker-user.schema";
+import {
+  Tasker,
+  TaskerDocument,
+} from "../db-module/schemas/tasker-user.schema";
 
 @Injectable()
 export class AuthTaskerService {
@@ -78,7 +81,7 @@ export class AuthTaskerService {
     return { status: "Success", message: "OTP sent successfully" };
   }
 
-  async signUp(request: LoginRequestDto): Promise<LoginResponseDto> {
+  async signUp(request: LoginRequestDto): Promise<string> {
     const { phone, otp } = request;
     const fiveMinutesBeforeNow = Date.now() - 1000 * 60 * 5;
     const otpDocument = await this.otpModel.findOne({
@@ -102,19 +105,8 @@ export class AuthTaskerService {
       });
     }
 
-    const newUser: Tasker = {
-      _id: uuid(),
-      phone,
-      status: ActiveStatus.Active,
-    };
-
-    await this.taskerUserModel.create(newUser);
     await this.otpModel.deleteOne({ _id: otpDocument._id }).exec();
-    return {
-      tokens: await this.authService.createTokens(newUser, UserType.ServiceProvider),
-      user: newUser,
-      status: "SUCCESS",
-    };
+    return "SUCCESS";
   }
 
   async login(request: LoginRequestDto): Promise<LoginResponseDto> {
@@ -145,8 +137,30 @@ export class AuthTaskerService {
 
     await this.otpModel.deleteOne({ _id: otpDocument._id }).exec();
     return {
-      tokens: await this.authService.createTokens(user, UserType.ServiceProvider),
+      tokens: await this.authService.createTokens(
+        user,
+        UserType.ServiceProvider,
+      ),
       user,
+      status: "SUCCESS",
+    };
+  }
+
+  // Create a new tasker profile
+  async createTasker(phone: string): Promise<LoginResponseDto> {
+    const newUser: Tasker = {
+      _id: uuid(),
+      phone,
+      status: ActiveStatus.Active,
+    };
+
+    await this.taskerUserModel.create(newUser);
+    return {
+      tokens: await this.authService.createTokens(
+        newUser,
+        UserType.ServiceProvider,
+      ),
+      user: newUser,
       status: "SUCCESS",
     };
   }

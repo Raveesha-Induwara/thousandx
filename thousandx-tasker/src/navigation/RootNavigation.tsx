@@ -19,11 +19,11 @@ export type RootStackParamList = {
   Welcome: undefined;
   SignIn: undefined;
   SignUp: undefined;
-  SelectRole: undefined;
-  // Profile: {role: 'individual' | 'business'};
+  SignUpComplete: {details: any};
+  SelectRole: {phone: string};
   IndividualServiceDetails: undefined;
   BusinessServiceDetails: undefined;
-  SignUpForm: {role: 'individual' | 'business'};
+  SignUpForm: {role: 'individual' | 'business'; phone: string};
   Verification: {phone: string; mode: 'login' | 'signup'};
   EditProfile: undefined;
   FinancialDetails: undefined;

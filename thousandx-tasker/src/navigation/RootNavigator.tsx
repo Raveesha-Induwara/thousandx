@@ -28,6 +28,7 @@ import {BusinessServiceDetailsScreen} from '../screens/profile/BusinessServiceDe
 import {TaskDetailsScreen} from '../screens/task-details/TaskDetailsScreen';
 import {TaskHistoryScreen} from '../screens/tasks/TaskHistoryScreen';
 import {CompletedTaskDetailsScreen} from '../screens/task-details/CompletedTaskDetailsScreen';
+import {SignUpComplete} from '../screens/signup/SignUpComplete';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -108,6 +109,14 @@ export const RootNavigator: React.FC = () => {
           }}
         />
         <Stack.Screen
+          name="SignUpComplete"
+          component={SignUpComplete}
+          options={{
+            title: 'SignUp Form',
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
           name="Verification"
           component={VerificationScreen}
           options={{
@@ -150,10 +159,7 @@ export const RootNavigator: React.FC = () => {
           }}
         />
 
-        <Stack.Screen
-          name="ChatScreen"
-          component={ChatScreen}
-        />
+        <Stack.Screen name="ChatScreen" component={ChatScreen} />
         <Stack.Screen
           name="EditProfile"
           component={EditProfileScreen}
