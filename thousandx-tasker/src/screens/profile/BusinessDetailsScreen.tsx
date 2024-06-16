@@ -26,29 +26,29 @@ const RPW = (percentage: number) => {
   return (percentage / 100) * screenWidth;
 };
 
-export const EditProfileScreen: Screen<'EditProfile'> = () => {
+export const BusinessDetailsScreen: Screen<'BusinessDetails'> = () => {
   const user = useUser();
   const [form] = Form.useForm();
   const {t} = useTranslation();
   const navigation = useNav();
   const connection = useConnection();
-  //const [details, setDetails] = useState();
-  const [loading, setLoading] = useState<boolean>(false); // Loading state
-  const [isLoading, setIsLoading] = useState<boolean>(true); // Loading state for initial data fetch
+  const [loading, setLoading] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [image, setImage] = useState<string>();
   const [details, setDetails] = useState({
     firstName: '',
-    lastName: '',
-    NIC: '',
-    homeTown: '',
+    businessRegNo: '',
     email: '',
+    address: '',
+    district: '',
+    homeTown: '',
   });
 
   // Get user details from the database
   useEffect(() => {
     try {
       //Get the current saved profile pic if available
-      const res = connection.get(`tasker/personal_details/${user._id}`);
+      const res = connection.get(`tasker/business_details/${user._id}`);
       res.then(response => {
         setImage(response.data.profilePic); //set image to the database saved s3 image url
         setDetails(response.data);
@@ -130,6 +130,7 @@ export const EditProfileScreen: Screen<'EditProfile'> = () => {
         className="flex bg-primaryWhite"
         keyboardShouldPersistTaps={'handled'}
         showsVerticalScrollIndicator={false}
+        contentContainerStyle={{paddingBottom: RPW(60)}}
         style={{paddingHorizontal: RPW(6)}}>
         <KeyboardAvoidingView>
           <View className="mt-6 items-center justify-center flex-1 ">
@@ -170,47 +171,45 @@ export const EditProfileScreen: Screen<'EditProfile'> = () => {
             <Form
               form={form}
               initialValues={{
-                firstName: details.firstName,
-                lastName: details.lastName,
-                nic: details.NIC,
-                city: details.homeTown,
+                business_name: details.firstName,
+                reg_no: details.businessRegNo,
                 email: details.email,
+                address: details.address,
+                district: details.district,
+                city: details.homeTown,
               }}
               onFinish={submit}>
               <Form.Items
                 schema={[
                   {
-                    id: 'firstName',
+                    id: 'business_name',
                     type: 'string',
-                    name: t('First Name'),
+                    name: t('Business Name'),
                     props: {
-                      placeholder: t('First Name'),
+                      placeholder: t('Business Name'),
                     },
                     options: {
                       rules: [
-                        {required: true, message: t('First Name is required')},
+                        {
+                          required: true,
+                          message: t('Business name is required'),
+                        },
                       ],
                     },
                   },
                   {
-                    id: 'lastName',
-                    type: 'string',
-                    name: t('Last Name'),
-                    props: {placeholder: t('Last Name')},
-                    options: {
-                      rules: [
-                        {required: true, message: t('Last Name is required')},
-                      ],
-                    },
-                  },
-                  {
-                    id: 'nic',
+                    id: 'reg_no',
                     type: 'text',
-                    name: t('NIC number'),
-                    props: {placeholder: t('NIC number')},
+                    name: t('Business Registration Number'),
+                    props: {placeholder: t('Registration No')},
                     options: {
                       rules: [
-                        {required: true, message: t('NIC number is required')},
+                        {
+                          required: true,
+                          message: t(
+                            'Business registration number is required',
+                          ),
+                        },
                       ],
                     },
                   },
@@ -230,10 +229,45 @@ export const EditProfileScreen: Screen<'EditProfile'> = () => {
                     },
                   },
                   {
+                    id: 'address',
+                    type: 'text',
+                    name: t('Address'),
+                    props: {placeholder: t('Address')},
+                    options: {
+                      rules: [
+                        {required: false, message: t('Address is required')},
+                      ],
+                    },
+                  },
+                  {
+                    id: 'district',
+                    name: t('District'),
+                    type: 'enum',
+                    props: {type: 'District'},
+                    options: {
+                      rules: [
+                        {required: false, message: t('District is required')},
+                      ],
+                    },
+                  },
+                  {
                     id: 'city',
-                    name: 'Home Town',
+                    name: t('City'),
                     type: 'enum',
                     props: {type: 'City'},
+                    // (value: any) => {
+                    //   return {
+                    //     type: 'City',
+                    //     filter: (v: any) => {
+                    //       v.district === value.district;
+                    //     },
+                    //   };
+                    // },
+                    options: {
+                      rules: [
+                        {required: false, message: t('City is required')},
+                      ],
+                    },
                   },
                 ]}
               />

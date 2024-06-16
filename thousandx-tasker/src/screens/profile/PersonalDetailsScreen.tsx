@@ -1,19 +1,22 @@
 import {
+  Keyboard,
   View,
   Dimensions,
   ScrollView,
-  Pressable,
+  Image,
+  TouchableOpacity,
+  Alert,
   ActivityIndicator,
 } from 'react-native';
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {Text} from '../../components/rneui';
+import {Button, KeyboardAvoidingView} from '../../components/rneui';
+import Form, {setValidationErrors} from '../../components/form';
+import {useTranslation} from 'react-i18next';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
+import ImageUploader from '../../components/upload/ImageUploader';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
-import {SafeAreaView} from 'react-native-safe-area-context';
-import {useConnection, useUser} from '@sezenta/react-native-connection';
-import {useTranslation} from 'react-i18next';
-import {useMasterData} from '../../common/MasterData';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -25,15 +28,19 @@ const RPW = (percentage: number) => {
 
 export const PersonalDetailsScreen: Screen<'PersonalDetails'> = () => {
   const user = useUser();
+  const [form] = Form.useForm();
   const {t} = useTranslation();
   const navigation = useNav();
   const connection = useConnection();
-  const {getMasterDataValue} = useMasterData();
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  //const [details, setDetails] = useState();
+  const [loading, setLoading] = useState<boolean>(false); // Loading state
+  const [isLoading, setIsLoading] = useState<boolean>(true); // Loading state for initial data fetch
+  const [image, setImage] = useState<string>();
   const [details, setDetails] = useState({
     firstName: '',
     lastName: '',
     NIC: '',
+    district: '',
     homeTown: '',
     email: '',
   });
@@ -44,6 +51,7 @@ export const PersonalDetailsScreen: Screen<'PersonalDetails'> = () => {
       //Get the current saved profile pic if available
       const res = connection.get(`tasker/personal_details/${user._id}`);
       res.then(response => {
+        setImage(response.data.profilePic); //set image to the database saved s3 image url
         setDetails(response.data);
         setIsLoading(false);
       });
@@ -51,6 +59,64 @@ export const PersonalDetailsScreen: Screen<'PersonalDetails'> = () => {
       console.log(e);
     }
   }, [connection, user._id]);
+
+  // Update profile picture URL in the database
+  const updateProfilePic = useCallback(
+    async (url: string) => {
+      try {
+        await connection.patch(`tasker/${user._id}`, {
+          profilePic: url,
+        }); //update the relevant user id profile pic url
+      } catch (e) {
+        Alert.alert('Not updated');
+      } finally {
+        console.log('updated');
+      }
+    },
+    [connection, user._id],
+  );
+
+  // Upload the select image to S3 bucket
+  const selectImage = async () => {
+    setLoading(true);
+    try {
+      const url = await ImageUploader.galleryPick(connection, {
+        width: 100,
+        height: 100,
+      });
+      updateProfilePic(url); //update the profile pic url
+      setImage(url); //set current profile pic url
+    } catch (e) {
+      Alert.alert('Error updating profile photo. Please try again.');
+      console.log('Error', e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // update the user details
+  const submit = useCallback(
+    async (values: any) => {
+      setLoading(true);
+      try {
+        await connection.patch(`tasker/${user._id}`, {
+          firstName: values.firstName,
+          lastName: values.lastName,
+          NIC: values.nic,
+          email: values.email,
+        });
+        navigation.goBack();
+      } catch (e) {
+        if (!setValidationErrors(form, e)) {
+          console.error('Error', e);
+          Alert.alert('Not updated');
+        }
+      } finally {
+        setLoading(false);
+      }
+    },
+    [connection, form, navigation, user._id],
+  );
 
   // Render loading indicator while initial data is loading
   if (isLoading) {
@@ -61,53 +127,160 @@ export const PersonalDetailsScreen: Screen<'PersonalDetails'> = () => {
     );
   } else {
     return (
-      <SafeAreaView className="flex-1 bg-white">
-        <ScrollView
-          keyboardShouldPersistTaps={'handled'}
-          showsVerticalScrollIndicator={false}
-          style={{marginHorizontal: RPW(10)}}
-          className="flex-1 bg-white">
-          <View className="flex-1 bg-white mt-10">
-            <View className="flex flex-col mb-7">
-              <Text className="text-base font-bold text-SecondaryGrey">
-                {t('Full Name')}
-              </Text>
-              <Text className="text-SecondaryGrey">
-                {details.firstName} {details.lastName}
-              </Text>
-            </View>
-            <View className="flex flex-col mb-7">
-              <Text className="text-base font-bold text-SecondaryGrey">
-                {t('NIC')}
-              </Text>
-              <Text className="text-SecondaryGrey">{details.NIC}</Text>
-            </View>
-            <View className="flex flex-col mb-7">
-              <Text className="text-base font-bold text-SecondaryGrey">
-                {t('Email')}
-              </Text>
-              <Text className="text-SecondaryGrey">{details.email}</Text>
-            </View>
-            <View className="flex flex-col mb-7">
-              <Text className="text-base font-bold text-SecondaryGrey">
-                {t('Home town')}
-              </Text>
-              <Text className="text-SecondaryGrey">
-                {getMasterDataValue(details.homeTown)}
-              </Text>
-            </View>
+      <ScrollView
+        className="flex bg-primaryWhite"
+        keyboardShouldPersistTaps={'handled'}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{paddingBottom: RPW(60)}}
+        style={{paddingHorizontal: RPW(6)}}>
+        <KeyboardAvoidingView>
+          <View className="mt-6 items-center justify-center flex-1 ">
+            {/* Profile picture section */}
+            <TouchableOpacity className="items-center justify-center">
+              {image !== undefined ? (
+                <Image
+                  source={{uri: image}}
+                  className="w-36 h-36 rounded-full"
+                />
+              ) : (
+                //add a default image for the start
+                <Image
+                  source={require('../../assets/app-images/emptyProfile.jpg')}
+                  className="w-36 h-36 rounded-full"
+                />
+              )}
+              <TouchableOpacity
+                className="absolute bottom-0 right-0 p-2.5 bg-secondaryBlue rounded-lg"
+                onPress={() => selectImage()}>
+                <Icon
+                  name="edit"
+                  size={18}
+                  // eslint-disable-next-line react-native/no-inline-styles
+                  style={{
+                    width: 18,
+                    height: 18,
+                    color: Colors.PrimaryWhite,
+                    alignContent: 'center',
+                  }}
+                />
+              </TouchableOpacity>
+            </TouchableOpacity>
           </View>
-          <View className="flex flex-row justify-end">
-            <Pressable
-              onPress={() => navigation.navigate('EditProfile')}
-              style={{marginVertical: RPW(60), marginHorizontal: RPW(0)}}>
-              <View className="rounded-full bg-secondaryBlue p-3">
-                <Icon name="edit" size={30} color={Colors.PrimaryWhite} />
-              </View>
-            </Pressable>
+
+          {/* Usr input fields */}
+          <View className="my-3 content-center">
+            <Form
+              form={form}
+              initialValues={{
+                firstName: details.firstName,
+                lastName: details.lastName,
+                nic: details.NIC,
+                district: details.district,
+                city: details.homeTown,
+                email: details.email,
+              }}
+              onFinish={submit}>
+              <Form.Items
+                schema={[
+                  {
+                    id: 'firstName',
+                    type: 'string',
+                    name: t('First Name'),
+                    props: {
+                      placeholder: t('First Name'),
+                    },
+                    options: {
+                      rules: [
+                        {required: true, message: t('First Name is required')},
+                      ],
+                    },
+                  },
+                  {
+                    id: 'lastName',
+                    type: 'string',
+                    name: t('Last Name'),
+                    props: {placeholder: t('Last Name')},
+                    options: {
+                      rules: [
+                        {required: true, message: t('Last Name is required')},
+                      ],
+                    },
+                  },
+                  {
+                    id: 'nic',
+                    type: 'text',
+                    name: t('NIC number'),
+                    props: {placeholder: t('NIC number')},
+                    options: {
+                      rules: [
+                        {required: true, message: t('NIC number is required')},
+                      ],
+                    },
+                  },
+                  {
+                    id: 'email',
+                    type: 'email',
+                    name: t('Email'),
+                    props: {placeholder: t('Email address')},
+                    options: {
+                      rules: [
+                        {required: false, message: t('Email is required')},
+                        {
+                          type: 'email',
+                          message: t('Should be a valid email'),
+                        },
+                      ],
+                    },
+                  },
+                  {
+                    id: 'district',
+                    name: t('District'),
+                    type: 'enum',
+                    props: {type: 'District'},
+                    options: {
+                      rules: [
+                        {required: false, message: t('District is required')},
+                      ],
+                    },
+                  },
+                  {
+                    id: 'city',
+                    name: t('City'),
+                    type: 'enum',
+                    props: {type: 'City'},
+                    // (value: any) => {
+                    //   return {
+                    //     type: 'City',
+                    //     filter: (v: any) => {
+                    //       v.district === value.district;
+                    //     },
+                    //   };
+                    // },
+                    options: {
+                      rules: [
+                        {required: false, message: t('City is required')},
+                      ],
+                    },
+                  },
+                ]}
+              />
+            </Form>
           </View>
-        </ScrollView>
-      </SafeAreaView>
+
+          {/* Button */}
+          <View className="mb-8">
+            <Button
+              title={'Save changes'}
+              loading={loading}
+              secondary
+              onPress={() => {
+                Keyboard.dismiss();
+                form.submit();
+              }}
+            />
+          </View>
+        </KeyboardAvoidingView>
+      </ScrollView>
     );
   }
 };
