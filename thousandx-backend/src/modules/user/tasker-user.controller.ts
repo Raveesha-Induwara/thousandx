@@ -40,6 +40,12 @@ export class TaskerController {
     return this.taskerService.getPersonalDetails(id);
   }
 
+  @Get("/business_details/:id")
+  @ApiOperation({ summary: "Get business details of a business" })
+  async getBusinessDetails(@Param("id") id: string): Promise<object> {
+    return this.taskerService.getBusinessDetails(id);
+  }
+
   @Get("/service_details/:id")
   @ApiOperation({ summary: "Get service details of a tasker" })
   async getServiceDetails(@Param("id") id: string): Promise<object> {

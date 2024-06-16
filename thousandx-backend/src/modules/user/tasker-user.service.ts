@@ -77,6 +77,29 @@ export class TaskerService {
           lastName: 1,
           NIC: 1,
           email: 1,
+          district: 1,
+          homeTown: 1,
+          profilePic: 1,
+        },
+      )
+      .exec();
+    if (!tasker) {
+      throw new NotFoundException("Invalid Tasker ID");
+    }
+    return tasker.toJSON();
+  }
+
+  async getBusinessDetails(id: string): Promise<object> {
+    const tasker = await this.taskerModel
+      .findOne(
+        { _id: id },
+        {
+          _id: 0,
+          firstName: 1,
+          businessRegNo: 1,
+          email: 1,
+          address: 1,
+          district: 1,
           homeTown: 1,
           profilePic: 1,
         },
