@@ -61,7 +61,6 @@ export type RootStackParamList = {
     address?: string;
   };
   CompletedOrder: {orderID: string};
-  Test: undefined;
 };
 
 export type NavigationHookType = NativeStackNavigationProp<RootStackParamList>;
