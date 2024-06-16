@@ -52,35 +52,39 @@ export const ProfileScreen = () => {
   // Get average rating value
   const getAvgRate = useCallback(async () => {
     try {
-      const res = connection.get(`reviews/average_rate/${user._id}`);
-      res.then(response => {
-        setAvgRate(response.data);
-      });
+      if (user) {
+        const res = connection.get(`reviews/average_rate/${user._id}`);
+        res.then(response => {
+          setAvgRate(response.data);
+        });
+      }
     } catch (e) {
       console.log(e);
     }
-  }, [connection, user._id]);
+  }, [connection, user]);
 
   // Get personal details and service details from db if available
   const fetchDataFromDB = useCallback(() => {
     try {
-      const personalDetails = connection.get(
-        `tasker/personal_details/${user._id}`,
-      );
-      const service_details = connection.get(
-        `tasker/service_details/${user._id}`,
-      );
-      personalDetails.then(response => {
-        setDetails(response.data);
-      });
-      service_details.then(response => {
-        setServiceDetails(response.data);
-      });
-      setIsLoading(false);
+      if (user) {
+        const personalDetails = connection.get(
+          `tasker/personal_details/${user._id}`,
+        );
+        const service_details = connection.get(
+          `tasker/service_details/${user._id}`,
+        );
+        personalDetails.then(response => {
+          setDetails(response.data);
+        });
+        service_details.then(response => {
+          setServiceDetails(response.data);
+        });
+        setIsLoading(false);
+      }
     } catch (e) {
       console.log(e);
     }
-  }, [connection, user._id]);
+  }, [connection, user]);
 
   // Fetch data focus to the screen
   useFocusEffect(

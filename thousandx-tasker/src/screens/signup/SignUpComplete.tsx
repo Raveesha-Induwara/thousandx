@@ -70,7 +70,7 @@ export const SignUpComplete: Screen<'SignUpComplete'> = ({route}) => {
           try {
             await connection.patch(`tasker/${user._id}`, {
               firstName: name,
-              serviceCharge: regNumber,
+              businessRegNo: regNumber,
               district: district,
               homeTown: city,
               serviceCategory: main_category,

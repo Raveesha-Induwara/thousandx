@@ -105,6 +105,10 @@ export class UpdateTaskerDto {
   @IsOptional()
   @IsString()
   subServiceCategory?: string;
+
+  @IsOptional()
+  @IsString()
+  businessRegNo?: string;
 }
 
 export class UpdateAdminDto {
