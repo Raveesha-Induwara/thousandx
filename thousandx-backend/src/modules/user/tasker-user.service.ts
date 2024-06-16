@@ -121,6 +121,7 @@ export class TaskerService {
           subServiceCategory: 1,
           serviceType: 1,
           serviceCharge: 1,
+          description: 1,
         },
       )
       .exec();

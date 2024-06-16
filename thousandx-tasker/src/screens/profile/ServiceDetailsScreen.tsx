@@ -5,12 +5,13 @@ import {
   StatusBar,
   SafeAreaView,
   ActivityIndicator,
+  Text,
 } from 'react-native';
 import React, {useCallback, useEffect, useState} from 'react';
 import {Colors} from '../../utils/Colors';
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
-import {Button, CheckBox} from '../../components/rneui';
+import {Button, CheckBox, Input} from '../../components/rneui';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import Form from '../../components/form';
 import Icon from 'react-native-vector-icons/AntDesign';
@@ -37,6 +38,7 @@ export const ServiceDetailsScreen: Screen<'ServiceDetails'> = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [isDaily, setIsDaily] = useState<boolean>(false);
   const [isHourly, setIsHourly] = useState<boolean>(false);
+  const [description, setDescription] = useState<string>('');
   const [serviceDetails, setServiceDetails] = useState({
     serviceCategory: '',
     subServiceCategory: '',
@@ -59,6 +61,7 @@ export const ServiceDetailsScreen: Screen<'ServiceDetails'> = () => {
       const res = connection.get(`tasker/service_details/${user._id}`);
       res.then(response => {
         setServiceDetails(response.data);
+        setDescription(response.data.description);
         serviceDetails.serviceCharge.includes('Daily')
           ? setIsDaily(true)
           : setIsHourly(true);
@@ -81,6 +84,7 @@ export const ServiceDetailsScreen: Screen<'ServiceDetails'> = () => {
           serviceCategory: values.mainCategory,
           subServiceCategory: values.subCategory,
           serviceCharge: price,
+          description: description,
         });
         res.then(() => {
           navigation.navigate('Tab');
@@ -91,7 +95,7 @@ export const ServiceDetailsScreen: Screen<'ServiceDetails'> = () => {
         setLoading(false);
       }
     },
-    [connection, isDaily, navigation, user._id],
+    [connection, description, isDaily, navigation, user._id],
   );
 
   // Render loading indicator while initial data is loading
@@ -109,7 +113,20 @@ export const ServiceDetailsScreen: Screen<'ServiceDetails'> = () => {
         showsVerticalScrollIndicator={false}
         style={{backgroundColor: Colors.PrimaryWhite}}>
         <View style={{marginHorizontal: RPW(8), marginVertical: RPH(3)}}>
-          {/* Call drop down component */}
+          {/* Service Description  */}
+          <View>
+            <Text className="text-base font-medium text-primaryBlack">
+              {t('Service Description')}
+            </Text>
+            <Input
+              placeholder="Enter your job details"
+              value={description}
+              onChangeText={setDescription}
+              multiline={true}
+            />
+          </View>
+
+          {/* Form */}
           <View className="flex-grow my-3">
             <Form
               form={form}
