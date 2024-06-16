@@ -131,8 +131,10 @@ export const HomeScreen = ({}) => {
   // Back handler function
   // Stop Going back from Home to Login
   const handlerBackPress = () => {
-    BackHandler.exitApp();
-    return true;
+    if (user) {
+      BackHandler.exitApp();
+      return true;
+    }
   };
 
   useFocusEffect(() => {
