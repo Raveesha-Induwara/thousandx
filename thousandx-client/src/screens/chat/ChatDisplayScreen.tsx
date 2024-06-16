@@ -5,9 +5,8 @@ import {
   FlatList,
   Alert,
   ActivityIndicator,
-  StyleSheet,
 } from 'react-native';
-import {Image, ScrollView, Text} from '../../components/rneui'; // Make sure this is correct
+import {Image, ScrollView, Text} from '../../components/rneui';
 import {getDatabase, ref, onValue, remove} from 'firebase/database';
 import {Colors} from '../../utils/Colors';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
@@ -198,8 +197,7 @@ const ChatDisplayScreen = () => {
                 // Display default profile picture if not available
                 <Image
                   source={require('../../assets/app-images/emptyProfile.jpg')}
-                  className="w-12 h-12 rounded-full"
-                  style={styles.Image}
+                  className="w-12 h-12 rounded-full border-2 border-gray-500"
                 />
               )}
             </View>
@@ -263,12 +261,5 @@ const ChatDisplayScreen = () => {
     </>
   );
 };
-
-const styles = StyleSheet.create({
-  Image: {
-    borderWidth: 1,
-    borderColor: 'gray',
-  },
-});
 
 export default ChatDisplayScreen;
