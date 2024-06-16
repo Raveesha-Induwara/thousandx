@@ -5,7 +5,6 @@ import {useNav} from '../../navigation/RootNavigation';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Feather from 'react-native-vector-icons/Feather';
 import {Colors} from '../../utils/Colors';
-import {useTranslation} from 'react-i18next';
 import {useMasterData} from '../../common/MasterData';
 
 // interface for bookings' data set
@@ -43,9 +42,7 @@ interface Booking {
 
 //orderLabel component
 export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
-  let TextColor: string;
   const navigation = useNav();
-  const {t} = useTranslation();
   const {getMasterDataValue} = useMasterData();
 
   return (
@@ -156,7 +153,9 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
 
           {/* Contact icons */}
           <View className="flex flex-row-reverse items-center flex-grow">
-            <TouchableOpacity className="m-2 " onPress={() => {
+            <TouchableOpacity
+              className="m-2 "
+              onPress={() => {
                 let phone = String(item.taskerID.phone);
                 let formattedPhoneNumber = `tel:${phone}`;
                 Linking.openURL(formattedPhoneNumber);
@@ -167,7 +166,15 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
                 style={{color: Colors.SecondaryBlue}}
               />
             </TouchableOpacity>
-            <TouchableOpacity className="m-2 mr-3" onPress={()=>navigation.navigate('ChatScreen',{phone:item.taskerID.phone})}>
+            <TouchableOpacity
+              className="m-2 mr-3"
+              onPress={() =>
+                navigation.navigate('ChatScreen', {
+                  phone: item.taskerID.phone,
+                  name: item.taskerID.firstName + ' ' + item.taskerID.lastName,
+                  imageUrl: item.taskerID.profilePic,
+                })
+              }>
               <AntDesign
                 name="message1"
                 size={22}
@@ -180,7 +187,6 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
     </TouchableOpacity>
   );
 };
-
 
 const styles = StyleSheet.create({
   Image: {
