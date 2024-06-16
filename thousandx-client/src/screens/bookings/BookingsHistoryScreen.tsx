@@ -61,7 +61,35 @@ export const BookingsHistoryScreen: Screen<'BookingsHistory'> = ({}) => {
   useFocusEffect(
     useCallback(() => {
       const fetchData = async () => {
-        //setLoading(true);
+        if (user) {
+          try {
+            const resCompleted = await connection.get(
+              `bookings/completed/client/${user._id}`,
+            );
+
+            const resCancelled = await connection.get(
+              `bookings/cancelled/client/${user._id}`,
+            );
+
+            setcompletedBookings(resCompleted.data);
+            setCancelledBookings(resCancelled.data);
+            setLoading(false);
+          } catch (error) {
+            console.log('Error', error);
+            Alert.alert('Error', 'Something went wrong');
+          }
+        }
+      };
+      fetchData();
+    }, [connection, user]),
+  );
+
+  //Refreshing the screen
+
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    const fetchData = async () => {
+      if (user) {
         try {
           const resCompleted = await connection.get(
             `bookings/completed/client/${user._id}`,
@@ -78,45 +106,14 @@ export const BookingsHistoryScreen: Screen<'BookingsHistory'> = ({}) => {
           console.log('Error', error);
           Alert.alert('Error', 'Something went wrong');
         }
-        // finally {
-        //   setLoading(false);
-        // }
-      };
-      fetchData();
-    }, [connection, user._id]),
-  );
-
-  //Refreshing the screen
-
-  const onRefresh = useCallback(() => {
-    setRefreshing(true);
-    const fetchData = async () => {
-      try {
-        const resCompleted = await connection.get(
-          `bookings/completed/client/${user._id}`,
-        );
-
-        const resCancelled = await connection.get(
-          `bookings/cancelled/client/${user._id}`,
-        );
-
-        setcompletedBookings(resCompleted.data);
-        setCancelledBookings(resCancelled.data);
-        setLoading(false);
-      } catch (error) {
-        console.log('Error', error);
-        Alert.alert('Error', 'Something went wrong');
       }
-      // finally {
-      //   setLoading(false);
-      // }
     };
     fetchData();
 
     setTimeout(() => {
       setRefreshing(false);
     }, 2000);
-  }, [connection, user._id]);
+  }, [connection, user]);
 
   return (
     <ScrollView

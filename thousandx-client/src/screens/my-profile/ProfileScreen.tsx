@@ -65,23 +65,27 @@ const Profile = () => {
   // Get user name and email
   const fetchDataFromDB = useCallback(() => {
     try {
-      const res = connection.get(`client/${user._id}`);
-      res.then(response => {
-        const userName = response.data.firstName + ' ' + response.data.lastName;
-        setImage(response.data.profilePic);
-        setIsLoading(false);
-        if (response.data.firstName === undefined) {
-          setName('User Name');
-          setEmail('Email');
-        } else {
-          setName(userName);
-          setEmail(response.data.email);
-        }
-      });
+      if (user) {
+        const res = connection.get(`client/${user._id}`);
+        res.then(response => {
+          const userName =
+            response.data.firstName + ' ' + response.data.lastName;
+          setImage(response.data.profilePic);
+          if (response.data.firstName === undefined) {
+            setName('User Name');
+            setEmail('Email');
+          } else {
+            setName(userName);
+            setEmail(response.data.email);
+          }
+        });
+      }
     } catch (e) {
       console.log('Error ', e);
+    } finally {
+      setIsLoading(false);
     }
-  }, [connection, user._id]);
+  }, [connection, user]);
 
   // Fetch data
   useFocusEffect(
@@ -93,8 +97,8 @@ const Profile = () => {
   // Logout Function
   const clearAppData = async function () {
     try {
-      connection.logout();
       navigation.navigate('OnBoarding');
+      connection.logout();
     } catch (error) {
       console.error('Error clearing app data.');
     }

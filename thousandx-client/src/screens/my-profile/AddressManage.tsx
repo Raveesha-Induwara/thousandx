@@ -40,15 +40,18 @@ const AddressDisplayScreen = () => {
   // Get user addresses as an array
   const fetchDataFromDB = useCallback(() => {
     try {
-      const res = connection.get(`client/address/${user._id}`);
-      res.then(response => {
-        setAddresses(response.data);
-        setIsLoading(false);
-      });
+      if (user) {
+        const res = connection.get(`client/address/${user._id}`);
+        res.then(response => {
+          setAddresses(response.data);
+        });
+      }
     } catch (e) {
       console.log('Error ', e);
+    } finally {
+      setIsLoading(false);
     }
-  }, [connection, user._id]);
+  }, [connection, user]);
 
   // Fetch data
   useFocusEffect(
@@ -57,18 +60,40 @@ const AddressDisplayScreen = () => {
     }, [fetchDataFromDB]),
   );
 
+  // Check whether user is already login or not
+  const HandleUserLogin = () => {
+    Alert.alert(
+      'Log into the app first.',
+      'Do you wish to register or log in to 1000X?',
+      [
+        {
+          text: 'No',
+          onPress: () => null,
+          style: 'cancel',
+        },
+        {
+          text: 'Yes',
+          onPress: () => navigation.navigate('Welcome'),
+        },
+      ],
+    );
+    return true;
+  };
+
   // Delete address
   const deleteAddress = useCallback(async () => {
-    console.log('IndexNo A', index);
+    //console.log('IndexNo A', index);
     try {
-      await connection.delete(`client/address/${user._id}/${index}`);
+      if (user) {
+        await connection.delete(`client/address/${user._id}/${index}`);
+      }
     } catch (e) {
       Alert.alert('Not Deleted');
       console.log('Error ', e);
     } finally {
       fetchDataFromDB();
     }
-  }, [connection, fetchDataFromDB, index, user._id]);
+  }, [connection, fetchDataFromDB, index, user]);
 
   // Delete address function
   function handleDeleteAddress(indexNo: number) {
@@ -110,7 +135,9 @@ const AddressDisplayScreen = () => {
                 secondary
                 size="sm"
                 onPress={() => {
-                  navigation.navigate('AddressFormScreen');
+                  user === undefined
+                    ? HandleUserLogin()
+                    : navigation.navigate('AddressFormScreen');
                 }}
               />
             </View>

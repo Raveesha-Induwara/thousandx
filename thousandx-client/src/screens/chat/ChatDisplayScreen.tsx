@@ -14,6 +14,7 @@ import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useNav} from '../../navigation/RootNavigation';
 import {useFocusEffect} from '@react-navigation/native';
 import moment from 'moment';
+import {useTranslation} from 'react-i18next';
 
 // Define interface for chat item
 interface ChatItem {
@@ -30,12 +31,13 @@ interface UserInfo {
 }
 
 const ChatDisplayScreen = () => {
+  const {t} = useTranslation();
   const [chats, setChats] = useState<ChatItem[]>([]); // Specify type for chats state
   const [usersInfo, setUsersInfo] = useState<{[key: string]: UserInfo}>({});
   const navigation = useNav();
   const [loading, setLoading] = useState(true); // Loading state
   const user = useUser();
-  const currentUser: string = user.phone; // The current user's ID
+  const currentUser: string = user?.phone; // The current user's ID
   const connection = useConnection();
 
   useEffect(() => {
@@ -239,16 +241,26 @@ const ChatDisplayScreen = () => {
 
   // Main UI
   return (
-    <ScrollView
-      className="flex-grow px-3 pt-3 bg-primaryWhite"
-      showsVerticalScrollIndicator={false}>
-      <FlatList
-        data={chats}
-        renderItem={renderChatItem}
-        keyExtractor={item => item.id}
-        scrollEnabled={false}
-      />
-    </ScrollView>
+    <>
+      {chats.length === 0 ? (
+        <View className="flex-1 justify-center bg-primaryWhite">
+          <Text className="mt-2 text-sm text-center text-primaryGrey">
+            {t('No chats available')}
+          </Text>
+        </View>
+      ) : (
+        <ScrollView
+          className="flex-grow px-3 pt-3 bg-primaryWhite"
+          showsVerticalScrollIndicator={false}>
+          <FlatList
+            data={chats}
+            renderItem={renderChatItem}
+            keyExtractor={item => item.id}
+            scrollEnabled={false}
+          />
+        </ScrollView>
+      )}
+    </>
   );
 };
 

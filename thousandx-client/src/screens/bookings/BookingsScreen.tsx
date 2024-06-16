@@ -62,7 +62,33 @@ export const BookingsScreen: React.FC = () => {
   useFocusEffect(
     useCallback(() => {
       const fetchData = async () => {
-        //setLoading(true);
+        try {
+          if (user) {
+            const resAccepted = await connection.get(
+              `bookings/ongoing/client/accepted/${user._id}`,
+            );
+
+            const resPending = await connection.get(
+              `bookings/ongoing/client/pending/${user._id}`,
+            );
+            setAcceptedBookings(resAccepted.data);
+            setPendingBookings(resPending.data);
+            setLoading(false);
+          }
+        } catch (error) {
+          console.log('Error', error);
+          Alert.alert('Error', 'Something went wrong');
+        }
+      };
+      fetchData();
+    }, [connection, user]),
+  );
+
+  //Refreshing the screen
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    const fetchData = async () => {
+      if (user) {
         try {
           const resAccepted = await connection.get(
             `bookings/ongoing/client/accepted/${user._id}`,
@@ -73,49 +99,19 @@ export const BookingsScreen: React.FC = () => {
           );
           setAcceptedBookings(resAccepted.data);
           setPendingBookings(resPending.data);
-          setLoading(false);
+          setRefreshing(false);
         } catch (error) {
           console.log('Error', error);
           Alert.alert('Error', 'Something went wrong');
         }
-        // finally {
-        //   setLoading(false);
-        // }
-      };
-      fetchData();
-    }, [connection, user._id]),
-  );
-
-  //Refreshing the screen
-
-  const onRefresh = useCallback(() => {
-    setRefreshing(true);
-    const fetchData = async () => {
-      try {
-        const resAccepted = await connection.get(
-          `bookings/ongoing/client/accepted/${user._id}`,
-        );
-
-        const resPending = await connection.get(
-          `bookings/ongoing/client/pending/${user._id}`,
-        );
-        setAcceptedBookings(resAccepted.data);
-        setPendingBookings(resPending.data);
-        setRefreshing(false);
-      } catch (error) {
-        console.log('Error', error);
-        Alert.alert('Error', 'Something went wrong');
       }
-      // finally {
-      //   setLoading(false);
-      // }
     };
     fetchData();
 
     setTimeout(() => {
       setRefreshing(false);
     }, 2000);
-  }, [connection, user._id]);
+  }, [connection, user]);
 
   return (
     <ScrollView
