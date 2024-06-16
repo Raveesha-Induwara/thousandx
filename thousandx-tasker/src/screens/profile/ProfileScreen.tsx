@@ -94,8 +94,8 @@ export const ProfileScreen = () => {
   // Logout function
   const logOut = async function () {
     try {
-      connection.logout();
       navigation.navigate('OnBoarding');
+      connection.logout();
     } catch (error) {
       console.error('Error clearing app data.');
     }
@@ -117,7 +117,7 @@ export const ProfileScreen = () => {
         />
         <ScrollView
           keyboardShouldPersistTaps={'handled'}
-          className=" bg-white h-screen pb-100"
+          className=" bg-white"
           showsVerticalScrollIndicator={false}>
           {/* Upper Part */}
           <View
@@ -151,8 +151,9 @@ export const ProfileScreen = () => {
                   />
                 )}
               </View>
+
               {/* Tasker Details */}
-              <View>
+              <View className="basis-4/6">
                 <Text className="text-lg font-bold text-primaryWhite">
                   {details.firstName} {details.lastName}
                 </Text>
@@ -186,7 +187,7 @@ export const ProfileScreen = () => {
                   </View>
                 </View>
 
-                <View className="flex flex-row pt-5">
+                <View className="flex flex-row pt-5 justify-end">
                   <Pressable
                     onPress={() => {
                       navigation.navigate('Reviews');
@@ -210,14 +211,20 @@ export const ProfileScreen = () => {
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
               onPress={() => {
-                navigation.navigate('EditProfile');
+                if (serviceDetails.serviceType === 'individual') {
+                  navigation.navigate('PersonalDetails');
+                } else {
+                  navigation.navigate('BusinessDetails');
+                }
               }}>
               <View className="w-9 items-center">
                 <Icon name="user" size={20} color={Colors.SecondaryBlue} />
               </View>
               <View className="flex-1 justify-center ">
                 <Text className="font-normal text-black text-lg">
-                  {t('Personal Details')}
+                  {serviceDetails.serviceType === 'individual'
+                    ? t('Personal Details')
+                    : t('Business Details')}
                 </Text>
               </View>
               <View className="w-9 items-center">
@@ -261,9 +268,9 @@ export const ProfileScreen = () => {
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
               onPress={() => {
                 if (serviceDetails.serviceType === 'individual') {
-                  navigation.navigate('IndividualServiceDetails');
+                  navigation.navigate('ServiceDetails');
                 } else {
-                  navigation.navigate('BusinessServiceDetails');
+                  navigation.navigate('ServiceDetails');
                 }
               }}>
               <View className="w-9 items-center">

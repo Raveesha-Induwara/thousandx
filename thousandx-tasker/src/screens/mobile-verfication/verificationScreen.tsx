@@ -40,13 +40,15 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
     async (values: any) => {
       setLoading(true);
       try {
-        await connection.post(`auth/${mode}/tasker`, {
+        const resp = await connection.post(`auth/${mode}/tasker`, {
           phone,
           otp: values.otp,
         });
         if (mode === 'signup') {
           navigation.navigate('SelectRole', {phone});
         } else {
+          const {tokens} = resp.data;
+          await connection.login(tokens.accessToken, tokens.refreshToken);
           navigation.navigate('Tab');
         }
       } catch (e: any) {
