@@ -17,14 +17,13 @@ import {TestScreen} from '../screens/Test/TestScreen';
 import {useTranslation} from 'react-i18next';
 import {ChatScreen} from '../screens/chat/ChatScreen';
 import BookingInvoiceScreen from '../screens/booking-invoice/BookingInvoiceScreen';
-import {EditProfileScreen} from '../screens/profile/EditProfile';
+import {BusinessDetailsScreen} from '../screens/profile/BusinessDetailsScreen';
 import {FinancialDetailsScreen} from '../screens/profile/FinancialDetailsScreen';
 import {EditFinancialDetailsScreen} from '../screens/profile/EditFinancialDetails';
 import LanguageSelectionScreen from '../screens/profile/LanguageSelectionScreen';
 import {PersonalDetailsScreen} from '../screens/profile/PersonalDetailsScreen';
 import {ReviewScreen} from '../screens/profile/ReviewScreen';
-import {IndividualServiceDetailsScreen} from '../screens/profile/IndividualServiceDetailsScreen';
-import {BusinessServiceDetailsScreen} from '../screens/profile/BusinessServiceDetailsScreen';
+import {ServiceDetailsScreen} from '../screens/profile/ServiceDetailsScreen';
 import {TaskDetailsScreen} from '../screens/task-details/TaskDetailsScreen';
 import {TaskHistoryScreen} from '../screens/tasks/TaskHistoryScreen';
 import {CompletedTaskDetailsScreen} from '../screens/task-details/CompletedTaskDetailsScreen';
@@ -161,8 +160,8 @@ export const RootNavigator: React.FC = () => {
 
         <Stack.Screen name="ChatScreen" component={ChatScreen} />
         <Stack.Screen
-          name="EditProfile"
-          component={EditProfileScreen}
+          name="BusinessDetails"
+          component={BusinessDetailsScreen}
           options={{
             title: t('Edit Profile'),
           }}
@@ -199,7 +198,7 @@ export const RootNavigator: React.FC = () => {
           name="PersonalDetails"
           component={PersonalDetailsScreen}
           options={{
-            title: t('Personal Details'),
+            title: t('Edit Profile'),
             animation: 'slide_from_right',
           }}
         />
@@ -209,17 +208,10 @@ export const RootNavigator: React.FC = () => {
           options={{title: t('Reviews & Ratings')}}
         />
         <Stack.Screen
-          name="IndividualServiceDetails"
-          component={IndividualServiceDetailsScreen}
+          name="ServiceDetails"
+          component={ServiceDetailsScreen}
           options={{
-            title: t('Individual Service Details'),
-          }}
-        />
-        <Stack.Screen
-          name="BusinessServiceDetails"
-          component={BusinessServiceDetailsScreen}
-          options={{
-            title: t('Business Service Details'),
+            title: t('Service Details'),
           }}
         />
 
