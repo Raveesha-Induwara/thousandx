@@ -1,19 +1,19 @@
-import {Module} from '@nestjs/common';
-import {MongooseModule} from '@nestjs/mongoose';
-import {ClientModel} from "./schemas/client-user.schema";
-import {OtpModel} from "./schemas/otp.schema";
-import {RefreshTokenModel} from "./schemas/refresh-token.schema";
-import { TaskerModel } from './schemas/tasker-user.schema';
-import { ServiceCategoryModel } from './schemas/service-category.schema';
-import {BookingModel} from './schemas/booking.schema'
-import { ReviewsModel } from './schemas/reviews.schema';
-import {MasterDataModel} from "./schemas/masterdata.schema";
-import {ConfigurationModel} from "./schemas/configuration.schema";
-import {CounterModel} from "./schemas/counter.schema";
-import {AdminModel} from "./schemas/admin-user.schema";
-import {AdminPasswordModel} from "./schemas/admin-password.schema";
-import { BookingInvoiceModel } from './schemas/booking-invoice.schema';
-import { ClientQuestionModel } from './schemas/client-quection.schema';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
+import { ClientModel } from "./schemas/client-user.schema";
+import { OtpModel } from "./schemas/otp.schema";
+import { RefreshTokenModel } from "./schemas/refresh-token.schema";
+import { TaskerModel } from "./schemas/tasker-user.schema";
+import { ServiceCategoryModel } from "./schemas/service-category.schema";
+import { BookingModel } from "./schemas/booking.schema";
+import { ReviewsModel } from "./schemas/reviews.schema";
+import { MasterDataModel } from "./schemas/masterdata.schema";
+import { ConfigurationModel } from "./schemas/configuration.schema";
+import { CounterModel } from "./schemas/counter.schema";
+import { AdminModel } from "./schemas/admin-user.schema";
+import { AdminPasswordModel } from "./schemas/admin-password.schema";
+import { BookingInvoiceModel } from "./schemas/booking-invoice.schema";
+import { ClientQuestionModel } from "./schemas/client-quection.schema";
 
 const models = MongooseModule.forFeature([
   ClientModel,
@@ -29,7 +29,7 @@ const models = MongooseModule.forFeature([
   ConfigurationModel,
   CounterModel,
   AdminPasswordModel,
-  ClientQuestionModel
+  ClientQuestionModel,
 ]);
 
 @Module({
