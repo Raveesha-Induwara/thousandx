@@ -85,10 +85,10 @@ export const ReviewScreen: Screen<'Reviews'> = () => {
           </View>
         ) : (
           list.map((item: review) => (
-            <View className="border-b border-black mb-5 p-5">
+            <View className="p-5 mb-5 border-b border-black">
               <View className="flex flex-row">
                 <Image
-                  className="h-10 w-10  rounded-full"
+                  className="w-10 h-10 rounded-full"
                   source={{
                     uri:
                       item.clientID.profilePic === undefined
@@ -101,16 +101,16 @@ export const ReviewScreen: Screen<'Reviews'> = () => {
                     {item.clientID.firstName} {item.clientID.lastName}
                   </Text>
                   <View className="flex flex-row">
-                    <Text className="text-sm text-primaryYellow font-bold">
+                    <Text className="text-sm font-bold text-primaryYellow">
                       {item.rate}
                     </Text>
                     <StarRatingDisplay rating={item.rate} starSize={20} />
                   </View>
                 </View>
               </View>
-              <Text className="text-sm pt-2">{item.comment}</Text>
+              <Text className="pt-2 text-sm">{item.comment}</Text>
               <View className="flex flex-row justify-between pt-2">
-                <Text className="text-primaryGrey text-xs">{item.date}</Text>
+                <Text className="text-xs text-primaryGrey">{item.date}</Text>
               </View>
             </View>
           ))
@@ -122,7 +122,7 @@ export const ReviewScreen: Screen<'Reviews'> = () => {
   // Render loading indicator while initial data is loading
   if (isLoading) {
     return (
-      <View className="flex-1 justify-center">
+      <View className="justify-center flex-1 bg-white">
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
       </View>
     );
@@ -153,7 +153,6 @@ export const ReviewScreen: Screen<'Reviews'> = () => {
                 elevation: 0,
                 shadowColor: Colors.PrimaryWhite,
               },
-
               tabBarItemStyle: {},
               tabBarIndicatorStyle: {height: 1},
               tabBarPressColor: Colors.PrimaryLightGrey,

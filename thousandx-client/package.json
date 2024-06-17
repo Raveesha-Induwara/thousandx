@@ -58,6 +58,7 @@
     "react-native-tab-view": "^3.5.2",
     "react-native-timeline-flatlist": "^0.8.0",
     "react-native-vector-icons": "^10.0.3",
+    "twrnc": "^4.2.0",
     "uuid": "^9.0.1"
   },
   "devDependencies": {
