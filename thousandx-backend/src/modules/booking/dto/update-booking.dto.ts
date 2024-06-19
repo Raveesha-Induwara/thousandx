@@ -32,6 +32,10 @@ export class UpdateBookingDto {
 
   @IsString()
   @IsOptional()
+  quotation_id?: string;
+
+  @IsString()
+  @IsOptional()
   acceptedDate?: string;
 }
 

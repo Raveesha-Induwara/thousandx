@@ -7,15 +7,19 @@ import {
   RefreshControl,
   View,
 } from 'react-native';
-import {useCallback, useState} from 'react';
+import {ScrollView, Text, Button} from '../../components/rneui';
+import {useCallback, useState, useEffect} from 'react';
 import {TaskLabel} from '../../components/task-label/TaskLabel';
-import {useFocusEffect} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useTranslation} from 'react-i18next';
-import {Button, ScrollView, Text} from '../../components/rneui';
 import {useNav} from '../../navigation/RootNavigation';
+import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 
-interface task {
+const Tab = createMaterialTopTabNavigator();
+
+// interface for bookings' data set
+interface Task {
   _id: string;
   bookingID: string;
   taskerID: string;
@@ -40,54 +44,110 @@ interface task {
   isAccepted: boolean;
 }
 
-export const TaskScreen = () => {
-  const navigation = useNav();
+export const TaskScreen: React.FC = () => {
   const {t} = useTranslation();
-  const [bookingRequests, setBookingRequests] = useState<task[]>([]);
-  const [acceptedBookings, setAcceptedBookings] = useState<task[]>([]);
+  const navigation = useNav();
+  const headerNavigation = useNavigation();
+
+  useEffect(() => {
+    headerNavigation.setOptions({
+      headerTitle: () => (
+        <View className="flex-row items-center justify-end w-full">
+          <View className="my-2">
+            {/* History view button */}
+            <Button
+              title={t('History')}
+              onPress={() => {
+                navigation.navigate('TaskHistory');
+              }}
+              size="sm"
+            />
+          </View>
+        </View>
+      ),
+    });
+  }, [headerNavigation, navigation, t]);
+
+  return (
+    <Tab.Navigator
+      initialRouteName="Ongoing"
+      screenOptions={{
+        tabBarLabelStyle: {
+          fontFamily: 'Poppins',
+          fontWeight: '500',
+          fontSize: 16,
+          letterSpacing: 0.5,
+          textTransform: 'none',
+        },
+        tabBarPressOpacity: 0,
+        tabBarPressColor: Colors.PrimaryWhite,
+      }}>
+      <Tab.Screen name="Ongoing" component={Ongoing} />
+      <Tab.Screen name="New Requests" component={Requests} />
+    </Tab.Navigator>
+  );
+};
+
+// Ongoing Booking List (Accepted)
+const Ongoing: React.FC = () => {
   const user = useUser();
   const connection = useConnection();
   const [isLoading, setLoading] = useState<boolean>(true);
+  const {t} = useTranslation();
+  const [acceptedBookings, setAcceptedBookings] = useState<Task[]>([]);
   const [refreshing, setRefreshing] = useState(false);
 
-  //fetch Data From MongoDB
-  const fetchData = async () => {
-    //setLoading(true);
-    try {
-      const requestedBookings = await connection.get(
-        `bookings/ongoing/tasker/requested/${user._id}`,
-      );
-
-      const acceptedBookings = await connection.get(
-        `bookings/ongoing/tasker/accepted/${user._id}`,
-      );
-
-      setBookingRequests(requestedBookings.data);
-      setAcceptedBookings(acceptedBookings.data);
-      setLoading(false);
-    } catch (error) {
-      console.log('Error', error);
-      Alert.alert('Error', 'Something went wrong');
-    }
-    // finally {
-    //   setLoading(false);
-    // }
-  };
-
+  // Fetch Data From MongoDB
   useFocusEffect(
     useCallback(() => {
+      const fetchData = async () => {
+        setLoading(true);
+        try {
+          const resAccepted = await connection.get(
+            `bookings/ongoing/tasker/accepted/${user._id}`,
+          );
+          const sortedData = resAccepted.data.sort(
+            (a: Task, b: Task) =>
+              new Date(a.scheduledDate).getTime() -
+              new Date(b.scheduledDate).getTime(),
+          );
+          setAcceptedBookings(sortedData);
+        } catch (error) {
+          Alert.alert(
+            'Network Error',
+            'It seems you are not connected to the internet. Please check your connection and try again.',
+          );
+        } finally {
+          setLoading(false);
+        }
+      };
       fetchData();
     }, [connection, user._id]),
   );
 
-  //Refreshing the screen
   const onRefresh = useCallback(() => {
     setRefreshing(true);
+    const fetchData = async () => {
+      try {
+        const resAccepted = await connection.get(
+          `bookings/ongoing/tasker/accepted/${user._id}`,
+        );
+        const sortedData = resAccepted.data.sort(
+          (a: Task, b: Task) =>
+            new Date(a.scheduledDate).getTime() -
+            new Date(b.scheduledDate).getTime(),
+        );
+        setAcceptedBookings(sortedData);
+      } catch (error) {
+        Alert.alert(
+          'Network Error',
+          'It seems you are not connected to the internet. Please check your connection and try again.',
+        );
+      } finally {
+        setRefreshing(false);
+      }
+    };
     fetchData();
-
-    setTimeout(() => {
-      setRefreshing(false);
-    }, 2000);
   }, [connection, user._id]);
 
   return (
@@ -98,67 +158,132 @@ export const TaskScreen = () => {
         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
       }>
       <View className="flex-1 px-5 bg-primaryWhite">
-        {/*  Bookings  request section */}
-        <View className="pb-10 mt-5">
-          <View className="flex-row items-center justify-between mb-2">
-            <Text className="text-base font-semibold text-secondaryBlack">
-              Requests
-            </Text>
-
-            {/* History view button */}
-            <Button
-              title={t('History')}
-              onPress={() => {
-                navigation.navigate('TaskHistory');
-              }}
-              size="sm"
-              error
-            />
-          </View>
-          {bookingRequests.length === 0 && isLoading === false ? (
-            <View>
-              <Text className="mt-2 text-sm text-center text-primaryGrey">
-                {t('no any booking request')}
-              </Text>
-            </View>
-          ) : (
-            <View />
-          )}
-          <FlatList
-            keyExtractor={item => item._id}
-            data={bookingRequests}
-            renderItem={({item}) => <TaskLabel item={item} />}
-            showsVerticalScrollIndicator={false}
-            scrollEnabled={false}
-            refreshing={isLoading}
-            onRefresh={() => {
-              <ActivityIndicator size={'small'} color={Colors.PrimaryBlue} />;
-            }}
-          />
-        </View>
-
-        {/* Accepted Booking Section */}
-        <View className="pb-20 ">
-          <Text className="mb-2 text-base font-semibold text-secondaryBlack">
-            Upcoming
-          </Text>
-          {acceptedBookings.length === 0 && isLoading === false ? (
+        {/* Upcoming Bookings section */}
+        <View className="pb-20 mt-5">
+          {acceptedBookings.length === 0 && !isLoading ? (
             <View>
               <Text className="mt-2 text-sm text-center text-primaryGrey">
                 {t('no any accepted booking')}
               </Text>
             </View>
           ) : (
-            <View />
+            <FlatList
+              keyExtractor={item => item._id}
+              data={acceptedBookings}
+              renderItem={({item}) => <TaskLabel item={item} />}
+              showsVerticalScrollIndicator={false}
+              scrollEnabled={false}
+              ListFooterComponent={
+                isLoading ? (
+                  <ActivityIndicator
+                    size={'small'}
+                    color={Colors.PrimaryBlue}
+                  />
+                ) : null
+              }
+            />
           )}
-          <FlatList
-            keyExtractor={(item: any) => item._id}
-            data={acceptedBookings}
-            renderItem={({item}) => <TaskLabel item={item} />}
-            showsVerticalScrollIndicator={false}
-            scrollEnabled={false}
-            refreshing={refreshing}
-          />
+        </View>
+      </View>
+    </ScrollView>
+  );
+};
+
+// Pending Booking list (Not Accepted)
+const Requests: React.FC = () => {
+  const user = useUser();
+  const connection = useConnection();
+  const [isLoading, setLoading] = useState<boolean>(true);
+  const {t} = useTranslation();
+  const [bookingRequests, setBookingRequests] = useState<Task[]>([]);
+  const [refreshing, setRefreshing] = useState(false);
+
+  // Fetch Data From MongoDB
+  useFocusEffect(
+    useCallback(() => {
+      const fetchData = async () => {
+        setLoading(true);
+        try {
+          const requestedBookings = await connection.get(
+            `bookings/ongoing/tasker/requested/${user._id}`,
+          );
+          const sortedData = requestedBookings.data.sort(
+            (a: Task, b: Task) =>
+              new Date(a.scheduledDate).getTime() -
+              new Date(b.scheduledDate).getTime(),
+          );
+          setBookingRequests(sortedData);
+        } catch (error) {
+          Alert.alert(
+            'Network Error',
+            'It seems you are not connected to the internet. Please check your connection and try again.',
+          );
+        } finally {
+          setLoading(false);
+        }
+      };
+      fetchData();
+    }, [connection, user._id]),
+  );
+
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    const fetchData = async () => {
+      try {
+        const requestedBookings = await connection.get(
+          `bookings/ongoing/tasker/requested/${user._id}`,
+        );
+        const sortedData = requestedBookings.data.sort(
+          (a: Task, b: Task) =>
+            new Date(a.scheduledDate).getTime() -
+            new Date(b.scheduledDate).getTime(),
+        );
+        setBookingRequests(sortedData);
+      } catch (error) {
+        Alert.alert(
+          'Network Error',
+          'It seems you are not connected to the internet. Please check your connection and try again.',
+        );
+      } finally {
+        setRefreshing(false);
+      }
+    };
+    fetchData();
+  }, [connection, user._id]);
+
+  return (
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      showsHorizontalScrollIndicator={false}
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+      }>
+      <View className="flex-1 px-5 bg-primaryWhite">
+        {/* Pending Booking Section */}
+        <View className="pb-20 mt-5">
+          {bookingRequests.length === 0 && !isLoading ? (
+            <View>
+              <Text className="mt-2 text-sm text-center text-primaryGrey">
+                {t('no any pending booking')}
+              </Text>
+            </View>
+          ) : (
+            <FlatList
+              keyExtractor={(item: any) => item._id}
+              data={bookingRequests}
+              renderItem={({item}) => <TaskLabel item={item} />}
+              showsVerticalScrollIndicator={false}
+              scrollEnabled={false}
+              ListFooterComponent={
+                isLoading ? (
+                  <ActivityIndicator
+                    size={'small'}
+                    color={Colors.PrimaryBlue}
+                  />
+                ) : null
+              }
+            />
+          )}
         </View>
       </View>
     </ScrollView>

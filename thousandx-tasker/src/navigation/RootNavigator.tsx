@@ -16,7 +16,8 @@ import {TabNavigator} from './TabNavigator';
 import {TestScreen} from '../screens/Test/TestScreen';
 import {useTranslation} from 'react-i18next';
 import {ChatScreen} from '../screens/chat/ChatScreen';
-import BookingInvoiceScreen from '../screens/booking-invoice/BookingInvoiceScreen';
+import CreateInvoiceScreen from '../screens/create-invoice/CreateInvoiceScreen';
+import QuotationFormScreen from '../screens/quotation/QuotationFormScreen';
 import {EditProfileScreen} from '../screens/profile/EditProfile';
 import {FinancialDetailsScreen} from '../screens/profile/FinancialDetailsScreen';
 import {EditFinancialDetailsScreen} from '../screens/profile/EditFinancialDetails';
@@ -150,10 +151,7 @@ export const RootNavigator: React.FC = () => {
           }}
         />
 
-        <Stack.Screen
-          name="ChatScreen"
-          component={ChatScreen}
-        />
+        <Stack.Screen name="ChatScreen" component={ChatScreen} />
         <Stack.Screen
           name="EditProfile"
           component={EditProfileScreen}
@@ -162,11 +160,11 @@ export const RootNavigator: React.FC = () => {
           }}
         />
         <Stack.Screen
-          name="BookingInvoice"
-          component={BookingInvoiceScreen}
+          name="CreateInvoice"
+          component={CreateInvoiceScreen}
           options={{
             animation: 'slide_from_right',
-            title: t('Invoice'),
+            title: t('Create Invoice'),
           }}
         />
         <Stack.Screen
@@ -214,6 +212,14 @@ export const RootNavigator: React.FC = () => {
           component={BusinessServiceDetailsScreen}
           options={{
             title: t('Business Service Details'),
+          }}
+        />
+
+        <Stack.Screen
+          name="QuotationFormScreen"
+          component={QuotationFormScreen}
+          options={{
+            title: t('Quotation'),
           }}
         />
 

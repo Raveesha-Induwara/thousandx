@@ -29,6 +29,7 @@ import { DateInterceptor } from "./DateInterceptor";
 import { FileModule } from "@sezenta/nest-files-s3";
 import { MasterdataModule } from "../masterdata-module/masterdata.module";
 import { ClientQuestionsModule } from "../quections/client-quections.module";
+import { QuotationModule } from "../quotation/quotation.module";
 
 @Module({
   imports: [
@@ -74,6 +75,7 @@ import { ClientQuestionsModule } from "../quections/client-quections.module";
     ServiceCategoryModule,
     ReviewsModule,
     ClientQuestionsModule,
+    QuotationModule,
   ],
   controllers: [AppController],
   providers: [

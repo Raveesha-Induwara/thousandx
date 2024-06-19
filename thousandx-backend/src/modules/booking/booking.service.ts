@@ -14,16 +14,18 @@ import {
   Client,
   ClientDocument,
 } from "../db-module/schemas/client-user.schema";
-
-import { BookingInvoice, BookingInvoiceDocument } from "../db-module/schemas/booking-invoice.schema";
+import {
+  Quotation,
+  QuotationDocument,
+} from "../db-module/schemas/quotation.schema";
 
 @Injectable()
 export class BookingService {
   constructor(
     @InjectModel(Booking.name)
     private bookingModel: mongoose.Model<BookingDocument>,
-    @InjectModel(BookingInvoice.name)
-    private invoiceModel: mongoose.Model<BookingInvoiceDocument>,
+    @InjectModel(Quotation.name)
+    private quotationModel: mongoose.Model<QuotationDocument>,
     @InjectModel(Tasker.name)
     private taskerModel: mongoose.Model<TaskerDocument>,
     @InjectModel(Client.name)
@@ -75,26 +77,24 @@ export class BookingService {
     return updatedBooking.toJSON();
   }
 
-
-
   //client App
   //get all listed ongoing accepted bookings with tasker document
   async findAllOngoingAcceptedWithTasker(id: string): Promise<Booking[]> {
     const bookings = await this.bookingModel
-      .find({ status: "ongoing", clientID: id , isAccepted: true})
+      .find({ status: "ongoing", clientID: id, isAccepted: true })
       .populate("taskerID", "", this.taskerModel)
       .exec();
     return bookings.map((d) => d.toJSON());
   }
 
-    //get all listed ongoing pending bookings with tasker document
-    async findAllOngoingPendingWithTasker(id: string): Promise<Booking[]> {
-      const bookings = await this.bookingModel
-        .find({ status: "ongoing", clientID: id , isAccepted: false})
-        .populate("taskerID", "", this.taskerModel)
-        .exec();
-      return bookings.map((d) => d.toJSON());
-    }
+  //get all listed ongoing pending bookings with tasker document
+  async findAllOngoingPendingWithTasker(id: string): Promise<Booking[]> {
+    const bookings = await this.bookingModel
+      .find({ status: "ongoing", clientID: id, isAccepted: false })
+      .populate("taskerID", "", this.taskerModel)
+      .exec();
+    return bookings.map((d) => d.toJSON());
+  }
 
   //get all listed completed bookings with tasker document
   async findAllCompletedWithTasker(id: string): Promise<Booking[]> {
@@ -118,7 +118,7 @@ export class BookingService {
     const Booking = await this.bookingModel
       .findOne({ _id: id })
       .populate("taskerID", "", this.taskerModel)
-      .populate("invoiceID", "", this.invoiceModel)
+      .populate("quotation_id", "", this.quotationModel)
       .exec();
     return Booking.toJSON();
   }
@@ -130,7 +130,7 @@ export class BookingService {
       .find({ status: "ongoing", taskerID: id, isAccepted: false })
       .populate("clientID", "", this.clientModel)
       .exec();
-    
+
     return bookings.map((d) => d.toJSON());
   }
 
@@ -149,7 +149,7 @@ export class BookingService {
       .find({ status: "completed", taskerID: id })
       .populate("clientID", "", this.clientModel)
       .exec();
-      console.log(bookings);
+    console.log(bookings);
     return bookings.map((d) => d.toJSON());
   }
 
@@ -166,25 +166,32 @@ export class BookingService {
     const Booking = await this.bookingModel
       .findOne({ _id: id })
       .populate("clientID", "", this.clientModel)
-      .populate("invoiceID", "", this.invoiceModel)
+      .populate("quotation_id", "", this.quotationModel)
       .exec();
     return Booking.toJSON();
   }
 
   async getAcceptedBookings(id: string, date: string): Promise<Array<Booking>> {
     const bookings = await this.bookingModel
-      .find({ taskerID: id, isAccepted: true, scheduledDate: date,status: "ongoing"})
+      .find({
+        taskerID: id,
+        isAccepted: true,
+        scheduledDate: date,
+        status: "ongoing",
+      })
       .populate("clientID", "", this.clientModel)
       .exec();
     return bookings.map((d) => d.toJSON());
   }
 
   //get all listed ongoing bookings schedule date
-  async getOngoingBookingsDates(id:string): Promise<Array<String>> {
+  async getOngoingBookingsDates(id: string): Promise<Array<String>> {
     const bookings = await this.bookingModel
-      .find({ taskerID:id,status: "ongoing",isAccepted: true},{_id:0,scheduledDate:1})
+      .find(
+        { taskerID: id, status: "ongoing", isAccepted: true },
+        { _id: 0, scheduledDate: 1 },
+      )
       .exec();
     return bookings.map((d) => d.toJSON());
   }
-
 }

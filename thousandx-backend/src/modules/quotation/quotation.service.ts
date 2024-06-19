@@ -1,0 +1,66 @@
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+
+import {
+  Quotation,
+  QuotationDocument,
+} from "../db-module/schemas/quotation.schema";
+import { CreateQuotationDto } from "./dto/create-quotation.dto";
+import { CounterService } from "../common/CounterService";
+import { v4 as uuid } from "uuid";
+import mongoose from "mongoose";
+import { UpdateQuotationDto } from "./dto/update-quotation.dto";
+
+@Injectable()
+export class QuotationService {
+  constructor(
+    @InjectModel(Quotation.name)
+    private quotationModel: mongoose.Model<QuotationDocument>,
+
+    private readonly counterService: CounterService,
+  ) {}
+
+  //create quotation
+  async create(request: CreateQuotationDto): Promise<Quotation> {
+    const nextId = await this.counterService.nextId(Quotation.name);
+    var today = new Date();
+    const quotationId =
+      nextId.toString() +
+      today.getFullYear().toString() +
+      today.getMonth().toString() +
+      today.getDate().toString();
+
+    const newQuotation: Quotation = {
+      _id: uuid(),
+      quotationID: quotationId,
+      booking_id: request.booking_id,
+      items: request.items,
+      SubTotalPrice: request.SubTotalPrice,
+      ServiceFee: request.ServiceFee,
+      promoDiscount: request.promoDiscount,
+      TotalPrice: request.TotalPrice,
+    };
+
+    const createdQuotation = await this.quotationModel.create(newQuotation);
+    return createdQuotation.toJSON();
+  }
+
+  //find quotation by id
+  async findById(id: string): Promise<Quotation> {
+    const quotation = await this.quotationModel.findById(id).exec();
+    return quotation.toJSON();
+  }
+
+  //update quotation details
+  async update(
+    id: string,
+    updateQuotationDto: UpdateQuotationDto,
+  ): Promise<Quotation> {
+    const updatedQuotation = await this.quotationModel.findByIdAndUpdate(
+      { _id: id },
+      updateQuotationDto,
+      { new: true },
+    );
+    return updatedQuotation.toJSON();
+  }
+}
