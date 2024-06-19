@@ -13,38 +13,34 @@ export class BookingInvoice {
   invoiceID: string;
 
   @Prop({ required: true })
-  bookingID: string;
+  booking_id: string;
 
-  @Prop({ required: true })
-  customerID: string;
+  @Prop({ required: true})
+  client_id: string;
 
-  @Prop({ required: true })
-  taskerID: string;
-
-  // @Prop({required:true,default:Date.now})
-  // createdDate:Date;
-
-
-  @Prop({ required: true ,default:0})
-  subTotalPrice: number;
-
-  @Prop({ required: true ,default:0})
-  promoDiscount: number;
-
-  @Prop({ required: true ,default:0})
-  serviceFee: number;
+  @Prop({ required: true})
+  tasker_id: string;
 
   @Prop({ required: true, default: [] })
   items: [
     {
       itemName: string;
-      quantity: string;
-      unitPrice: string;
+      quantity: number;
+      unitPrice: number;
     },
   ];
 
-  @Prop({ required: true , default:0})
-  totalPrice: number;
+  @Prop({ required: true, default: 0 })
+  SubTotalPrice: number;
+
+  @Prop({ required: true, default: 0 })
+  ServiceFee: number;
+
+  @Prop({ required: true, default: 0 })
+  promoDiscount: number;
+
+  @Prop({ required: true, default: 0 })
+  TotalPrice: number;
 }
 
 export const BookingInvoiceSchema =

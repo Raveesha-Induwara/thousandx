@@ -386,12 +386,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                             quotation_id: task.quotation_id._id,
                           });
                         } else {
-                          navigation.navigate('CreateInvoice', {
-                            bookingStatus: task.status,
-                            booking_id: task._id,
-                            customer_id: task.clientID._id,
-                            invoice_id: '',
-                          });
+                          Alert.alert('Quotation not sent yet');
                         }
                       }}
                       size="sm"
@@ -410,7 +405,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                         Subtotal
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
-                        {task.invoiceID.subTotalPrice}
+                        {task.invoiceID.SubTotalPrice}
                       </Text>
                     </View>
 
@@ -420,7 +415,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                         Service fee
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
-                        {task.invoiceID.serviceFee}
+                        {task.invoiceID.ServiceFee}
                       </Text>
                     </View>
 
@@ -440,7 +435,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                         Total
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
-                        {task.invoiceID.totalPrice}
+                        {task.invoiceID.TotalPrice}
                       </Text>
                     </View>
                   </View>

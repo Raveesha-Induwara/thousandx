@@ -468,7 +468,8 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                 navigation.navigate('CreateInvoice', {
                   bookingStatus: task.status,
                   booking_id: task._id,
-                  customer_id: task.clientID._id,
+                  client_id: task.clientID._id,
+                  tasker_id: task.taskerID,
                   quotation_id: task.quotation_id._id,
                 })
               }
@@ -480,17 +481,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
               title={t('Accept Booking')}
               secondary
               onPress={() => {
-                if (task.invoiceID) {
-                  acceptTask();
-                } else {
-                  Alert.alert('Try Again', 'please send invoice before accept');
-                  navigation.navigate('CreateInvoice', {
-                    bookingStatus: task.status,
-                    booking_id: task._id,
-                    customer_id: task.clientID._id,
-                    quotation_id: task.quotation_id._id,
-                  });
-                }
+                acceptTask();
               }}
             />
           </View>

@@ -1,46 +1,45 @@
 import { ApiProperty } from "@nestjs/swagger";
-import {IsArray, IsNumber, IsOptional, IsString} from "class-validator";
+import { IsArray, IsNumber, IsOptional, IsString } from "class-validator";
 
-export class CreateInvoiceDto{
+export class CreateInvoiceDto {
+  @IsString()
+  @ApiProperty()
+  booking_id: string;
 
-    @IsString()
-    @ApiProperty()
-    bookingID:string;
+  @IsString()
+  @ApiProperty()
+  client_id: string;
 
-    @IsString()
-    @ApiProperty()
-    customerID:string;
+  @IsString()
+  @ApiProperty()
+  tasker_id: string;
 
-    @IsString()
-    @ApiProperty()
-    taskerID:string;
+  @ApiProperty()
+  @IsArray()
+  items: [
+    {
+      itemName: string;
+      quantity: number;
+      unitPrice: number;
+    },
+  ];
 
-    @IsNumber()
-    @ApiProperty()
-    subTotalPrice:number;
-    
-    @IsNumber()
-    @ApiProperty()
-    @IsOptional()
-    serviceFee:number;
+  @IsNumber()
+  @ApiProperty()
+  SubTotalPrice: number;
 
-    @IsNumber()
-    @ApiProperty()
-    @IsOptional()
-    promoDiscount:number;
+  @IsNumber()
+  @ApiProperty()
+  @IsOptional()
+  ServiceFee: number;
 
-    @ApiProperty()
-    @IsArray()
-    items:[{
-        itemName:string,
-        quantity:string,
-        unitPrice:string,
-    }]
+  @IsNumber()
+  @ApiProperty()
+  @IsOptional()
+  promoDiscount: number;
 
-    
-    @IsNumber()
-    @ApiProperty()
-    @IsOptional()
-    totalPrice:number;
-
+  @IsNumber()
+  @ApiProperty()
+  @IsOptional()
+  TotalPrice: number;
 }

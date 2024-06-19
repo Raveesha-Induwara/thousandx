@@ -7,49 +7,31 @@ export class UpdateInvoiceDto{
         throw new Error('Method not implemented.');
     }
 
-    // @IsString()
-    // @ApiProperty()
-    // @IsOptional()
-    // bookingID:string;
-
-    // @IsString()
-    // @ApiProperty()
-    // @IsOptional()
-    // customerID:string;
-
-    // @IsString()
-    // @ApiProperty()
-    // @IsOptional()
-    // taskerID:string;
+    @ApiProperty()
+    @IsArray()
+    items:[{
+        itemName:string,
+        quantity:number,
+        unitPrice:number,
+    }]
 
     @IsNumber()
     @ApiProperty()
-    @IsOptional()
-    subTotalPrice:number;
-
-    @IsNumber()
-    @ApiProperty()
-    @IsOptional()
-    serviceFee:number;
-
+    SubTotalPrice:number;
     
+    @IsNumber()
+    @ApiProperty()
+    @IsOptional()
+    ServiceFee:number;
+
     @IsNumber()
     @ApiProperty()
     @IsOptional()
     promoDiscount:number;
 
-    @IsOptional()
-    @ApiProperty()
-    @IsArray()
-    items:[{
-        itemName:string,
-        quantity:string,
-        unitPrice:string,
-    }]
-
     @IsNumber()
     @ApiProperty()
     @IsOptional()
-    totalPrice:number;
+    TotalPrice:number;
 
 }

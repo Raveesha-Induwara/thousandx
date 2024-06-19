@@ -8,7 +8,7 @@ import { UpdateBookingDto } from "./dto/update-booking.dto";
 @ApiTags("Booking")
 @Controller("bookings")
 export class BookingController {
-  constructor(private readonly bookingService: BookingService) {}
+  constructor(private readonly bookingService : BookingService) {}
 
   @Get("all")
   @ApiOperation({ summary: "Get all listed bookings" })

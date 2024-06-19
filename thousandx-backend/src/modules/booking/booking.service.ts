@@ -18,6 +18,10 @@ import {
   Quotation,
   QuotationDocument,
 } from "../db-module/schemas/quotation.schema";
+import {
+  BookingInvoice,
+  BookingInvoiceDocument,
+} from "../db-module/schemas/booking-invoice.schema";
 
 @Injectable()
 export class BookingService {
@@ -26,6 +30,8 @@ export class BookingService {
     private bookingModel: mongoose.Model<BookingDocument>,
     @InjectModel(Quotation.name)
     private quotationModel: mongoose.Model<QuotationDocument>,
+    @InjectModel(BookingInvoice.name)
+    private invoiceModel: mongoose.Model<BookingInvoiceDocument>,
     @InjectModel(Tasker.name)
     private taskerModel: mongoose.Model<TaskerDocument>,
     @InjectModel(Client.name)
@@ -167,6 +173,7 @@ export class BookingService {
       .findOne({ _id: id })
       .populate("clientID", "", this.clientModel)
       .populate("quotation_id", "", this.quotationModel)
+      .populate("invoiceID", "", this.invoiceModel)
       .exec();
     return Booking.toJSON();
   }

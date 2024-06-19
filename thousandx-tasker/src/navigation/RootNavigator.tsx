@@ -29,6 +29,7 @@ import {BusinessServiceDetailsScreen} from '../screens/profile/BusinessServiceDe
 import {TaskDetailsScreen} from '../screens/task-details/TaskDetailsScreen';
 import {TaskHistoryScreen} from '../screens/tasks/TaskHistoryScreen';
 import {CompletedTaskDetailsScreen} from '../screens/task-details/CompletedTaskDetailsScreen';
+import InvoiceScreen from '../screens/invoice/InvoiceScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -167,6 +168,16 @@ export const RootNavigator: React.FC = () => {
             title: t('Create Invoice'),
           }}
         />
+        <Stack.Screen
+          name="Invoice"
+          component={InvoiceScreen}
+          options={{
+            headerBackVisible: false,
+            animation: 'slide_from_right',
+            title: t('Invoice'),
+          }}
+        />
+
         <Stack.Screen
           name="FinancialDetails"
           component={FinancialDetailsScreen}

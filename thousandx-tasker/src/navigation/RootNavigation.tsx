@@ -4,10 +4,12 @@ import {RouteProp, useNavigation} from '@react-navigation/native';
 export type RootStackParamList = {
   CreateInvoice: {
     booking_id: string;
-    customer_id: string;
+    client_id: string;
+    tasker_id: string;
     quotation_id?: string;
     bookingStatus: string;
   };
+  Invoice: {invoice_id: string};
   QuotationFormScreen: {
     booking_id: string;
     quotation_id?: string;
