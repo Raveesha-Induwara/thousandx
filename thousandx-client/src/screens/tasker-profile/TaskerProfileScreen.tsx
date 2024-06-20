@@ -201,7 +201,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                   />
                 )}
               </View>
-              <View className="flex flex-col">
+              <View className="flex flex-col basis-1/2">
                 <Text className="text-base font-semibold">
                   {taskerDetails.firstName} {taskerDetails.lastName}
                 </Text>
