@@ -78,8 +78,6 @@ export const HomeScreen = ({}) => {
       });
     } catch (e) {
       console.log('Error ', e);
-    } finally {
-      setLoading(false);
     }
   }, [connection]);
 
@@ -90,11 +88,14 @@ export const HomeScreen = ({}) => {
         const res = connection.get(`client/address/${user._id}`);
         res.then(response => {
           setAddress(response.data[0]);
-          setLoading(false);
         });
       }
     } catch (e) {
       console.log('Error ', e);
+    } finally {
+      setTimeout(() => {
+        setLoading(false);
+      }, 2000);
     }
   }, [connection, user]);
 
