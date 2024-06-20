@@ -142,7 +142,7 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
               />
               <Text className="font-bold text-yellow-500">
                 {' '}
-                {item.taskerID?.averageRate.toFixed(1)}{' '}
+                {item.taskerID?.averageRate}{' '}
               </Text>
               <Text className="text-xs ">
                 ({item.taskerID?.noOfReviews} Reviews)

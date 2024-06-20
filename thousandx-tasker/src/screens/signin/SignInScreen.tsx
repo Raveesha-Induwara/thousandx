@@ -1,4 +1,4 @@
-import React, {useCallback, useState} from 'react';
+import React, {useCallback, useRef, useState} from 'react';
 import {
   Dimensions,
   KeyboardAvoidingView,
@@ -15,6 +15,8 @@ import {useTranslation} from 'react-i18next';
 import Form from '../../components/form';
 import {useConnection} from '@sezenta/react-native-connection';
 import {setValidationErrors} from '../../common/Utils.ts';
+import PhoneInput from 'react-native-phone-number-input';
+import {Colors} from '../../utils/Colors.ts';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -34,24 +36,26 @@ export const SignInScreen = () => {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState<boolean>(false);
   const connection = useConnection();
+  const phoneInput = useRef<PhoneInput>(null);
+  const [value, setValue] = useState<string>();
+  const [errorMsg, setErrorMsg] = useState<string>();
+  const [validInput, setValidInput] = useState<boolean>(true);
 
   const submit = useCallback(
-    async (values: any) => {
+    async (phone: any) => {
       setLoading(true);
-      let phoneNo = values.phone;
-      if (phoneNo[0] === '0') {
-        phoneNo = phoneNo.substring(1);
-      }
-      const phone = '+94' + phoneNo;
       try {
         await connection.post('auth/login/tasker/create-otp', {phone: phone});
         navigation.navigate('Verification', {
           phone: phone,
           mode: 'login',
         });
-      } catch (e) {
-        if (!setValidationErrors(form, e)) {
-          console.error('Error', e);
+      } catch (e: any) {
+        if (setValidationErrors(form, e)) {
+          setValidInput(true);
+          const response = e.response.data; //{"validationErrors":{"phone":["Phone number is not registered"]}}
+          const error = response.validationErrors;
+          setErrorMsg(error.phone[0]);
         }
       } finally {
         setLoading(false);
@@ -59,6 +63,28 @@ export const SignInScreen = () => {
     },
     [connection, form, navigation],
   );
+
+  const phoneValidator = async () => {
+    if (value !== undefined) {
+      const checkValid = phoneInput.current?.isValidNumber(value);
+      if (checkValid) {
+        setValidInput(false);
+        let phoneNo = value;
+        if (value[0] === '0') {
+          phoneNo = phoneNo.substring(1);
+        }
+        const countryCode = await phoneInput.current?.getCallingCode();
+        const formattedCountryCode = `+${countryCode}`;
+        const finalValue = formattedCountryCode + phoneNo;
+        submit(finalValue);
+      } else {
+        setValidInput(true);
+        setErrorMsg('Invalid phone number');
+      }
+    } else {
+      setErrorMsg('Mobile number is required');
+    }
+  };
 
   return (
     <KeyboardAvoidingView className="flex-1 bg-primaryWhite">
@@ -85,38 +111,35 @@ export const SignInScreen = () => {
           />
         </View>
 
-        {/* Form */}
-        <Form form={form} onFinish={submit}>
-          <Form.Items
-            schema={[
-              {
-                id: 'phone',
-                type: 'phone',
-                name: t('Mobile number'),
-                props: {
-                  placeholder: t('Mobile number'),
-                  defaultCountry: 'LK',
-                },
-                options: {
-                  rules: [
-                    {
-                      required: true,
-                      message: t('Mobile number is required'),
-                    },
-                    {
-                      validator: 'phone',
-                      message: t('Invalid phone number'),
-                    },
-                  ],
-                },
-              },
-            ]}
+        {/* phone input */}
+        <View>
+          <View>
+            <Text className="mb-1">Phone Number</Text>
+          </View>
+          <PhoneInput
+            ref={phoneInput}
+            defaultValue={''}
+            defaultCode="LK"
+            containerStyle={styles.container}
+            textContainerStyle={styles.textContainer}
+            textInputStyle={styles.textStyle}
+            onChangeText={text => {
+              setValue(text);
+              setValidInput(false);
+            }}
           />
-        </Form>
+
+          {/* Display error msg */}
+          {validInput && (
+            <View className="mt-1">
+              <Text className="text-red-600">{errorMsg}</Text>
+            </View>
+          )}
+        </View>
 
         {/* Recover account */}
         <TouchableOpacity
-          className="-mt-2 mb-6 flex-row justify-end"
+          className="mt-4 mb-6 flex-row justify-end"
           //</ScrollView>onPress={() => navigation.navigate('RecoverAccount')}
         >
           <Text className="text-base font-semibold text-secondaryBlue">
@@ -132,7 +155,7 @@ export const SignInScreen = () => {
           secondary
           onPress={() => {
             Keyboard.dismiss();
-            form.submit();
+            phoneValidator();
           }}
         />
       </View>
@@ -144,5 +167,20 @@ const styles = StyleSheet.create({
   imageStyle: {
     height: RPH(30),
     resizeMode: 'contain',
+  },
+  container: {
+    width: 'auto',
+    height: 55,
+    borderWidth: 2,
+    borderColor: Colors.SecondaryGrey,
+    borderRadius: 5,
+  },
+  textContainer: {
+    paddingVertical: -5,
+    paddingHorizontal: 0,
+  },
+  textStyle: {
+    fontSize: 18,
+    letterSpacing: 1,
   },
 });

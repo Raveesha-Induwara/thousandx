@@ -274,7 +274,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
               <AntDesign name="star" size={14} color={Colors.PrimaryYellow} />
               <Text className="font-bold text-yellow-500">
                 {' '}
-                {booking.taskerID?.averageRate.toFixed(1)}{' '}
+                {booking.taskerID?.averageRate}{' '}
               </Text>
               <Text className="text-xs ">
                 ({booking.taskerID?.noOfReviews} Reviews)
