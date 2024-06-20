@@ -18,4 +18,10 @@ export class AdminController {
   async findTaskers(): Promise<any> {
     return this.adminService.findTaskers();
   }
+
+  @Get("/admin-users")
+  @ApiOperation({ summary: "Get all tasker data" })
+  async findAdminUsers(): Promise<any> {
+    return this.adminService.findAdminUsers();
+  }
 }
