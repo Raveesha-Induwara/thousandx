@@ -91,14 +91,14 @@ export const ReviewScreen: Screen<'Reviews'> = () => {
                   className="w-10 h-10 rounded-full"
                   source={{
                     uri:
-                      item.clientID.profilePic === undefined
+                      item.clientID?.profilePic === undefined
                         ? 'src/assets/app-images/emptyProfile.jpg'
                         : item.clientID.profilePic,
                   }}
                 />
                 <View className="justify-center ml-4">
                   <Text className="text-sm font-semibold">
-                    {item.clientID.firstName} {item.clientID.lastName}
+                    {item.clientID?.firstName} {item.clientID?.lastName}
                   </Text>
                   <View className="flex flex-row">
                     <Text className="text-sm font-bold text-primaryYellow">
@@ -122,8 +122,9 @@ export const ReviewScreen: Screen<'Reviews'> = () => {
   // Render loading indicator while initial data is loading
   if (isLoading) {
     return (
-      <View className="justify-center flex-1 bg-white">
-        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
+      <View className="items-center justify-center flex-1 bg-white">
+        <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
+        <Text className="mt-2 text-primaryBlue">Loading...</Text>
       </View>
     );
   } else {

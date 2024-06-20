@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   Alert,
   ActivityIndicator,
+  Text,
 } from 'react-native';
 import React, {useCallback, useEffect, useState} from 'react';
 import {Screen, useNav} from '../../navigation/RootNavigation';
@@ -121,8 +122,9 @@ export const PersonalDetailsScreen: Screen<'PersonalDetails'> = () => {
   // Render loading indicator while initial data is loading
   if (isLoading) {
     return (
-      <View className="flex-1 justify-center bg-white">
-        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
+      <View className="items-center justify-center flex-1 bg-white">
+        <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
+        <Text className="mt-2 text-primaryBlue">Loading...</Text>
       </View>
     );
   } else {

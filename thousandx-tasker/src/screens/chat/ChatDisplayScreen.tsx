@@ -34,7 +34,7 @@ const ChatDisplayScreen = () => {
   const navigation = useNav();
   const [loading, setLoading] = useState(true); // Loading state
   const user = useUser();
-  const currentUser: string = user.phone; // The current user's ID
+  const currentUser: string = user?.phone; // The current user's ID
   const connection = useConnection();
 
   useEffect(() => {
@@ -233,8 +233,9 @@ const ChatDisplayScreen = () => {
   // Loading state UI
   if (loading) {
     return (
-      <View className="flex-1 justify-center items-center bg-white">
-        <ActivityIndicator size="large" color={Colors.PrimaryBlack} />
+      <View className="items-center justify-center flex-1 bg-white">
+        <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
+        <Text className="mt-2 text-primaryBlue">Loading...</Text>
       </View>
     );
   }

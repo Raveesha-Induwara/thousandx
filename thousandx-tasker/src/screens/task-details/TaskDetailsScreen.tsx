@@ -187,8 +187,9 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
   //loading view when data set loading
   if (isLoading) {
     return (
-      <View className="justify-center flex-1 bg-primaryWhite">
-        <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
+      <View className="items-center justify-center flex-1 bg-white">
+        <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
+        <Text className="mt-2 text-primaryBlue">Loading...</Text>
       </View>
     );
   } else {

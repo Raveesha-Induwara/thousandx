@@ -121,11 +121,12 @@ export const CalenderScreen = () => {
               {/* render the schedules for a given date */}
               <ScrollView>
                 {isLoading ? (
-                  <View className="items-center justify-center ">
+                  <View className="items-center justify-center flex-1 bg-white">
                     <ActivityIndicator
-                      size={'small'}
-                      color={Colors.PrimaryBlack}
+                      size="large"
+                      color={Colors.PrimaryBlue}
                     />
+                    <Text className="mt-2 text-primaryBlue">Loading...</Text>
                   </View>
                 ) : (
                   jobList.map((item: any) => <TaskLabel item={item} />)

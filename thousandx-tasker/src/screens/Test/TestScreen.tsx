@@ -9,14 +9,16 @@ export const TestScreen: Screen<'Test'> = () => {
   // const navigation = useNav();
   // const {t} = useTranslation();
   const {getMasterDataValue, getMasterDataType} = useMasterData();
+  const cityData = JSON.stringify(getMasterDataType('City'));
+
   return (
     <KeyboardAvoidingView>
       <ScrollView
         keyboardShouldPersistTaps={'handled'}
         className="bg-white h-screen">
         <View className="p-8 pb-0 pt-0 flex bg-white h-full">
-          <Text>{getMasterDataValue('2')}</Text>
-          <Text>{JSON.stringify(getMasterDataType('City'))}</Text>
+          {/* <Text>{getMasterDataValue('2')}</Text>
+          <Text>{cityData}</Text> */}
 
           <Form
             onValuesChange={(values: any) =>
@@ -25,15 +27,29 @@ export const TestScreen: Screen<'Test'> = () => {
             <Form.Items
               schema={[
                 {
+                  id: 'district',
+                  name: 'District',
+                  type: 'enum',
+                  props: {type: 'District'},
+                },
+                {
                   id: 'city',
                   name: 'City',
                   type: 'enum',
-                  props: {type: 'City'},
+                  props: (value: any) => {
+                    return {
+                      type: 'Sub Service Category',
+                      filter: (v: any) => {
+                        console.log(v);
+                        return v.district === value.district;
+                      },
+                    };
+                  },
                 },
               ]}
             />
           </Form>
-          <Button>Grrr</Button>
+          <Button>Submit</Button>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
