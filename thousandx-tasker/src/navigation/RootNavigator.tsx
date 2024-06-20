@@ -16,7 +16,8 @@ import {TabNavigator} from './TabNavigator';
 import {TestScreen} from '../screens/Test/TestScreen';
 import {useTranslation} from 'react-i18next';
 import {ChatScreen} from '../screens/chat/ChatScreen';
-import BookingInvoiceScreen from '../screens/booking-invoice/BookingInvoiceScreen';
+import CreateInvoiceScreen from '../screens/create-invoice/CreateInvoiceScreen';
+import QuotationFormScreen from '../screens/quotation/QuotationFormScreen';
 import {BusinessDetailsScreen} from '../screens/profile/BusinessDetailsScreen';
 import {FinancialDetailsScreen} from '../screens/profile/FinancialDetailsScreen';
 import {EditFinancialDetailsScreen} from '../screens/profile/EditFinancialDetails';
@@ -27,6 +28,7 @@ import {ServiceDetailsScreen} from '../screens/profile/ServiceDetailsScreen';
 import {TaskDetailsScreen} from '../screens/task-details/TaskDetailsScreen';
 import {TaskHistoryScreen} from '../screens/tasks/TaskHistoryScreen';
 import {CompletedTaskDetailsScreen} from '../screens/task-details/CompletedTaskDetailsScreen';
+import InvoiceScreen from '../screens/invoice/InvoiceScreen';
 import {SignUpComplete} from '../screens/signup/SignUpComplete';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -167,13 +169,23 @@ export const RootNavigator: React.FC = () => {
           }}
         />
         <Stack.Screen
-          name="BookingInvoice"
-          component={BookingInvoiceScreen}
+          name="CreateInvoice"
+          component={CreateInvoiceScreen}
           options={{
+            animation: 'slide_from_right',
+            title: t('Create Invoice'),
+          }}
+        />
+        <Stack.Screen
+          name="Invoice"
+          component={InvoiceScreen}
+          options={{
+            headerBackVisible: false,
             animation: 'slide_from_right',
             title: t('Invoice'),
           }}
         />
+
         <Stack.Screen
           name="FinancialDetails"
           component={FinancialDetailsScreen}
@@ -212,6 +224,14 @@ export const RootNavigator: React.FC = () => {
           component={ServiceDetailsScreen}
           options={{
             title: t('Service Details'),
+          }}
+        />
+
+        <Stack.Screen
+          name="QuotationFormScreen"
+          component={QuotationFormScreen}
+          options={{
+            title: t('Quotation'),
           }}
         />
 

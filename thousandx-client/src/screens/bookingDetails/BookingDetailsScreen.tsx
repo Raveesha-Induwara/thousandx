@@ -20,7 +20,6 @@ import {useConnection} from '@sezenta/react-native-connection';
 import {Button} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
 import {useMasterData} from '../../common/MasterData';
-//import {useMasterData} from '../../common/MasterData';
 
 // interface Booking {
 //   _id: string;
@@ -142,6 +141,9 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
     return (
       <View className="justify-center flex-1 bg-primaryWhite">
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
+        <Text className="mt-3 text-center text-primaryGrey">
+          {t('Loading')}...
+        </Text>
       </View>
     );
   } else {
@@ -196,8 +198,8 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                 Booking details
               </Text>
               <Text className="mt-2 text-sm font-medium text-primaryGrey">
-                {getMasterDataValue(booking.taskerID.serviceCategory)},{' '}
-                {getMasterDataValue(booking.taskerID.subServiceCategory)}
+                {getMasterDataValue(booking.taskerID?.serviceCategory)},{' '}
+                {getMasterDataValue(booking.taskerID?.subServiceCategory)}
               </Text>
               <Text className="mt-2 text-sm leading-6 text-justify text-primaryGrey">
                 {booking.jobDescription}
@@ -247,9 +249,9 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
         <View className="flex-row py-4 border-b-2 border-gray-200">
           <View className="items-center justify-center p-2 basis-1/6">
             {/* tasker profile photo  */}
-            {booking.taskerID.profilePic ? (
+            {booking.taskerID?.profilePic ? (
               <Image
-                source={{uri: booking.taskerID.profilePic}}
+                source={{uri: booking.taskerID?.profilePic}}
                 className="w-12 h-12 rounded-full"
               />
             ) : (
@@ -264,7 +266,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
           <View className="justify-center text-left basis-3/6">
             <Text className="text-sm  mb-[5px] text-SecondaryGrey">
               {' '}
-              {booking.taskerID.firstName} {booking.taskerID.lastName}
+              {booking.taskerID?.firstName} {booking.taskerID?.lastName}
             </Text>
 
             {/* Tasker Ratings */}
@@ -272,10 +274,10 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
               <AntDesign name="star" size={14} color={Colors.PrimaryYellow} />
               <Text className="font-bold text-yellow-500">
                 {' '}
-                {booking.taskerID.averageRate.toFixed(1)}{' '}
+                {booking.taskerID?.averageRate.toFixed(1)}{' '}
               </Text>
               <Text className="text-xs ">
-                ({booking.taskerID.noOfReviews} Reviews)
+                ({booking.taskerID?.noOfReviews} Reviews)
               </Text>
             </Text>
           </View>
@@ -298,14 +300,16 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
             <TouchableOpacity
               className="m-2 mr-3"
               onPress={() => {
-                navigation.navigate('ChatScreen', {
-                  phone: booking.taskerID.phone,
-                  name:
-                    booking.taskerID.firstName +
-                    ' ' +
-                    booking.taskerID.lastName,
-                  imageUrl: booking.taskerID.profilePic,
-                });
+                if (booking.taskerID?.phone) {
+                  navigation.navigate('ChatScreen', {
+                    phone: booking.taskerID.phone,
+                    name:
+                      booking.taskerID.firstName +
+                      ' ' +
+                      booking.taskerID.lastName,
+                    imageUrl: booking.taskerID.profilePic,
+                  });
+                }
               }}>
               <AntDesign
                 name="message1"
@@ -338,14 +342,14 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                 </Text>
                 <View className="">
                   <Button
-                    title={t('invoice')}
+                    title={t('Quotation')}
                     onPress={() => {
-                      if (booking.invoiceID == null) {
-                        Alert.alert(t('sorry'), t('invoice not sent yet'));
+                      if (booking.quotation_id == null) {
+                        Alert.alert(t('Sorry'), t('quotation not sent yet'));
                         return;
                       }
-                      navigation.navigate('OrderInvoice', {
-                        invoiceId: booking.invoiceID._id,
+                      navigation.navigate('Quotation', {
+                        quotation_id: booking.quotation_id._id,
                       });
                     }}
                     size="sm"
@@ -356,7 +360,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
 
               {/* Check whether the invoice was sent by tasker */}
 
-              {booking.invoiceID ? (
+              {booking.quotation_id ? (
                 <View>
                   {/* Sub total */}
                   <View className="flex-row justify-between mt-2">
@@ -364,7 +368,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                       Subtotal
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
-                      {booking.invoiceID.subTotalPrice}
+                      {booking.quotation_id.SubTotalPrice}
                     </Text>
                   </View>
 
@@ -374,7 +378,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                       Service fee
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
-                      {booking.invoiceID.serviceFee}
+                      {booking.quotation_id.ServiceFee}
                     </Text>
                   </View>
 
@@ -384,7 +388,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                       Promo
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
-                      -{booking.invoiceID.promoDiscount}
+                      -{booking.quotation_id.promoDiscount}
                     </Text>
                   </View>
 
@@ -394,14 +398,14 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                       Total
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
-                      {booking.invoiceID.totalPrice}
+                      {booking.quotation_id.TotalPrice}
                     </Text>
                   </View>
                 </View>
               ) : (
                 <View>
                   <Text className="text-sm font-medium text-primaryGrey">
-                    Invoice not sent yet
+                    Quotation not sent yet
                   </Text>
                 </View>
               )}

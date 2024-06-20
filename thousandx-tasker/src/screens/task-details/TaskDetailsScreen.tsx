@@ -374,21 +374,18 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                 </Text>
                 <View className="">
                   <Button
-                    title={t('Invoice')}
+                    title={t('Quotation')}
                     onPress={() => {
-                      if (task.invoiceID) {
-                        navigation.navigate('BookingInvoice', {
+                      if (task.quotation_id) {
+                        navigation.navigate('QuotationFormScreen', {
                           bookingStatus: task.status,
                           booking_id: task._id,
-                          customer_id: task.clientID._id,
-                          invoice_id: task.invoiceID._id,
+                          quotation_id: task.quotation_id._id,
                         });
                       } else {
-                        navigation.navigate('BookingInvoice', {
+                        navigation.navigate('QuotationFormScreen', {
                           bookingStatus: task.status,
                           booking_id: task._id,
-                          customer_id: task.clientID._id,
-                          invoice_id: '',
                         });
                       }
                     }}
@@ -399,7 +396,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
 
               {/* Check whether the invoice was sent by tasker */}
 
-              {task.invoiceID ? (
+              {task.quotation_id ? (
                 <View>
                   {/* Sub total */}
                   <View className="flex-row justify-between mt-2">
@@ -407,7 +404,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                       Subtotal
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
-                      {task.invoiceID.subTotalPrice}
+                      {task.quotation_id.SubTotalPrice}
                     </Text>
                   </View>
 
@@ -417,7 +414,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                       Service fee
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
-                      {task.invoiceID.serviceFee}
+                      {task.quotation_id.ServiceFee}
                     </Text>
                   </View>
 
@@ -427,7 +424,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                       Promo
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
-                      -{task.invoiceID.promoDiscount}
+                      {task.quotation_id.promoDiscount}
                     </Text>
                   </View>
 
@@ -437,14 +434,14 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                       Total
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
-                      {task.invoiceID.totalPrice}
+                      {task.quotation_id.TotalPrice}
                     </Text>
                   </View>
                 </View>
               ) : (
                 <View>
                   <Text className="text-sm font-medium text-primaryGrey">
-                    Invoice not sent yet
+                    Quotation not sent yet
                   </Text>
                 </View>
               )}
@@ -467,7 +464,15 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
             <Button
               title={t('Mark As Completed')}
               secondary
-              onPress={markAsCompleted}
+              onPress={() =>
+                navigation.navigate('CreateInvoice', {
+                  bookingStatus: task.status,
+                  booking_id: task._id,
+                  client_id: task.clientID._id,
+                  tasker_id: task.taskerID,
+                  quotation_id: task.quotation_id._id,
+                })
+              }
             />
           </View>
         ) : (
@@ -476,17 +481,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
               title={t('Accept Booking')}
               secondary
               onPress={() => {
-                if (task.invoiceID) {
-                  acceptTask();
-                } else {
-                  Alert.alert('Try Again', 'please send invoice before accept');
-                  navigation.navigate('BookingInvoice', {
-                    bookingStatus: task.status,
-                    booking_id: task._id,
-                    customer_id: task.clientID._id,
-                    invoice_id: '',
-                  });
-                }
+                acceptTask();
               }}
             />
           </View>

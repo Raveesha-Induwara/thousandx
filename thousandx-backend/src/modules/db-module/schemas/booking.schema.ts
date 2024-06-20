@@ -5,6 +5,7 @@ export type BookingDocument = HydratedDocument<Booking>;
 
 @Schema({ collection: "booking" })
 export class Booking {
+  
   @Prop({ required: true })
   _id: string;
 
@@ -13,6 +14,9 @@ export class Booking {
 
   @Prop({ required: false, type: mongoose.Schema.Types.String, ref: "Invoice" })
   invoiceID?: string;
+
+  @Prop({ required: false, type: mongoose.Schema.Types.String, ref: "Quotation" })
+  quotation_id?: string;
 
   @Prop({ required: true, type: mongoose.Schema.Types.String, ref: "Client" })
   clientID: string;

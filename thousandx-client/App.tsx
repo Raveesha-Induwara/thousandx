@@ -56,6 +56,7 @@ const theme = createTheme({
       themeColor,
     ) => ({
       titleStyle: {
+        paddingHorizontal: 5,
         fontFamily: FONT_FAMILY,
         fontWeight: '500',
         lineHeight: 25,
@@ -113,7 +114,7 @@ const theme = createTheme({
     },
     Input: {
       style: {
-        marginHorizontal:6,
+        marginHorizontal: 6,
         fontSize: 15,
         fontFamily: FONT_FAMILY,
         marginBottom: Platform.OS === 'ios' ? 10 : 0,

@@ -38,9 +38,9 @@ import StarRating from 'react-native-star-rating';
 //     items: [
 //       {
 //         itemName: string;
-//         Quantity: string;
-//         unitPrice: string;
-//         totalPrice: string;
+//         Quantity: number;
+//         unitPrice: number;
+//         totalPrice: number;
 //       },
 //     ];
 //   };
@@ -78,7 +78,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
   const navigation = useNav();
   const connection = useConnection();
   const {getMasterDataValue} = useMasterData();
-  const [booking, setBooking] = useState<any>([]);
+  const [task, setTask] = useState<any>([]);
   const [review, setReview] = useState<Array<review>>([]);
   const [isLoading, setLoading] = useState(true);
 
@@ -91,10 +91,8 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
           const res = await connection.get(
             `bookings/tasker/${route.params.taskId}`,
           );
-          setBooking(res.data);
-          const feedback = await connection.get(
-            `reviews/booking/${booking._id}`,
-          );
+          setTask(res.data);
+          const feedback = await connection.get(`reviews/booking/${task._id}`);
           setReview(feedback.data);
 
           setLoading(false);
@@ -104,10 +102,10 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
         }
       };
       fetchData();
-    }, [booking._id, connection, route.params.taskId]),
+    }, [task._id, connection, route.params.taskId]),
   );
 
-  console.log('--------------', review);
+  //console.log('--------------', review);
 
   //cancell booking function
   // const cancelTask = async () => {
@@ -158,7 +156,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
         <View className="mb-20">
           <View className="">
             <Text className="text-[13px] font-semibold text-center text-SecondaryGreen  my-1">
-              Task id: {booking.bookingID}
+              Task id: {task.bookingID}
             </Text>
             <View className="absolute right-0">
               <Button
@@ -242,7 +240,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                   {booking.taskerID.subServiceCategory}
                 </Text> */}
                 <Text className="mt-2 text-sm leading-6 text-justify text-primaryGrey">
-                  {booking.jobDescription}
+                  {task.jobDescription}
                 </Text>
               </View>
             </View>
@@ -259,8 +257,8 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
               </View>
               <View className="justify-center pl-2 text-left basis-11/12">
                 <Text className="text-sm text-primaryGrey">
-                  {booking.clientAddress !== undefined
-                    ? booking.clientAddress
+                  {task.clientAddress !== undefined
+                    ? task.clientAddress
                     : 'No address added'}
                 </Text>
               </View>
@@ -278,7 +276,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
 
               <View className="pl-2 text-left basis-11/12">
                 <Text className="text-sm text-primaryGrey">
-                  {booking.timeSlot}, {booking.scheduledDate}
+                  {task.timeSlot}, {task.scheduledDate}
                 </Text>
               </View>
             </View>
@@ -289,9 +287,9 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
           <View className="flex-row py-4 border-b-2 border-gray-200">
             <View className="items-center justify-center p-2 basis-1/6">
               {/* client profile photo  */}
-              {booking.clientID.profilePic ? (
+              {task.clientID.profilePic ? (
                 <Image
-                  source={{uri: booking.clientID.profilePic}}
+                  source={{uri: task.clientID.profilePic}}
                   className="w-12 h-12 rounded-full"
                 />
               ) : (
@@ -306,10 +304,9 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
             <View className="justify-center text-left basis-3/6">
               <Text className="text-sm  mb-[5px] text-SecondaryGrey ">
                 {' '}
-                {booking.clientID.firstName} {booking.clientID.lastName}
+                {task.clientID.firstName} {task.clientID.lastName}
               </Text>
 
-     
               {/* Client HomeTown */}
               <Text className="text-sm">
                 <AntDesign
@@ -319,7 +316,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                 />
                 <Text className="text-sm font-medium text-primaryGrey">
                   {' '}
-                  {getMasterDataValue(booking.clientID.homeTown)}{' '}
+                  {getMasterDataValue(task.clientID.homeTown)}{' '}
                 </Text>
               </Text>
             </View>
@@ -329,7 +326,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
               <TouchableOpacity
                 className="m-2 "
                 onPress={() => {
-                  let phone = String(booking.clientID.phone);
+                  let phone = String(task.clientID.phone);
                   let formattedPhoneNumber = `tel:${phone}`;
                   Linking.openURL(formattedPhoneNumber);
                 }}>
@@ -343,8 +340,10 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                 className="m-2 mr-3"
                 onPress={() => {
                   navigation.navigate('ChatScreen', {
-                    phone: booking.clientID.phone,
-                    name: booking.clientID.firstName + ' ' + booking.clientID.lastName,
+                    phone: task.clientID.phone,
+                    name:
+                      task.clientID.firstName + ' ' + task.clientID.lastName,
+                    imageUrl: task.clientID.profilePic,
                   });
                 }}>
                 <AntDesign
@@ -378,22 +377,16 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                   </Text>
                   <View className="">
                     <Button
-                      title={t('Invoice')}
+                      title={t('Quotation')}
                       onPress={() => {
-                        if (booking.invoiceID) {
-                          navigation.navigate('BookingInvoice', {
-                            bookingStatus: booking.status,
-                            booking_id: booking._id,
-                            customer_id: booking.clientID._id,
-                            invoice_id: booking.invoiceID._id,
+                        if (task.quotation_id) {
+                          navigation.navigate('QuotationFormScreen', {
+                            bookingStatus: task.status,
+                            booking_id: task._id,
+                            quotation_id: task.quotation_id._id,
                           });
                         } else {
-                          navigation.navigate('BookingInvoice', {
-                            bookingStatus: booking.status,
-                            booking_id: booking._id,
-                            customer_id: booking.clientID._id,
-                            invoice_id: '',
-                          });
+                          Alert.alert('Quotation not sent yet');
                         }
                       }}
                       size="sm"
@@ -404,7 +397,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
 
                 {/* Check whether the invoice was sent by tasker */}
 
-                {booking.invoiceID ? (
+                {task.invoiceID ? (
                   <View>
                     {/* Sub total */}
                     <View className="flex-row justify-between mt-2">
@@ -412,7 +405,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                         Subtotal
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
-                        {booking.invoiceID.subTotalPrice}
+                        {task.invoiceID.SubTotalPrice}
                       </Text>
                     </View>
 
@@ -422,7 +415,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                         Service fee
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
-                        {booking.invoiceID.serviceFee}
+                        {task.invoiceID.ServiceFee}
                       </Text>
                     </View>
 
@@ -432,7 +425,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                         Promo
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
-                        -{booking.invoiceID.promoDiscount}
+                        {task.invoiceID.promoDiscount}
                       </Text>
                     </View>
 
@@ -442,7 +435,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                         Total
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
-                        {booking.invoiceID.totalPrice}
+                        {task.invoiceID.TotalPrice}
                       </Text>
                     </View>
                   </View>
@@ -463,7 +456,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                 Pay with
               </Text>
               <Text className="text-sm font-medium text-primaryGrey">
-                {booking.paymentMethod}
+                {task.paymentMethod}
               </Text>
             </View>
           </View>

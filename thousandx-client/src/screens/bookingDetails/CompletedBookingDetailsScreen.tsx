@@ -111,6 +111,9 @@ export const CompletedBookingDetailsScreen: Screen<
     return (
       <View className="justify-center flex-1 bg-primaryWhite">
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
+        <Text className="mt-3 text-center text-primaryGrey">
+          {t('Loading')}...
+        </Text>
       </View>
     );
   } else {
@@ -203,16 +206,18 @@ export const CompletedBookingDetailsScreen: Screen<
 
             {/* Chat */}
             <TouchableOpacity
-              onPress={() =>
-                navigation.navigate('ChatScreen', {
-                  phone: booking.taskerID.phone,
-                  name:
-                    booking.taskerID.firstName +
-                    ' ' +
-                    booking.taskerID.lastName,
-                  imageUrl: booking.taskerID.profilePic,
-                })
-              }>
+              onPress={() => {
+                if (booking.taskerID?.phone) {
+                  navigation.navigate('ChatScreen', {
+                    phone: booking.taskerID.phone,
+                    name:
+                      booking.taskerID.firstName +
+                      ' ' +
+                      booking.taskerID.lastName,
+                    imageUrl: booking.taskerID.profilePic,
+                  });
+                }
+              }}>
               <View className="items-center justify-center ">
                 <View className="p-2 border rounded-full border-secondaryBlue">
                   <Ionicons
@@ -236,7 +241,7 @@ export const CompletedBookingDetailsScreen: Screen<
                   return;
                 }
                 navigation.navigate('OrderInvoice', {
-                  invoiceId: booking.invoiceID._id,
+                  invoice_id: booking.invoiceID._id,
                 });
               }}>
               <View className="items-center justify-center ">
@@ -419,14 +424,14 @@ export const CompletedBookingDetailsScreen: Screen<
                   </Text>
                   <View className="">
                     <Button
-                      title={t('invoice')}
+                      title={t('Quotation')}
                       onPress={() => {
-                        if (booking.invoiceID == null) {
-                          Alert.alert(t('sorry'), t('invoice not sent yet'));
+                        if (booking.quotation_id == null) {
+                          Alert.alert(t('Sorry'), t('quotation not sent yet'));
                           return;
                         }
-                        navigation.navigate('OrderInvoice', {
-                          invoiceId: booking.invoiceID._id,
+                        navigation.navigate('Quotation', {
+                          quotation_id: booking.quotation_id._id,
                         });
                       }}
                       size="sm"
@@ -445,7 +450,7 @@ export const CompletedBookingDetailsScreen: Screen<
                         Subtotal
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
-                        {booking.invoiceID.subTotalPrice}
+                        {booking.invoiceID.SubTotalPrice}
                       </Text>
                     </View>
 
@@ -455,7 +460,7 @@ export const CompletedBookingDetailsScreen: Screen<
                         Service fee
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
-                        {booking.invoiceID.serviceFee}
+                        {booking.invoiceID.ServiceFee}
                       </Text>
                     </View>
 
@@ -475,7 +480,7 @@ export const CompletedBookingDetailsScreen: Screen<
                         Total
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
-                        {booking.invoiceID.totalPrice}
+                        {booking.invoiceID.TotalPrice}
                       </Text>
                     </View>
                   </View>
@@ -499,6 +504,21 @@ export const CompletedBookingDetailsScreen: Screen<
                 {booking.paymentMethod}
               </Text>
             </View>
+          </View>
+          <View className="">
+            {/* View Invoice Button */}
+            {booking.invoiceID ? (
+              <Button
+                title={t('View Invoice')}
+                onPress={() => {
+                  navigation.navigate('OrderInvoice', {
+                    invoice_id: booking.invoiceID._id,
+                  });
+                }}
+                size="md"
+                secondary
+              />
+            ) : null}
           </View>
         </View>
       </ScrollView>

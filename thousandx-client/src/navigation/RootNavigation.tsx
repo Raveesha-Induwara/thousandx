@@ -9,13 +9,14 @@ export type RootStackParamList = {
   CompletedBookingDetails: {bookingId: string};
   BookingsHistory: undefined;
   TrackService: {bookingId: string};
-  OrderInvoice: {invoiceId: string};
+  OrderInvoice: {invoice_id: string};
   LanguageSelectionScreen: undefined;
   PrivacyPolicyScreen: undefined;
   TermOfUseScreen: undefined;
   FAQScreen: undefined;
   Tab: undefined;
   Notification: undefined;
+  Quotation: {quotation_id: string};
 
   Explore: {searchText?: any};
   Splash: undefined;

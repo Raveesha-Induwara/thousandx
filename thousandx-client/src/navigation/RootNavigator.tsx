@@ -39,6 +39,7 @@ import FAQScreen from '../screens/my-profile/FAQScreen.tsx';
 import {RatingScreen} from '../screens/rating/RatingScreen.tsx';
 import {CompletedBookingDetailsScreen} from '../screens/bookingDetails/CompletedBookingDetailsScreen.tsx';
 import {BookingsHistoryScreen} from '../screens/bookings/BookingsHistoryScreen.tsx';
+import { QuotationScreen } from '../screens/quotation/QuotationScreen.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -189,7 +190,8 @@ export const RootNavigator: React.FC = () => {
           component={BookingsHistoryScreen}
           options={{
             animation: 'slide_from_right',
-            title: t('History'),
+            headerShown: true,
+            headerShadowVisible: false,
           }}
         />
         <Stack.Screen
@@ -198,6 +200,7 @@ export const RootNavigator: React.FC = () => {
           options={{
             title: t('Date & Time'),
             animation: 'slide_from_right',
+            headerShadowVisible: false,
           }}
         />
 
@@ -289,6 +292,14 @@ export const RootNavigator: React.FC = () => {
           options={{
             animation: 'slide_from_right',
             title: t('Add Review'),
+          }}
+        />
+         <Stack.Screen
+          name="Quotation"
+          component={QuotationScreen}
+          options={{
+            animation: 'slide_from_right',
+            title: t('Quotation'),
           }}
         />
       </Stack.Navigator>

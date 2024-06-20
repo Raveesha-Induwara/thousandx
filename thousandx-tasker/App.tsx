@@ -50,6 +50,7 @@ const theme = createTheme({
       themeColor,
     ) => ({
       titleStyle: {
+        paddingHorizontal: 5,
         fontFamily: FONT_FAMILY,
         fontWeight: '500',
         lineHeight: 25,

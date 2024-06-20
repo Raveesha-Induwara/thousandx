@@ -14,6 +14,7 @@ import { AdminModel } from "./schemas/admin-user.schema";
 import { AdminPasswordModel } from "./schemas/admin-password.schema";
 import { BookingInvoiceModel } from "./schemas/booking-invoice.schema";
 import { ClientQuestionModel } from "./schemas/client-quection.schema";
+import { QuotationModel } from "./schemas/quotation.schema";
 
 const models = MongooseModule.forFeature([
   ClientModel,
@@ -30,6 +31,7 @@ const models = MongooseModule.forFeature([
   CounterModel,
   AdminPasswordModel,
   ClientQuestionModel,
+  QuotationModel,
 ]);
 
 @Module({
