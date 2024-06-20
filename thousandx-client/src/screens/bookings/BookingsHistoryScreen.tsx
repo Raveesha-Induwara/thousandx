@@ -7,10 +7,9 @@ import {
   RefreshControl,
   View,
 } from 'react-native';
-import {ScrollView, Text} from '../../components/rneui';
-import {useCallback, useState} from 'react';
+import {ScrollView, Text, Button} from '../../components/rneui';
+import {useCallback, useState, useEffect} from 'react';
 import {OrderLabel} from '../../components/orderLabel/OrderLabel';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useTranslation} from 'react-i18next';
@@ -50,15 +49,10 @@ interface Booking {
   paymentMethod: string;
   isAccepted: boolean;
 }
+
 export const BookingsHistoryScreen: Screen<'BookingsHistory'> = ({}) => {
   const headerNavigation = useNavigation();
-  headerNavigation.setOptions({
-    headerTitle: () => (
-      <View className="flex-row items-center justify-end w-full">
-        <View className="my-2"></View>
-      </View>
-    ),
-  });
+
   return (
     <Tab.Navigator
       initialRouteName="Completed"
@@ -79,30 +73,32 @@ export const BookingsHistoryScreen: Screen<'BookingsHistory'> = ({}) => {
   );
 };
 
-//Completed Booking list
+// Completed Booking list
 const Completed: React.FC = () => {
   const user = useUser();
   const connection = useConnection();
   const [isLoading, setLoading] = useState<boolean>(true);
   const {t} = useTranslation();
-  const [completedBookings, setcompletedBookings] = useState<Booking[]>([]);
+  const [completedBookings, setCompletedBookings] = useState<Booking[]>([]);
   const [refreshing, setRefreshing] = useState(false);
 
-  //fetch Data From MongoDB
+  // Fetch Data From MongoDB
   useFocusEffect(
     useCallback(() => {
       const fetchData = async () => {
+        setLoading(true);
         try {
           const resCompleted = await connection.get(
             `bookings/completed/client/${user._id}`,
           );
-          setcompletedBookings(resCompleted.data);
-          setRefreshing(false);
+          setCompletedBookings(resCompleted.data);
         } catch (error) {
           Alert.alert(
             'Network Error',
             'It seems you are not connected to the internet. Please check your connection and try again.',
           );
+        } finally {
+          setLoading(false);
         }
       };
       fetchData();
@@ -113,23 +109,20 @@ const Completed: React.FC = () => {
     setRefreshing(true);
     const fetchData = async () => {
       try {
-        const resCancelled = await connection.get(
-          `bookings/cancelled/client/${user._id}`,
+        const resCompleted = await connection.get(
+          `bookings/completed/client/${user._id}`,
         );
-        setcompletedBookings(resCancelled.data);
-        setRefreshing(false);
+        setCompletedBookings(resCompleted.data);
       } catch (error) {
         Alert.alert(
           'Network Error',
           'It seems you are not connected to the internet. Please check your connection and try again.',
         );
+      } finally {
+        setRefreshing(false);
       }
     };
     fetchData();
-
-    setTimeout(() => {
-      setRefreshing(false);
-    }, 2000);
   }, [connection, user._id]);
 
   return (
@@ -140,32 +133,38 @@ const Completed: React.FC = () => {
         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
       }>
       <View className="flex-1 px-5 bg-primaryWhite">
-        {/* Pending Booking Section */}
+        {/* Completed Bookings Section */}
         <View className="pb-20 mt-5">
-          {completedBookings.length === 0 && isLoading === false ? (
+          {completedBookings.length === 0 && !isLoading ? (
             <View>
               <Text className="mt-2 text-sm text-center text-primaryGrey">
-                {t('no any pending booking')}
+                {t('no any completed booking')}
               </Text>
             </View>
           ) : (
-            <View />
+            <FlatList
+              keyExtractor={item => item._id}
+              data={completedBookings}
+              renderItem={({item}) => <OrderLabel item={item} />}
+              showsVerticalScrollIndicator={false}
+              scrollEnabled={false}
+              ListFooterComponent={
+                isLoading ? (
+                  <ActivityIndicator
+                    size={'small'}
+                    color={Colors.PrimaryBlue}
+                  />
+                ) : null
+              }
+            />
           )}
-          <FlatList
-            keyExtractor={(item: any) => item._id}
-            data={completedBookings}
-            renderItem={({item}) => <OrderLabel item={item} />}
-            showsVerticalScrollIndicator={false}
-            scrollEnabled={false}
-            refreshing={refreshing}
-          />
         </View>
       </View>
     </ScrollView>
   );
 };
 
-//Cancelled Booking list
+// Cancelled Booking list
 const Cancelled: React.FC = () => {
   const user = useUser();
   const connection = useConnection();
@@ -174,21 +173,23 @@ const Cancelled: React.FC = () => {
   const [cancelledBookings, setCancelledBookings] = useState<Booking[]>([]);
   const [refreshing, setRefreshing] = useState(false);
 
-  //fetch Data From MongoDB
+  // Fetch Data From MongoDB
   useFocusEffect(
     useCallback(() => {
       const fetchData = async () => {
+        setLoading(true);
         try {
           const resCancelled = await connection.get(
             `bookings/cancelled/client/${user._id}`,
           );
           setCancelledBookings(resCancelled.data);
-          setRefreshing(false);
         } catch (error) {
           Alert.alert(
             'Network Error',
             'It seems you are not connected to the internet. Please check your connection and try again.',
           );
+        } finally {
+          setLoading(false);
         }
       };
       fetchData();
@@ -203,19 +204,16 @@ const Cancelled: React.FC = () => {
           `bookings/cancelled/client/${user._id}`,
         );
         setCancelledBookings(resCancelled.data);
-        setRefreshing(false);
       } catch (error) {
         Alert.alert(
           'Network Error',
           'It seems you are not connected to the internet. Please check your connection and try again.',
         );
+      } finally {
+        setRefreshing(false);
       }
     };
     fetchData();
-
-    setTimeout(() => {
-      setRefreshing(false);
-    }, 2000);
   }, [connection, user._id]);
 
   return (
@@ -226,25 +224,31 @@ const Cancelled: React.FC = () => {
         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
       }>
       <View className="flex-1 px-5 bg-primaryWhite">
-        {/* Pending Booking Section */}
+        {/* Cancelled Bookings Section */}
         <View className="pb-20 mt-5">
-          {cancelledBookings.length === 0 && isLoading === false ? (
+          {cancelledBookings.length === 0 && !isLoading ? (
             <View>
               <Text className="mt-2 text-sm text-center text-primaryGrey">
-                {t('no any pending booking')}
+                {t('no any cancelled booking')}
               </Text>
             </View>
           ) : (
-            <View />
+            <FlatList
+              keyExtractor={item => item._id}
+              data={cancelledBookings}
+              renderItem={({item}) => <OrderLabel item={item} />}
+              showsVerticalScrollIndicator={false}
+              scrollEnabled={false}
+              ListFooterComponent={
+                isLoading ? (
+                  <ActivityIndicator
+                    size={'small'}
+                    color={Colors.PrimaryBlue}
+                  />
+                ) : null
+              }
+            />
           )}
-          <FlatList
-            keyExtractor={(item: any) => item._id}
-            data={cancelledBookings}
-            renderItem={({item}) => <OrderLabel item={item} />}
-            showsVerticalScrollIndicator={false}
-            scrollEnabled={false}
-            refreshing={refreshing}
-          />
         </View>
       </View>
     </ScrollView>

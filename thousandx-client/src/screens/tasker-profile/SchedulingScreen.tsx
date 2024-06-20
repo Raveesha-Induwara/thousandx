@@ -137,7 +137,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
           <View className="mx-3">
             {/* Calendar component */}
             <Calendar
-              onDayPress={day => {
+              onDayPress={(day: any) => {
                 setSelectedDate(day.dateString);
                 //setDateError(false);
               }}

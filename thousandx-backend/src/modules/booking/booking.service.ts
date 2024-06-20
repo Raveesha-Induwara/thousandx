@@ -125,6 +125,7 @@ export class BookingService {
       .findOne({ _id: id })
       .populate("taskerID", "", this.taskerModel)
       .populate("quotation_id", "", this.quotationModel)
+      .populate("invoiceID", "", this.invoiceModel)
       .exec();
     return Booking.toJSON();
   }

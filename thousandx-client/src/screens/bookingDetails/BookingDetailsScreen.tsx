@@ -141,6 +141,9 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
     return (
       <View className="justify-center flex-1 bg-primaryWhite">
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlue} />
+        <Text className="mt-3 text-center text-primaryGrey">
+          {t('Loading')}...
+        </Text>
       </View>
     );
   } else {
@@ -339,14 +342,14 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                 </Text>
                 <View className="">
                   <Button
-                    title={t('invoice')}
+                    title={t('Quotation')}
                     onPress={() => {
-                      if (booking.invoiceID == null) {
-                        Alert.alert(t('Sorry'), t('invoice not sent yet'));
+                      if (booking.quotation_id == null) {
+                        Alert.alert(t('Sorry'), t('quotation not sent yet'));
                         return;
                       }
-                      navigation.navigate('OrderInvoice', {
-                        invoiceId: booking.invoiceID._id,
+                      navigation.navigate('Quotation', {
+                        quotation_id: booking.quotation_id._id,
                       });
                     }}
                     size="sm"
@@ -357,7 +360,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
 
               {/* Check whether the invoice was sent by tasker */}
 
-              {booking.invoiceID ? (
+              {booking.quotation_id ? (
                 <View>
                   {/* Sub total */}
                   <View className="flex-row justify-between mt-2">
@@ -365,7 +368,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                       Subtotal
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
-                      {booking.invoiceID.subTotalPrice}
+                      {booking.quotation_id.SubTotalPrice}
                     </Text>
                   </View>
 
@@ -375,7 +378,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                       Service fee
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
-                      {booking.invoiceID.serviceFee}
+                      {booking.quotation_id.ServiceFee}
                     </Text>
                   </View>
 
@@ -385,7 +388,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                       Promo
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
-                      -{booking.invoiceID.promoDiscount}
+                      -{booking.quotation_id.promoDiscount}
                     </Text>
                   </View>
 
@@ -395,14 +398,14 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                       Total
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
-                      {booking.invoiceID.totalPrice}
+                      {booking.quotation_id.TotalPrice}
                     </Text>
                   </View>
                 </View>
               ) : (
                 <View>
                   <Text className="text-sm font-medium text-primaryGrey">
-                    Invoice not sent yet
+                    Quotation not sent yet
                   </Text>
                 </View>
               )}
