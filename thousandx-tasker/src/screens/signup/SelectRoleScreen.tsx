@@ -25,7 +25,7 @@ const RPH = (percentage: number) => {
   return (percentage / 100) * screenHeight;
 };
 
-export const SelectRoleScreen: Screen<'SelectRole'> = () => {
+export const SelectRoleScreen: Screen<'SelectRole'> = ({route}) => {
   const navigation = useNav();
   const {t} = useTranslation();
   const [isChecked1, setIsChecked1] = useState<boolean>(false);
@@ -106,9 +106,15 @@ export const SelectRoleScreen: Screen<'SelectRole'> = () => {
           onPress={() => {
             if (isButtonEnabled) {
               if (isChecked1) {
-                navigation.navigate('SignUpForm', {role: 'individual'});
+                navigation.navigate('SignUpForm', {
+                  role: 'individual',
+                  phone: route.params.phone,
+                });
               } else {
-                navigation.navigate('SignUpForm', {role: 'business'} );
+                navigation.navigate('SignUpForm', {
+                  role: 'business',
+                  phone: route.params.phone,
+                });
               }
             }
           }}

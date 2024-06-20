@@ -44,11 +44,11 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
           phone,
           otp: values.otp,
         });
-        const {tokens} = resp.data;
-        await connection.login(tokens.accessToken, tokens.refreshToken);
         if (mode === 'signup') {
-          navigation.navigate('SelectRole');
+          navigation.navigate('SelectRole', {phone});
         } else {
+          const {tokens} = resp.data;
+          await connection.login(tokens.accessToken, tokens.refreshToken);
           navigation.navigate('Tab');
         }
       } catch (e: any) {
@@ -144,7 +144,8 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
           {/* Reset account */}
           <TouchableOpacity
             className="flex-row justify-end -mt-3"
-            onPress={() => navigation.navigate('RecoverAccount')}>
+            //</View>onPress={() => navigation.navigate('RecoverAccount')}
+          >
             <Text className="text-lg font-semibold text-secondaryBlue">
               {t('Recover Account')}
             </Text>

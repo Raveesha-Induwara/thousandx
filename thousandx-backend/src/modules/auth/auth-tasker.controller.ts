@@ -57,17 +57,21 @@ export class AuthTaskerController {
     summary: "SignUp user",
   })
   @Post("/signup/tasker")
-  async handlerSignUp(
-    @Body() request: LoginRequestDto,
-  ): Promise<LoginResponseDto> {
+  async handlerSignUp(@Body() request: LoginRequestDto): Promise<string> {
     return this.authTaskerService.signUp(request);
   }
 
-//   @Public()
-//   @Post("refresh-token")
-//   async refreshToken(
-//     @Body() request: RefreshTokenRequestDto,
-//   ): Promise<LoginResponseDto> {
-//     return this.authService.refreshToken(request);
-//   }
+  //   @Public()
+  //   @Post("refresh-token")
+  //   async refreshToken(
+  //     @Body() request: RefreshTokenRequestDto,
+  //   ): Promise<LoginResponseDto> {
+  //     return this.authService.refreshToken(request);
+  //   }
+
+  @Post('/tasker/create')
+  @ApiOperation({ summary: "Create a new tasker profile" })
+  async createTasker(@Body() request: {phone:string}): Promise<LoginResponseDto> {
+    return this.authTaskerService.createTasker(request.phone);
+  }
 }

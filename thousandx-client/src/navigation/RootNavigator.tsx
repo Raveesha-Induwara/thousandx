@@ -33,7 +33,6 @@ import {OnboardingScreen} from '../screens/splash/OnBoardingScreen.tsx';
 import {SplashScreen} from '../screens/splash/SplashScreen.tsx';
 import {TaskerProfileScreen} from '../screens/tasker-profile/TaskerProfileScreen.tsx';
 import {useTranslation} from 'react-i18next';
-import {TestScreen} from '../screens/test/TestScreen.tsx';
 import PrivacyPolicyScreen from '../screens/my-profile/PrivacyPolicyScreen.tsx';
 import TermsOfUseScreen from '../screens/my-profile/TermOfUseScreen.tsx';
 import FAQScreen from '../screens/my-profile/FAQScreen.tsx';
@@ -252,13 +251,6 @@ export const RootNavigator: React.FC = () => {
           options={{
             title: t('Tasker Profile'),
             animation: 'slide_from_right',
-          }}
-        />
-        <Stack.Screen
-          name="Test"
-          component={TestScreen}
-          options={{
-            title: 'TestScreen',
           }}
         />
         <Stack.Screen name="Setting" component={Settings} />

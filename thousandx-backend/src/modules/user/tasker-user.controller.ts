@@ -40,6 +40,12 @@ export class TaskerController {
     return this.taskerService.getPersonalDetails(id);
   }
 
+  @Get("/business_details/:id")
+  @ApiOperation({ summary: "Get business details of a business" })
+  async getBusinessDetails(@Param("id") id: string): Promise<object> {
+    return this.taskerService.getBusinessDetails(id);
+  }
+
   @Get("/service_details/:id")
   @ApiOperation({ summary: "Get service details of a tasker" })
   async getServiceDetails(@Param("id") id: string): Promise<object> {
@@ -51,14 +57,6 @@ export class TaskerController {
   async getProfileURL(@Param("phone") phone: string): Promise<object> {
     return this.taskerService.getProfileURL(phone);
   }
-
-  // @Post()
-  // @ApiOperation({ summary: "Create a new tasker" })
-  // @ApiCreatedResponse({ description: "Created user object as response" })
-  // @ApiBadRequestResponse({ description: "User cannot register. Try again!" })
-  // async createUser(@Body() createTaskerDto: CreateTaskerDto) {
-  //   return this.taskerService.createUser(createTaskerDto);
-  // }
 
   @Patch(":id")
   @ApiOperation({ summary: "Update tasker details" })

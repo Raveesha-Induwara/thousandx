@@ -40,14 +40,16 @@ export const CalenderScreen = () => {
       const fetchData = async () => {
         setLoading(true);
         try {
-          const res = await connection.get(
-            `bookings/accepted/tasker/${user._id}/${selectedDate}`,
-          );
-          setJobList(res.data);
-          const res2 = await connection.get(
-            `bookings/ongoing/tasker/accepted/${user._id}`,
-          );
-          setAllTasks(res2.data);
+          if (user) {
+            const res = await connection.get(
+              `bookings/accepted/tasker/${user._id}/${selectedDate}`,
+            );
+            setJobList(res.data);
+            const res2 = await connection.get(
+              `bookings/ongoing/tasker/accepted/${user._id}`,
+            );
+            setAllTasks(res2.data);
+          }
         } catch (error) {
           console.log('Error', error);
         } finally {
@@ -55,7 +57,7 @@ export const CalenderScreen = () => {
         }
       };
       fetchData();
-    }, [connection, selectedDate, user._id]),
+    }, [connection, selectedDate, user]),
   );
 
   // Back handler function

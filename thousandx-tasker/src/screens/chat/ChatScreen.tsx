@@ -7,8 +7,11 @@ import {
   TouchableOpacity,
   Text,
   Image,
+  Pressable,
+  Dimensions,
+  Linking,
 } from 'react-native';
-import {GiftedChat, IMessage, Actions} from 'react-native-gifted-chat';
+import {GiftedChat, IMessage, Actions, Bubble} from 'react-native-gifted-chat';
 import {initializeApp} from 'firebase/app';
 import {getDatabase, ref, onValue, push, off, get} from 'firebase/database';
 import {
@@ -25,6 +28,15 @@ import {Colors} from '../../utils/Colors';
 import firebaseConfig from './firebaseConfig';
 import Icon from 'react-native-vector-icons/AntDesign';
 import {useNavigation} from '@react-navigation/native';
+import FontAwesome from 'react-native-vector-icons/FontAwesome6';
+
+// Get screen dimension
+const screenWidth = Dimensions.get('window').width;
+
+// RPH and RPW are functions to set responsive width and height
+const RPW = (percentage: number) => {
+  return (percentage / 100) * screenWidth;
+};
 
 // Initialize Firebase
 const firebaseApp = initializeApp(firebaseConfig);
@@ -38,13 +50,16 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
   const [loading, setLoading] = useState(true);
   const {name, imageUrl} = route.params;
   const navigation = useNavigation();
+
   useLayoutEffect(() => {
     navigation.setOptions({
       title: name, // Set the title of the screen to the name of the chat partner
       // eslint-disable-next-line react/no-unstable-nested-components
       headerTitle: () => (
         //containing profile image and name
-        <View className="flex-row items-center ">
+        <View
+          className="flex-1 flex-row items-center justify-around"
+          style={{marginRight: RPW(25)}}>
           <Image
             source={
               imageUrl === undefined
@@ -54,13 +69,27 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
             className="rounded-full w-12 h-12"
           />
           {/* Name */}
-          <View className="flex-1 ml-3">
-            <Text className="font-medium text-secondaryBlack">{name}</Text>
+          <View className="ml-3">
+            <Text className="font-medium text-base text-secondaryBlack">
+              {name}
+            </Text>
           </View>
+          {/* Call Icon */}
+          <Pressable
+            className="ml-10"
+            onPress={() => {
+              // Navigate to the phone call app with the phone number
+              let phone = String(route.params.phone);
+              let formattedPhoneNumber = `tel:${phone}`;
+              Linking.openURL(formattedPhoneNumber);
+            }}>
+            <FontAwesome name="phone" color={Colors.SecondaryBlue} size={20} />
+          </Pressable>
         </View>
       ),
     });
-  }, [navigation, name, imageUrl]);
+  }, [navigation, name, imageUrl, route.params.phone]);
+
   useEffect(() => {
     const chatId1 = `${currentUser.phone}/${otherUser}`;
     const chatId2 = `${otherUser}/${currentUser.phone}`;
@@ -209,7 +238,7 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
     });
   };
 
-  //lunch camera should be applied as selection not yet added
+  // *lunch camera should be applied as selection not yet added
   const takePhoto = async () => {
     console.log('Opening camera...');
     launchCamera({mediaType: 'photo', quality: 0.7}, response => {
@@ -248,6 +277,22 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
       )}
     />
   );
+  // ! Their was left margin come by default to remove it added this bubble property and change left margin
+  const renderBubble = (props: any) => {
+    return (
+      <Bubble
+        {...props}
+        wrapperStyle={{
+          left: {
+            marginLeft: -35, // * Adjust this value to increase space from the left margin
+          },
+          right: {
+            marginRight: 0, // * Adjust this value if you need to change the right margin as well
+          },
+        }}
+      />
+    );
+  };
 
   if (loading) {
     return (
@@ -272,6 +317,8 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
         alwaysShowSend={true}
         isTyping={true}
         renderActions={renderActions}
+        renderBubble={renderBubble} // * left margin removed
+        scrollToBottom={true}
       />
     </View>
   );

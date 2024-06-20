@@ -1,11 +1,4 @@
-import {
-  ActivityIndicator,
-  BackHandler,
-  Image,
-  StatusBar,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {ActivityIndicator, Image, TouchableOpacity, View} from 'react-native';
 import {Text} from '../../components/rneui';
 import React, {useCallback, useState} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
@@ -16,7 +9,6 @@ import {useTranslation} from 'react-i18next';
 import {useNav} from '../../navigation/RootNavigation';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {t} from 'i18next';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useBottomTabBarHeight} from '@react-navigation/bottom-tabs';
 
 // Define the props for profile navigation item
@@ -73,23 +65,27 @@ const Profile = () => {
   // Get user name and email
   const fetchDataFromDB = useCallback(() => {
     try {
-      const res = connection.get(`client/${user._id}`);
-      res.then(response => {
-        const userName = response.data.firstName + ' ' + response.data.lastName;
-        setImage(response.data.profilePic);
-        setIsLoading(false);
-        if (response.data.firstName === undefined) {
-          setName('User Name');
-          setEmail('Email');
-        } else {
-          setName(userName);
-          setEmail(response.data.email);
-        }
-      });
+      if (user) {
+        const res = connection.get(`client/${user._id}`);
+        res.then(response => {
+          const userName =
+            response.data.firstName + ' ' + response.data.lastName;
+          setImage(response.data.profilePic);
+          if (response.data.firstName === undefined) {
+            setName('User Name');
+            setEmail('Email');
+          } else {
+            setName(userName);
+            setEmail(response.data.email);
+          }
+        });
+      }
     } catch (e) {
       console.log('Error ', e);
+    } finally {
+      setIsLoading(false);
     }
-  }, [connection, user._id]);
+  }, [connection, user]);
 
   // Fetch data
   useFocusEffect(
@@ -98,16 +94,13 @@ const Profile = () => {
     }, [fetchDataFromDB]),
   );
 
-  // clear app data and local storage
+  // Logout Function
   const clearAppData = async function () {
     try {
-      const keys = await AsyncStorage.getAllKeys();
-      await AsyncStorage.multiRemove(keys);
-      await AsyncStorage.clear();
+      navigation.navigate('OnBoarding');
+      connection.logout();
     } catch (error) {
       console.error('Error clearing app data.');
-    } finally {
-      BackHandler.exitApp();
     }
   };
 

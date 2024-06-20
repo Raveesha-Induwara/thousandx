@@ -62,9 +62,7 @@ export const WelcomeScreen: React.FC = () => {
               title={t('Explore Now')}
               secondary
               onPress={() => {
-                navigation.navigate('Explore', {
-                  searchText: 'All',
-                });
+                navigation.navigate('Tab');
               }}
             />
           </View>

@@ -124,7 +124,14 @@ export const SelectAreaScreen: Screen<'SelectArea'> = () => {
                     id: 'city',
                     name: 'City',
                     type: 'enum',
-                    props: {type: 'City'},
+                    props: (value: any) => {
+                      return {
+                        type: 'City',
+                        filter: (v: any) => {
+                          return v.district === value.district;
+                        },
+                      };
+                    },
                     options: {
                       rules: [{required: true, message: 'City is required'}],
                     },

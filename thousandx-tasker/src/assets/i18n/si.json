@@ -58,6 +58,11 @@
     "Full Name": "සම්පූර්ණ නම",
     "Email": "විද්යුත් තැපැල් ලිපිනය",
     "Home town": "නගරය",
-    "Reviews & Ratings": ""
+    "Reviews & Ratings": "",
+    "Business Name": "ව්‍යාපාරයේ නම",
+    "Registration No": "ලියාපදිංචි අංකය",
+    "Business Registration Number": "ව්‍යාපාර ලියාපදිංචි අංකය",
+    "Business name is required": "ව්‍යාපාරයේ නම අවශ්‍යයි",
+    "Business registration number is required": "ව්‍යාපාර ලියාපදිංචි අංකය අවශ්‍යයි"
   }
 }

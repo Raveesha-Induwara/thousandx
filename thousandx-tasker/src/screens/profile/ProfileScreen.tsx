@@ -6,9 +6,8 @@ import {
   StatusBar,
   TouchableOpacity,
   ActivityIndicator,
-  BackHandler,
 } from 'react-native';
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import {Text, Image} from '../../components/rneui';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useTranslation} from 'react-i18next';
@@ -18,7 +17,6 @@ import {Colors} from '../../utils/Colors';
 import {useNav} from '../../navigation/RootNavigation';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useMasterData} from '../../common/MasterData';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useFocusEffect} from '@react-navigation/native';
 
 // Get screen dimension
@@ -54,54 +52,56 @@ export const ProfileScreen = () => {
   // Get average rating value
   const getAvgRate = useCallback(async () => {
     try {
-      const res = connection.get(`reviews/average_rate/${user._id}`);
-      res.then(response => {
-        setAvgRate(response.data);
-      });
+      if (user) {
+        const res = connection.get(`reviews/average_rate/${user._id}`);
+        res.then(response => {
+          setAvgRate(response.data);
+        });
+      }
     } catch (e) {
       console.log(e);
     }
-  }, [connection, user._id]);
+  }, [connection, user]);
 
   // Get personal details and service details from db if available
   const fetchDataFromDB = useCallback(() => {
     try {
-      const personalDetails = connection.get(
-        `tasker/personal_details/${user._id}`,
-      );
-      const service_details = connection.get(
-        `tasker/service_details/${user._id}`,
-      );
-      personalDetails.then(response => {
-        setDetails(response.data);
-      });
-      service_details.then(response => {
-        setServiceDetails(response.data);
-      });
-      setIsLoading(false);
+      if (user) {
+        const personalDetails = connection.get(
+          `tasker/personal_details/${user._id}`,
+        );
+        const service_details = connection.get(
+          `tasker/service_details/${user._id}`,
+        );
+        personalDetails.then(response => {
+          setDetails(response.data);
+        });
+        service_details.then(response => {
+          setServiceDetails(response.data);
+        });
+        setIsLoading(false);
+      }
     } catch (e) {
       console.log(e);
     }
-  }, [connection, user._id]);
+  }, [connection, user]);
 
   // Fetch data focus to the screen
   useFocusEffect(
     useCallback(() => {
       getAvgRate();
       fetchDataFromDB();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [fetchDataFromDB]),
   );
 
-  // clear app data and local storage
-  const clearAppData = async function () {
+  // Logout function
+  const logOut = async function () {
     try {
-      const keys = await AsyncStorage.getAllKeys();
-      await AsyncStorage.multiRemove(keys);
-      await AsyncStorage.clear();
+      navigation.navigate('OnBoarding');
+      connection.logout();
     } catch (error) {
       console.error('Error clearing app data.');
-    } finally {
-      BackHandler.exitApp();
     }
   };
 
@@ -121,7 +121,7 @@ export const ProfileScreen = () => {
         />
         <ScrollView
           keyboardShouldPersistTaps={'handled'}
-          className=" bg-white h-screen pb-100"
+          className=" bg-white"
           showsVerticalScrollIndicator={false}>
           {/* Upper Part */}
           <View
@@ -155,8 +155,9 @@ export const ProfileScreen = () => {
                   />
                 )}
               </View>
+
               {/* Tasker Details */}
-              <View>
+              <View className="basis-4/6">
                 <Text className="text-lg font-bold text-primaryWhite">
                   {details.firstName} {details.lastName}
                 </Text>
@@ -190,7 +191,7 @@ export const ProfileScreen = () => {
                   </View>
                 </View>
 
-                <View className="flex flex-row pt-5">
+                <View className="flex flex-row pt-5 justify-end">
                   <Pressable
                     onPress={() => {
                       navigation.navigate('Reviews');
@@ -214,14 +215,20 @@ export const ProfileScreen = () => {
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
               onPress={() => {
-                navigation.navigate('EditProfile');
+                if (serviceDetails.serviceType === 'individual') {
+                  navigation.navigate('PersonalDetails');
+                } else {
+                  navigation.navigate('BusinessDetails');
+                }
               }}>
               <View className="w-9 items-center">
                 <Icon name="user" size={20} color={Colors.SecondaryBlue} />
               </View>
               <View className="flex-1 justify-center ">
                 <Text className="font-normal text-black text-lg">
-                  {t('Personal Details')}
+                  {serviceDetails.serviceType === 'individual'
+                    ? t('Personal Details')
+                    : t('Business Details')}
                 </Text>
               </View>
               <View className="w-9 items-center">
@@ -265,9 +272,9 @@ export const ProfileScreen = () => {
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
               onPress={() => {
                 if (serviceDetails.serviceType === 'individual') {
-                  navigation.navigate('IndividualServiceDetails');
+                  navigation.navigate('ServiceDetails');
                 } else {
-                  navigation.navigate('BusinessServiceDetails');
+                  navigation.navigate('ServiceDetails');
                 }
               }}>
               <View className="w-9 items-center">
@@ -366,7 +373,7 @@ export const ProfileScreen = () => {
             {/* Log out */}
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5"
-              onPress={clearAppData}>
+              onPress={logOut}>
               <View className="w-9 items-center">
                 <Icon
                   name="arrow-right-from-bracket"

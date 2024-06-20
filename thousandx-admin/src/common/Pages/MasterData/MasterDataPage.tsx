@@ -28,6 +28,7 @@ export const MasterDataPage: FC = () => {
   const editModal = useRef<DataEditModalInstance>(null);
   const [masterData, setMasterData] = useState<any>();
   const connection = useConnection();
+  
   useEffect(() => {
     connection
       .get(`master-data/${id}`)

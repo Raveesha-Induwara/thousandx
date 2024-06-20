@@ -86,15 +86,17 @@ export const HomeScreen = ({}) => {
   // Get client address
   const fetchAddress = useCallback(async () => {
     try {
-      const res = connection.get(`client/address/${user._id}`);
-      res.then(response => {
-        setAddress(response.data[0]);
-        setLoading(false);
-      });
+      if (user) {
+        const res = connection.get(`client/address/${user._id}`);
+        res.then(response => {
+          setAddress(response.data[0]);
+          setLoading(false);
+        });
+      }
     } catch (e) {
       console.log('Error ', e);
     }
-  }, [connection, user._id]);
+  }, [connection, user]);
 
   useEffect(() => {
     fetchMainCategory();
@@ -129,8 +131,10 @@ export const HomeScreen = ({}) => {
   // Back handler function
   // Stop Going back from Home to Login
   const handlerBackPress = () => {
-    BackHandler.exitApp();
-    return true;
+    if (user) {
+      BackHandler.exitApp();
+      return true;
+    }
   };
 
   useFocusEffect(() => {

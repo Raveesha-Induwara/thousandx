@@ -7,7 +7,6 @@ import {
   KeyboardAvoidingView,
   Keyboard,
   Dimensions,
-  StatusBar,
   ActivityIndicator,
 } from 'react-native';
 import React, {useCallback, useEffect, useState} from 'react';
@@ -44,35 +43,40 @@ export const EditProfile = () => {
 
   // Get user details from the database
   useEffect(() => {
+    //Get the current saved profile pic if available
     try {
-      //Get the current saved profile pic if available
-      const res = connection.get(`client/${user._id}`);
-      res.then(response => {
-        setImage(response.data.profilePic); //set image to the database saved s3 image url
-        setFirstName(response.data.firstName); //set first name to the database saved first name
-        setLastName(response.data.lastName); //set last name to the database saved last name
-        setEmail(response.data.email); //set email to the database saved email
-        setIsLoading(false);
-      });
+      if (user) {
+        const res = connection.get(`client/${user._id}`);
+        res.then(response => {
+          setImage(response.data.profilePic); //set image to the database saved s3 image url
+          setFirstName(response.data.firstName); //set first name to the database saved first name
+          setLastName(response.data.lastName); //set last name to the database saved last name
+          setEmail(response.data.email); //set email to the database saved email
+        });
+      }
     } catch (e) {
       console.log(e);
+    } finally {
+      setIsLoading(false);
     }
-  }, [connection, user._id]);
+  }, [connection, user]);
 
   // Update profile picture URL in the database
   const updateProfilePic = useCallback(
     async (url: string) => {
       try {
-        await connection.patch(`client/${user.phone}`, {
-          profilePic: url,
-        }); //update the relevant user id profile pic url
+        if (user) {
+          await connection.patch(`client/${user.phone}`, {
+            profilePic: url,
+          }); //update the relevant user id profile pic url
+        }
       } catch (e) {
         Alert.alert('Not updated');
       } finally {
         console.log('updated');
       }
     },
-    [connection, user.phone],
+    [connection, user],
   );
 
   // Upload the select image to S3 bucket
@@ -83,13 +87,13 @@ export const EditProfile = () => {
         width: 100, // Width for cropping
         height: 100, // Height for cropping
       });
-      updateProfilePic(url); //update the profile pic url
-      setImage(url); //set current profile pic url
+      updateProfilePic(url);
+      setImage(url);
     } catch (e) {
       Alert.alert('Error updating profile photo. Please try again.');
       console.log('Error', e);
     } finally {
-      setLoading(false); //Loading end after upload the image
+      setLoading(false);
     }
   };
 
@@ -98,12 +102,14 @@ export const EditProfile = () => {
     async (values: any) => {
       setLoading(true);
       try {
-        await connection.patch(`client/${user.phone}`, {
-          firstName: values.firstName,
-          lastName: values.lastName,
-          email: values.email,
-        });
-        navigation.goBack();
+        if (user) {
+          await connection.patch(`client/${user.phone}`, {
+            firstName: values.firstName,
+            lastName: values.lastName,
+            email: values.email,
+          });
+          navigation.goBack();
+        }
       } catch (e) {
         if (!setValidationErrors(form, e)) {
           console.error('Error', e);
@@ -113,8 +119,28 @@ export const EditProfile = () => {
         setLoading(false);
       }
     },
-    [connection, form, navigation, user.phone],
+    [connection, form, navigation, user],
   );
+
+  // Check whether user is already login or not
+  const HandleUserLogin = () => {
+    Alert.alert(
+      'Log into the app first.',
+      'Do you wish to register or log in to 1000X?',
+      [
+        {
+          text: 'No',
+          onPress: () => null,
+          style: 'cancel',
+        },
+        {
+          text: 'Yes',
+          onPress: () => navigation.navigate('Welcome'),
+        },
+      ],
+    );
+    return true;
+  };
 
   // Render loading indicator while initial data is loading
   if (isLoading) {
@@ -148,7 +174,9 @@ export const EditProfile = () => {
               )}
               <TouchableOpacity
                 className="absolute bottom-0 right-0 p-2.5 bg-secondaryBlue rounded-lg"
-                onPress={() => selectImage()}>
+                onPress={() =>
+                  user === undefined ? HandleUserLogin() : selectImage()
+                }>
                 <AntDesign
                   name="edit"
                   size={18}
@@ -217,12 +245,13 @@ export const EditProfile = () => {
         {/* Button */}
         <View className="mb-8" style={{marginHorizontal: RPW(8)}}>
           <Button
-            loading={loading} //loading enable until the action happen
+            loading={loading}
             title={t('Save changes')}
-            secondary //button type
+            secondary
             onPress={() => {
-              Keyboard.dismiss(); //Hide keyboard when press the button
-              form.submit(); //submit the form when press the button
+              user === undefined
+                ? HandleUserLogin()
+                : (Keyboard.dismiss(), form.submit());
             }}
           />
         </View>

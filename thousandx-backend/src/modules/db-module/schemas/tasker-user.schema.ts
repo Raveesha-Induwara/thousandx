@@ -12,7 +12,7 @@ export class Tasker {
   @Prop({ required: true })
   phone: string;
 
-  @Prop({ required: false, default: "Active" })
+  @Prop({ required: false })
   status: string;
 
   @Prop({ required: false })
@@ -42,13 +42,13 @@ export class Tasker {
   @Prop({ required: false })
   description?: string;
 
-  @Prop({ required: true, default: 0 })
-  noOfReviews: number;
+  @Prop({ required: false })
+  noOfReviews?: number;
 
-  @Prop({ required: true, default: 0 })
-  averageRate: number;
+  @Prop({ required: false })
+  averageRate?: number;
 
-  @Prop({ required: false, default: 0 })
+  @Prop({ required: false })
   completeJobs?: number;
 
   @Prop({ required: false })
@@ -63,6 +63,9 @@ export class Tasker {
 
   @Prop({ required: false })
   address?: string;
+
+  @Prop({ required: false })
+  businessRegNo?: string;
 }
 
 export const TaskerSchema = SchemaFactory.createForClass(Tasker);

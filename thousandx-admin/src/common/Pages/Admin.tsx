@@ -1,15 +1,16 @@
-import React, { FC, useEffect, useMemo, useState } from 'react';
-import { Dropdown, Layout, Menu, MenuProps, theme } from 'antd';
+import React, { FC, useEffect, useMemo, useState } from "react";
+import { Dropdown, Layout, Menu, MenuProps, theme } from "antd";
 import {
   LineChartOutlined,
   TableOutlined,
   UserOutlined,
-} from '@ant-design/icons';
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { useAdminPanelContext } from './AdminPanelContext';
-// import logo from '../assets/logo-200.png';
-import { useConnection, useUser } from '@sezenta/connection';
-import { Helmet } from 'react-helmet-async';
+  DashboardOutlined,
+} from "@ant-design/icons";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import { useAdminPanelContext } from "./AdminPanelContext";
+import logo from "../../assets/images/logo.png";
+import { useConnection, useUser } from "@sezenta/connection";
+import { Helmet } from "react-helmet-async";
 
 const { Content, Sider } = Layout;
 
@@ -23,36 +24,41 @@ export const Admin: FC = () => {
   const [masterData, setMasterData] = useState<{ _id: number; name: string }[]>(
     []
   );
-
+  const [collapsed, setCollapsed] = useState(false);
   const location = useLocation();
   const currentPath = location.pathname;
-  const selectedMenuKey = currentPath.split('/')[2];
-  const selectedSubMenuKey = currentPath?.split('/')[3];
+  const selectedMenuKey = currentPath.split("/")[2];
+  const selectedSubMenuKey = currentPath?.split("/")[3];
 
   useEffect(() => {
     if (user === null) {
-      navigate('/login', { replace: true });
+      navigate("/login", { replace: true });
     }
   }, [user, navigate]);
 
   useEffect(() => {
     connection
-      .get('master-data', { params: { type: 1, limit: 100 } })
-      .then((res) => setMasterData(res.data.data.map((d: any) => ({...d, name: d.name.en}))));
+      .get("master-data", { params: { type: 1, limit: 100 } })
+      .then((res) =>
+        setMasterData(
+          res.data.data.map((d: any) => ({ ...d, name: d.name.en }))
+        )
+      );
   }, [connection]);
+
   const {
     token: { colorBgContainer },
   } = theme.useToken();
 
-  const items: MenuProps['items'] = [
+  const items: MenuProps["items"] = [
     {
-      key: '1',
+      key: "1",
       label: (
         // eslint-disable-next-line jsx-a11y/anchor-is-valid
         <a
           onClick={() => {
             connection.logout();
-            navigate('/login', { replace: true });
+            navigate("/login", { replace: true });
           }}
         >
           Logout
@@ -72,21 +78,27 @@ export const Admin: FC = () => {
   const menu = useMemo(() => {
     const menu: any[] = [];
     menu.push({
-      key: 'users',
-      icon: <UserOutlined />,
-      label: 'Users',
-      onClick: () => navigation('/admin/users'),
+      key: "dashboard",
+      icon: <DashboardOutlined />,
+      label: "Dashboard",
+      onClick: () => navigation("/admin/dashboard"),
     });
     menu.push({
-      key: 'admin-users',
+      key: "users",
       icon: <UserOutlined />,
-      label: 'Admin Users',
-      onClick: () => navigation('/admin/admin-users'),
+      label: "Users",
+      onClick: () => navigation("/admin/users"),
     });
     menu.push({
-      key: 'master-data',
+      key: "admin-users",
+      icon: <UserOutlined />,
+      label: "Admin Users",
+      onClick: () => navigation("/admin/admin-users"),
+    });
+    menu.push({
+      key: "master-data",
       icon: <TableOutlined />,
-      label: 'Master Data',
+      label: "Master Data",
       children: masterData.map((md) => ({
         key: `master-data-${md._id}`,
         icon: <TableOutlined />,
@@ -102,21 +114,24 @@ export const Admin: FC = () => {
       <Helmet>
         <title>Share Admin</title>
       </Helmet>
-      <Layout className="h-screen">
+
+      <Layout className="h-screen flex-">
         <Sider
           width={300}
           breakpoint="lg"
-          collapsedWidth="0"
+          collapsible
+          collapsedWidth="60"
+          collapsed={collapsed}
           onBreakpoint={(broken) => {
             console.log(broken);
           }}
-          onCollapse={(collapsed, type) => {
-            console.log(collapsed, type);
-          }}
+          onCollapse={(value) => setCollapsed(value)}
         >
-          <div className="p-4">
-            {/*<img alt="logo" src={logo} className="w-full max-w-[200px]" />*/}
-          </div>
+          {!collapsed && (
+            <div className="p-4 bg-white h-[64px]">
+              <img alt="logo" src={logo} className="max-w-[100px] mx-auto" />
+            </div>
+          )}
           <Menu
             theme="dark"
             mode="inline"
@@ -125,7 +140,7 @@ export const Admin: FC = () => {
                 ? `${selectedMenuKey}-${selectedSubMenuKey}`
                 : selectedMenuKey,
             ]}
-            defaultOpenKeys={[selectedSubMenuKey ? selectedMenuKey : '']}
+            defaultOpenKeys={[selectedSubMenuKey ? selectedMenuKey : ""]}
             items={menu}
           />
         </Sider>
@@ -136,7 +151,7 @@ export const Admin: FC = () => {
           >
             <div className="max-w-[1600px] w-full flex items-center justify-between">
               <h2 className="text-2xl font-bold">{ctx.title}</h2>
-              <Dropdown trigger={['click']} menu={{ items }}>
+              <Dropdown trigger={["click"]} menu={{ items }}>
                 {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
                 <a
                   onClick={(e) => {
@@ -151,20 +166,20 @@ export const Admin: FC = () => {
               </Dropdown>
             </div>
           </div>
-          {/*<Header style={{ background: colorBgContainer }}>*/}
-          {/*  <h2>{ctx.title}</h2>*/}
-          {/*  <Dropdown trigger={['click']} menu={{ items }}>*/}
-          {/*    <a*/}
-          {/*      onClick={(e) => {*/}
-          {/*        e.preventDefault();*/}
-          {/*      }}>*/}
-          {/*      <div className="flex items-center gap-2 h-[60px]">*/}
-          {/*        <UserOutlined />*/}
-          {/*        {user?.firstName}*/}
-          {/*      </div>*/}
-          {/*    </a>*/}
-          {/*  </Dropdown>*/}
-          {/*</Header>*/}
+          {/* <Header style={{ background: colorBgContainer }}>
+           <h2>{ctx.title}</h2>
+           <Dropdown trigger={['click']} menu={{ items }}>
+             <a
+               onClick={(e) => {
+                 e.preventDefault();
+               }}>
+               <div className="flex items-center gap-2 h-[60px]">
+                 <UserOutlined />
+                 {user?.firstName}
+               </div>
+             </a>
+           </Dropdown>
+          </Header> */}
           <Content className="p-4  overflow-y-scroll min-h-fit">
             <div className="bg-white p-4">
               <Outlet />

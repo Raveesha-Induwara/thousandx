@@ -4,14 +4,15 @@ import {
   Dimensions,
   StatusBar,
   SafeAreaView,
+  ActivityIndicator,
+  Text,
 } from 'react-native';
-import React, {useCallback, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {Colors} from '../../utils/Colors';
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
-import {Button, CheckBox} from '../../components/rneui';
+import {Button, CheckBox, Input} from '../../components/rneui';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
-//import {useMasterData} from '../../common/MasterData.tsx';
 import Form from '../../components/form';
 import Icon from 'react-native-vector-icons/AntDesign';
 
@@ -27,18 +28,22 @@ const RPH = (percentage: number) => {
   return (percentage / 100) * screenHeight;
 };
 
-export const BusinessServiceDetailsScreen: Screen<
-  'BusinessServiceDetails'
-> = () => {
+export const ServiceDetailsScreen: Screen<'ServiceDetails'> = () => {
   const navigation = useNav();
   const {t} = useTranslation();
   const user = useUser();
   const [form] = Form.useForm();
   const connection = useConnection();
-  //const {getMasterDataValue} = useMasterData();
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(false);
   const [isDaily, setIsDaily] = useState<boolean>(false);
   const [isHourly, setIsHourly] = useState<boolean>(false);
+  const [description, setDescription] = useState<string>('');
+  const [serviceDetails, setServiceDetails] = useState({
+    serviceCategory: '',
+    subServiceCategory: '',
+    serviceCharge: '',
+  });
 
   const handleCheck1 = () => {
     setIsDaily(true);
@@ -50,6 +55,23 @@ export const BusinessServiceDetailsScreen: Screen<
     setIsHourly(true);
   };
 
+  // Get service details from db if available
+  useEffect(() => {
+    try {
+      const res = connection.get(`tasker/service_details/${user._id}`);
+      res.then(response => {
+        setServiceDetails(response.data);
+        setDescription(response.data.description);
+        serviceDetails.serviceCharge.includes('Daily')
+          ? setIsDaily(true)
+          : setIsHourly(true);
+        setIsLoading(false);
+      });
+    } catch (e) {
+      console.log(e);
+    }
+  }, [connection, serviceDetails.serviceCharge, user._id]);
+
   // Update the client district and city
   const submit = useCallback(
     async (values: any) => {
@@ -58,13 +80,13 @@ export const BusinessServiceDetailsScreen: Screen<
         ? values.serviceCharge + ' Daily'
         : values.serviceCharge + ' Hourly';
       try {
-        const res = connection.patch(`tasker/business/${user._id}`, {
-          district: values.district,
-          homeTown: values.city,
+        const res = connection.patch(`tasker/${user._id}`, {
+          serviceCategory: values.mainCategory,
+          subServiceCategory: values.subCategory,
           serviceCharge: price,
+          description: description,
         });
-        res.then(response => {
-          console.log(response.data);
+        res.then(() => {
           navigation.navigate('Tab');
         });
       } catch (e) {
@@ -73,9 +95,17 @@ export const BusinessServiceDetailsScreen: Screen<
         setLoading(false);
       }
     },
-    [connection, isDaily, navigation, user._id],
+    [connection, description, isDaily, navigation, user._id],
   );
 
+  // Render loading indicator while initial data is loading
+  if (isLoading) {
+    return (
+      <View className="flex-1 justify-center bg-white">
+        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
+      </View>
+    );
+  }
   return (
     <SafeAreaView className="flex-1">
       <StatusBar backgroundColor={Colors.PrimaryWhite} />
@@ -83,55 +113,36 @@ export const BusinessServiceDetailsScreen: Screen<
         showsVerticalScrollIndicator={false}
         style={{backgroundColor: Colors.PrimaryWhite}}>
         <View style={{marginHorizontal: RPW(8), marginVertical: RPH(3)}}>
-          {/* Call drop down component */}
+          {/* Service Description  */}
+          <View>
+            <Text className="text-base font-medium text-primaryBlack">
+              {t('Service Description')}
+            </Text>
+            <Input
+              placeholder="Enter your job details"
+              value={description}
+              onChangeText={setDescription}
+              multiline={true}
+            />
+          </View>
+
+          {/* Form */}
           <View className="flex-grow my-3">
-            <Form form={form} onFinish={submit}>
+            <Form
+              form={form}
+              initialValues={{
+                mainCategory: serviceDetails.serviceCategory,
+                subCategory: serviceDetails.subServiceCategory,
+                serviceCharge: serviceDetails.serviceCharge?.split(' ')[0],
+              }}
+              onFinish={submit}>
               <Form.Items
                 schema={[
                   {
-                    id: 'name',
-                    type: 'string',
-                    name: t('Business Name'),
-                    props: {placeholder: t('Business Name')},
-                    options: {
-                      rules: [
-                        {
-                          required: true,
-                          message: t('Business Name is required'),
-                        },
-                      ],
-                    },
-                  },
-                  {
-                    id: 'email',
-                    type: 'email',
-                    name: t('Email'),
-                    props: {placeholder: t('Email')},
-                    options: {
-                      rules: [
-                        {required: true, message: t('Email is required')},
-                      ],
-                    },
-                  },
-                  {
-                    id: 'address',
-                    type: 'string',
-                    name: t('Business Address'),
-                    props: {placeholder: t('Business Address')},
-                    options: {
-                      rules: [
-                        {
-                          required: true,
-                          message: t('Business Address is required'),
-                        },
-                      ],
-                    },
-                  },
-                  {
-                    id: 'district',
+                    id: 'mainCategory',
                     name: t('Main Service Category'),
                     type: 'enum',
-                    props: {type: 'District'},
+                    props: {type: 'Main Service Category'},
                     options: {
                       rules: [
                         {
@@ -142,31 +153,15 @@ export const BusinessServiceDetailsScreen: Screen<
                     },
                   },
                   {
-                    id: 'city',
+                    id: 'subCategory',
                     name: t('Sub Category'),
                     type: 'enum',
-                    props: {type: 'City'},
+                    props: {type: 'Sub Service Category'},
                     options: {
                       rules: [
                         {
                           required: true,
                           message: t('Sub Category is required'),
-                        },
-                      ],
-                    },
-                  },
-                  {
-                    id: 'regNumber',
-                    type: 'string',
-                    name: t('Business Registration Numer'),
-                    props: {placeholder: t('Business Registration Numer')},
-                    options: {
-                      rules: [
-                        {
-                          required: true,
-                          message: t(
-                            'Business Registration Number is required',
-                          ),
                         },
                       ],
                     },
@@ -219,11 +214,3 @@ export const BusinessServiceDetailsScreen: Screen<
     </SafeAreaView>
   );
 };
-
-// const styles = StyleSheet.create({
-//   Image: {
-//     marginTop: -30,
-//     width: RPW(80),
-//     resizeMode: 'contain',
-//   },
-// });
