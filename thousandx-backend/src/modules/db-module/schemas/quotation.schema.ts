@@ -5,6 +5,7 @@ export type QuotationDocument = HydratedDocument<Quotation>;
 
 @Schema({ collection: "quotation", timestamps: true })
 export class Quotation {
+
   @Prop({ required: true })
   _id: string;
 
@@ -13,6 +14,9 @@ export class Quotation {
 
   @Prop({ required: true })
   booking_id: string;
+
+  @Prop({ required: true })
+  status: string;
 
   @Prop({ required: true, default: [] })
   items: [

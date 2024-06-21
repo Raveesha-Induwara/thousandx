@@ -19,6 +19,7 @@ interface Quotation {
   _id: string;
   quotationID: string;
   booking_id: string;
+  status: string;
   SubTotalPrice: number;
   ServiceFee: number;
   promoDiscount: number;
@@ -44,6 +45,8 @@ export const QuotationScreen: Screen<'Quotation'> = ({route}) => {
   >([]);
   const connection = useConnection();
   const [isLoading, setIsLoading] = useState(true);
+  const [acceptLoading, setAcceptLoading] = useState(false);
+  const [rejectLoading, setRejectLoading] = useState(false);
 
   //Fetch Quotation Data
   useEffect(() => {
@@ -68,128 +71,41 @@ export const QuotationScreen: Screen<'Quotation'> = ({route}) => {
     }
   }, [quotation_id]);
 
-  //create invoice
-  // const createInvoice = async () => {
-  //   setIsLoading(true);
-  //   try {
-  //     console.log(route.params);
-  //     const requestBody = JSON.stringify({
-  //       booking_id: route.params.booking_id,
-  //       client_id: route.params.client_id,
-  //       tasker_id: route.params.tasker_id,
-  //       items: items,
-  //       ServiceFee: calculateServiceFee(),
-  //       SubTotalPrice: calculateSubTotal(),
-  //       promoDiscount: calculatePromoDiscount(),
-  //       TotalPrice: calculateTotalPrice(),
-  //     });
-  //     console.log('requestBody', requestBody);
-  //     const createdInvoice = await connection.post(
-  //       `booking/invoice/create`,
-  //       requestBody,
-  //     );
+  // Accept Quotation Data
+  const acceptQuotation = async () => {
+    setAcceptLoading(true);
+    try {
+      const response = await connection.patch(
+        `booking/quotation/update/${quotation_id}`,
+        {
+          status: 'Accepted',
+        },
+      );
+      setQuotation(response.data);
+      setAcceptLoading(false);
+    } catch (e) {
+      Alert.alert(t('Try Again'), t('Failed to accept quotation'));
+      setAcceptLoading(false);
+    }
+  };
 
-  //     setIsLoading(false);
-  //     navigation.navigate('Invoice', {invoice_id: createdInvoice.data._id});
-  //   } catch (e) {
-  //     setIsLoading(false);
-  //     console.error(e);
-  //     Alert.alert(t('Try Again'), t('Failed to create invoice'));
-  //   }
-  // };
-
-  // // Function to add an item
-  // const addItem = () => {
-  //   setItems([...items, {itemName: '', quantity: 0, unitPrice: 0}]);
-  // };
-
-  // // Function to remove an item
-  // const removeItem = (index: number) => {
-  //   const updatedItems = [...items];
-  //   updatedItems.splice(index, 1);
-  //   setItems(updatedItems);
-  // };
-
-  // Function to update item details
-  // const updateItem = (
-  //   index: number,
-  //   field: keyof Item,
-  //   value: string | number,
-  // ) => {
-  //   const updatedItems = [...items];
-  //   if (field === 'quantity') {
-  //     updatedItems[index][field] = Number(value);
-  //   }
-  //   if (field === 'unitPrice') {
-  //     updatedItems[index][field] = Number(value);
-  //   }
-  //   if (field === 'itemName') {
-  //     updatedItems[index][field] = String(value);
-  //   }
-  //   setItems(updatedItems);
-  // };
-
-  // Function to calculate sub total price
-  // const calculateSubTotal = () => {
-  //   return items.reduce(
-  //     (total, item) => total + item.quantity * item.unitPrice,
-  //     0,
-  //   );
-  // };
-
-  // Function to calculate service fee
-  // const calculateServiceFee = () => {
-  //   return Quotation?.serviceFee ?? 0;
-  // };
-
-  // Function to calculate promo discount
-  // const calculatePromoDiscount = () => {
-  //   return Quotation?.promoDiscount ?? 0;
-  // };
-
-  // Function to calculate total price
-  // const calculateTotalPrice = () => {
-  //   return (
-  //     calculateSubTotal() + calculateServiceFee() - calculatePromoDiscount()
-  //   );
-  // };
-
-  //Function to create invoice
-  // const createQuotation = async () => {
-  //   setIsLoading(true);
-  //   const requestBody = JSON.stringify({
-  //     booking_id: route.params.booking_id,
-  //     items: items,
-  //     SubTotalPrice: calculateSubTotal(),
-  //     ServiceFee: calculateServiceFee(),
-  //     promoDiscount: calculatePromoDiscount(),
-  //     TotalPrice: calculateTotalPrice(),
-  //   });
-
-  //   console.log('requestBody', requestBody);
-
-  //   try {
-  //     const createdInvoice = await connection.post(
-  //       'booking/quotation/create',
-  //       requestBody,
-  //     );
-  //     await connection.patch(`bookings/update/${route.params.booking_id}`, {
-  //       quotation_id: createdInvoice.data._id,
-  //     });
-  //     setIsLoading(false);
-  //     setQuotation(createdInvoice.data.invoiceID);
-  //     setQuotation_id(createdInvoice.data._id);
-  //     Alert.alert(
-  //       t('Invoice Sent'),
-  //       t('invoice has been sent to the customer successfully'),
-  //     );
-  //     navigation.goBack();
-  //   } catch (e) {
-  //     setIsLoading(false);
-  //     console.error(e);
-  //     Alert.alert(t('Try Again'), t('Failed to send invoice'));
-  //   }
-  // };
+  // Reject Quotation
+  const rejectQuotation = async () => {
+    setRejectLoading(true);
+    try {
+      const response = await connection.patch(
+        `booking/quotation/update/${quotation_id}`,
+        {
+          status: 'Rejected',
+        },
+      );
+      setQuotation(response.data);
+      setRejectLoading(false);
+    } catch (e) {
+      Alert.alert(t('Try Again'), t('Failed to reject quotation'));
+      setRejectLoading(false);
+    }
+  };
 
   //loading view when data set loading
   if (isLoading) {
@@ -211,6 +127,27 @@ export const QuotationScreen: Screen<'Quotation'> = ({route}) => {
                 <Text className="text-sm font-medium text-SecondaryGreen">
                   quotation id : {Quotation?.quotationID}
                 </Text>
+                {Quotation?.status === 'Accepted' ? (
+                  <View className="p-2 my-2 rounded-md bg-secondaryBlue">
+                    <Text className="text-sm text-white">
+                      {Quotation?.status}
+                    </Text>
+                  </View>
+                ) : null}
+                {Quotation?.status === 'Rejected' ? (
+                  <View className="p-2 my-2 bg-red-500 rounded-md">
+                    <Text className="text-sm font-semibold text-white">
+                      {Quotation?.status}
+                    </Text>
+                  </View>
+                ) : null}
+                {Quotation?.status === 'Pending' ? (
+                  <View className="p-2 my-2 rounded-md bg-SecondaryGreen">
+                    <Text className="text-sm font-semibold text-white">
+                      {Quotation?.status}
+                    </Text>
+                  </View>
+                ) : null}
               </View>
             </View>
 
@@ -303,16 +240,26 @@ export const QuotationScreen: Screen<'Quotation'> = ({route}) => {
             </View>
           </View>
         </ScrollView>
-        {/* <View className="flex-row mb-2 ">
-          <View className="flex-1">
+        {/* Accept and Reject Button */}
+
+        <View className="flex-row mb-2 ">
+          <View className="flex-1 mx-1">
             <Button
-              title={t('Send Invoice')}
+              title={t('Accept')}
+              onPress={acceptQuotation}
               secondary
-              onPress={createInvoice}
-              disabled={calculateTotalPrice() === 0 || items.length === 0}
+              loading={acceptLoading}
             />
           </View>
-        </View> */}
+          <View className="flex-1 mx-1">
+            <Button
+              title={t('Reject')}
+              onPress={rejectQuotation}
+              error
+              loading={rejectLoading}
+            />
+          </View>
+        </View>
       </View>
     );
   }

@@ -1,10 +1,13 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsArray, IsNumber, IsString } from "class-validator";
+import { IsArray, IsNumber, IsOptional, IsString } from "class-validator";
 
 export class CreateQuotationDto {
   @ApiProperty()
   @IsString()
   booking_id: string;
+
+  @IsOptional()
+  status?: string = "Pending";
 
   @ApiProperty()
   @IsArray()

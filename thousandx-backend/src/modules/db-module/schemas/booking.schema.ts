@@ -3,7 +3,7 @@ import mongoose, { HydratedDocument } from "mongoose";
 
 export type BookingDocument = HydratedDocument<Booking>;
 
-@Schema({ collection: "booking" })
+@Schema({ collection: "booking",timestamps: true})
 export class Booking {
   
   @Prop({ required: true })

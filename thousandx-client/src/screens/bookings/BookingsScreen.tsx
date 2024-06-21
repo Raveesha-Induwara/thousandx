@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Colors } from '../../utils/Colors';
+import {Colors} from '../../utils/Colors';
 import {
   ActivityIndicator,
   Alert,
@@ -7,14 +7,14 @@ import {
   RefreshControl,
   View,
 } from 'react-native';
-import { ScrollView, Text, Button } from '../../components/rneui';
-import { useCallback, useState, useEffect } from 'react';
-import { OrderLabel } from '../../components/orderLabel/OrderLabel';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import { useConnection, useUser } from '@sezenta/react-native-connection';
-import { useTranslation } from 'react-i18next';
-import { useNav } from '../../navigation/RootNavigation';
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import {ScrollView, Text, Button} from '../../components/rneui';
+import {useCallback, useState, useEffect} from 'react';
+import {OrderLabel} from '../../components/orderLabel/OrderLabel';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
+import {useTranslation} from 'react-i18next';
+import {useNav} from '../../navigation/RootNavigation';
+import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -48,10 +48,12 @@ interface Booking {
   status: string;
   paymentMethod: string;
   isAccepted: boolean;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export const BookingsScreen: React.FC = () => {
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const navigation = useNav();
   const headerNavigation = useNavigation();
 
@@ -99,7 +101,7 @@ const Ongoing: React.FC = () => {
   const user = useUser();
   const connection = useConnection();
   const [isLoading, setLoading] = useState<boolean>(true);
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const [acceptedBookings, setAcceptedBookings] = useState<Booking[]>([]);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -112,8 +114,11 @@ const Ongoing: React.FC = () => {
           const resAccepted = await connection.get(
             `bookings/ongoing/client/accepted/${user._id}`,
           );
-          const sortedData = resAccepted.data.sort((a: Booking, b: Booking) =>
-            new Date(a.scheduledDate).getTime() - new Date(b.scheduledDate).getTime()
+          // Sorting the data based on the scheduled date
+          const sortedData = resAccepted.data.sort(
+            (a: Booking, b: Booking) =>
+              new Date(a.scheduledDate).getTime() -
+              new Date(b.scheduledDate).getTime(),
           );
           setAcceptedBookings(sortedData);
         } catch (error) {
@@ -126,7 +131,7 @@ const Ongoing: React.FC = () => {
         }
       };
       fetchData();
-    }, [connection, user._id])
+    }, [connection, user._id]),
   );
 
   const onRefresh = useCallback(() => {
@@ -136,8 +141,11 @@ const Ongoing: React.FC = () => {
         const resAccepted = await connection.get(
           `bookings/ongoing/client/accepted/${user._id}`,
         );
-        const sortedData = resAccepted.data.sort((a: Booking, b: Booking) =>
-          new Date(a.scheduledDate).getTime() - new Date(b.scheduledDate).getTime()
+        //sorting the data based on the scheduled date
+        const sortedData = resAccepted.data.sort(
+          (a: Booking, b: Booking) =>
+            new Date(a.scheduledDate).getTime() -
+            new Date(b.scheduledDate).getTime(),
         );
         setAcceptedBookings(sortedData);
       } catch (error) {
@@ -172,12 +180,15 @@ const Ongoing: React.FC = () => {
             <FlatList
               keyExtractor={item => item._id}
               data={acceptedBookings}
-              renderItem={({ item }) => <OrderLabel item={item} />}
+              renderItem={({item}) => <OrderLabel item={item} />}
               showsVerticalScrollIndicator={false}
               scrollEnabled={false}
               ListFooterComponent={
                 isLoading ? (
-                  <ActivityIndicator size={'small'} color={Colors.PrimaryBlue} />
+                  <ActivityIndicator
+                    size={'small'}
+                    color={Colors.PrimaryBlue}
+                  />
                 ) : null
               }
             />
@@ -193,7 +204,7 @@ const Pending: React.FC = () => {
   const user = useUser();
   const connection = useConnection();
   const [isLoading, setLoading] = useState<boolean>(true);
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const [pendingBookings, setPendingBookings] = useState<Booking[]>([]);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -206,10 +217,12 @@ const Pending: React.FC = () => {
           const resPending = await connection.get(
             `bookings/ongoing/client/pending/${user._id}`,
           );
-          const sortedData = resPending.data.sort((a: Booking, b: Booking) =>
-            new Date(a.scheduledDate).getTime() - new Date(b.scheduledDate).getTime()
+          //sorting the data based on the created date
+          const sortedBookings = resPending.data.sort(
+            (a: Booking, b: Booking) =>
+              new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
           );
-          setPendingBookings(sortedData);
+          setPendingBookings(sortedBookings);
         } catch (error) {
           Alert.alert(
             'Network Error',
@@ -220,7 +233,7 @@ const Pending: React.FC = () => {
         }
       };
       fetchData();
-    }, [connection, user._id])
+    }, [connection, user._id]),
   );
 
   const onRefresh = useCallback(() => {
@@ -230,10 +243,12 @@ const Pending: React.FC = () => {
         const resPending = await connection.get(
           `bookings/ongoing/client/pending/${user._id}`,
         );
-        const sortedData = resPending.data.sort((a: Booking, b: Booking) =>
-          new Date(a.scheduledDate).getTime() - new Date(b.scheduledDate).getTime()
+        //sorting the data based on the created date
+        const sortedBookings = resPending.data.sort(
+          (a: Booking, b: Booking) =>
+            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
         );
-        setPendingBookings(sortedData);
+        setPendingBookings(sortedBookings);
       } catch (error) {
         Alert.alert(
           'Network Error',
@@ -266,12 +281,15 @@ const Pending: React.FC = () => {
             <FlatList
               keyExtractor={(item: any) => item._id}
               data={pendingBookings}
-              renderItem={({ item }) => <OrderLabel item={item} />}
+              renderItem={({item}) => <OrderLabel item={item} />}
               showsVerticalScrollIndicator={false}
               scrollEnabled={false}
               ListFooterComponent={
                 isLoading ? (
-                  <ActivityIndicator size={'small'} color={Colors.PrimaryBlue} />
+                  <ActivityIndicator
+                    size={'small'}
+                    color={Colors.PrimaryBlue}
+                  />
                 ) : null
               }
             />

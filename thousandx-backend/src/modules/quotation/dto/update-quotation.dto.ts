@@ -1,10 +1,14 @@
-import { ApiProperty } from "@nestjs/swagger";
-import { IsArray, IsNumber } from "class-validator";
+
+import { IsArray, IsNumber, IsOptional, IsString } from "class-validator";
 
 export class UpdateQuotationDto {
-  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  status?: string;
+
+  @IsOptional()
   @IsArray()
-  items: [
+  items?: [
     {
       itemName: string;
       quantity: number;
@@ -12,19 +16,19 @@ export class UpdateQuotationDto {
     },
   ];
 
-  @ApiProperty()
+  @IsOptional()
   @IsNumber()
-  SubTotalPrice: number;
+  SubTotalPrice?: number;
 
-  @ApiProperty()
+  @IsOptional()
   @IsNumber()
-  ServiceFee: number;
+  ServiceFee?: number;
 
-  @ApiProperty()
+  @IsOptional()
   @IsNumber()
-  promoDiscount: number;
+  promoDiscount?: number;
 
-  @ApiProperty()
+  @IsOptional()
   @IsNumber()
-  TotalPrice: number;
+  TotalPrice?: number;
 }

@@ -42,6 +42,8 @@ interface Task {
   status: string;
   paymentMethod: string;
   isAccepted: boolean;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export const TaskScreen: React.FC = () => {
@@ -132,6 +134,8 @@ const Ongoing: React.FC = () => {
         const resAccepted = await connection.get(
           `bookings/ongoing/tasker/accepted/${user._id}`,
         );
+
+        //sort by booking scheduled date
         const sortedData = resAccepted.data.sort(
           (a: Task, b: Task) =>
             new Date(a.scheduledDate).getTime() -
@@ -207,12 +211,13 @@ const Requests: React.FC = () => {
           const requestedBookings = await connection.get(
             `bookings/ongoing/tasker/requested/${user._id}`,
           );
-          const sortedData = requestedBookings.data.sort(
+
+          // Sort the data by booking created date
+          const sortedBookings = requestedBookings.data.sort(
             (a: Task, b: Task) =>
-              new Date(a.scheduledDate).getTime() -
-              new Date(b.scheduledDate).getTime(),
+              new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
           );
-          setBookingRequests(sortedData);
+          setBookingRequests(sortedBookings);
         } catch (error) {
           Alert.alert(
             'Network Error',
@@ -233,12 +238,13 @@ const Requests: React.FC = () => {
         const requestedBookings = await connection.get(
           `bookings/ongoing/tasker/requested/${user._id}`,
         );
-        const sortedData = requestedBookings.data.sort(
+        
+        // Sort the data by booking created date
+        const sortedBookings = requestedBookings.data.sort(
           (a: Task, b: Task) =>
-            new Date(a.scheduledDate).getTime() -
-            new Date(b.scheduledDate).getTime(),
+            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
         );
-        setBookingRequests(sortedData);
+        setBookingRequests(sortedBookings);
       } catch (error) {
         Alert.alert(
           'Network Error',

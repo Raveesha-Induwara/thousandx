@@ -232,6 +232,7 @@ export const RootNavigator: React.FC = () => {
           component={QuotationFormScreen}
           options={{
             title: t('Quotation'),
+            animation: 'slide_from_right',
           }}
         />
 

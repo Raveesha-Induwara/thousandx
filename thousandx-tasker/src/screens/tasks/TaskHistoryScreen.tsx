@@ -42,6 +42,8 @@ interface Task {
   status: string;
   paymentMethod: string;
   isAccepted: boolean;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export const TaskHistoryScreen: Screen<'TaskHistory'> = ({}) => {
@@ -85,7 +87,13 @@ const Completed: React.FC = () => {
           const resCompleted = await connection.get(
             `bookings/completed/tasker/${user._id}`,
           );
-          setCompletedBookings(resCompleted.data);
+          //sort by booking scheduled date
+          const sortedData = resCompleted.data.sort(
+            (a: Task, b: Task) =>
+              new Date(a.scheduledDate).getTime() -
+              new Date(b.scheduledDate).getTime(),
+          );
+          setCompletedBookings(sortedData);
         } catch (error) {
           Alert.alert(
             'Network Error',
@@ -106,7 +114,13 @@ const Completed: React.FC = () => {
         const resCompleted = await connection.get(
           `bookings/completed/tasker/${user._id}`,
         );
-        setCompletedBookings(resCompleted.data);
+        //sort by booking scheduled date
+        const sortedData = resCompleted.data.sort(
+          (a: Task, b: Task) =>
+            new Date(a.scheduledDate).getTime()-
+            new Date(b.scheduledDate).getTime(),
+        );
+        setCompletedBookings(sortedData);
       } catch (error) {
         Alert.alert(
           'Network Error',

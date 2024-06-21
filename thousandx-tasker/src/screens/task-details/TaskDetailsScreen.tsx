@@ -20,6 +20,7 @@ import {useConnection} from '@sezenta/react-native-connection';
 import {Button} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
 import {useMasterData} from '../../common/MasterData';
+import {set} from 'firebase/database';
 
 // interface ButtonProps {
 //   primary?: boolean;
@@ -85,19 +86,21 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
   const connection = useConnection();
   const {getMasterDataValue} = useMasterData();
   const [task, setTask] = useState<any>([]);
-  const [isLoading, setLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [cancellLoading, setCancellLoading] = useState(false);
 
   //fetch Data From MongoDB
   useFocusEffect(
     useCallback(() => {
       const fetchData = async () => {
-        setLoading(true);
+        setIsLoading(true);
         try {
           const res = await connection.get(
             `bookings/tasker/${route.params.taskId}`,
           );
           setTask(res.data);
-          setLoading(false);
+          setIsLoading(false);
         } catch (error) {
           console.log('Error', error);
           Alert.alert('Error', 'something went wrong');
@@ -112,18 +115,20 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
 
   //Accept booking function
   const acceptTask = async () => {
+    setLoading(true);
     try {
-      await connection.patch(
+      const updatedTask = await connection.patch(
         `bookings/update/${route.params.taskId}`,
         JSON.stringify({
           isAccepted: true,
         }),
       );
+      setTask(updatedTask.data);
+      setLoading(false);
       Alert.alert('Success', 'booking accepted successfully');
       navigation.goBack();
     } catch (e) {
       Alert.alert('Try again', 'something went wrong');
-      console.log('Error', e);
     } finally {
       setLoading(false);
     }
@@ -132,22 +137,24 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
   //mark as completed function
   const markAsCompleted = async () => {
     try {
-      await connection.patch(
+      const updatedTask = await connection.patch(
         `bookings/update/${route.params.taskId}`,
         JSON.stringify({
           status: 'completed',
         }),
       );
+      setTask(updatedTask.data);
+      setLoading(false);
       Alert.alert('Completed', 'booking marked as completed successfully');
       navigation.goBack();
     } catch (e) {
       Alert.alert('Try again', 'booking completion failed');
-      console.log('Error', e);
     }
   };
 
   //cancell booking function
   const cancelTask = async () => {
+    setCancellLoading(true);
     try {
       await connection.patch(
         `bookings/update/${route.params.taskId}`,
@@ -159,9 +166,8 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
       navigation.goBack();
     } catch (e) {
       Alert.alert('Failed', 'booking cancellation failed');
-      console.log('Error', e);
     } finally {
-      setLoading(false);
+      setCancellLoading(false);
     }
   };
 
@@ -196,296 +202,319 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
       <ScrollView
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
-        className="flex-1 px-5 pt-4 bg-primaryWhite">
+        className="flex-1 bg-primaryWhite">
         {/* Booking id label */}
-
-        <View className="">
-          <Text className="text-[13px] font-semibold text-center text-SecondaryGreen  my-1">
-            Booking id: {task.bookingID}
-          </Text>
-          <View className="absolute right-0">
-            {task.isAccepted ? (
-              <Button
-                title={t('cancel')}
-                onPress={alertBeforeCancel}
-                size="sm"
-                error
-              />
-            ) : (
-              <View />
-            )}
-          </View>
-        </View>
-
-        {/* Booking Details */}
-
-        <View className="pb-5 mt-5 mb-1 border-b-2 border-gray-200">
-          <View className="flex-row ">
-            <View className="items-center px-1 basis-1/12">
-              <AntDesign
-                name="filetext1"
-                size={20}
-                color={Colors.SecondaryBlue}
-              />
-            </View>
-
-            <View className="justify-center pl-2 text-left basis-11/12">
-              <Text className="text-base font-semibold text-secondaryBlack">
-                Booking details
-              </Text>
-              {/* <Text className="mt-2 text-sm font-medium text-primaryGrey">
-                {task.taskerID.serviceCategory},{' '}
-                {task.taskerID.subServiceCategory}
-              </Text> */}
-              <Text className="mt-2 text-sm leading-6 text-justify text-primaryGrey">
-                {task.jobDescription}
-              </Text>
-            </View>
-          </View>
-
-          {/* Address */}
-
-          <View className="flex-row mt-2">
-            <View className="items-center px-1 basis-1/12">
+        {task.quotation_id.status === 'Rejected' ? (
+          <View className="bg-red-100 w-100%  p-3  justify-start items-center rounded-b-lg">
+            <View className="flex-row items-center">
               <Ionicons
-                name="location-outline"
-                size={20}
-                color={Colors.SecondaryBlue}
+                name="alert-circle-outline"
+                size={25}
+                color={Colors.SecondaryRed}
               />
-            </View>
-            <View className="justify-center pl-2 text-left basis-11/12">
-              <Text className="text-sm text-primaryGrey">
-                {task.clientAddress !== undefined
-                  ? task.clientAddress
-                  : 'No address added'}
+              <Text className="ml-2 font-medium text-SecondaryGrey">
+                Quotation was rejected by {task.clientID.firstName}
               </Text>
             </View>
           </View>
-
-          {/* Sheduled time and date */}
-          <View className="flex-row items-center mt-2 ">
-            <View className="items-center px-1 basis-1/12">
-              <AntDesign
-                name="clockcircleo"
-                size={18}
-                color={Colors.SecondaryBlue}
-              />
-            </View>
-
-            <View className="pl-2 text-left basis-11/12">
-              <Text className="text-sm text-primaryGrey">
-                {task.timeSlot}, {task.scheduledDate}
-              </Text>
-            </View>
-          </View>
-        </View>
-
-        {/* Client Detail Label */}
-
-        <View className="flex-row py-4 border-b-2 border-gray-200">
-          <View className="items-center justify-center p-2 basis-1/6">
-            {/* tasker profile photo  */}
-            {task.clientID.profilePic ? (
-              <Image
-                source={{uri: task.clientID.profilePic}}
-                className="w-12 h-12 rounded-full"
-              />
-            ) : (
-              <Image
-                source={require('../../assets/app-images/emptyProfile.jpg')}
-                className="w-12 h-12 rounded-full"
-                style={styles.Image}
-              />
-            )}
-          </View>
-
-          <View className="justify-center text-left basis-3/6">
-            <Text className="text-sm  mb-[5px] text-SecondaryGrey">
-              {' '}
-              {task.clientID.firstName} {task.clientID.lastName}
+        ) : null}
+        <View className="flex-1 px-5 pt-4">
+          <View className="">
+            <Text className="text-[13px] font-semibold text-center text-SecondaryGreen  my-1">
+              Booking id: {task.bookingID}
             </Text>
-
-            {/* Client HomeTown */}
-            <Text className="text-sm">
-              <AntDesign
-                name="enviromento"
-                size={14}
-                color={Colors.SecondaryGreen}
-              />
-              <Text className="text-sm font-medium text-primaryGrey">
-                {' '}
-                {getMasterDataValue(task.clientID.homeTown)}{' '}
-              </Text>
-            </Text>
-          </View>
-
-          {/* Contact icons */}
-          <View className="flex flex-row-reverse items-center basis-2/6">
-            <TouchableOpacity
-              className="m-2 "
-              onPress={() => {
-                let phone = String(task.clientID.phone);
-                let formattedPhoneNumber = `tel:${phone}`;
-                Linking.openURL(formattedPhoneNumber);
-              }}>
-              <AntDesign
-                name="phone"
-                size={22}
-                style={{color: Colors.SecondaryBlue}}
-              />
-            </TouchableOpacity>
-            <TouchableOpacity
-              className="m-2 mr-3"
-              onPress={() => {
-                navigation.navigate('ChatScreen', {
-                  phone: task.clientID.phone,
-                  name: task.clientID.firstName + ' ' + task.clientID.lastName,
-                  imageUrl: task.clientID.profilePic,
-                });
-              }}>
-              <AntDesign
-                name="message1"
-                size={22}
-                style={{color: Colors.SecondaryBlue}}
-              />
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        {/* Price Details */}
-        <View className="flex-row py-4 my-2 border-b-2 border-gray-200">
-          <View className="flex-row ">
-            <View className="items-center px-1 pt-1 basis-1/12">
-              {/* Dollar icon */}
-
-              <FontAwesome
-                name="dollar"
-                size={20}
-                color={Colors.SecondaryBlue}
-              />
-            </View>
-
-            <View className="justify-center pl-2 text-left basis-11/12">
-              {/* Price Details label  and invoice button*/}
-
-              <View className="flex-row items-center justify-between mb-1">
-                <Text className="text-base font-semibold text-secondaryBlack">
-                  Price details
-                </Text>
-                <View className="">
-                  <Button
-                    title={t('Quotation')}
-                    onPress={() => {
-                      if (task.quotation_id) {
-                        navigation.navigate('QuotationFormScreen', {
-                          bookingStatus: task.status,
-                          booking_id: task._id,
-                          quotation_id: task.quotation_id._id,
-                        });
-                      } else {
-                        navigation.navigate('QuotationFormScreen', {
-                          bookingStatus: task.status,
-                          booking_id: task._id,
-                        });
-                      }
-                    }}
-                    size="sm"
-                  />
-                </View>
-              </View>
-
-              {/* Check whether the invoice was sent by tasker */}
-
-              {task.quotation_id ? (
-                <View>
-                  {/* Sub total */}
-                  <View className="flex-row justify-between mt-2">
-                    <Text className="text-sm font-medium text-primaryGrey">
-                      Subtotal
-                    </Text>
-                    <Text className="text-sm font-medium text-primaryGrey">
-                      {task.quotation_id.SubTotalPrice}
-                    </Text>
-                  </View>
-
-                  {/* service fee */}
-                  <View className="flex-row justify-between mt-2">
-                    <Text className="text-sm font-medium text-primaryGrey">
-                      Service fee
-                    </Text>
-                    <Text className="text-sm font-medium text-primaryGrey">
-                      {task.quotation_id.ServiceFee}
-                    </Text>
-                  </View>
-
-                  {/* promo discount */}
-                  <View className="flex-row justify-between mt-2">
-                    <Text className="text-sm font-medium text-primaryGrey">
-                      Promo
-                    </Text>
-                    <Text className="text-sm font-medium text-primaryGrey">
-                      {task.quotation_id.promoDiscount}
-                    </Text>
-                  </View>
-
-                  {/* Total */}
-                  <View className="flex-row justify-between mt-2">
-                    <Text className="text-sm font-semibold text-primaryGrey">
-                      Total
-                    </Text>
-                    <Text className="text-sm font-medium text-primaryGrey">
-                      {task.quotation_id.TotalPrice}
-                    </Text>
-                  </View>
-                </View>
+            <View className="absolute right-0">
+              {task.isAccepted ? (
+                <Button
+                  title={t('cancel')}
+                  onPress={alertBeforeCancel}
+                  size="sm"
+                  error
+                  loading={cancellLoading}
+                />
               ) : (
-                <View>
-                  <Text className="text-sm font-medium text-primaryGrey">
-                    Quotation not sent yet
-                  </Text>
-                </View>
+                <View />
               )}
             </View>
           </View>
+
+          {/* Booking Details */}
+
+          <View className="pb-5 mt-5 mb-1 border-b-2 border-gray-200">
+            <View className="flex-row ">
+              <View className="items-center px-1 basis-1/12">
+                <AntDesign
+                  name="filetext1"
+                  size={20}
+                  color={Colors.SecondaryBlue}
+                />
+              </View>
+
+              <View className="justify-center pl-2 text-left basis-11/12">
+                <Text className="text-base font-semibold text-secondaryBlack">
+                  Booking details
+                </Text>
+                {/* <Text className="mt-2 text-sm font-medium text-primaryGrey">
+                {task.taskerID.serviceCategory},{' '}
+                {task.taskerID.subServiceCategory}
+              </Text> */}
+                <Text className="mt-2 text-sm leading-6 text-justify text-primaryGrey">
+                  {task.jobDescription}
+                </Text>
+              </View>
+            </View>
+
+            {/* Address */}
+
+            <View className="flex-row mt-2">
+              <View className="items-center px-1 basis-1/12">
+                <Ionicons
+                  name="location-outline"
+                  size={20}
+                  color={Colors.SecondaryBlue}
+                />
+              </View>
+              <View className="justify-center pl-2 text-left basis-11/12">
+                <Text className="text-sm text-primaryGrey">
+                  {task.clientAddress !== undefined
+                    ? task.clientAddress
+                    : 'No address added'}
+                </Text>
+              </View>
+            </View>
+
+            {/* Sheduled time and date */}
+            <View className="flex-row items-center mt-2 ">
+              <View className="items-center px-1 basis-1/12">
+                <AntDesign
+                  name="clockcircleo"
+                  size={18}
+                  color={Colors.SecondaryBlue}
+                />
+              </View>
+
+              <View className="pl-2 text-left basis-11/12">
+                <Text className="text-sm text-primaryGrey">
+                  {task.timeSlot}, {task.scheduledDate}
+                </Text>
+              </View>
+            </View>
+          </View>
+
+          {/* Client Detail Label */}
+
+          <View className="flex-row py-4 border-b-2 border-gray-200">
+            <View className="items-center justify-center p-2 basis-1/6">
+              {/* tasker profile photo  */}
+              {task.clientID?.profilePic ? (
+                <Image
+                  source={{uri: task.clientID?.profilePic}}
+                  className="w-12 h-12 rounded-full"
+                />
+              ) : (
+                <Image
+                  source={require('../../assets/app-images/emptyProfile.jpg')}
+                  className="w-12 h-12 rounded-full"
+                  style={styles.Image}
+                />
+              )}
+            </View>
+
+            <View className="justify-center text-left basis-3/6">
+              <Text className="text-sm  mb-[5px] text-SecondaryGrey">
+                {' '}
+                {task.clientID.firstName} {task.clientID.lastName}
+              </Text>
+
+              {/* Client HomeTown */}
+              <Text className="text-sm">
+                <AntDesign
+                  name="enviromento"
+                  size={14}
+                  color={Colors.SecondaryGreen}
+                />
+                <Text className="text-sm font-medium text-primaryGrey">
+                  {' '}
+                  {getMasterDataValue(task.clientID.homeTown)}{' '}
+                </Text>
+              </Text>
+            </View>
+
+            {/* Contact icons */}
+            <View className="flex flex-row-reverse items-center basis-2/6">
+              <TouchableOpacity
+                className="m-2 "
+                onPress={() => {
+                  let phone = String(task.clientID.phone);
+                  let formattedPhoneNumber = `tel:${phone}`;
+                  Linking.openURL(formattedPhoneNumber);
+                }}>
+                <AntDesign
+                  name="phone"
+                  size={22}
+                  style={{color: Colors.SecondaryBlue}}
+                />
+              </TouchableOpacity>
+              <TouchableOpacity
+                className="m-2 mr-3"
+                onPress={() => {
+                  navigation.navigate('ChatScreen', {
+                    phone: task.clientID.phone,
+                    name:
+                      task.clientID.firstName + ' ' + task.clientID.lastName,
+                    imageUrl: task.clientID.profilePic,
+                  });
+                }}>
+                <AntDesign
+                  name="message1"
+                  size={22}
+                  style={{color: Colors.SecondaryBlue}}
+                />
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          {/* Price Details */}
+          <View className="flex-row py-4 my-2 border-b-2 border-gray-200">
+            <View className="flex-row ">
+              <View className="items-center px-1 pt-1 basis-1/12">
+                {/* Dollar icon */}
+
+                <FontAwesome
+                  name="dollar"
+                  size={20}
+                  color={Colors.SecondaryBlue}
+                />
+              </View>
+
+              <View className="justify-center pl-2 text-left basis-11/12">
+                {/* Price Details label  and invoice button*/}
+
+                <View className="flex-row items-center justify-between mb-1">
+                  <Text className="text-base font-semibold text-secondaryBlack">
+                    Price details
+                  </Text>
+                  <View className="">
+                    <Button
+                      title={t('Quotation')}
+                      onPress={() => {
+                        if (task.quotation_id) {
+                          navigation.navigate('QuotationFormScreen', {
+                            bookingStatus: task.status,
+                            booking_id: task._id,
+                            quotation_id: task.quotation_id._id,
+                          });
+                        } else {
+                          navigation.navigate('QuotationFormScreen', {
+                            bookingStatus: task.status,
+                            booking_id: task._id,
+                          });
+                        }
+                      }}
+                      size="sm"
+                    />
+                  </View>
+                </View>
+
+                {/* Check whether the invoice was sent by tasker */}
+
+                {task.quotation_id ? (
+                  <View>
+                    {/* Sub total */}
+                    <View className="flex-row justify-between mt-2">
+                      <Text className="text-sm font-medium text-primaryGrey">
+                        Subtotal
+                      </Text>
+                      <Text className="text-sm font-medium text-primaryGrey">
+                        {task.quotation_id.SubTotalPrice}
+                      </Text>
+                    </View>
+
+                    {/* service fee */}
+                    <View className="flex-row justify-between mt-2">
+                      <Text className="text-sm font-medium text-primaryGrey">
+                        Service fee
+                      </Text>
+                      <Text className="text-sm font-medium text-primaryGrey">
+                        {task.quotation_id.ServiceFee}
+                      </Text>
+                    </View>
+
+                    {/* promo discount */}
+                    <View className="flex-row justify-between mt-2">
+                      <Text className="text-sm font-medium text-primaryGrey">
+                        Promo
+                      </Text>
+                      <Text className="text-sm font-medium text-primaryGrey">
+                        {task.quotation_id.promoDiscount}
+                      </Text>
+                    </View>
+
+                    {/* Total */}
+                    <View className="flex-row justify-between mt-2">
+                      <Text className="text-sm font-semibold text-primaryGrey">
+                        Total
+                      </Text>
+                      <Text className="text-sm font-medium text-primaryGrey">
+                        {task.quotation_id.TotalPrice}
+                      </Text>
+                    </View>
+                  </View>
+                ) : (
+                  <View>
+                    <Text className="text-sm font-medium text-primaryGrey">
+                      Quotation not sent yet
+                    </Text>
+                  </View>
+                )}
+              </View>
+            </View>
+          </View>
+          <View className="flex-row pb-3 m-2 border-b-2 border-gray-200">
+            <View className=" basis-1/12" />
+            <View className="flex-row justify-between pl-2 mt-2 basis-11/12">
+              <Text className="text-sm font-medium text-primaryGrey">
+                Pay with
+              </Text>
+              <Text className="text-sm font-medium text-primaryGrey">
+                {task.paymentMethod}
+              </Text>
+            </View>
+          </View>
+          {task.isAccepted ? (
+            <View className="mt-2">
+              <Button
+                title={t('Mark As Completed')}
+                secondary
+                onPress={() => {
+                  if (task.quotation_id.status === 'Accepted') {
+                    navigation.navigate('CreateInvoice', {
+                      bookingStatus: task.status,
+                      booking_id: task._id,
+                      client_id: task.clientID._id,
+                      tasker_id: task.taskerID,
+                      quotation_id: task.quotation_id._id,
+                    });
+                  } else {
+                    Alert.alert('Sorry', 'Quotation not accepted yet');
+                  }
+                }}
+                // disabled={task.quotation_id.status === 'pending' ? false : true}
+              />
+            </View>
+          ) : (
+            <View className="w-full mt-5">
+              <Button
+                title={t('Accept Booking')}
+                secondary
+                onPress={() => {
+                  acceptTask();
+                }}
+                loading={loading}
+              />
+            </View>
+          )}
         </View>
-        <View className="flex-row pb-3 m-2 border-b-2 border-gray-200">
-          <View className=" basis-1/12" />
-          <View className="flex-row justify-between pl-2 mt-2 basis-11/12">
-            <Text className="text-sm font-medium text-primaryGrey">
-              Pay with
-            </Text>
-            <Text className="text-sm font-medium text-primaryGrey">
-              {task.paymentMethod}
-            </Text>
-          </View>
-        </View>
-        {task.isAccepted ? (
-          <View className="mt-2">
-            <Button
-              title={t('Mark As Completed')}
-              secondary
-              onPress={() =>
-                navigation.navigate('CreateInvoice', {
-                  bookingStatus: task.status,
-                  booking_id: task._id,
-                  client_id: task.clientID._id,
-                  tasker_id: task.taskerID,
-                  quotation_id: task.quotation_id._id,
-                })
-              }
-            />
-          </View>
-        ) : (
-          <View className="w-full mt-5">
-            <Button
-              title={t('Accept Booking')}
-              secondary
-              onPress={() => {
-                acceptTask();
-              }}
-            />
-          </View>
-        )}
       </ScrollView>
     );
   }

@@ -10,12 +10,16 @@ import { CounterService } from "../common/CounterService";
 import { v4 as uuid } from "uuid";
 import mongoose from "mongoose";
 import { UpdateQuotationDto } from "./dto/update-quotation.dto";
+import { Booking, BookingDocument } from "../db-module/schemas/booking.schema";
 
 @Injectable()
 export class QuotationService {
   constructor(
     @InjectModel(Quotation.name)
     private quotationModel: mongoose.Model<QuotationDocument>,
+
+    @InjectModel(Booking.name)
+    private bookingModel: mongoose.Model<BookingDocument>,
 
     private readonly counterService: CounterService,
   ) {}
@@ -29,11 +33,12 @@ export class QuotationService {
       today.getFullYear().toString() +
       today.getMonth().toString() +
       today.getDate().toString();
-
+    console.log(quotationId + "quotationId");
     const newQuotation: Quotation = {
       _id: uuid(),
       quotationID: quotationId,
       booking_id: request.booking_id,
+      status: request.status,
       items: request.items,
       SubTotalPrice: request.SubTotalPrice,
       ServiceFee: request.ServiceFee,
@@ -42,6 +47,11 @@ export class QuotationService {
     };
 
     const createdQuotation = await this.quotationModel.create(newQuotation);
+    await this.bookingModel.findByIdAndUpdate(
+      { _id: request.booking_id },
+      { quotation_id: createdQuotation._id },
+      { new: true },
+    );
     return createdQuotation.toJSON();
   }
 

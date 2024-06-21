@@ -17,6 +17,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 
 interface Quotation {
   _id: string;
+  status: string;
   quotationID: string;
   booking_id: string;
   subTotalPrice: number;
@@ -44,6 +45,7 @@ const QuotationFormScreen: Screen<'QuotationFormScreen'> = ({route}) => {
   >([]);
   const connection = useConnection();
   const [isLoading, setIsLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   //Fetch Quotation Data
   useEffect(() => {
@@ -71,7 +73,7 @@ const QuotationFormScreen: Screen<'QuotationFormScreen'> = ({route}) => {
   //update quotation
 
   const updateQuotation = async () => {
-    setIsLoading(true);
+    setLoading(true);
     try {
       const requestBody = JSON.stringify({
         items: items,
@@ -79,6 +81,7 @@ const QuotationFormScreen: Screen<'QuotationFormScreen'> = ({route}) => {
         SubTotalPrice: calculateSubTotal(),
         promoDiscount: calculatePromoDiscount(),
         TotalPrice: calculateTotalPrice(),
+        status: 'Pending',
       });
       console.log('requestBody', requestBody);
 
@@ -86,15 +89,15 @@ const QuotationFormScreen: Screen<'QuotationFormScreen'> = ({route}) => {
         `booking/quotation/update/${quotation_id}`,
         requestBody,
       );
-      setIsLoading(false);
+      setLoading(false);
       Alert.alert(
         t('Quotation Updated'),
         t('quotation has been updated successfully'),
       );
-      navigation.goBack();
+      setQuotation(updatedQuotation.data);
       //console.log(updatedQuotation);
     } catch (e) {
-      setIsLoading(false);
+      setLoading(false);
       console.error(e);
       Alert.alert(t('Try Again'), t('Failed to update quotation'));
     }
@@ -221,6 +224,29 @@ const QuotationFormScreen: Screen<'QuotationFormScreen'> = ({route}) => {
                   </View>
                 </View>
               )}
+              <View className="items-center justify-center">
+                {Quotation?.status === 'Accepted' && Quotation._id ? (
+                  <View className="p-2 my-2 rounded-md bg-secondaryBlue">
+                    <Text className="text-sm text-white">
+                      {Quotation?.status}
+                    </Text>
+                  </View>
+                ) : null}
+                {Quotation?.status === 'Rejected' && Quotation._id ? (
+                  <View className="p-2 my-2 bg-red-500 rounded-md">
+                    <Text className="text-sm font-semibold text-white">
+                      {Quotation?.status}
+                    </Text>
+                  </View>
+                ) : null}
+                {Quotation?.status === 'Pending' && Quotation._id ? (
+                  <View className="p-2 my-2 rounded-md bg-SecondaryGreen">
+                    <Text className="text-sm font-semibold text-white">
+                      {Quotation?.status}
+                    </Text>
+                  </View>
+                ) : null}
+              </View>
             </View>
 
             <View className="mb-5 border-2 border-gray-300 rounded">
@@ -337,6 +363,7 @@ const QuotationFormScreen: Screen<'QuotationFormScreen'> = ({route}) => {
                 title={t('Update Quotation')}
                 secondary
                 onPress={updateQuotation}
+                loading={loading}
                 disabled={route.params.bookingStatus === 'completed'}
               />
             </View>
