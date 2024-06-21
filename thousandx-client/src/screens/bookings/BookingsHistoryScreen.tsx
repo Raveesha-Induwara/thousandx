@@ -7,10 +7,10 @@ import {
   RefreshControl,
   View,
 } from 'react-native';
-import {ScrollView, Text, Button} from '../../components/rneui';
-import {useCallback, useState, useEffect} from 'react';
+import {ScrollView, Text} from '../../components/rneui';
+import {useCallback, useState} from 'react';
 import {OrderLabel} from '../../components/orderLabel/OrderLabel';
-import {useFocusEffect, useNavigation} from '@react-navigation/native';
+import {useFocusEffect} from '@react-navigation/native';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useTranslation} from 'react-i18next';
 import {Screen} from '../../navigation/RootNavigation';
@@ -51,8 +51,6 @@ interface Booking {
 }
 
 export const BookingsHistoryScreen: Screen<'BookingsHistory'> = ({}) => {
-  const headerNavigation = useNavigation();
-
   return (
     <Tab.Navigator
       initialRouteName="Completed"
@@ -88,10 +86,12 @@ const Completed: React.FC = () => {
       const fetchData = async () => {
         setLoading(true);
         try {
-          const resCompleted = await connection.get(
-            `bookings/completed/client/${user._id}`,
-          );
-          setCompletedBookings(resCompleted.data);
+          if (user) {
+            const resCompleted = await connection.get(
+              `bookings/completed/client/${user._id}`,
+            );
+            setCompletedBookings(resCompleted.data);
+          }
         } catch (error) {
           Alert.alert(
             'Network Error',
@@ -102,17 +102,19 @@ const Completed: React.FC = () => {
         }
       };
       fetchData();
-    }, [connection, user._id]),
+    }, [connection, user]),
   );
 
   const onRefresh = useCallback(() => {
     setRefreshing(true);
     const fetchData = async () => {
       try {
-        const resCompleted = await connection.get(
-          `bookings/completed/client/${user._id}`,
-        );
-        setCompletedBookings(resCompleted.data);
+        if (user) {
+          const resCompleted = await connection.get(
+            `bookings/completed/client/${user._id}`,
+          );
+          setCompletedBookings(resCompleted.data);
+        }
       } catch (error) {
         Alert.alert(
           'Network Error',
@@ -123,7 +125,7 @@ const Completed: React.FC = () => {
       }
     };
     fetchData();
-  }, [connection, user._id]);
+  }, [connection, user]);
 
   return (
     <ScrollView
@@ -179,10 +181,12 @@ const Cancelled: React.FC = () => {
       const fetchData = async () => {
         setLoading(true);
         try {
-          const resCancelled = await connection.get(
-            `bookings/cancelled/client/${user._id}`,
-          );
-          setCancelledBookings(resCancelled.data);
+          if (user) {
+            const resCancelled = await connection.get(
+              `bookings/cancelled/client/${user._id}`,
+            );
+            setCancelledBookings(resCancelled.data);
+          }
         } catch (error) {
           Alert.alert(
             'Network Error',
@@ -193,17 +197,19 @@ const Cancelled: React.FC = () => {
         }
       };
       fetchData();
-    }, [connection, user._id]),
+    }, [connection, user]),
   );
 
   const onRefresh = useCallback(() => {
     setRefreshing(true);
     const fetchData = async () => {
       try {
-        const resCancelled = await connection.get(
-          `bookings/cancelled/client/${user._id}`,
-        );
-        setCancelledBookings(resCancelled.data);
+        if (user) {
+          const resCancelled = await connection.get(
+            `bookings/cancelled/client/${user._id}`,
+          );
+          setCancelledBookings(resCancelled.data);
+        }
       } catch (error) {
         Alert.alert(
           'Network Error',
@@ -214,7 +220,7 @@ const Cancelled: React.FC = () => {
       }
     };
     fetchData();
-  }, [connection, user._id]);
+  }, [connection, user]);
 
   return (
     <ScrollView

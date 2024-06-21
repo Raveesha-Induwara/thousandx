@@ -83,7 +83,9 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
     } catch (e) {
       console.log(e);
     } finally {
-      setIsLoading(false);
+      setTimeout(() => {
+        setIsLoading(false);
+      }, 1000);
     }
   }, [connection, route.params.taskerID]);
 
@@ -141,7 +143,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
           reviewList.map((item: any) => (
             <View className="p-5 mb-5 border-b border-black">
               <View className="flex flex-row">
-                {item.clientID.profilePic === undefined ? (
+                {item.clientID?.profilePic === undefined ? (
                   <Image
                     source={require('../../assets/app-images/emptyProfile.jpg')}
                     className="w-12 h-12 rounded-full"
@@ -155,7 +157,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                 )}
                 <View className="justify-center ml-4">
                   <Text className="text-sm font-semibold">
-                    {item.clientID.firstName} {item.clientID.lastName}
+                    {item.clientID?.firstName} {item.clientID?.lastName}
                   </Text>
                   <View className="flex flex-row">
                     <Text className="mr-1 text-sm font-bold text-primaryYellow">
@@ -176,8 +178,9 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
 
   if (isLoading) {
     return (
-      <View className="justify-center flex-1 bg-white">
-        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
+      <View className="items-center justify-center flex-1 bg-white">
+        <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
+        <Text className="mt-2 text-primaryBlue">Loading...</Text>
       </View>
     );
   } else {
@@ -201,7 +204,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                   />
                 )}
               </View>
-              <View className="flex flex-col">
+              <View className="flex flex-col basis-1/2">
                 <Text className="text-base font-semibold">
                   {taskerDetails.firstName} {taskerDetails.lastName}
                 </Text>

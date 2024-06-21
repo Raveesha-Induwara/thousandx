@@ -7,10 +7,10 @@ import {
   RefreshControl,
   View,
 } from 'react-native';
-import {ScrollView, Text, Button} from '../../components/rneui';
-import {useCallback, useState, useEffect} from 'react';
+import {ScrollView, Text} from '../../components/rneui';
+import {useCallback, useState} from 'react';
 import {TaskLabel} from '../../components/task-label/TaskLabel';
-import {useFocusEffect, useNavigation} from '@react-navigation/native';
+import {useFocusEffect} from '@react-navigation/native';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useTranslation} from 'react-i18next';
 import {Screen} from '../../navigation/RootNavigation';
@@ -47,7 +47,7 @@ interface Task {
 }
 
 export const TaskHistoryScreen: Screen<'TaskHistory'> = ({}) => {
-  const headerNavigation = useNavigation();
+  //const headerNavigation = useNavigation();
 
   return (
     <Tab.Navigator
@@ -104,7 +104,7 @@ const Completed: React.FC = () => {
         }
       };
       fetchData();
-    }, [connection, user._id]),
+    }, [connection, user]),
   );
 
   const onRefresh = useCallback(() => {
@@ -131,7 +131,7 @@ const Completed: React.FC = () => {
       }
     };
     fetchData();
-  }, [connection, user._id]);
+  }, [connection, user]);
 
   return (
     <ScrollView
@@ -187,10 +187,12 @@ const Cancelled: React.FC = () => {
       const fetchData = async () => {
         setLoading(true);
         try {
-          const resCancelled = await connection.get(
-            `bookings/cancelled/tasker/${user._id}`,
-          );
-          setCancelledBookings(resCancelled.data);
+          if (user) {
+            const resCancelled = await connection.get(
+              `bookings/cancelled/tasker/${user._id}`,
+            );
+            setCancelledBookings(resCancelled.data);
+          }
         } catch (error) {
           Alert.alert(
             'Network Error',
@@ -201,17 +203,19 @@ const Cancelled: React.FC = () => {
         }
       };
       fetchData();
-    }, [connection, user._id]),
+    }, [connection, user]),
   );
 
   const onRefresh = useCallback(() => {
     setRefreshing(true);
     const fetchData = async () => {
       try {
-        const resCancelled = await connection.get(
-          `bookings/cancelled/tasker/${user._id}`,
-        );
-        setCancelledBookings(resCancelled.data);
+        if (user) {
+          const resCancelled = await connection.get(
+            `bookings/cancelled/tasker/${user._id}`,
+          );
+          setCancelledBookings(resCancelled.data);
+        }
       } catch (error) {
         Alert.alert(
           'Network Error',
@@ -222,7 +226,7 @@ const Cancelled: React.FC = () => {
       }
     };
     fetchData();
-  }, [connection, user._id]);
+  }, [connection, user]);
 
   return (
     <ScrollView

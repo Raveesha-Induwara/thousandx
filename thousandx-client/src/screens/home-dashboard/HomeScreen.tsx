@@ -78,8 +78,6 @@ export const HomeScreen = ({}) => {
       });
     } catch (e) {
       console.log('Error ', e);
-    } finally {
-      setLoading(false);
     }
   }, [connection]);
 
@@ -90,11 +88,14 @@ export const HomeScreen = ({}) => {
         const res = connection.get(`client/address/${user._id}`);
         res.then(response => {
           setAddress(response.data[0]);
-          setLoading(false);
         });
       }
     } catch (e) {
       console.log('Error ', e);
+    } finally {
+      setTimeout(() => {
+        setLoading(false);
+      }, 2000);
     }
   }, [connection, user]);
 
@@ -178,8 +179,9 @@ export const HomeScreen = ({}) => {
 
   if (isLoading) {
     return (
-      <View className="flex-1 justify-center bg-primaryWhite">
-        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
+      <View className="items-center justify-center flex-1 bg-white">
+        <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
+        <Text className="mt-2 text-primaryBlue">Loading...</Text>
       </View>
     );
   } else {

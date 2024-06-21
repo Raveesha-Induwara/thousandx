@@ -39,7 +39,7 @@ import FAQScreen from '../screens/my-profile/FAQScreen.tsx';
 import {RatingScreen} from '../screens/rating/RatingScreen.tsx';
 import {CompletedBookingDetailsScreen} from '../screens/bookingDetails/CompletedBookingDetailsScreen.tsx';
 import {BookingsHistoryScreen} from '../screens/bookings/BookingsHistoryScreen.tsx';
-import { QuotationScreen } from '../screens/quotation/QuotationScreen.tsx';
+import {QuotationScreen} from '../screens/quotation/QuotationScreen.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -294,7 +294,7 @@ export const RootNavigator: React.FC = () => {
             title: t('Add Review'),
           }}
         />
-         <Stack.Screen
+        <Stack.Screen
           name="Quotation"
           component={QuotationScreen}
           options={{
