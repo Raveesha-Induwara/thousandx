@@ -71,8 +71,8 @@ export const SignUpFormScreen: Screen<'SignUpForm'> = ({route}) => {
           {
             id: 'regNumber',
             type: 'string',
-            name: t('Business Registration Numer'),
-            props: {placeholder: t('Business Registration Numer')},
+            name: t('Business Registration Number'),
+            props: {placeholder: t('Business Registration Number')},
             options: {
               rules: [
                 {
@@ -82,15 +82,6 @@ export const SignUpFormScreen: Screen<'SignUpForm'> = ({route}) => {
               ],
             },
           },
-          // {
-          //   id: 'email',
-          //   type: 'email',
-          //   name: t('Email'),
-          //   props: {placeholder: t('Email')},
-          //   options: {
-          //     rules: [{required: true, message: t('Email is required')}],
-          //   },
-          // },
           {
             id: 'district',
             name: t('District'),
@@ -161,15 +152,6 @@ export const SignUpFormScreen: Screen<'SignUpForm'> = ({route}) => {
               ],
             },
           },
-          // {
-          //   id: 'serviceCharge',
-          //   type: 'number',
-          //   name: t('Service Charge (Rs.)'),
-          //   props: {placeholder: t('Service Charge')},
-          //   options: {
-          //     rules: [{required: false}],
-          //   },
-          // },
         ]
       : // schema for individual tasker
         [

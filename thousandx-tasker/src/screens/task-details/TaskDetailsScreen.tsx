@@ -20,7 +20,6 @@ import {useConnection} from '@sezenta/react-native-connection';
 import {Button} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
 import {useMasterData} from '../../common/MasterData';
-import {set} from 'firebase/database';
 
 // interface ButtonProps {
 //   primary?: boolean;
@@ -135,22 +134,22 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
   };
 
   //mark as completed function
-  const markAsCompleted = async () => {
-    try {
-      const updatedTask = await connection.patch(
-        `bookings/update/${route.params.taskId}`,
-        JSON.stringify({
-          status: 'completed',
-        }),
-      );
-      setTask(updatedTask.data);
-      setLoading(false);
-      Alert.alert('Completed', 'booking marked as completed successfully');
-      navigation.goBack();
-    } catch (e) {
-      Alert.alert('Try again', 'booking completion failed');
-    }
-  };
+  // const markAsCompleted = async () => {
+  //   try {
+  //     const updatedTask = await connection.patch(
+  //       `bookings/update/${route.params.taskId}`,
+  //       JSON.stringify({
+  //         status: 'completed',
+  //       }),
+  //     );
+  //     setTask(updatedTask.data);
+  //     setLoading(false);
+  //     Alert.alert('Completed', 'booking marked as completed successfully');
+  //     navigation.goBack();
+  //   } catch (e) {
+  //     Alert.alert('Try again', 'booking completion failed');
+  //   }
+  // };
 
   //cancell booking function
   const cancelTask = async () => {
@@ -205,7 +204,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
         showsHorizontalScrollIndicator={false}
         className="flex-1 bg-primaryWhite">
         {/* Booking id label */}
-        {task.quotation_id.status === 'Rejected' ? (
+        {task.quotation_id?.status === 'Rejected' ? (
           <View className="bg-red-100 w-100%  p-3  justify-start items-center rounded-b-lg">
             <View className="flex-row items-center">
               <Ionicons
@@ -427,7 +426,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                         Subtotal
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
-                        {task.quotation_id.SubTotalPrice}
+                        {task.quotation_id?.SubTotalPrice}
                       </Text>
                     </View>
 
@@ -437,7 +436,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                         Service fee
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
-                        {task.quotation_id.ServiceFee}
+                        {task.quotation_id?.ServiceFee}
                       </Text>
                     </View>
 
@@ -447,7 +446,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                         Promo
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
-                        {task.quotation_id.promoDiscount}
+                        {task.quotation_id?.promoDiscount}
                       </Text>
                     </View>
 
@@ -457,7 +456,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                         Total
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
-                        {task.quotation_id.TotalPrice}
+                        {task.quotation_id?.TotalPrice}
                       </Text>
                     </View>
                   </View>
