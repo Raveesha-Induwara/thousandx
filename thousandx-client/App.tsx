@@ -12,11 +12,15 @@ import {EventContextProvider} from './src/components/form/lib/EventContext';
 import './src/assets/i18n/i18n'; //Import this for language change
 import {API_BASE, LOG_NETWORK} from '@env';
 import {MasterDataProvider} from './src/common/MasterData.tsx';
+import {StripeProvider} from '@stripe/stripe-react-native';
 
 console.log('API_URL', API_BASE);
 console.log('LOG_NETWORK', LOG_NETWORK);
 
 export const FONT_FAMILY = 'Poppins';
+
+const STRIPE_KEY =
+  'pk_test_51PLrpJBiKjZmQqxgmqxdjJzI0SNxNhAGDZ7O3TPH2tlmcD03LxRatggnK4RSLwXn5wWpr4gqjRrY2a1ad1gOFNag00xJeBxni7';
 
 const theme = createTheme({
   lightColors: {
@@ -209,23 +213,26 @@ const App: FC = () => {
   // }, []);
   const userIdProvider = useCallback((u: any) => 'default', []);
   return (
-    <EventContextProvider>
-      <ConnectionProvider
-        baseUrl={API_BASE}
-        profile="default"
-        userId={userIdProvider}
-        logEnabled={LOG_NETWORK === 'true'}>
-        <ThemeProvider theme={theme}>
-          <SafeAreaProvider>
-            <MasterDataProvider>
-              <FormConfigProvider>
-                <RootNavigator />
-              </FormConfigProvider>
-            </MasterDataProvider>
-          </SafeAreaProvider>
-        </ThemeProvider>
-      </ConnectionProvider>
-    </EventContextProvider>
+    <StripeProvider publishableKey={STRIPE_KEY}>
+      <EventContextProvider>
+        <ConnectionProvider
+          baseUrl={API_BASE}
+          profile="default"
+          userId={userIdProvider}
+          logEnabled={LOG_NETWORK === 'true'}>
+          <ThemeProvider theme={theme}>
+            <SafeAreaProvider>
+              <MasterDataProvider>
+                <FormConfigProvider>
+                  <RootNavigator />
+                </FormConfigProvider>
+              </MasterDataProvider>
+            </SafeAreaProvider>
+          </ThemeProvider>
+        </ConnectionProvider>
+      </EventContextProvider>
+    </StripeProvider>
+      
   );
 };
 

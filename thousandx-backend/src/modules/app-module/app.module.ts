@@ -30,6 +30,7 @@ import { FileModule } from "@sezenta/nest-files-s3";
 import { MasterdataModule } from "../masterdata-module/masterdata.module";
 import { ClientQuestionsModule } from "../quections/client-quections.module";
 import { QuotationModule } from "../quotation/quotation.module";
+import { PaymentModule } from '../payment/payment.module';
 
 @Module({
   imports: [
@@ -76,6 +77,7 @@ import { QuotationModule } from "../quotation/quotation.module";
     ReviewsModule,
     ClientQuestionsModule,
     QuotationModule,
+    PaymentModule
   ],
   controllers: [AppController],
   providers: [

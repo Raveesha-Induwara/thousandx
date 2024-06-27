@@ -3542,6 +3542,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@stripe/stripe-react-native@npm:^0.38.0":
+  version: 0.38.0
+  resolution: "@stripe/stripe-react-native@npm:0.38.0"
+  peerDependencies:
+    expo: ">=46.0.9"
+    react: "*"
+    react-native: "*"
+  peerDependenciesMeta:
+    expo:
+      optional: true
+  checksum: 0f08d95d6f9044114baf1d65aa7ee29e5ac5d6fe6b4903b6c0e8cf5c61fa0e4bc1a5ed49436c8f2f9efba2111196782bf4d06b605bc54240fb4d899230e81bca
+  languageName: node
+  linkType: hard
+
 "@types/babel__core@npm:^7.1.14":
   version: 7.20.5
   resolution: "@types/babel__core@npm:7.20.5"
@@ -11960,6 +11974,7 @@ __metadata:
     "@rneui/base": "npm:^4.0.0-rc.8"
     "@rneui/themed": "npm:^4.0.0-rc.8"
     "@sezenta/react-native-connection": "npm:^0.0.24"
+    "@stripe/stripe-react-native": "npm:^0.38.0"
     "@types/events": "npm:^3"
     "@types/jest": "npm:^29.5.12"
     "@types/react": "npm:^18.2.6"

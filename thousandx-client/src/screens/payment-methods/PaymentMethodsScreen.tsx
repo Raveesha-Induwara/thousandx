@@ -137,6 +137,9 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
               submit();
               console.log(selectedRadio);
             }}
+            // onPress={() => {
+            //   navigation.navigate('Payment', route.params.taskerID, route.params.orderID)
+            // }}
           />
         </View>
       </View>

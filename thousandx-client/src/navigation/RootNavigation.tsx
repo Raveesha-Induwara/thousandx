@@ -62,6 +62,10 @@ export type RootStackParamList = {
     address?: string;
   };
   CompletedOrder: {orderID: string};
+  Payment: {
+    taskerID: string;
+    orderID: string
+  };
 };
 
 export type NavigationHookType = NativeStackNavigationProp<RootStackParamList>;
