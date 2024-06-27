@@ -5,7 +5,10 @@ import {
 } from "src/modules/db-module/schemas/payments.schema";
 import mongoose from "mongoose";
 import { InjectModel } from "@nestjs/mongoose";
-import { CreatePaymentIntentDto, AddPaymentDto } from "./dto/create-paymentIntent.dto";
+import {
+  CreatePaymentIntentDto,
+  AddPaymentDto,
+} from "./dto/create-paymentIntent.dto";
 import Stripe from "stripe";
 import { ConfigService } from "@nestjs/config";
 import { v4 as uuid } from "uuid";
@@ -22,7 +25,7 @@ export class PaymentService {
     const stripeSecretKey = this.configService.get<string>("STRIPE_SECRET_KEY");
     console.log("sectret key", stripeSecretKey);
     this.stripe = new Stripe(stripeSecretKey, {
-      apiVersion: "2024-06-20"
+      apiVersion: "2024-06-20",
     });
   }
 

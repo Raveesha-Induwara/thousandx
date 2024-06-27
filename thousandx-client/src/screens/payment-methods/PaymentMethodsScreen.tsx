@@ -133,13 +133,13 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
             title={t('Confirm')}
             loading={loading}
             secondary
-            onPress={() => {
-              submit();
-              console.log(selectedRadio);
-            }}
             // onPress={() => {
-            //   navigation.navigate('Payment', route.params.taskerID, route.params.orderID)
+            //   submit();
+            //   console.log(selectedRadio);
             // }}
+            onPress={() => {
+              navigation.navigate('Payment', route.params.taskerID, route.params.orderID)
+            }}
           />
         </View>
       </View>

@@ -14,7 +14,7 @@ export class PaymentController {
     @ApiOperation({summary: 'Create a payment Intent'})
     async createPaymentIntent(@Body() request: CreatePaymentIntentDto) : Promise<any> {
         console.log("amount", request)
-        return this.paymentService.createPaymentIntent(parseInt(request.amount.toString()))
+        return this.paymentService.createPaymentIntent(parseInt(request.amount.toString(),10))
     }
 
     @Post("new-payment")
