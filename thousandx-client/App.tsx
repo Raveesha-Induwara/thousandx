@@ -13,6 +13,8 @@ import './src/assets/i18n/i18n'; //Import this for language change
 import {API_BASE, LOG_NETWORK} from '@env';
 import {MasterDataProvider} from './src/common/MasterData.tsx';
 import {StripeProvider} from '@stripe/stripe-react-native';
+import messaging from '@react-native-firebase/messaging';
+import PushNotification, {Importance} from 'react-native-push-notification';
 
 console.log('API_URL', API_BASE);
 console.log('LOG_NETWORK', LOG_NETWORK);
@@ -21,6 +23,36 @@ export const FONT_FAMILY = 'Poppins';
 
 const STRIPE_KEY =
   'pk_test_51PLrpJBiKjZmQqxgmqxdjJzI0SNxNhAGDZ7O3TPH2tlmcD03LxRatggnK4RSLwXn5wWpr4gqjRrY2a1ad1gOFNag00xJeBxni7';
+
+  const handleIncomingNotification = async () => {
+    messaging().onMessage(async remoteMessage => {
+      // Alert.alert(JSON.stringify(remoteMessage))
+      const key = Date.now().toString();
+      PushNotification.createChannel(
+        {
+          channelId: key, // (required)
+          channelName: 'My channel', // (required)
+          channelDescription: 'A channel to categorise your notifications', // (optional) default: undefined.
+          playSound: true, // (optional) default: true
+          soundName: 'default', // (optional) See `soundName` parameter of `localNotification` function
+          importance: Importance.HIGH, // (optional) default: Importance.HIGH. Int value of the Android notification importance
+          vibrate: true, // (optional) default: true. Creates the default vibration pattern if true.
+        },
+        created => console.log(`createChannel returned '${created}'`), // (optional) callback returns whether the channel was created, false means it already existed.
+      );
+  
+      PushNotification.localNotification({
+        channelId: key,
+        title: 'Local message',
+        message: remoteMessage.notification?.body,
+      });
+    });
+  
+    messaging().setBackgroundMessageHandler(async remoteMessage => {
+      console.log('Message in background', remoteMessage);
+    });
+  };
+  
 
 const theme = createTheme({
   lightColors: {
@@ -194,6 +226,7 @@ const App: FC = () => {
       StatusBar.setBackgroundColor(colorScheme === 'light' ? '#fff' : '#000');
       StatusBar.setTranslucent(true);
     }
+    handleIncomingNotification();
   }, [colorScheme]);
 
   // useEffect(() => {

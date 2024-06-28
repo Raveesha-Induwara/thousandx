@@ -16,6 +16,8 @@ import { BookingInvoiceModel } from "./schemas/booking-invoice.schema";
 import { ClientQuestionModel } from "./schemas/client-quection.schema";
 import { QuotationModel } from "./schemas/quotation.schema";
 import { PaymentsModel } from './schemas/payments.schema';
+import { ClientNotificationsModel } from './schemas/notifications-client.schema';
+import { TaskerNotificationsModel } from './schemas/notifications-tasker.schema';
 
 const models = MongooseModule.forFeature([
   ClientModel,
@@ -33,7 +35,9 @@ const models = MongooseModule.forFeature([
   AdminPasswordModel,
   ClientQuestionModel,
   QuotationModel,
-  PaymentsModel
+  PaymentsModel,
+  ClientNotificationsModel,
+  TaskerNotificationsModel
 ]);
 
 @Module({

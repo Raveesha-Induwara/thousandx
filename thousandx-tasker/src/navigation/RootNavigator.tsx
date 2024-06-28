@@ -26,7 +26,7 @@ import {PersonalDetailsScreen} from '../screens/profile/PersonalDetailsScreen';
 import {ReviewScreen} from '../screens/profile/ReviewScreen';
 import {ServiceDetailsScreen} from '../screens/profile/ServiceDetailsScreen';
 import {TaskDetailsScreen} from '../screens/task-details/TaskDetailsScreen';
-import {TaskHistoryScreen} from '../screens/tasks/TaskHistoryScreen';
+import { TaskHistoryScreen } from '../screens/Tasks/TaskHistoryScreen';
 import {CompletedTaskDetailsScreen} from '../screens/task-details/CompletedTaskDetailsScreen';
 import InvoiceScreen from '../screens/invoice/InvoiceScreen';
 import {SignUpComplete} from '../screens/signup/SignUpComplete';

@@ -31,6 +31,7 @@ import { MasterdataModule } from "../masterdata-module/masterdata.module";
 import { ClientQuestionsModule } from "../quections/client-quections.module";
 import { QuotationModule } from "../quotation/quotation.module";
 import { PaymentModule } from '../payment/payment.module';
+import { NotificationModule } from "../notification/notification.module";
 
 @Module({
   imports: [
@@ -77,7 +78,8 @@ import { PaymentModule } from '../payment/payment.module';
     ReviewsModule,
     ClientQuestionsModule,
     QuotationModule,
-    PaymentModule
+    PaymentModule,
+    NotificationModule
   ],
   controllers: [AppController],
   providers: [

@@ -190,6 +190,19 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
     ]);
   };
 
+  // const sendAcceptedNotification = async () => {
+  //   const token =
+  //     'd1sktS41Q_GmmJzb9LpCak:APA91bHDlqaydUPxkioYutkv0j0Al_TasXeL-CRLZRZZIQeXugQj_3_9K3HO0tCCpUimGJ9BhqY8ZfoPU5KYvAwIpW76KAM2vocrFqn6z__hgDa0vWpZ9L9A_gc17AkNtJUMQlFMAxYr';
+  //   const message ='Your booking has been accepted by '+ user.firstName+' '+user.lastName;
+  //   try {
+  //     const res = await connection.post('notification/send/', {token, message});
+  //     console.log('Successfully posted ');
+  //     console.log('Notification sent', res);
+  //   } catch (e) {
+  //     console.log('Error ', e);
+  //   }
+  // };
+
   //loading view when data set loading
   if (isLoading) {
     return (
