@@ -487,7 +487,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                 title={t('Mark As Completed')}
                 secondary
                 onPress={() => {
-                  if (task.quotation_id.status === 'Accepted') {
+                  if (task.quotation_id?.status === 'Accepted') {
                     navigation.navigate('CreateInvoice', {
                       bookingStatus: task.status,
                       booking_id: task._id,

@@ -107,8 +107,9 @@ const Profile = () => {
   // Render loading indicator if data is loading, otherwise render profile details
   if (isLoading) {
     return (
-      <View className="justify-center flex-1 bg-white">
-        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
+      <View className="items-center justify-center flex-1 bg-white">
+        <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
+        <Text className="mt-2 text-primaryBlue">Loading...</Text>
       </View>
     );
   } else {

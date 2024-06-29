@@ -78,17 +78,17 @@ const InvoiceScreen: Screen<'Invoice'> = ({route}) => {
   useEffect(() => {
     const fetchInvoice = async () => {
       try {
-        const invoice = await connection.get(
-          `booking/invoice/${route.params.invoice_id}`,
+        const response = await connection.get(
+          `booking/invoice/invoice-id/${route.params.invoice_id}`,
         );
-        setInvoice(invoice.data);
+        setInvoice(response.data);
         setLoading(false);
       } catch (e) {
         Alert.alert(t('Try Again'), t('Failed to get quotation data'));
       }
     };
     fetchInvoice();
-  }, [route.params.invoice_id]);
+  }, [connection, route.params.invoice_id, t]);
 
   //mark as completed function
   const markAsCompleted = async () => {

@@ -1,9 +1,10 @@
-import {Alert, ScrollView, View} from 'react-native';
-import {Screen, useNav} from '../../navigation/RootNavigation';
-import {Button, Text} from '../../components/rneui';
+import {ActivityIndicator, Alert, ScrollView, View} from 'react-native';
+import {Screen} from '../../navigation/RootNavigation';
+import {Text} from '../../components/rneui';
 import {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {useConnection} from '@sezenta/react-native-connection';
+import {Colors} from '../../utils/Colors';
 
 interface Invoice {
   _id: string;
@@ -71,23 +72,22 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
   const [loading, setLoading] = useState<boolean>(true);
   const {t} = useTranslation();
   const connection = useConnection();
-  const navigation = useNav();
 
   //Fetch Invoice Data
   useEffect(() => {
     const fetchInvoice = async () => {
       try {
-        const invoice = await connection.get(
-          `booking/invoice/${route.params.invoice_id}`,
+        const response = await connection.get(
+          `booking/invoice/invoice-id/${route.params.invoice_id}`,
         );
-        setInvoice(invoice.data);
+        setInvoice(response.data);
         setLoading(false);
       } catch (e) {
         Alert.alert(t('Try Again'), t('Failed to get invoice data'));
       }
     };
     fetchInvoice();
-  }, [route.params.invoice_id]);
+  }, [connection, route.params.invoice_id, t]);
 
   //mark as completed function
   // const markAsCompleted = async () => {
@@ -105,6 +105,15 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
   //   }
   // };
 
+  // Render loading indicator if data is loading, otherwise render profile details
+  if (loading) {
+    return (
+      <View className="items-center justify-center flex-1 bg-white">
+        <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
+        <Text className="mt-2 text-primaryBlue">Loading...</Text>
+      </View>
+    );
+  }
   return (
     <View className="flex-1 px-5 bg-white">
       <ScrollView
@@ -263,4 +272,3 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
 };
 
 export default OrderInvoiceScreen;
-
