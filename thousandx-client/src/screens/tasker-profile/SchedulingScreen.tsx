@@ -105,6 +105,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
           clientAddress: clientAddress,
           paymentMethod: method,
         });
+        sendNotification();
         navigation.navigate('CompletedOrder', {
           orderID: res.data.bookingID,
         });
@@ -125,6 +126,26 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
     time,
     user._id,
   ]);
+
+  const sendNotification = async () => {
+    const token =
+      'f-8Y0dRSTjOgIRTerb_3E0:APA91bH3g1xgchJjTy3-MjY1jyozp-Fe8RkRItGrQJxENw7jn35ONb_n6MIfkFNKUlxUaKrL1PRKUvPxWZNWTEE8bB8L2JrLtXBHF0_znzpAJYPkyU-QWEPZ3lcu3KgjBtu63kbhx4EJ';
+    const message =
+      'Booking Received: ' +
+      user.firstName +
+      ' ' +
+      user.lastName +
+      ' has made a reservation.';
+    try {
+      const res1 = await connection.post('notification/send/', {token, message});
+      const res2 = await connection.post('notification/notification-tasker/', JSON.stringify({taskerID:taskerID, notification:message}));
+      console.log('Successfully posted ');
+      console.log('Notification sent', res1);
+      console.log('Notification sent to tasker', res2);
+    } catch (e) {
+      console.log('Error ', e);
+    }
+  };
 
   return (
     <KeyboardAvoidingView className="flex-1 bg-primaryWhite">

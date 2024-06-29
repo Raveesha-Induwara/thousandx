@@ -1,4 +1,4 @@
-import React, {useCallback, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {
   Dimensions,
   Keyboard,
@@ -14,6 +14,7 @@ import {Screen, useNav} from '../../navigation/RootNavigation';
 import Form from '../../components/form';
 import {useConnection} from '@sezenta/react-native-connection';
 import {setValidationErrors} from '../../common/Utils.ts';
+import messaging from '@react-native-firebase/messaging';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -61,6 +62,31 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
     },
     [connection, form, mode, navigation, phone],
   );
+
+  //Requests the user's permission to receive notifications
+  async function requestUserPermission(): Promise<void> {
+    console.log('Token1');
+    const authStatus = await messaging().requestPermission();
+    const enabled =
+      authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+      authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+    if (enabled) {
+      console.log('Authorization status:', authStatus);
+    }
+  }
+
+  //Retrieves the FCM token for the device
+  const getToken = async () => {
+    console.log('Token2');
+    const token = await messaging().getToken();
+    console.log('Token', token);
+  };
+
+  useEffect(() => {
+    requestUserPermission();
+    getToken();
+  }, []);
 
   return (
     <SafeAreaView className="flex-1 bg-primaryWhite">

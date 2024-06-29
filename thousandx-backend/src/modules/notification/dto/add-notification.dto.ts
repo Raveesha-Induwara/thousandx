@@ -1,0 +1,24 @@
+import { ApiProperty } from "@nestjs/swagger";
+import { IsNumber, IsString } from "class-validator";
+
+export class NotificationToClientDto {
+  @ApiProperty()
+  @IsString()
+  clientID: string;
+
+  @ApiProperty()
+  @IsString()
+  notification: string;
+
+}
+
+export class NotificationToTaskerDto {
+  @ApiProperty()
+  @IsString()
+  taskerID: string;
+
+  @ApiProperty()
+  @IsString()
+  notification: string;
+
+}

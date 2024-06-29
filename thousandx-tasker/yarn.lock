@@ -3159,9 +3159,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-native-firebase/app@npm:^20.0.0":
-  version: 20.0.0
-  resolution: "@react-native-firebase/app@npm:20.0.0"
+"@react-native-firebase/app@npm:20.1.0":
+  version: 20.1.0
+  resolution: "@react-native-firebase/app@npm:20.1.0"
   dependencies:
     opencollective-postinstall: "npm:^2.0.3"
     superstruct: "npm:^0.6.2"
@@ -3172,7 +3172,29 @@ __metadata:
   peerDependenciesMeta:
     expo:
       optional: true
-  checksum: 82b9758932414c18c78899652f9be00f52189de819c6e53ba976debb2be803b8408e6af3d1bf98e7cc1838050a84990dae39869f46f5f81f1369d1b932d3e2ad
+  checksum: 5a1d20c26ae2b53b4dd908a47568c7d5bdb0a5e86b6ee35efda67051d87c082903999744e9e480731dc979453bbcf17619c748f8aa2e20d36b67ad76a148beac
+  languageName: node
+  linkType: hard
+
+"@react-native-firebase/firestore@npm:^20.1.0":
+  version: 20.1.0
+  resolution: "@react-native-firebase/firestore@npm:20.1.0"
+  peerDependencies:
+    "@react-native-firebase/app": 20.1.0
+  checksum: 76db6b04223d1e0a6154ace27ce4a678654b12b6de121c725cc795fe79a67111a80a79c57e53bbdc2bed2e47c18ffe5597d37d75caf87569d9f7c045ee39f3c9
+  languageName: node
+  linkType: hard
+
+"@react-native-firebase/messaging@npm:^20.1.0":
+  version: 20.1.0
+  resolution: "@react-native-firebase/messaging@npm:20.1.0"
+  peerDependencies:
+    "@react-native-firebase/app": 20.1.0
+    expo: ">=47.0.0"
+  peerDependenciesMeta:
+    expo:
+      optional: true
+  checksum: 4b4829be3e519ea58afaafe8ffed310b755d68ccc4574bc18a98a7651c8274f15445f6e7c9c3f887b393f39b9bc33f67e50371d03612d7fef0784dbeaf6ae060
   languageName: node
   linkType: hard
 
@@ -3918,6 +3940,13 @@ __metadata:
     "@types/react": "npm:*"
     react-native: "npm:*"
   checksum: 9c1afc4ea0a0738d4bc8fdfbf0aebba2cedc1df576649f33f9dec4b792fedb04517462c2c91c34310eb6ad369128ef310fdd76f4d8a66a46732c68571b1ad09b
+  languageName: node
+  linkType: hard
+
+"@types/react-native-push-notification@npm:^8":
+  version: 8.1.4
+  resolution: "@types/react-native-push-notification@npm:8.1.4"
+  checksum: cd5f3f25baa16f8c6e68030b21d62b1f928b6555cbcfff23b74655f72d7aeb4d473e873358dc5a771e3d3745e64d90ec9fe34dc46d427765879e5efec8c86a08
   languageName: node
   linkType: hard
 
@@ -10830,6 +10859,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-native-push-notification@npm:^8.1.1":
+  version: 8.1.1
+  resolution: "react-native-push-notification@npm:8.1.1"
+  peerDependencies:
+    "@react-native-community/push-notification-ios": ^1.10.1
+    react-native: ">=0.33"
+  checksum: d215a17ce815c65e6a77b1b61ce4e929deead8b969a5133baa5e2b903381b822422d9bbba1cd2c57e36e8aa9a1789c788e47be9fcbc86f6315c6a9de64398c40
+  languageName: node
+  linkType: hard
+
 "react-native-ratings@npm:^8.1.0":
   version: 8.1.0
   resolution: "react-native-ratings@npm:8.1.0"
@@ -12325,7 +12364,9 @@ __metadata:
     "@babel/preset-env": "npm:^7.20.0"
     "@babel/runtime": "npm:^7.20.0"
     "@react-native-async-storage/async-storage": "npm:^1.21.0"
-    "@react-native-firebase/app": "npm:^20.0.0"
+    "@react-native-firebase/app": "npm:20.1.0"
+    "@react-native-firebase/firestore": "npm:^20.1.0"
+    "@react-native-firebase/messaging": "npm:^20.1.0"
     "@react-native/babel-preset": "npm:^0.73.18"
     "@react-native/eslint-config": "npm:^0.73.1"
     "@react-native/metro-config": "npm:^0.73.2"
@@ -12340,6 +12381,7 @@ __metadata:
     "@types/events": "npm:^3"
     "@types/react": "npm:^18.2.6"
     "@types/react-native-onboarding-swiper": "npm:^1"
+    "@types/react-native-push-notification": "npm:^8"
     "@types/react-native-star-rating": "npm:^1"
     "@types/react-test-renderer": "npm:^18.0.0"
     "@types/semver": "npm:^7"
@@ -12376,6 +12418,7 @@ __metadata:
     react-native-onboarding-swiper: "npm:^1.2.0"
     react-native-pager-view: "npm:^6.3.1"
     react-native-phone-number-input: "npm:^2.1.0"
+    react-native-push-notification: "npm:^8.1.1"
     react-native-safe-area-context: "npm:^4.8.2"
     react-native-screens: "npm:^3.29.0"
     react-native-star-rating: "npm:^1.1.0"
