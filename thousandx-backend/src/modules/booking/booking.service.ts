@@ -1,7 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Booking, BookingDocument } from "../db-module/schemas/booking.schema";
-import * as mongoose from "mongoose";
 import { CreateBookingDto } from "./dto/create-booking.dto";
 import { UpdateBookingDto } from "./dto/update-booking.dto";
 import { v4 as uuid } from "uuid";
@@ -22,22 +21,49 @@ import {
   BookingInvoice,
   BookingInvoiceDocument,
 } from "../db-module/schemas/booking-invoice.schema";
+import {
+  MasterData,
+  MasterDataDocument,
+} from "../db-module/schemas/masterdata.schema";
+import { Model } from "mongoose";
 
 @Injectable()
 export class BookingService {
   constructor(
     @InjectModel(Booking.name)
-    private bookingModel: mongoose.Model<BookingDocument>,
+    private bookingModel: Model<BookingDocument>,
     @InjectModel(Quotation.name)
-    private quotationModel: mongoose.Model<QuotationDocument>,
+    private quotationModel: Model<QuotationDocument>,
     @InjectModel(BookingInvoice.name)
-    private invoiceModel: mongoose.Model<BookingInvoiceDocument>,
+    private invoiceModel: Model<BookingInvoiceDocument>,
     @InjectModel(Tasker.name)
-    private taskerModel: mongoose.Model<TaskerDocument>,
+    private taskerModel: Model<TaskerDocument>,
     @InjectModel(Client.name)
-    private clientModel: mongoose.Model<ClientDocument>,
+    private clientModel: Model<ClientDocument>,
     private readonly counterService: CounterService,
+    @InjectModel(MasterData.name)
+    private readonly masterDataModel: Model<MasterDataDocument>,
   ) {}
+
+  //get total bookings
+  async getTotalBookings(): Promise<number> {
+    return this.bookingModel.countDocuments().exec();
+  }
+
+  async getStatusCount(): Promise<any> {
+    const bookings = await this.bookingModel
+      .aggregate([
+        {
+          $group: {
+            _id: "$status",
+            count: { $sum: 1 },
+          },
+        },
+      ])
+      .exec();
+
+    return bookings;
+  }
 
   //get all listed bookings
   async findAll(): Promise<Booking[]> {
@@ -201,5 +227,80 @@ export class BookingService {
       )
       .exec();
     return bookings.map((d) => d.toJSON());
+  }
+
+  async getAllBookingsDetails(): Promise<Array<object>> {
+    const bookings = await this.bookingModel
+      .find({}, { quotation_id: 0, _id: 0, __v: 0, createdAt: 0, updatedAt: 0 })
+      .populate(
+        "taskerID",
+        { _id: 0, firstName: 1, lastName: 1 },
+        this.taskerModel,
+      )
+      .populate(
+        "clientID",
+        { _id: 0, firstName: 1, lastName: 1 },
+        this.clientModel,
+      )
+      .exec();
+
+    const bookingDetails = bookings.map((d) => d.toJSON());
+    const result: Array<object> = [];
+
+    bookingDetails.forEach((booking) => {
+      result.push({
+        bookingID: booking.bookingID,
+        status: booking.status,
+        taskerName:
+          booking.taskerID.firstName + " " + booking.taskerID.lastName,
+        clientName:
+          booking.clientID.firstName + " " + booking.clientID.lastName,
+        jobDescription: booking.jobDescription,
+        scheduledDate: booking.scheduledDate,
+        timeSlot: booking.timeSlot,
+        paymentMethod: booking.paymentMethod,
+      });
+    });
+
+    return result;
+  }
+
+  // get all bookings count
+  async getBookingsCount(): Promise<any> {
+    const bookingsDoc = await this.bookingModel
+      .find()
+      .populate("taskerID", { _id: 0, serviceCategory: 1 }, this.taskerModel)
+      .exec();
+
+    const bookings = bookingsDoc.map((d) => d.toJSON());
+    const result: Array<{ serviceCategory: string; count: number }> = [];
+
+    // get all service categories with booking count
+    bookings.map((booking) => {
+      if (
+        result.some(
+          (r) => r.serviceCategory === booking.taskerID.serviceCategory,
+        )
+      )
+        result.find(
+          (r) => r.serviceCategory === booking.taskerID.serviceCategory,
+        ).count += 1;
+      else {
+        result.push({
+          serviceCategory: booking.taskerID.serviceCategory,
+          count: 1,
+        });
+      }
+    });
+
+    // result.map(item => {
+    //   const serviceCategory = this.masterDataModel.findOne({ _id: item.serviceCategory }).exec();
+    //   // item.serviceCategory = serviceCategory.then((data) => {
+    //   //   return data.toJSON().name.en;
+    //   // });
+    //   console.log(serviceCategory.then((data) => {return data.toJSON().name.en}));
+    // })
+
+    return result;
   }
 }

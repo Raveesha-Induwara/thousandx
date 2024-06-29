@@ -8,7 +8,19 @@ import { UpdateBookingDto } from "./dto/update-booking.dto";
 @ApiTags("Booking")
 @Controller("bookings")
 export class BookingController {
-  constructor(private readonly bookingService : BookingService) {}
+  constructor(private readonly bookingService: BookingService) {}
+
+  @Get("/total-bookings")
+  @ApiOperation({ summary: "Total bookings" })
+  async getTotalBookings(): Promise<number> {
+    return this.bookingService.getTotalBookings();
+  }
+
+  @Get("/status-count")
+  @ApiOperation({ summary: "Get bookings count with status" })
+  async getStatusCount(): Promise<any> {
+    return this.bookingService.getStatusCount();
+  }
 
   @Get("all")
   @ApiOperation({ summary: "Get all listed bookings" })
@@ -29,11 +41,9 @@ export class BookingController {
   async updateBookingDetails(
     @Param("id") id: string,
     @Body() request: UpdateBookingDto,
-  ): Promise<Booking>{
+  ): Promise<Booking> {
     return this.bookingService.updateBookingDetails(id, request);
   }
-
-
 
   //client app
 
@@ -126,7 +136,7 @@ export class BookingController {
   async getBookingByIdWithClient(
     @Param("id")
     id: string,
-  ):Promise<Booking> {
+  ): Promise<Booking> {
     return this.bookingService.findByIdWithClient(id);
   }
 
@@ -145,5 +155,20 @@ export class BookingController {
     @Param("id") id: string,
   ): Promise<Array<String>> {
     return this.bookingService.getOngoingBookingsDates(id);
+  }
+
+  // admin panel
+  @Get("/summary")
+  @ApiOperation({
+    summary: "Get bookings count with relevant service category",
+  })
+  async getBookingsSummary(): Promise<any> {
+    return this.bookingService.getBookingsCount();
+  }
+
+  @Get("details")
+  @ApiOperation({ summary: "Get all bookings details for admin panel" })
+  async getAllBookingsDetails(): Promise<Array<object>> {
+    return this.bookingService.getAllBookingsDetails();
   }
 }
