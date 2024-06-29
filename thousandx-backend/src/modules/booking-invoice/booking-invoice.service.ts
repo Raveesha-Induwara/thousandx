@@ -71,6 +71,7 @@ export class BookingInvoiceService {
       booking_id: request.booking_id,
       client_id: request.client_id,
       tasker_id: request.tasker_id,
+      createDate: today.toLocaleDateString(),
       items: request.items,
       SubTotalPrice: request.SubTotalPrice,
       promoDiscount: this.calculatePromoDiscount(),
@@ -109,5 +110,32 @@ export class BookingInvoiceService {
       .findByIdAndUpdate({ _id: id }, updateInvoiceDto, { new: true })
       .exec();
     return updatedInvoice.toJSON();
+  }
+
+  async getTotalRevenue(): Promise<any> {
+    const revenue = this.bookingInvoiceModel.aggregate([
+      {
+        $group: {
+          _id: null,
+          totalRevenue: { $sum: "$TotalPrice" },
+        },
+      },
+    ]);
+
+    return revenue;
+  }
+
+  // get daily revenue summary
+  async getDailyRevenue(): Promise<Array<object>> {
+    const dailyRevenue = this.bookingInvoiceModel.aggregate([
+      {
+        $group: {
+          _id: "$createDate",
+          totalRevenue: { $sum: "$TotalPrice" },
+        },
+      },
+    ]);
+
+    return dailyRevenue;
   }
 }

@@ -152,6 +152,9 @@ export class AuthTaskerService {
       _id: uuid(),
       phone,
       status: ActiveStatus.Active,
+      noOfReviews: 0,
+      averageRate: 0,
+      completeJobs: 0
     };
 
     await this.taskerUserModel.create(newUser);

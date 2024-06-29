@@ -10,6 +10,10 @@ export class AdminService {
     private readonly adminModel: Model<AdminDocument>,
   ) {}
 
+  async getUsersCount(): Promise<number> {
+    return this.adminModel.countDocuments().exec();
+  }
+
   async getAdminUserDetails(): Promise<any> {
     const adminDoc: AdminDocument[] = await this.adminModel
       .find(

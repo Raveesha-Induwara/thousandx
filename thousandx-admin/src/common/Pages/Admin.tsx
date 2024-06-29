@@ -1,10 +1,10 @@
 import React, { FC, useEffect, useMemo, useState } from "react";
 import { Dropdown, Layout, Menu, MenuProps, theme } from "antd";
 import {
-  LineChartOutlined,
   TableOutlined,
   UserOutlined,
   DashboardOutlined,
+  UnorderedListOutlined,
 } from "@ant-design/icons";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAdminPanelContext } from "./AdminPanelContext";
@@ -17,7 +17,7 @@ const { Content, Sider } = Layout;
 export const Admin: FC = () => {
   const user = useUser();
   // const [user, setUser] = useState<any>();
-  const navigation = useNavigate();
+  //const navigation = useNavigate();
   const ctx = useAdminPanelContext();
   const connection = useConnection();
   const navigate = useNavigate();
@@ -81,19 +81,25 @@ export const Admin: FC = () => {
       key: "dashboard",
       icon: <DashboardOutlined />,
       label: "Dashboard",
-      onClick: () => navigation("/admin/dashboard"),
+      onClick: () => navigate("/admin/dashboard"),
     });
     menu.push({
       key: "users",
       icon: <UserOutlined />,
       label: "Users",
-      onClick: () => navigation("/admin/users"),
+      onClick: () => navigate("/admin/users"),
     });
     menu.push({
       key: "admin-users",
       icon: <UserOutlined />,
       label: "Admin Users",
-      onClick: () => navigation("/admin/admin-users"),
+      onClick: () => navigate("/admin/admin-users"),
+    });
+    menu.push({
+      key: "bookings",
+      icon: <UnorderedListOutlined />,
+      label: "Bookings",
+      onClick: () => navigate("/admin/bookings"),
     });
     menu.push({
       key: "master-data",
@@ -103,16 +109,16 @@ export const Admin: FC = () => {
         key: `master-data-${md._id}`,
         icon: <TableOutlined />,
         label: md.name,
-        onClick: () => navigation(`/admin/master-data/${md._id}`),
+        onClick: () => navigate(`/admin/master-data/${md._id}`),
       })),
     });
     return menu;
-  }, [masterData, navigation]);
+  }, [masterData, navigate]);
 
   return (
     <>
       <Helmet>
-        <title>Share Admin</title>
+        <title>1000X Admin Panel</title>
       </Helmet>
 
       <Layout className="h-screen flex-">
@@ -144,6 +150,7 @@ export const Admin: FC = () => {
             items={menu}
           />
         </Sider>
+
         <Layout className="h-screen relative pt-[64px]">
           <div
             className="shadow flex items-center justify-center absolute left-0 top-0 right-0 z-[1000] px-4 h-[64px]"
@@ -166,6 +173,7 @@ export const Admin: FC = () => {
               </Dropdown>
             </div>
           </div>
+
           {/* <Header style={{ background: colorBgContainer }}>
            <h2>{ctx.title}</h2>
            <Dropdown trigger={['click']} menu={{ items }}>
@@ -180,6 +188,7 @@ export const Admin: FC = () => {
              </a>
            </Dropdown>
           </Header> */}
+
           <Content className="p-4  overflow-y-scroll min-h-fit">
             <div className="bg-white p-4">
               <Outlet />

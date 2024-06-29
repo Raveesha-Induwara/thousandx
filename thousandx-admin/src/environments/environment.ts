@@ -3,6 +3,7 @@
 
 export const environment = {
   production: false,
-  baseUrl: 'http://localhost:4000/dev/api/v1',
-  cookieDomain: 'localhost',
+  baseUrl: "http://localhost:4000/dev/api/v1",
+  // baseUrl: "https://d211hqely286xp.cloudfront.net/api/v1",
+  cookieDomain: "localhost",
 };

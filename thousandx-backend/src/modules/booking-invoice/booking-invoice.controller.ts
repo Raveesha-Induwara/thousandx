@@ -19,7 +19,7 @@ export class BookingInvoiceController {
     return this.bookingInvoiceService.create(createInvoiceDto);
   }
 
-  @Get(":id")
+  @Get("invoice-id/:id")
   @ApiOperation({ summary: "Get invoice by id" })
   async getBookingById(
     @Param("id")
@@ -46,5 +46,17 @@ export class BookingInvoiceController {
     request: UpdateInvoiceDto,
   ): Promise<BookingInvoice> {
     return this.bookingInvoiceService.updateInvoiceDetails(id, request);
+  }
+
+  @Get("total-revenue")
+  @ApiOperation({ summary: "Get total revenue" })
+  async getTotalRevenue(): Promise<number> {
+    return this.bookingInvoiceService.getTotalRevenue();
+  }
+
+  @Get("daily-revenue")
+  @ApiOperation({ summary: "Get daily revenue summary" })
+  async getRevenueSummary(): Promise<Array<object>> {
+    return this.bookingInvoiceService.getDailyRevenue();
   }
 }

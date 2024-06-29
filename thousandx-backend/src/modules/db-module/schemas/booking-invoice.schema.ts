@@ -31,6 +31,9 @@ export class BookingInvoice {
   ];
 
   @Prop({ required: true, default: 0 })
+  createDate: string;
+
+  @Prop({ required: true, default: 0 })
   SubTotalPrice: number;
 
   @Prop({ required: true, default: 0 })

@@ -1,4 +1,3 @@
-'use cient';
 import React, { FC, useEffect, useState } from 'react';
 import { Select, SelectProps } from 'antd';
 import { useConnection } from '@sezenta/connection';
