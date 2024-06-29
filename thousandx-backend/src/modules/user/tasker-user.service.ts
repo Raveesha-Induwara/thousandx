@@ -1,16 +1,26 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
-import { Model } from "mongoose";
+import mongoose from "mongoose";
 import { InjectModel } from "@nestjs/mongoose";
 import { Tasker } from "../db-module/schemas/tasker-user.schema";
 import { TaskerDocument } from "../db-module/schemas/tasker-user.schema";
 import { UpdateTaskerDto } from "./dto/update-user.dto";
+import {
+  MasterData,
+  MasterDataDocument,
+} from "../db-module/schemas/masterdata.schema";
 
 @Injectable()
 export class TaskerService {
   constructor(
     @InjectModel(Tasker.name)
-    private readonly taskerModel: Model<TaskerDocument>,
+    private readonly taskerModel: mongoose.Model<TaskerDocument>,
+    @InjectModel(MasterData.name)
+    private readonly masterDataModel: mongoose.Model<MasterDataDocument>,
   ) {}
+
+  async findTotalTasker(): Promise<number> {
+    return this.taskerModel.countDocuments().exec();
+  }
 
   // Get details of all service providers
   async findAllTasker(): Promise<Tasker[]> {
@@ -159,5 +169,48 @@ export class TaskerService {
       .findByIdAndDelete({ _id: id })
       .exec();
     return deletedTasker.toJSON();
+  }
+
+  // Get all tasker data for admin panel
+  async getTaskerDetails(): Promise<any> {
+    const taskerDoc: TaskerDocument[] = await this.taskerModel
+      .find(
+        {},
+        {
+          _id: 0,
+          firstName: 1,
+          lastName: 1,
+          homeTown: 1,
+          phone: 1,
+          email: 1,
+          status: 1,
+          serviceCategory: 1,
+          subServiceCategory: 1,
+          serviceType: 1,
+        },
+        { sort: { firstName: 1 } },
+      )
+      .populate("homeTown", { _id: 0, name: 1 }, this.masterDataModel)
+      .populate("serviceCategory", { _id: 0, name: 1 }, this.masterDataModel)
+      .populate("subServiceCategory", { _id: 0, name: 1 }, this.masterDataModel)
+      .exec();
+
+    const taskerDetails = taskerDoc.map((d) => d.toJSON());
+    const result: Array<object> = [];
+
+    taskerDetails.forEach((tasker) => {
+      result.push({
+        name: tasker.firstName + " " + tasker.lastName,
+        city: tasker.homeTown.name.en,
+        phone: tasker.phone,
+        email: tasker.email,
+        status: tasker.status,
+        serviceCategory: tasker.serviceCategory.name.en,
+        subServiceCategory: tasker.subServiceCategory.name.en,
+        serviceType: tasker.serviceType,
+      });
+    });
+
+    return result;
   }
 }

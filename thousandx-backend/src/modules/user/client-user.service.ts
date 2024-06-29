@@ -11,13 +11,20 @@ import {
 } from "../db-module/schemas/client-user.schema";
 import { UpdateClientAddressDto, UpdateClientDto } from "./dto/update-user.dto";
 import { IsEmailOptions } from "validator";
+import { MasterData, MasterDataDocument } from "../db-module/schemas/masterdata.schema";
 
 @Injectable()
 export class ClientService {
   constructor(
     @InjectModel(Client.name)
     private readonly clientUserModel: Model<ClientDocument>,
+    @InjectModel(MasterData.name)
+    private readonly masterDataModel: Model<MasterDataDocument>,
   ) {}
+
+  async findTotalUsers(): Promise<number> {
+    return this.clientUserModel.countDocuments().exec();
+  }
 
   async findUsers(): Promise<Client[]> {
     const userList = this.clientUserModel.find().exec();
@@ -36,6 +43,7 @@ export class ClientService {
       profilePic: existingUser.profilePic,
     };
   }
+
   async getUserChatCard(phone: string): Promise<object> {
     const existingUser = await this.clientUserModel
       .findOne({ phone: phone })
@@ -124,5 +132,39 @@ export class ClientService {
       .findByIdAndDelete({ _id: id })
       .exec();
     return deletedUser;
+  }
+
+  // Get client details for admin panel
+  async getClientDetails(): Promise<any> {
+    const clientDoc: ClientDocument[] = await this.clientUserModel
+      .find(
+        {},
+        {
+          _id: 1,
+          firstName: 1,
+          lastName: 1,
+          status: 1,
+          email: 1,
+          phone: 1,
+          homeTown: 1,
+        },
+      )
+      .populate("homeTown", { _id: 0, name: 1 }, this.masterDataModel)
+      .exec();
+
+    const clientDetails = clientDoc.map((d) => d.toJSON());
+    const result: Array<object> = [];
+
+    clientDetails.forEach((client) => {
+      result.push({
+        name: client.firstName + " " + client.lastName,
+        status: client.status,
+        phone: client.phone,
+        email: client.email,
+        city: client.homeTown.name.en,
+      });
+    });
+
+    return result;
   }
 }

@@ -7,21 +7,9 @@ import { AdminService } from "./admin-user.service";
 export class AdminController {
   constructor(private readonly adminService: AdminService) {}
 
-  @Get("/clients")
-  @ApiOperation({ summary: "Get all clients data" })
-  async findClients(): Promise<any> {
-    return this.adminService.findClients();
-  }
-
-  @Get("/taskers")
-  @ApiOperation({ summary: "Get all tasker data" })
-  async findTaskers(): Promise<any> {
-    return this.adminService.findTaskers();
-  }
-
   @Get("/admin-users")
-  @ApiOperation({ summary: "Get all tasker data" })
-  async findAdminUsers(): Promise<any> {
-    return this.adminService.findAdminUsers();
+  @ApiOperation({ summary: "Get all admin user data" })
+  async getAdminUserDetails(): Promise<any> {
+    return this.adminService.getAdminUserDetails();
   }
 }

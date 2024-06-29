@@ -1,116 +1,46 @@
-import React, {
-  FC,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { FC, useEffect, useMemo, useState } from "react";
 import { AdminTitle } from "../AdminPanelContext";
-import { Button, message, Table } from "antd";
-import { useParams } from "react-router-dom";
-import { CopyOutlined, EditOutlined, PlusOutlined } from "@ant-design/icons";
+import { Button, Table } from "antd";
 import { useConnection } from "@sezenta/connection";
-import { useDataTable } from "../../DataTable";
-import { DataEditModal, DataEditModalInstance } from "../../DataEditModal";
+import { LoadingOutlined } from "@ant-design/icons";
 
 export const Users: FC = () => {
   const connection = useConnection();
-  const { id } = useParams<{ id: string }>();
-  const [loading, setLoading] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [clientFocused, setClientFocused] = useState<boolean>(true);
   const [taskerFocused, setTaskerFocused] = useState<boolean>(false);
   const [clientData, setClientData] = useState<any>();
   const [taskerData, setTaskerData] = useState<any>();
-  //const [] = useMasterData();
 
   useEffect(() => {
+    setIsLoading(true);
     try {
-      const response = connection.get("admin/clients");
+      const response = connection.get("client/details");
       response.then((res) => {
         setClientData(res.data);
       });
     } catch (e) {
       console.log("Failed to fetch client data", e);
+    } finally {
+      setIsLoading(false);
     }
   }, [connection]);
 
   useEffect(() => {
+    setIsLoading(true);
     try {
-      const response = connection.get("admin/taskers");
+      const response = connection.get("tasker/details");
       response.then((res) => {
         setTaskerData(res.data);
       });
     } catch (e) {
       console.log("Failed to fetch client data", e);
+    } finally {
+      setTimeout(() => {
+        setIsLoading(false);
+      }, 2000);
     }
   }, [connection]);
-
-  //   const schema = useMemo(() => {
-  //     let custom = undefined;
-  //     try {
-  //       custom = JSON.parse(masterData?.data?.schema ?? "[]");
-  //       if (!Array.isArray(custom)) {
-  //         console.log(
-  //           "Failed to parse schema",
-  //           masterData?.data.schema,
-  //           "Schema is not an array"
-  //         );
-  //         custom = undefined;
-  //       }
-  //     } catch (e) {
-  //       console.log("Failed to parse schema", masterData?.data?.schema, e);
-  //     }
-  //     const createSchema: any = [
-  //       {
-  //         id: "name",
-  //         type: {
-  //           object: [
-  //             {
-  //               type: "string",
-  //               id: "en",
-  //               name: "Name (English)",
-  //               options: {
-  //                 rules: [
-  //                   { required: true, message: "English name is required" },
-  //                 ],
-  //               },
-  //             },
-  //             {
-  //               type: "string",
-  //               id: "si",
-  //               name: "Name (Sinhala)",
-  //             },
-  //             {
-  //               type: "string",
-  //               id: "ta",
-  //               name: "Name (Tamil)",
-  //             },
-  //           ],
-  //         },
-  //       },
-  //     ];
-  //     if (custom) {
-  //       createSchema.push({
-  //         id: "data",
-  //         type: {
-  //           object: custom,
-  //         },
-  //       });
-  //     }
-  //     const editSchema = [
-  //       ...createSchema,
-  //       {
-  //         id: "status",
-  //         type: "select",
-  //         name: "Status",
-  //         props: {
-  //           options: ["Active", "Inactive"],
-  //         },
-  //       },
-  //     ];
-  //     return { createSchema, editSchema };
-  //   }, [masterData?.data?.schema]);
 
   const clientTableColumns = useMemo(
     () => [
@@ -194,13 +124,19 @@ export const Users: FC = () => {
     []
   );
 
+  if (isLoading) {
+    return (
+      <div className="flex justify-center items-center h-96">
+        <LoadingOutlined style={{ fontSize: 24 }} spin />
+      </div>
+    );
+  }
   return (
     <div className="flex flex-col gap-4">
       {clientFocused && <AdminTitle>Clients Users</AdminTitle>}
       {taskerFocused && <AdminTitle>Tasker Users</AdminTitle>}
       <div className="flex justify-end gap-4">
         <Button
-          loading={loading}
           onFocus={() => {
             setClientFocused(true);
             setTaskerFocused(false);

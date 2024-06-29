@@ -10,10 +10,22 @@ import { IsEmailOptions } from "validator";
 export class ClientController {
   constructor(private readonly usersService: ClientService) {}
 
+  @Get("total-clients")
+  @ApiOperation({ summary: "Total client users" })
+  async findTotalUsers(): Promise<number> {
+    return this.usersService.findTotalUsers();
+  }
+
   @Get()
   @ApiOperation({ summary: "Get all client users" })
   async findUsers(): Promise<Client[]> {
     return this.usersService.findUsers();
+  }
+
+  @Get("/details")
+  @ApiOperation({ summary: "Get clients details for admin panel" })
+  async getClientDetails(): Promise<any> {
+    return this.usersService.getClientDetails();
   }
 
   //Get the particular client name and email

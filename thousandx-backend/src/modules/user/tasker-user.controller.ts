@@ -10,10 +10,22 @@ import { Public } from "../auth/decorators/public.decorator";
 export class TaskerController {
   constructor(private readonly taskerService: TaskerService) {}
 
+  @Get("/total-taskers")
+  @ApiOperation({ summary: "Total tasker users" })
+  async findTotalTasker(): Promise<number> {
+    return this.taskerService.findTotalTasker();
+  }
+
   @Get()
   @ApiOperation({ summary: "Get all tasker profile data" })
   async findAllTasker(): Promise<Tasker[]> {
     return this.taskerService.findAllTasker();
+  }
+
+  @Get("/details")
+  @ApiOperation({ summary: "Get tasker details for admin panel" })
+  async getTaskerDetails(): Promise<any> {
+    return this.taskerService.getTaskerDetails();
   }
 
   @Public()
