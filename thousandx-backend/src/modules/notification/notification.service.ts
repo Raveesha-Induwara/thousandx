@@ -4,9 +4,10 @@ import {
   TaskerNotifications,
   TaskerNotificationsDocument,
 } from "../db-module/schemas/notifications-tasker.schema";
+import { FCMTokens, FCMTokenDocument } from "../db-module/schemas/fcm-token.schema";
 import { Model } from "mongoose";
 import { InjectModel } from "@nestjs/mongoose";
-import { NotificationToClientDto, NotificationToTaskerDto } from "./dto/add-notification.dto";
+import { NotificationToClientDto, NotificationToTaskerDto, FCMTokenDto } from "./dto/add-notification.dto";
 import { v4 as uuid } from "uuid";
 
 @Injectable()
@@ -17,6 +18,9 @@ export class NotificationsService {
 
     @InjectModel(TaskerNotifications.name)
     private readonly taskerNotificationsModel: Model<TaskerNotificationsDocument>,
+
+    @InjectModel(FCMTokens.name)
+    private readonly fcmTokensModel: Model<FCMTokenDocument>,
   ) {}
 
   async addNotificationToClient(
@@ -91,6 +95,33 @@ export class NotificationsService {
     }
   }
 
+  async saveFCMTokens(
+    request: FCMTokenDto,
+  ): Promise<any> {
+
+    const existingUser = await this.fcmTokensModel.findOne({
+      userID: request.userID,
+    });
+
+    const existingToken = await this.fcmTokensModel.findOne({userID: request.userID, tokens:[{fcmToken: request.fcmToken}]})
+    if (existingUser) {
+      existingUser.tokens.push({fcmToken: request.fcmToken});
+      await existingUser.save();
+    } else if (existingToken) {
+      return;
+    } else {
+      const newUserFCMToken: FCMTokens = {
+        _id: uuid(),
+        userID: request.userID,
+        // deviceID: request.deviceID,
+        tokens:[
+          {fcmToken: request.fcmToken}
+        ]
+      };
+      await this.fcmTokensModel.create(newUserFCMToken);
+    }
+  }
+
   async getClientNotificationList(id: string): Promise<ClientNotifications[]> {
     const clientNotifications = await this.clientNotificationsModel
       .find({ clientID: id })
@@ -103,5 +134,12 @@ export class NotificationsService {
       .find({ taskerID: id })
       .exec();
     return taskerNotifications.map((d) => d.toJSON());
+  }
+
+  async getFCMTokensList(id: string): Promise<FCMTokens[]> {
+    const fcmTokens = await this.fcmTokensModel
+      .find({ userID: id })
+      .exec();
+    return fcmTokens.map((d) => d.toJSON());
   }
 }

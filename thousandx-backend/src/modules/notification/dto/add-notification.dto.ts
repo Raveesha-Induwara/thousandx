@@ -22,3 +22,18 @@ export class NotificationToTaskerDto {
   notification: string;
 
 }
+
+export class FCMTokenDto {
+  @ApiProperty()
+  @IsString()
+  userID: string;
+
+  // @ApiProperty()
+  // @IsString()
+  // deviceID: string;
+
+  @ApiProperty()
+  @IsString()
+  fcmToken: string;
+
+}
