@@ -14,7 +14,7 @@ export class NotificationController {
 
     @Post('send')
     @ApiOperation({ summary: "Send notification" })
-    async sendNotification(@Body('token') tokens:string, @Body('message') message:string) {
+    async sendNotification(@Body('token') tokens:string[], @Body('message') message:string) {
         return await this.firebaseService.sendNotification(tokens, message);
     }
 

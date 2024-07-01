@@ -150,7 +150,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
     const res3 = await connection.get(
       `notification/fcm-token/${taskerID}`,
     );
-    const token = res3.data[0].tokens[0].fcmToken
+    const token = res3.data[0].tokens
     console.log('User fcm token', res3.data[0].tokens[0].fcmToken);
     const token2 = await connection.get(`notification/fcm-token/${taskerID}`);
     // const token =

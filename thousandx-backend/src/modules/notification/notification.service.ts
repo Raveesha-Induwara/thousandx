@@ -103,9 +103,9 @@ export class NotificationsService {
       userID: request.userID,
     });
 
-    const existingToken = await this.fcmTokensModel.findOne({userID: request.userID, tokens:[{fcmToken: request.fcmToken}]})
+    const existingToken = await this.fcmTokensModel.findOne({userID: request.userID, tokens:[request.fcmToken]})
     if (existingUser) {
-      existingUser.tokens.push({fcmToken: request.fcmToken});
+      existingUser.tokens.push(request.fcmToken);
       await existingUser.save();
     } else if (existingToken) {
       return;
@@ -114,9 +114,7 @@ export class NotificationsService {
         _id: uuid(),
         userID: request.userID,
         // deviceID: request.deviceID,
-        tokens:[
-          {fcmToken: request.fcmToken}
-        ]
+        tokens:[request.fcmToken]
       };
       await this.fcmTokensModel.create(newUserFCMToken);
     }

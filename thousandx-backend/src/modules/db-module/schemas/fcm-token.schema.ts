@@ -21,11 +21,7 @@ export class FCMTokens {
   // date: string;
 
   @Prop({ required: false, default: [] })
-  tokens: [
-    {
-      fcmToken: string;
-    },
-  ];
+  tokens: string[];
 }
 // Create the schema for the ClientQuestion model using SchemaFactory
 export const FCMTokensSchema =

@@ -5,16 +5,19 @@ import * as admin from 'firebase-admin';
 export class FirebaseService {
     constructor(@Inject('FIREBASE_ADMIN') private firebaseAdmin: admin.app.App) {}
 
-    async sendNotification(token:string, message:string) {
+    async sendNotification(tokens:string[], message:string) {
         const messagePayLoad = {
             notification: {
                 title: "New message",
                 body: message
             },
-            token
+            tokens: tokens
         };
 
-        const response = await this.firebaseAdmin.messaging().send(messagePayLoad);
+        const response = await this.firebaseAdmin.messaging().sendEachForMulticast({
+            tokens: tokens,
+            notification: messagePayLoad.notification,
+        });
         return response;
     }
 }
