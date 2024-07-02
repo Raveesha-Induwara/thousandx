@@ -199,7 +199,7 @@ export const RootNavigator: React.FC = () => {
           name="Scheduling"
           component={SchedulingScreen}
           options={{
-            title: t('Date & Time'),
+            title: t('New Booking'),
             animation: 'slide_from_right',
             headerShadowVisible: false,
           }}

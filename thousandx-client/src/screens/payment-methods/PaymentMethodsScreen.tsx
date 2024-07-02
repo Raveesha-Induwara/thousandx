@@ -1,10 +1,5 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {
-  Dimensions,
-  StatusBar,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {Dimensions, StatusBar, TouchableOpacity, View} from 'react-native';
 import {Text, Button} from '../../components/rneui';
 import React, {useCallback, useState} from 'react';
 import {useTranslation} from 'react-i18next';
@@ -31,12 +26,13 @@ const paymentMethodInfo = [
 ];
 
 export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
-  const {taskerID, date, time, description, address} = route.params;
+  const {taskerID} = route.params;
   const navigation = useNav();
   const {t} = useTranslation();
-  const [loading, setLoading] = useState<boolean>(false);
   const [selectedRadio, setSelectedRadio] = useState(paymentMethodInfo[0].id);
-  const [selectedPaymentMethodInfo, setSelectedPaymentMethodInfo] = useState( paymentMethodInfo[0]); //to handle selecting the payment method
+  const [selectedPaymentMethodInfo, setSelectedPaymentMethodInfo] = useState(
+    paymentMethodInfo[0],
+  );
   const [showSelectedOptionView, setShowSelectedOptionView] = useState(false);
 
   const toggleView = () => {
@@ -45,18 +41,15 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
 
   const submit = useCallback(async () => {
     try {
-      console.log('selectedPaymentMethodInfo', selectedPaymentMethodInfo);
+      //console.log('payment method ', selectedPaymentMethodInfo);
       navigation.navigate('Scheduling', {
         taskerID: taskerID,
-        date: date,
-        time: time,
-        description: description,
         paymentMethod: selectedPaymentMethodInfo.method,
       });
     } catch (error) {
       console.log(error);
     }
-  }, [taskerID, date, time, description, selectedPaymentMethodInfo]);
+  }, [selectedPaymentMethodInfo, navigation, taskerID]);
 
   return (
     <View className="flex-1 bg-white">
@@ -67,11 +60,6 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
       <View className="pb-5" style={{marginHorizontal: RPW(6)}}>
         <View>
           <View className="my-10 flex-row space-x-5 items-center">
-            {/* <Icon
-              name="money-check-dollar"
-              size={25}
-              color={Colors.PrimaryBlack}
-            /> */}
             <Text className="text-base font-semibold text-primaryGrey">
               {t('Choose payment method')}
             </Text>
@@ -87,7 +75,7 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
                 key={item.id}
                 onPress={() => {
                   setSelectedRadio(item.id);
-                  setSelectedPaymentMethodInfo(paymentMethodInfo[item.id - 1]);// select the payment method
+                  setSelectedPaymentMethodInfo(paymentMethodInfo[item.id - 1]); // select the payment method
                   toggleView();
                 }}>
                 <View className="flex flex-row my-3 justify-between items-center">
@@ -131,15 +119,10 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
         <View className="mt-10">
           <Button
             title={t('Confirm')}
-            loading={loading}
             secondary
             onPress={() => {
               submit();
-              console.log(selectedRadio);
             }}
-            // onPress={() => {
-            //   navigation.navigate('Payment', route.params.taskerID, route.params.orderID)
-            // }}
           />
         </View>
       </View>

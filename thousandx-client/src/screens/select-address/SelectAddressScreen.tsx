@@ -29,7 +29,7 @@ const RPH = (percentage: number) => {
 };
 
 export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
-  const {taskerID, date, time, description} = route.params;
+  const {taskerID} = route.params;
   const navigation = useNav();
   const user = useUser();
   const connection = useConnection();
@@ -52,7 +52,7 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
     } catch (e) {
       console.log('Error ', e);
     }
-  }, [connection, user.phone]);
+  }, [connection, user._id]);
 
   // Fetch data
   useFocusEffect(
@@ -68,9 +68,6 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
         setLoading(true),
         navigation.navigate('Scheduling', {
           taskerID: taskerID,
-          date: date,
-          time: time,
-          description: description,
           address: addressList[selectedAddress],
         }));
   };

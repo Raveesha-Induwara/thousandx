@@ -2,18 +2,15 @@ import React, {useEffect, useState} from 'react';
 import {
   View,
   TextInput,
-  TouchableOpacity,
   ScrollView,
   Alert,
   ActivityIndicator,
 } from 'react-native';
 import {Button, Text} from '../../components/rneui';
-import Icon from 'react-native-vector-icons/FontAwesome'; // Import the icon library
 import {useTranslation} from 'react-i18next';
-import {Screen, useNav} from '../../navigation/RootNavigation';
-import {useConnection, useUser} from '@sezenta/react-native-connection';
+import {Screen} from '../../navigation/RootNavigation';
+import {useConnection} from '@sezenta/react-native-connection';
 import {Colors} from '../../utils/Colors';
-import AntDesign from 'react-native-vector-icons/AntDesign';
 
 interface Quotation {
   _id: string;
@@ -27,16 +24,14 @@ interface Quotation {
   TotalPrice: number;
 }
 
-interface Item {
-  itemName: string;
-  quantity: number;
-  unitPrice: number;
-}
+// interface Item {
+//   itemName: string;
+//   quantity: number;
+//   unitPrice: number;
+// }
 
 export const QuotationScreen: Screen<'Quotation'> = ({route}) => {
   const {t} = useTranslation();
-  const user = useUser();
-  const navigation = useNav();
   // Get current date
   const [Quotation, setQuotation] = useState<Quotation>();
   const [quotation_id, setQuotation_id] = useState(route.params.quotation_id);
@@ -69,7 +64,7 @@ export const QuotationScreen: Screen<'Quotation'> = ({route}) => {
     } else {
       setIsLoading(false);
     }
-  }, [quotation_id]);
+  }, [connection, quotation_id, t]);
 
   // Accept Quotation Data
   const acceptQuotation = async () => {
