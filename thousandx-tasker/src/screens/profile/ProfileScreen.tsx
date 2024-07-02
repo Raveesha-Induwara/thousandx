@@ -87,8 +87,8 @@ export const ProfileScreen = () => {
     }
   }, [connection, user]);
 
-  // // Requests the user's permission to receive notifications
-  // async function requestUserPermission(): Promise<void> {
+  //  //Requests the user's permission to receive notifications
+  //  async function requestUserPermission(): Promise<void> {
   //   console.log('Token1');
   //   const authStatus = await messaging().requestPermission();
   //   const enabled =
@@ -106,31 +106,19 @@ export const ProfileScreen = () => {
   //   const token = await messaging().getToken();
   //   console.log('Token', token);
   //   console.log('User ID', user._id);
-  //   try {
-  //     const res2 = await connection.post(
-  //       `notification/fcm-token`,
-  //       JSON.stringify({userID: user._id, fcmToken: token}),
-  //     );
-  //     console.log(res2);
+  //   const res2 = await connection.post('notification/fcm-token/', JSON.stringify({userID: user._id, fcmToken: token}));
+  //   console.log("fcm token data", res2.data)
 
-  //     if (res2.status === 200) {
-  //       console.log('FCM token sent successfully:', res2.data);
-  //     } else {
-  //       console.log('Failed to send FCM token, status:', res2.status);
-  //     }
-  //   } catch (error) {
-  //     if (!error.response) {
-  //     console.log('Network error:', error.message);
-  //   } else {
-  //     console.log("Couldn't send FCM token data", error.response.data);
-  //   }
-  //   }
+  //   const res3 = await connection.get(
+  //     `notification/fcm-token/${user._id}`,
+  //   );
+  //   console.log('User fcm token', res3.data[0].tokens);
   // };
 
   // useEffect(() => {
   //   requestUserPermission();
   //   getToken();
-  // }, []);
+  // }, [user]);
 
   // Fetch data focus to the screen
   useFocusEffect(

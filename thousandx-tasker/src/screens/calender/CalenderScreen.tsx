@@ -50,11 +50,6 @@ export const CalenderScreen = () => {
               `bookings/ongoing/tasker/accepted/${user._id}`,
             );
             setAllTasks(res2.data);
-
-            const res3 = await connection.get(
-              `notification/fcm-token/${user._id}`,
-            );
-            console.log('User fcm token', res3.data.tokens[0].fcmToken);
           }
         } catch (error) {
           console.log('Error', error);
@@ -85,12 +80,13 @@ export const CalenderScreen = () => {
     const token = await messaging().getToken();
     console.log('Token', token);
     console.log('User ID', user._id);
-    const res2 = await connection.post(
-      'notification/fcm-token/',
-      JSON.stringify({userID: user._id, fcmToken: token}),
-    );
+    const res2 = await connection.post('notification/fcm-token/', JSON.stringify({userID: user._id, fcmToken: token}));
+    console.log("fcm token data", res2.data)
 
-    console.log('fcm token data', res2.data);
+    const res3 = await connection.get(
+      `notification/fcm-token/${user._id}`,
+    );
+    console.log('User fcm token', res3.data[0].tokens);
   };
 
   useEffect(() => {
