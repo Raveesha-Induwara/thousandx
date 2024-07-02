@@ -1,9 +1,9 @@
 import { Schema, SchemaFactory, Prop } from "@nestjs/mongoose";
 import { HydratedDocument } from "mongoose";
-// Define a type for the document returned from the database
+
 export type TaskerNotificationsDocument = HydratedDocument<TaskerNotifications>;
-// Define the schema for the ClientQuestion model
-@Schema({ collection: "notifications-tasker" }) // Set the collection name in the database
+
+@Schema({ collection: "notifications-tasker" }) 
 export class TaskerNotifications {
   @Prop({ required: true })
   _id: string;
@@ -26,10 +26,9 @@ export class TaskerNotifications {
     },
   ];
 }
-// Create the schema for the ClientQuestion model using SchemaFactory
 export const TaskerNotificationsSchema =
   SchemaFactory.createForClass(TaskerNotifications);
-// Export the ClientQuestionModel, which includes the name and schema
+
 export const TaskerNotificationsModel = {
   name: TaskerNotifications.name,
   schema: TaskerNotificationsSchema,

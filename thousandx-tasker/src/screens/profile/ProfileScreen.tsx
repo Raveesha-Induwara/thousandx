@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
-import React, {useCallback, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {Text, Image} from '../../components/rneui';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useTranslation} from 'react-i18next';
@@ -18,6 +18,7 @@ import {useNav} from '../../navigation/RootNavigation';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useMasterData} from '../../common/MasterData';
 import {useFocusEffect} from '@react-navigation/native';
+import messaging from '@react-native-firebase/messaging';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -86,11 +87,45 @@ export const ProfileScreen = () => {
     }
   }, [connection, user]);
 
+  //  //Requests the user's permission to receive notifications
+  //  async function requestUserPermission(): Promise<void> {
+  //   console.log('Token1');
+  //   const authStatus = await messaging().requestPermission();
+  //   const enabled =
+  //     authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+  //     authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+  //   if (enabled) {
+  //     console.log('Authorization status:', authStatus);
+  //   }
+  // }
+
+  // //Retrieves the FCM token for the device
+  // const getToken = async () => {
+  //   console.log('Token2');
+  //   const token = await messaging().getToken();
+  //   console.log('Token', token);
+  //   console.log('User ID', user._id);
+  //   const res2 = await connection.post('notification/fcm-token/', JSON.stringify({userID: user._id, fcmToken: token}));
+  //   console.log("fcm token data", res2.data)
+
+  //   const res3 = await connection.get(
+  //     `notification/fcm-token/${user._id}`,
+  //   );
+  //   console.log('User fcm token', res3.data[0].tokens);
+  // };
+
+  // useEffect(() => {
+  //   requestUserPermission();
+  //   getToken();
+  // }, [user]);
+
   // Fetch data focus to the screen
   useFocusEffect(
     useCallback(() => {
       getAvgRate();
       fetchDataFromDB();
+
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [fetchDataFromDB]),
   );

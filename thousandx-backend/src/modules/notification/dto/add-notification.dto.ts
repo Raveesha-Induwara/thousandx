@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsNumber, IsString } from "class-validator";
+import { IsString } from "class-validator";
 
 export class NotificationToClientDto {
   @ApiProperty()
@@ -20,5 +20,20 @@ export class NotificationToTaskerDto {
   @ApiProperty()
   @IsString()
   notification: string;
+
+}
+
+export class FCMTokenDto {
+  @ApiProperty()
+  @IsString()
+  userID: string;
+
+  // @ApiProperty()
+  // @IsString()
+  // deviceID: string;
+
+  @ApiProperty()
+  @IsString()
+  fcmToken: string;
 
 }

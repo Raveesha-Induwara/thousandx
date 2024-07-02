@@ -58,6 +58,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
     selectedPaymentMethod,
   );
   const [selectedDate, setSelectedDate] = useState(''); //to handle the date selected from the calander
+  const [allTasks, setAllTasks] = useState<Array<any>>([]);
 
   //manage keeping the values of address and payment when re rendering
   useFocusEffect(
@@ -76,6 +77,12 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
         setDateError(false);
         setSelectedDate(givenDate);
       }
+      const fetchData = async () => {
+        const res2 = await connection.get(
+          `bookings/ongoing/tasker/accepted/${user._id}`,
+        );
+        setAllTasks(res2.data);
+      };
     }, [initialAddress, selectedPaymentMethod, givenDate]),
   );
   const submit = useCallback(async () => {
@@ -127,9 +134,27 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
     user._id,
   ]);
 
+  let dates: any = {};
+
+  allTasks.forEach(
+    item =>
+      (dates[item.scheduledDate] = {
+        customStyles: {
+          container: {backgroundColor: Colors.SecondaryBlue, elevation: 2},
+          text: {color: 'white'},
+        },
+      }),
+  );
+
   const sendNotification = async () => {
-    const token =
-      'f-8Y0dRSTjOgIRTerb_3E0:APA91bH3g1xgchJjTy3-MjY1jyozp-Fe8RkRItGrQJxENw7jn35ONb_n6MIfkFNKUlxUaKrL1PRKUvPxWZNWTEE8bB8L2JrLtXBHF0_znzpAJYPkyU-QWEPZ3lcu3KgjBtu63kbhx4EJ';
+    const res3 = await connection.get(
+      `notification/fcm-token/${taskerID}`,
+    );
+    const token = res3.data[0].tokens
+    console.log('User fcm token', res3.data[0].tokens[0].fcmToken);
+    const token2 = await connection.get(`notification/fcm-token/${taskerID}`);
+    // const token =
+    //   'f-8Y0dRSTjOgIRTerb_3E0:APA91bH3g1xgchJjTy3-MjY1jyozp-Fe8RkRItGrQJxENw7jn35ONb_n6MIfkFNKUlxUaKrL1PRKUvPxWZNWTEE8bB8L2JrLtXBHF0_znzpAJYPkyU-QWEPZ3lcu3KgjBtu63kbhx4EJ';
     const message =
       'Booking Received: ' +
       user.firstName +
@@ -137,8 +162,14 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
       user.lastName +
       ' has made a reservation.';
     try {
-      const res1 = await connection.post('notification/send/', {token, message});
-      const res2 = await connection.post('notification/notification-tasker/', JSON.stringify({taskerID:taskerID, notification:message}));
+      const res1 = await connection.post('notification/send/', {
+        token,
+        message,
+      });
+      const res2 = await connection.post(
+        'notification/notification-tasker/',
+        JSON.stringify({taskerID: taskerID, notification: message}),
+      );
       console.log('Successfully posted ');
       console.log('Notification sent', res1);
       console.log('Notification sent to tasker', res2);
@@ -162,13 +193,15 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
                 setSelectedDate(day.dateString);
                 //setDateError(false);
               }}
-              markedDates={{
-                [selectedDate]: {
-                  selected: true,
-                  disableTouchEvent: true,
-                  selectedColor: 'orange',
-                },
-              }}
+              // markedDates={{
+              //   [selectedDate]: {
+              //     selected: true,
+              //     disableTouchEvent: true,
+              //     selectedColor: 'orange',
+              //   },
+              // }}
+              markingType="custom"
+              markedDates={dates}
             />
 
             {/* Select Date */}

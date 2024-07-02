@@ -1,6 +1,6 @@
 import {ActivityIndicator, Image, TouchableOpacity, View} from 'react-native';
 import {Text} from '../../components/rneui';
-import React, {useCallback, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
 import {Colors} from '../../utils/Colors';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -10,6 +10,7 @@ import {useNav} from '../../navigation/RootNavigation';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {t} from 'i18next';
 import {useBottomTabBarHeight} from '@react-navigation/bottom-tabs';
+import messaging from '@react-native-firebase/messaging';
 
 // Define the props for profile navigation item
 interface ProfileNavItemProps {
@@ -93,6 +94,34 @@ const Profile = () => {
       fetchDataFromDB();
     }, [fetchDataFromDB]),
   );
+
+  // //Requests the user's permission to receive notifications
+  // async function requestUserPermission(): Promise<void> {
+  //   console.log('Token1');
+  //   const authStatus = await messaging().requestPermission();
+  //   const enabled =
+  //     authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+  //     authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+  //   if (enabled) {
+  //     console.log('Authorization status:', authStatus);
+  //   }
+  // }
+
+  // //Retrieves the FCM token for the device
+  // const getToken = async () => {
+  //   console.log('Token2');
+  //   const token = await messaging().getToken();
+  //   console.log('Token', token);
+  //   console.log('User ID', user._id);
+  //   const res2 = await connection.post('notification/fcm-token/', JSON.stringify({userID: user._id, fcmToken: token}));
+  //   console.log("fcm token data", res2.data)
+  // };
+
+  // useEffect(() => {
+  //   requestUserPermission();
+  //   getToken();
+  // }, [user]);
 
   // Logout Function
   const clearAppData = async function () {

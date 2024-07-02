@@ -13,7 +13,7 @@ import {useTranslation} from 'react-i18next';
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import Form from '../../components/form';
-import {useConnection} from '@sezenta/react-native-connection';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {setValidationErrors} from '../../common/Utils.ts';
 import messaging from '@react-native-firebase/messaging';
 import firestore from '@react-native-firebase/firestore';
@@ -34,6 +34,7 @@ const RPH = (percentage: number) => {
 export const VerificationScreen: Screen<'Verification'> = ({route}) => {
   const {phone, mode} = route.params;
   const navigation = useNav();
+  const user = useUser();
   const {t} = useTranslation();
   const [form] = Form.useForm();
   const [resendClicked, setResendClicked] = useState<boolean>(false);
@@ -49,6 +50,7 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
           otp: values.otp,
         });
         const {tokens} = resp.data;
+        
         await connection.login(tokens.accessToken, tokens.refreshToken);
         if (mode === 'signup') {
           navigation.navigate('SelectArea');
@@ -67,29 +69,32 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
   );
 
   //Requests the user's permission to receive notifications
-  async function requestUserPermission(): Promise<void> {
-    console.log('Token1');
-    const authStatus = await messaging().requestPermission();
-    const enabled =
-      authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-      authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+  // async function requestUserPermission(): Promise<void> {
+  //   console.log('Token1');
+  //   const authStatus = await messaging().requestPermission();
+  //   const enabled =
+  //     authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+  //     authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
-    if (enabled) {
-      console.log('Authorization status:', authStatus);
-    }
-  }
+  //   if (enabled) {
+  //     console.log('Authorization status:', authStatus);
+  //   }
+  // }
 
   //Retrieves the FCM token for the device
-  const getToken = async () => {
-    console.log('Token2');
-    const token = await messaging().getToken();
-    console.log('Token', token);
-  };
+  // const getToken = async () => {
+  //   console.log('Token2');
+  //   const token = await messaging().getToken();
+  //   console.log('Token', token);
+  //   console.log('User ID', user._id);
+  //   const res2 = await connection.post(`notification/fcm-token`, JSON.stringify({userID: user._id, fcmToken: token}));
+  //   console.log("fcm token data", res2.data)
+  // };
 
-  useEffect(() => {
-    requestUserPermission();
-    getToken();
-  }, []);
+  // useEffect(() => {
+  //   requestUserPermission();
+  //   getToken();
+  // }, []);
 
   return (
     <SafeAreaView className="flex-1">
