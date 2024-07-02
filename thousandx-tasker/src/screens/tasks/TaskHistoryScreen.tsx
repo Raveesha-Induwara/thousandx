@@ -117,7 +117,7 @@ const Completed: React.FC = () => {
         //sort by booking scheduled date
         const sortedData = resCompleted.data.sort(
           (a: Task, b: Task) =>
-            new Date(a.scheduledDate).getTime()-
+            new Date(a.scheduledDate).getTime() -
             new Date(b.scheduledDate).getTime(),
         );
         setCompletedBookings(sortedData);

@@ -1,5 +1,5 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {Dimensions, View, StatusBar, BackHandler} from 'react-native';
+import {Dimensions, View, BackHandler} from 'react-native';
 import {Button, Text} from '../../components/rneui';
 import React from 'react';
 import {useTranslation} from 'react-i18next';

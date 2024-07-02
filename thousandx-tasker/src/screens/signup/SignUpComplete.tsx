@@ -104,24 +104,20 @@ export const SignUpComplete: Screen<'SignUpComplete'> = ({route}) => {
   });
 
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-white items-center justify-center">
       <StatusBar
         backgroundColor={Colors.PrimaryWhite}
         barStyle={'dark-content'}
       />
-      <View
-        className="flex-grow"
-        style={{marginHorizontal: RPW(6), marginVertical: RPH(20)}}>
-        <View>
-          <View className="pb-8 flex-row justify-center">
-            <Icon name="circle-check" size={175} color={Colors.SecondaryBlue} />
-          </View>
+      <View style={{marginHorizontal: RPW(6), marginVertical: RPH(20)}}>
+        <View className="flex-row justify-center pb-8">
+          <Icon name="circle-check" size={150} color={Colors.SecondaryGreen} />
+        </View>
 
-          <View className="flex-row justify-center mb-5">
-            <Text className="text-lg font-medium">
-              {t('Your account create successfully')}
-            </Text>
-          </View>
+        <View className="flex-row justify-center mb-5">
+          <Text className="text-lg font-medium">
+            {t('Your account create successfully')}
+          </Text>
         </View>
       </View>
     </View>

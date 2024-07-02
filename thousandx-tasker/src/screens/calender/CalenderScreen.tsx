@@ -16,6 +16,8 @@ import {Colors} from '../../utils/Colors';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {TaskLabel} from '../../components/task-label/TaskLabel';
 import messaging from '@react-native-firebase/messaging';
+import Arrow from 'react-native-vector-icons/MaterialIcons';
+
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
 
@@ -31,25 +33,26 @@ export const CalenderScreen = () => {
   const user = useUser();
   const connection = useConnection();
   const [isLoading, setLoading] = useState<boolean>(false);
-  const [selectedDate, setSelectedDate] = useState(todayDate); //to handle the date selected from the calander
+  const [selectedDate, setSelectedDate] = useState(todayDate);
   const [jobList, setJobList] = useState<Array<any>>([]);
-  const [allTasks, setAllTasks] = useState<Array<any>>([]);
+  const [tasksDates, setTasksDates] = useState<Array<any>>([]);
 
-  // Get all accepted booking under selected date
   useFocusEffect(
     useCallback(() => {
       const fetchData = async () => {
         setLoading(true);
         try {
           if (user) {
+            // Get all accepted booking under selected date
             const res = await connection.get(
               `bookings/accepted/tasker/${user._id}/${selectedDate}`,
             );
             setJobList(res.data);
+            // Get all accepted tasks dates of the tasker
             const res2 = await connection.get(
-              `bookings/ongoing/tasker/accepted/${user._id}`,
+              `bookings/ongoing/dates/tasker/${user._id}`,
             );
-            setAllTasks(res2.data);
+            setTasksDates(res2.data);
           }
         } catch (error) {
           console.log('Error', error);
@@ -59,6 +62,19 @@ export const CalenderScreen = () => {
       };
       fetchData();
     }, [connection, selectedDate, user]),
+  );
+
+  // Collection of dates that have to be marked. Default = {}
+  let dates: any = {};
+  // Mark the dates of the ongoing tasks with custom styles
+  tasksDates.forEach(
+    item =>
+      (dates[item.scheduledDate] = {
+        customStyles: {
+          container: {backgroundColor: Colors.SecondaryBlue, elevation: 2},
+          text: {color: 'white'},
+        },
+      }),
   );
 
   //Requests the user's permission to receive notifications
@@ -75,24 +91,25 @@ export const CalenderScreen = () => {
   }
 
   //Retrieves the FCM token for the device
-  const getToken = async () => {
+  const getToken = useCallback(async () => {
     console.log('Token2');
     const token = await messaging().getToken();
     console.log('Token', token);
     console.log('User ID', user._id);
-    const res2 = await connection.post('notification/fcm-token/', JSON.stringify({userID: user._id, fcmToken: token}));
-    console.log("fcm token data", res2.data)
-
-    const res3 = await connection.get(
-      `notification/fcm-token/${user._id}`,
+    const res2 = await connection.post(
+      'notification/fcm-token/',
+      JSON.stringify({userID: user._id, fcmToken: token}),
     );
+    console.log('fcm token data', res2.data);
+
+    const res3 = await connection.get(`notification/fcm-token/${user._id}`);
     console.log('User fcm token', res3.data[0].tokens);
-  };
+  }, [connection, user]);
 
   useEffect(() => {
     requestUserPermission();
     getToken();
-  }, [user]);
+  }, [getToken, user]);
 
   // Back handler function
   // Stop Going back from Home to Login
@@ -108,24 +125,6 @@ export const CalenderScreen = () => {
     };
   });
 
-  // const dates = [
-  //   {scheduledDate: '2024-05-01'},
-  //   {scheduledDate: '2024-05-02'},
-  //   {scheduledDate: '2024-05-04'},
-  // ];
-
-  let dates: any = {};
-
-  allTasks.forEach(
-    item =>
-      (dates[item.scheduledDate] = {
-        customStyles: {
-          container: {backgroundColor: Colors.SecondaryBlue, elevation: 2},
-          text: {color: 'white'},
-        },
-      }),
-  );
-
   return (
     <ScrollView keyboardShouldPersistTaps={'handled'} className="bg-white">
       <StatusBar
@@ -136,13 +135,37 @@ export const CalenderScreen = () => {
       <View className="flex-1 pb-10">
         {/* Calendar component */}
         <Calendar
-          style={{marginHorizontal: RPW(2)}}
+          //style={{marginHorizontal: RPW(2)}}
           onDayPress={day => {
             setSelectedDate(day.dateString);
           }}
+          markedDates={{
+            [selectedDate]: {
+              selected: true,
+              disableTouchEvent: true,
+              selectedColor: 'orange',
+            },
+            ...dates,
+          }}
           markingType="custom"
-          markedDates={dates}
+          renderArrow={direction =>
+            direction === 'right' ? (
+              <Arrow
+                name="keyboard-arrow-right"
+                size={30}
+                color={Colors.SecondaryBlue}
+              />
+            ) : (
+              <Arrow
+                name="keyboard-arrow-left"
+                size={30}
+                color={Colors.SecondaryBlue}
+              />
+            )
+          }
+          firstDay={1} // If firstDay=1 week starts from Monday.
         />
+
         {/* render necessary component for a given date */}
         <View className="mt-2 mb-10" style={{marginHorizontal: RPW(4)}}>
           {/* component to render when there is no schedules for a given date */}

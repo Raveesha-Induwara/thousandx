@@ -7,7 +7,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import {Colors} from '../utils/Colors';
 import {CalenderScreen} from '../screens/calender/CalenderScreen';
 import {useTranslation} from 'react-i18next';
-import { TaskScreen } from '../screens/Tasks/TaskScreen';
+import {TaskScreen} from '../screens/tasks/TaskScreen';
 import {ProfileScreen} from '../screens/profile/ProfileScreen';
 import ChatDisplayScreen from '../screens/chat/ChatDisplayScreen';
 
