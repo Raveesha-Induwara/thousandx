@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import {Text, Image} from '../../components/rneui';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useTranslation} from 'react-i18next';
@@ -18,7 +18,6 @@ import {useNav} from '../../navigation/RootNavigation';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useMasterData} from '../../common/MasterData';
 import {useFocusEffect} from '@react-navigation/native';
-import messaging from '@react-native-firebase/messaging';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
