@@ -1,16 +1,25 @@
-import {Injectable} from "@nestjs/common";
-import {v4 as uuid} from "uuid";
-import {InjectModel} from "@nestjs/mongoose";
-import {Model} from "mongoose";
-import {LoginOtpRequestDto, LoginOtpResponseDto, LoginRequestDto, LoginResponseDto} from "./dto/login.dto";
-import {Client, ClientDocument} from "../db-module/schemas/client-user.schema";
-import {Otp, OtpDocument} from "../db-module/schemas/otp.schema";
-import {ActiveStatus} from "../../enums/active-status.enum";
-import {FormValidationException} from "../../common/FormValidationException";
+import { Injectable } from "@nestjs/common";
+import { v4 as uuid } from "uuid";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
+import {
+  LoginOtpRequestDto,
+  LoginOtpResponseDto,
+  LoginRequestDto,
+  LoginResponseDto,
+} from "./dto/login.dto";
+import {
+  Client,
+  ClientDocument,
+} from "../db-module/schemas/client-user.schema";
+import { Otp, OtpDocument } from "../db-module/schemas/otp.schema";
+import { ActiveStatus } from "../../enums/active-status.enum";
+import { FormValidationException } from "../../common/FormValidationException";
 import Utils from "../../common/Utils";
-import {UserType} from "../../enums/user-type.enum";
-import {OtpType} from "../../enums/otp-type.enum";
-import {AuthService} from "./auth.service";
+import { UserType } from "../../enums/user-type.enum";
+import { OtpType } from "../../enums/otp-type.enum";
+import { AuthService } from "./auth.service";
+import { HttpService } from "@nestjs/axios";
 
 @Injectable()
 export class AuthClientService {
@@ -18,15 +27,24 @@ export class AuthClientService {
     private readonly authService: AuthService,
     @InjectModel(Client.name) private clientUserModel: Model<ClientDocument>,
     @InjectModel(Otp.name) private otpModel: Model<OtpDocument>,
+    private readonly httpService: HttpService,
   ) {}
 
-  async createLoginOtp(request: LoginOtpRequestDto): Promise<LoginOtpResponseDto> {
-    const existingUser = await this.clientUserModel.findOne({phone: request.phone}).exec();
+  async createLoginOtp(
+    request: LoginOtpRequestDto,
+  ): Promise<LoginOtpResponseDto> {
+    const existingUser = await this.clientUserModel
+      .findOne({ phone: request.phone })
+      .exec();
     if (!existingUser) {
-      throw new FormValidationException({phone: 'Phone number is not registered'})
+      throw new FormValidationException({
+        phone: "Phone number is not registered",
+      });
     }
     if (existingUser.status !== ActiveStatus.Active) {
-      throw new FormValidationException({phone: 'Phone number is not active'});
+      throw new FormValidationException({
+        phone: "Phone number is not active",
+      });
     }
     const otp: Otp = {
       _id: uuid(),
@@ -34,17 +52,26 @@ export class AuthClientService {
       otp: Utils.createOtp(),
       created: Date.now(),
       userType: UserType.Client,
-      otpType: OtpType.Login
+      otpType: OtpType.Login,
     };
     await this.otpModel.create(otp);
-    return {status: 'Success', message: 'OTP sent successfully'}
+    this.httpService.axiosRef.get(
+      `https://app.notify.lk/api/v1/send?user_id=${process.env.NOTIFY_USER_ID}&api_key=${process.env.NOTIFY_API_KEY}&sender_id=${process.env.NOTIFY_SENDER_ID}&to=${request.phone}&message= Your OTP for verification on 1000X is: ${otp.otp}`,
+    );
+    return { status: "Success", message: "OTP sent successfully" };
   }
 
   // sign up new user
-  async createSignupOtp(request: LoginOtpRequestDto): Promise<LoginOtpResponseDto> {
-    const existingUser = await this.clientUserModel.findOne({phone: request.phone}).exec();
+  async createSignupOtp(
+    request: LoginOtpRequestDto,
+  ): Promise<LoginOtpResponseDto> {
+    const existingUser = await this.clientUserModel
+      .findOne({ phone: request.phone })
+      .exec();
     if (existingUser) {
-      throw new FormValidationException({phone: 'Phone number is already registered'})
+      throw new FormValidationException({
+        phone: "Phone number is already registered",
+      });
     }
 
     const otp: Otp = {
@@ -53,40 +80,47 @@ export class AuthClientService {
       otp: Utils.createOtp(),
       created: Date.now(),
       userType: UserType.Client,
-      otpType: OtpType.Signup
+      otpType: OtpType.Signup,
     };
     await this.otpModel.create(otp);
-    return {status: 'Success', message: 'OTP sent successfully'}
+    this.httpService.axiosRef.get(
+      `https://app.notify.lk/api/v1/send?user_id=${process.env.NOTIFY_USER_ID}&api_key=${process.env.NOTIFY_API_KEY}&sender_id=${process.env.NOTIFY_SENDER_ID}&to=${request.phone}&message= Your OTP for verification on 1000X is: ${otp.otp}`,
+    );
+    return { status: "Success", message: "OTP sent successfully" };
   }
 
   async signUp(request: LoginRequestDto): Promise<LoginResponseDto> {
-    const {phone, otp} = request;
+    const { phone, otp } = request;
     const fiveMinutesBeforeNow = Date.now() - 1000 * 60 * 5;
     const otpDocument = await this.otpModel.findOne({
       phone,
       otp,
       userType: UserType.Client,
       otpType: OtpType.Signup,
-      created: {$gt: fiveMinutesBeforeNow}
+      created: { $gt: fiveMinutesBeforeNow },
     });
 
     if (!otpDocument) {
-      throw new FormValidationException({otp: 'Invalid OTP'});
+      throw new FormValidationException({ otp: "Invalid OTP" });
     }
 
-    const existingUser = await this.clientUserModel.findOne({phone: request.phone}).exec();
+    const existingUser = await this.clientUserModel
+      .findOne({ phone: request.phone })
+      .exec();
     if (existingUser) {
-      throw new FormValidationException({otp: 'Phone number is already registered'})
+      throw new FormValidationException({
+        otp: "Phone number is already registered",
+      });
     }
 
     const newUser: Client = {
       _id: uuid(),
       phone,
-      status: ActiveStatus.Active
-    }
+      status: ActiveStatus.Active,
+    };
 
     await this.clientUserModel.create(newUser);
-    await this.otpModel.deleteOne({_id: otpDocument._id}).exec();
+    await this.otpModel.deleteOne({ _id: otpDocument._id }).exec();
     return {
       tokens: await this.authService.createTokens(newUser, UserType.Client),
       user: newUser,
@@ -95,25 +129,32 @@ export class AuthClientService {
   }
 
   async login(request: LoginRequestDto): Promise<LoginResponseDto> {
-    const {phone, otp} = request;
+    const { phone, otp } = request;
     const fiveMinutesBeforeNow = Date.now() - 1000 * 60 * 5;
     const otpDocument = await this.otpModel.findOne({
-      phone, otp, userType: UserType.Client,
-      otpType: OtpType.Login, created: {$gt: fiveMinutesBeforeNow}
+      phone,
+      otp,
+      userType: UserType.Client,
+      otpType: OtpType.Login,
+      created: { $gt: fiveMinutesBeforeNow },
     });
 
     if (!otpDocument) {
-      throw new FormValidationException({otp: 'Invalid OTP'});
+      throw new FormValidationException({ otp: "Invalid OTP" });
     }
 
-    const existingUser = await this.clientUserModel.findOne({phone: request.phone}).exec();
+    const existingUser = await this.clientUserModel
+      .findOne({ phone: request.phone })
+      .exec();
     if (!existingUser) {
-      throw new FormValidationException({otp: 'Phone number is not registered'})
+      throw new FormValidationException({
+        otp: "Phone number is not registered",
+      });
     }
 
     const user: Client = existingUser.toJSON();
 
-    await this.otpModel.deleteOne({_id: otpDocument._id}).exec();
+    await this.otpModel.deleteOne({ _id: otpDocument._id }).exec();
     return {
       tokens: await this.authService.createTokens(user, UserType.Client),
       user,
