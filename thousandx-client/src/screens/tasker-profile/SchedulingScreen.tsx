@@ -33,6 +33,8 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
     address: initialAddress,
     paymentMethod: paymentMethod,
   } = route.params;
+  const today = new Date();
+  const todayDate = today.toISOString().split('T')[0];
   const user = useUser();
   const connection = useConnection();
   const navigation = useNav();
@@ -41,7 +43,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
   const [description, onChangeDescription] = useState<string>('');
   const [descriptionErrorMsg, setDescriptionErrorMsg] = useState<string>();
   const [timeValue, onChangeTimeValue] = useState<string>('');
-  const [selectedDate, setSelectedDate] = useState<string>('');
+  const [selectedDate, setSelectedDate] = useState<string>(todayDate);
   const [tasksDates, setTasksDates] = useState<Array<any>>([]);
   const [dateErrorMsg, setDateErrorMsg] = useState<string>('');
   const [paymentError, setPaymentError] = useState<boolean>(false);
@@ -164,7 +166,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
         barStyle={'dark-content'}
       />
       <ScrollView showsVerticalScrollIndicator={false}>
-        <View className="pb-5" style={{marginHorizontal: RPW(6)}}>
+        <View style={{marginHorizontal: RPW(2)}}>
           {/* Calendar component */}
           <Calendar
             onDayPress={(day: any) => {
@@ -179,7 +181,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
               ...dates,
             }}
             markingType="custom"
-            renderArrow={direction =>
+            renderArrow={(direction: string) =>
               direction === 'right' ? (
                 <Arrow
                   name="keyboard-arrow-right"
@@ -196,131 +198,136 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
             }
             firstDay={1} // If firstDay=1 week starts from Monday.
           />
+        </View>
 
-          <View className="mx-3">
-            {/* Select Date */}
-            <View className="flex flex-row mt-10 space-x-2 ">
-              <View className="items-center mt-1 basis-1/12">
-                <Icon name="calendar-days" size={18} />
-              </View>
-
-              <View className=" basis-10/12">
-                <View className="flex-row ">
-                  <Text className="text-base font-medium text-primaryBlack">
-                    {t('Date')}
-                  </Text>
-                </View>
-                <Input
-                  placeholder="Select Date"
-                  disabled={true}
-                  value={selectedDate}
-                  errorMessage={selectedDate === '' ? dateErrorMsg : ''}
-                />
-              </View>
+        <View className="mb-8" style={{marginHorizontal: RPW(6)}}>
+          <Text className="mx-1 mt-5 text-sm font-normal text-primaryGrey">
+            {t(
+              'The highlighted dates indicate that another client has already made a reservation.',
+            )}
+          </Text>
+          {/* Select Date */}
+          <View className="flex flex-row mt-8 space-x-2 ">
+            <View className="items-center mt-1 basis-1/12">
+              <Icon name="calendar-days" size={18} />
             </View>
 
-            {/* Time Input */}
-            <View>
-              <View className="flex flex-row mt-5 space-x-2">
-                <View className="mt-1 basis-1/12">
-                  <Icon name="clock" size={18} />
-                </View>
-                <View className="font-medium basis-10/12 text-primaryBlack">
-                  <Text className="text-base font-medium text-primaryBlack">
-                    {t('Time')}
-                  </Text>
-                  <Input
-                    placeholder="Enter time"
-                    value={timeValue}
-                    onChangeText={onChangeTimeValue}
-                  />
-                </View>
-              </View>
-            </View>
-
-            {/* Task description input */}
-            <View className="flex flex-row mt-5 space-x-2">
-              <View className="basis-1/12">
-                <Ionicons name="document-text" size={18} />
-              </View>
-              <View className="basis-10/12">
+            <View className=" basis-10/12">
+              <View className="flex-row ">
                 <Text className="text-base font-medium text-primaryBlack">
-                  {t('Task Description')}
+                  {t('Date')}
+                </Text>
+              </View>
+              <Input
+                placeholder="Select Date"
+                disabled={true}
+                value={selectedDate}
+                errorMessage={selectedDate === '' ? dateErrorMsg : ''}
+              />
+            </View>
+          </View>
+
+          {/* Time Input */}
+          <View>
+            <View className="flex flex-row mt-5 space-x-2">
+              <View className="mt-1 basis-1/12">
+                <Icon name="clock" size={18} />
+              </View>
+              <View className="font-medium basis-10/12 text-primaryBlack">
+                <Text className="text-base font-medium text-primaryBlack">
+                  {t('Time')}
                 </Text>
                 <Input
-                  placeholder="Enter your job details"
-                  value={description}
-                  onChangeText={onChangeDescription}
-                  onChange={() => setDescriptionErrorMsg('')}
-                  multiline={true}
-                  errorMessage={descriptionErrorMsg}
+                  placeholder="Enter time"
+                  value={timeValue}
+                  onChangeText={onChangeTimeValue}
                 />
               </View>
             </View>
+          </View>
 
-            {/* Payment method */}
-            <View className="flex flex-row justify-between mt-10 ">
-              <View className="flex flex-row space-x-2">
-                <View className="pt-1 basis-1/12">
-                  <Icon name="money-bill" size={18} />
-                </View>
-                <View className="basis-9/12">
-                  <Text className="text-base font-medium text-primaryBlack">
-                    {t('Payment Method')}
+          {/* Task description input */}
+          <View className="flex flex-row mt-5 space-x-2">
+            <View className="basis-1/12">
+              <Ionicons name="document-text" size={18} />
+            </View>
+            <View className="basis-10/12">
+              <Text className="text-base font-medium text-primaryBlack">
+                {t('Task Description')}
+              </Text>
+              <Input
+                placeholder="Enter your job details"
+                value={description}
+                onChangeText={onChangeDescription}
+                onChange={() => setDescriptionErrorMsg('')}
+                multiline={true}
+                errorMessage={descriptionErrorMsg}
+              />
+            </View>
+          </View>
+
+          {/* Payment method */}
+          <View className="flex flex-row justify-between mt-8 ">
+            <View className="flex flex-row space-x-2">
+              <View className="pt-1 basis-1/12">
+                <Icon name="money-bill" size={18} />
+              </View>
+              <View className="basis-9/12">
+                <Text className="text-base font-medium text-primaryBlack">
+                  {t('Payment Method')}
+                </Text>
+                {paymentError ? (
+                  <Text className="text-red-600 text-[14px]">
+                    {t('Payment method is required')}
                   </Text>
-                  {paymentError ? (
-                    <Text className="text-red-600 text-[14px]">
-                      {t('Payment method is required')}
-                    </Text>
-                  ) : (
-                    <Text className="text-primaryGrey">{method}</Text>
-                  )}
-                </View>
-                <View className=" basis-2/12 items-center">
-                  <TouchableOpacity
-                    onPress={() => {
-                      try {
-                        navigation.navigate('PaymentMethod', {
-                          taskerID: taskerID,
-                        });
-                        setPaymentError(false);
-                      } catch (error) {
-                        console.log(error);
-                      }
-                    }}>
-                    <Icon name="plus" size={25} />
-                  </TouchableOpacity>
-                </View>
+                ) : (
+                  <Text className="text-primaryGrey">{method}</Text>
+                )}
+              </View>
+              <View className=" basis-2/12 items-center">
+                <TouchableOpacity
+                  onPress={() => {
+                    try {
+                      navigation.navigate('PaymentMethod', {
+                        taskerID: taskerID,
+                      });
+                      setPaymentError(false);
+                    } catch (error) {
+                      console.log(error);
+                    }
+                  }}>
+                  <Icon name="plus" size={25} />
+                </TouchableOpacity>
               </View>
             </View>
+          </View>
 
-            {/* Address */}
-            <View className="flex flex-row justify-between mt-10 ">
-              <View className="flex-1 flex-row space-x-2">
-                <View className="pt-1 basis-1/12">
-                  <Icon name="location-dot" size={18} />
-                </View>
+          {/* Address */}
+          <View className="flex flex-row justify-between mt-8 ">
+            <View className="flex-1 flex-row space-x-2">
+              <View className="pt-1 basis-1/12">
+                <Icon name="location-dot" size={18} />
+              </View>
 
-                <View className="basis-9/12">
-                  <Text className="text-base font-medium text-primaryBlack">
-                    {t('Address')}
-                  </Text>
-                  <Text className="text-primaryGrey ">{clientAddress}</Text>
-                </View>
-                <View className="basis-2/12 items-center">
-                  <TouchableOpacity
-                    onPress={() => {
-                      try {
-                        navigation.navigate('SelectAddress', {
-                          taskerID: taskerID,
-                        });
-                      } catch (error) {
-                        console.log(error);
-                      }
-                    }}>
-                    <Icon name="plus" size={25} />
-                  </TouchableOpacity>
-                </View>
+              <View className="basis-9/12">
+                <Text className="text-base font-medium text-primaryBlack">
+                  {t('Address')}
+                </Text>
+                <Text className="text-primaryGrey ">{clientAddress}</Text>
+              </View>
+              <View className="basis-2/12 items-center">
+                <TouchableOpacity
+                  onPress={() => {
+                    try {
+                      navigation.navigate('SelectAddress', {
+                        taskerID: taskerID,
+                      });
+                    } catch (error) {
+                      console.log(error);
+                    }
+                  }}>
+                  <Icon name="plus" size={25} />
+                </TouchableOpacity>
               </View>
             </View>
           </View>

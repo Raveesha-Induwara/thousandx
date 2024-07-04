@@ -111,16 +111,18 @@ const Ongoing: React.FC = () => {
       const fetchData = async () => {
         setLoading(true);
         try {
-          const resAccepted = await connection.get(
-            `bookings/ongoing/client/accepted/${user._id}`,
-          );
-          // Sorting the data based on the scheduled date
-          const sortedData = resAccepted.data.sort(
-            (a: Booking, b: Booking) =>
-              new Date(a.scheduledDate).getTime() -
-              new Date(b.scheduledDate).getTime(),
-          );
-          setAcceptedBookings(sortedData);
+          if (user) {
+            const resAccepted = await connection.get(
+              `bookings/ongoing/client/accepted/${user._id}`,
+            );
+            // Sorting the data based on the scheduled date
+            const sortedData = resAccepted.data.sort(
+              (a: Booking, b: Booking) =>
+                new Date(a.scheduledDate).getTime() -
+                new Date(b.scheduledDate).getTime(),
+            );
+            setAcceptedBookings(sortedData);
+          }
         } catch (error) {
           Alert.alert(
             'Network Error',
@@ -131,23 +133,25 @@ const Ongoing: React.FC = () => {
         }
       };
       fetchData();
-    }, [connection, user._id]),
+    }, [connection, user]),
   );
 
   const onRefresh = useCallback(() => {
     setRefreshing(true);
     const fetchData = async () => {
       try {
-        const resAccepted = await connection.get(
-          `bookings/ongoing/client/accepted/${user._id}`,
-        );
-        //sorting the data based on the scheduled date
-        const sortedData = resAccepted.data.sort(
-          (a: Booking, b: Booking) =>
-            new Date(a.scheduledDate).getTime() -
-            new Date(b.scheduledDate).getTime(),
-        );
-        setAcceptedBookings(sortedData);
+        if (user) {
+          const resAccepted = await connection.get(
+            `bookings/ongoing/client/accepted/${user._id}`,
+          );
+          //sorting the data based on the scheduled date
+          const sortedData = resAccepted.data.sort(
+            (a: Booking, b: Booking) =>
+              new Date(a.scheduledDate).getTime() -
+              new Date(b.scheduledDate).getTime(),
+          );
+          setAcceptedBookings(sortedData);
+        }
       } catch (error) {
         Alert.alert(
           'Network Error',
@@ -158,7 +162,7 @@ const Ongoing: React.FC = () => {
       }
     };
     fetchData();
-  }, [connection, user._id]);
+  }, [connection, user]);
 
   return (
     <ScrollView
@@ -214,15 +218,18 @@ const Pending: React.FC = () => {
       const fetchData = async () => {
         setLoading(true);
         try {
-          const resPending = await connection.get(
-            `bookings/ongoing/client/pending/${user._id}`,
-          );
-          //sorting the data based on the created date
-          const sortedBookings = resPending.data.sort(
-            (a: Booking, b: Booking) =>
-              new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-          );
-          setPendingBookings(sortedBookings);
+          if (user) {
+            const resPending = await connection.get(
+              `bookings/ongoing/client/pending/${user._id}`,
+            );
+            //sorting the data based on the created date
+            const sortedBookings = resPending.data.sort(
+              (a: Booking, b: Booking) =>
+                new Date(b.createdAt).getTime() -
+                new Date(a.createdAt).getTime(),
+            );
+            setPendingBookings(sortedBookings);
+          }
         } catch (error) {
           Alert.alert(
             'Network Error',
@@ -233,22 +240,24 @@ const Pending: React.FC = () => {
         }
       };
       fetchData();
-    }, [connection, user._id]),
+    }, [connection, user]),
   );
 
   const onRefresh = useCallback(() => {
     setRefreshing(true);
     const fetchData = async () => {
       try {
-        const resPending = await connection.get(
-          `bookings/ongoing/client/pending/${user._id}`,
-        );
-        //sorting the data based on the created date
-        const sortedBookings = resPending.data.sort(
-          (a: Booking, b: Booking) =>
-            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-        );
-        setPendingBookings(sortedBookings);
+        if (user) {
+          const resPending = await connection.get(
+            `bookings/ongoing/client/pending/${user._id}`,
+          );
+          //sorting the data based on the created date
+          const sortedBookings = resPending.data.sort(
+            (a: Booking, b: Booking) =>
+              new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+          );
+          setPendingBookings(sortedBookings);
+        }
       } catch (error) {
         Alert.alert(
           'Network Error',
@@ -259,7 +268,7 @@ const Pending: React.FC = () => {
       }
     };
     fetchData();
-  }, [connection, user._id]);
+  }, [connection, user]);
 
   return (
     <ScrollView
