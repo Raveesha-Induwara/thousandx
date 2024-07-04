@@ -7,6 +7,7 @@ import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
 import {useFocusEffect} from '@react-navigation/native';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
+import LottieView from 'lottie-react-native';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -104,21 +105,18 @@ export const SignUpComplete: Screen<'SignUpComplete'> = ({route}) => {
   });
 
   return (
-    <View className="flex-1 bg-white items-center justify-center">
+    <View className="items-center justify-center flex-1 bg-white">
       <StatusBar
         backgroundColor={Colors.PrimaryWhite}
         barStyle={'dark-content'}
       />
-      <View style={{marginHorizontal: RPW(6), marginVertical: RPH(20)}}>
-        <View className="flex-row justify-center pb-8">
-          <Icon name="circle-check" size={150} color={Colors.SecondaryGreen} />
-        </View>
-
-        <View className="flex-row justify-center mb-5">
-          <Text className="text-lg font-medium">
-            {t('Your account create successfully')}
-          </Text>
-        </View>
+      <View className="flex-row justify-center pb-8">
+        <LottieView
+          source={require('../../assets/animations/accCreated.json')}
+          autoPlay
+          loop={false}
+          style={{width: RPW(80), height: RPH(50)}}
+        />
       </View>
     </View>
   );

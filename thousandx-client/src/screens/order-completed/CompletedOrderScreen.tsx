@@ -1,11 +1,11 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {Dimensions, View, BackHandler} from 'react-native';
+import {Dimensions, View, StatusBar, BackHandler} from 'react-native';
 import {Button, Text} from '../../components/rneui';
 import React from 'react';
 import {useTranslation} from 'react-i18next';
-import Icon from 'react-native-vector-icons/FontAwesome6';
-import {Colors} from '../../utils/Colors';
 import {useFocusEffect} from '@react-navigation/native';
+import LottieView from 'lottie-react-native';
+import {DateTimePickerAndroid} from '@react-native-community/datetimepicker';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -46,13 +46,13 @@ export const CompletedOrderScreen: Screen<'CompletedOrder'> = ({route}) => {
         {/* Order details */}
         <View>
           <View className="flex-row justify-center pb-8">
-            <Icon
-              name="circle-check"
-              size={150}
-              color={Colors.SecondaryGreen}
+            <LottieView
+              source={require('../../assets/animations/completed.json')}
+              autoPlay
+              loop={false}
+              style={{width: RPW(80), height: RPH(50)}}
             />
           </View>
-
           <View className="flex-row justify-center">
             <Text className="text-lg font-medium">{t('Booked and Done!')}</Text>
           </View>

@@ -91,7 +91,13 @@ export const RootNavigator: React.FC = () => {
           component={LanguageSelectionScreen}
           options={{title: t('Language'), animation: 'slide_from_right'}}
         />
-        <Stack.Screen name="Splash" component={SplashScreen} />
+        <Stack.Screen
+          name="Splash"
+          component={SplashScreen}
+          options={{
+            headerShown: false,
+          }}
+        />
         <Stack.Screen
           name="Notification"
           component={NotificationScreen}
