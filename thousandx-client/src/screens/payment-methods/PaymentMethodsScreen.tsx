@@ -14,26 +14,16 @@ const RPW = (percentage: number) => {
   return (percentage / 100) * screenWidth;
 };
 
-const paymentMethodInfo = [
-  {
-    id: 1,
-    method: 'Credit card/Debit card',
-  },
-  {
-    id: 2,
-    method: 'Cash Payment',
-  },
-];
-
 export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
   const {taskerID} = route.params;
   const navigation = useNav();
   const {t} = useTranslation();
-  const [selectedRadio, setSelectedRadio] = useState(paymentMethodInfo[0].id);
-  const [selectedPaymentMethodInfo, setSelectedPaymentMethodInfo] = useState(
-    paymentMethodInfo[0],
-  );
+  const [selectedRadio, setSelectedRadio] = useState(0);
   const [showSelectedOptionView, setShowSelectedOptionView] = useState(false);
+  const [selectedPaymentMethodInfo, setSelectedPaymentMethodInfo] = useState(
+    'Credit card/Debit card',
+  );
+  const paymentMethodInfo = [t('Credit card/Debit card'), t('Cash Payment')];
 
   const toggleView = () => {
     setShowSelectedOptionView(!showSelectedOptionView);
@@ -44,7 +34,7 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
       //console.log('payment method ', selectedPaymentMethodInfo);
       navigation.navigate('Scheduling', {
         taskerID: taskerID,
-        paymentMethod: selectedPaymentMethodInfo.method,
+        paymentMethod: selectedPaymentMethodInfo,
       });
     } catch (error) {
       console.log(error);
@@ -67,15 +57,15 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
 
           <View>
             {/* Mapping through data to render radio buttons */}
-            {paymentMethodInfo.map(item => (
+            {paymentMethodInfo.map((item, index) => (
               <TouchableOpacity
                 className={classNames('px-3 mb-8 border border-primaryGrey', {
-                  'border-secondaryBlue': selectedRadio === item.id,
+                  'border-secondaryBlue': selectedRadio === index,
                 })}
-                key={item.id}
+                key={index}
                 onPress={() => {
-                  setSelectedRadio(item.id);
-                  setSelectedPaymentMethodInfo(paymentMethodInfo[item.id - 1]); // select the payment method
+                  setSelectedRadio(index);
+                  setSelectedPaymentMethodInfo(paymentMethodInfo[index]); // select the payment method
                   toggleView();
                 }}>
                 <View className="flex flex-row my-3 justify-between items-center">
@@ -84,27 +74,27 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
                     <View
                       className={classNames(
                         'w-6 h-6 border-2 border-primaryGrey rounded-full items-center justify-center',
-                        {'border-secondaryBlue': selectedRadio === item.id},
+                        {'border-secondaryBlue': selectedRadio === index},
                       )}>
                       <View
                         className={classNames('w-4 h-4 rounded-full', {
-                          'bg-secondaryBlue': selectedRadio === item.id,
+                          'bg-secondaryBlue': selectedRadio === index,
                         })}
                       />
                     </View>
                     <Text
                       className={classNames('text-base text-primaryGrey', {
-                        'text-secondaryBlue': selectedRadio === item.id,
+                        'text-secondaryBlue': selectedRadio === index,
                       })}>
-                      {item.method}
+                      {item}
                     </Text>
                   </View>
 
                   <Icon
-                    name={item.id === 1 ? 'credit-card' : 'sack-dollar'}
+                    name={index === 0 ? 'credit-card' : 'sack-dollar'}
                     size={25}
                     color={
-                      selectedRadio === item.id
+                      selectedRadio === index
                         ? Colors.SecondaryBlue
                         : Colors.PrimaryGrey
                     }
