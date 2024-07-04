@@ -3072,6 +3072,22 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@react-native-community/datetimepicker@npm:^8.1.1":
+  version: 8.1.1
+  resolution: "@react-native-community/datetimepicker@npm:8.1.1"
+  dependencies:
+    invariant: "npm:^2.2.4"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+    react-native-windows: "*"
+  peerDependenciesMeta:
+    react-native-windows:
+      optional: true
+  checksum: 96531ff5abd3d291bd7ea92c45ef87ffc46bd34d5ed819c16b0896e66cebdec6a06b84cdae36525a01c21546bcd109490804b0b33522566b701c8c61da0d03ea
+  languageName: node
+  linkType: hard
+
 "@react-native-community/masked-view@npm:^0.1.11":
   version: 0.1.11
   resolution: "@react-native-community/masked-view@npm:0.1.11"
@@ -8157,6 +8173,26 @@ __metadata:
   languageName: node
   linkType: hard
 
+"lottie-react-native@npm:^6.7.2":
+  version: 6.7.2
+  resolution: "lottie-react-native@npm:6.7.2"
+  peerDependencies:
+    "@dotlottie/react-player": ^1.6.1
+    "@lottiefiles/react-lottie-player": ^3.5.3
+    react: "*"
+    react-native: ">=0.46"
+    react-native-windows: ">=0.63.x"
+  peerDependenciesMeta:
+    "@dotlottie/react-player":
+      optional: true
+    "@lottiefiles/react-lottie-player":
+      optional: true
+    react-native-windows:
+      optional: true
+  checksum: a98ffa572b1f47edabec7e652926358bfe72b6ebce85ad91a52046859e097320f86b201c8848aec644673e8975b28ef8445abf42fac52812a38f9273f9bb4a5b
+  languageName: node
+  linkType: hard
+
 "lru-cache@npm:^10.0.1, lru-cache@npm:^9.1.1 || ^10.0.0":
   version: 10.2.0
   resolution: "lru-cache@npm:10.2.0"
@@ -10588,6 +10624,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-native-timer-picker@npm:^1.9.1":
+  version: 1.9.1
+  resolution: "react-native-timer-picker@npm:1.9.1"
+  peerDependencies:
+    react: ">=16.8.0"
+    react-native: ">=0.59.0"
+  checksum: f8b460fce442a0c1e7cc1fc1d33084a1b12f2063b4ebaa3406b4b31611c4f3e13df0caa3bf692f5412ee590074d1b80f9d29d52473330dfdf4cab2c6b90c1dca
+  languageName: node
+  linkType: hard
+
 "react-native-typing-animation@npm:0.1.7":
   version: 0.1.7
   resolution: "react-native-typing-animation@npm:0.1.7"
@@ -12023,6 +12069,7 @@ __metadata:
     "@babel/preset-typescript": "npm:^7.23.3"
     "@babel/runtime": "npm:^7.20.0"
     "@react-native-async-storage/async-storage": "npm:^1.21.0"
+    "@react-native-community/datetimepicker": "npm:^8.1.1"
     "@react-native-community/masked-view": "npm:^0.1.11"
     "@react-native-firebase/app": "npm:20.1.0"
     "@react-native-firebase/auth": "npm:^20.1.0"
@@ -12061,6 +12108,7 @@ __metadata:
     i18next: "npm:^23.7.13"
     jwt-decode: "npm:^3.1.2"
     libphonenumber-js: "npm:^1.10.53"
+    lottie-react-native: "npm:^6.7.2"
     nativewind: "npm:^2.0.11"
     prettier: "npm:2.8.8"
     querystring: "npm:^0.2.1"
@@ -12093,6 +12141,7 @@ __metadata:
     react-native-svg: "npm:^15.2.0"
     react-native-tab-view: "npm:^3.5.2"
     react-native-timeline-flatlist: "npm:^0.8.0"
+    react-native-timer-picker: "npm:^1.9.1"
     react-native-vector-icons: "npm:^10.0.3"
     react-test-renderer: "npm:18.2.0"
     tailwindcss: "npm:3.2.2"

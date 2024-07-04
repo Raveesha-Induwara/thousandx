@@ -120,11 +120,13 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
     return (
       <View className="flex-1 bg-white">
         {taskerDetails.description === undefined ? (
-          <Text className="mt-10 text-sm text-center">
+          <Text className="mx-1 mt-10 text-sm text-center">
             No description added
           </Text>
         ) : (
-          <Text className="mt-10 text-sm">{taskerDetails.description}</Text>
+          <Text className="mt-10 text-sm leading-6 text-justify">
+            {taskerDetails.description}
+          </Text>
         )}
       </View>
     );
@@ -133,26 +135,30 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
   const Reviews = () => {
     return (
       <ScrollView
-        className="flex-1 pt-5 bg-white "
-        showsVerticalScrollIndicator={false}>
+        className="flex-1 py-5 bg-white "
+        showsVerticalScrollIndicator={false}
+        showsHorizontalScrollIndicator={false}
+        scrollEnabled={false}>
         {reviewList.length === 0 ? (
           <View className="justify-center mt-10">
             <Text className="text-sm text-center">No any reviews</Text>
           </View>
         ) : (
           reviewList.map((item: any) => (
-            <View className="p-5 mb-5 border-b border-black">
+            <View
+              className="px-5 py-2 mb-5 border-b border-gray-400"
+              key={item._id}>
               <View className="flex flex-row">
                 {item.clientID?.profilePic === undefined ? (
                   <Image
                     source={require('../../assets/app-images/emptyProfile.jpg')}
-                    className="w-12 h-12 rounded-full"
+                    className="w-8 h-8 rounded-full"
                     style={styles.Image}
                   />
                 ) : (
                   <Image
                     source={{uri: item.clientID.profilePic}}
-                    className="w-12 h-12 rounded-full"
+                    className="w-8 h-8 rounded-full"
                   />
                 )}
                 <View className="justify-center ml-4">
@@ -186,184 +192,188 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
   } else {
     return (
       <SafeAreaView className="flex-1 bg-white">
-        <View className="flex-1 pb-2 my-5" style={{marginHorizontal: RPW(6)}}>
-          {/* Takser details top section */}
-          <View className="flex flex-row justify-between ">
-            <View className="flex flex-row justify-start space-x-3">
-              <View>
-                {taskerDetails.profilePic === undefined ? (
-                  <Image
-                    source={require('../../assets/app-images/emptyProfile.jpg')}
-                    className="w-14 h-14 rounded-full"
-                    style={styles.Image}
-                  />
-                ) : (
-                  <Image
-                    source={{uri: taskerDetails.profilePic}}
-                    className="w-14 h-14 rounded-full"
-                  />
-                )}
-              </View>
-              <View className="flex flex-col basis-1/2">
-                <Text className="text-base font-semibold">
-                  {taskerDetails.firstName} {taskerDetails.lastName}
-                </Text>
-                <Text className="text-sm font-medium text-primaryGrey">
-                  {getMasterDataValue(taskerDetails.serviceCategory)}
-                </Text>
-                <View className="flex flex-row items-center my-1 space-x-2">
-                  <Icon name="star" size={16} color={Colors.PrimaryYellow} />
-                  <Text className="text-base font-bold text-SecondaryYellow">
-                    {taskerDetails.averageRate}
-                  </Text>
-                  <Text className="text-sm text-secondaryBlue">
-                    {'('} {taskerDetails.noOfReviews} Reviews {')'}
-                  </Text>
-                </View>
-              </View>
-            </View>
-
-            <View className="flex flex-row space-x-8">
-              <Pressable
-                onPress={() => {
-                  user === undefined
-                    ? HandleUserLogin()
-                    : navigation.navigate('ChatScreen', {
-                        phone: taskerDetails.phone,
-                        name: `${taskerDetails.firstName} ${taskerDetails.lastName}`,
-                        imageUrl: taskerDetails.profilePic,
-                      });
-                }}>
-                <FontAwesome
-                  name="message"
-                  color={Colors.SecondaryBlue}
-                  size={20}
-                />
-              </Pressable>
-              <Pressable onPress={makeCall}>
-                <FontAwesome
-                  name="phone"
-                  color={Colors.SecondaryBlue}
-                  size={20}
-                />
-              </Pressable>
-            </View>
-          </View>
-
-          {/* Tasker details middle section */}
-          <View className="flex flex-row flex-wrap mt-10">
-            <View className="basis-1/2">
-              <View className="flex flex-row mb-8 space-x-3">
-                <View className="pt-2">
-                  <FontAwesome
-                    name="location-dot"
-                    size={20}
-                    color={Colors.SecondaryBlue}
-                  />
-                </View>
-                <View className="flex flex-col">
-                  <Text className="text-sm">{t('location')}</Text>
-                  <Text className="text-sm font-medium">
-                    {getMasterDataValue(taskerDetails.homeTown)}
-                  </Text>
-                </View>
-              </View>
-
-              {/* service charge */}
-              <View className="flex flex-row mb-5 space-x-3">
-                <View className="pt-2">
-                  <FontAwesome
-                    name="tags"
-                    size={20}
-                    color={Colors.SecondaryBlue}
-                  />
-                </View>
-                <View className="flex flex-col">
-                  <Text className="text-sm">{t('price')}</Text>
-                  {taskerDetails.serviceCharge !== undefined ? (
-                    <Text className="text-sm font-medium">
-                      {taskerDetails.serviceCharge}
-                    </Text>
+        <ScrollView
+          className=""
+          showsHorizontalScrollIndicator={false}
+          showsVerticalScrollIndicator={false}>
+          <View className="flex-1 pb-2 my-5" style={{marginHorizontal: RPW(6)}}>
+            {/* Takser details top section */}
+            <View className="flex flex-row justify-between ">
+              <View className="flex flex-row justify-start space-x-3">
+                <View>
+                  {taskerDetails.profilePic === undefined ? (
+                    <Image
+                      source={require('../../assets/app-images/emptyProfile.jpg')}
+                      className="rounded-full w-14 h-14"
+                      style={styles.Image}
+                    />
                   ) : (
-                    <Text className="text-sm font-medium">
-                      can be negotiable
-                    </Text>
+                    <Image
+                      source={{uri: taskerDetails.profilePic}}
+                      className="rounded-full w-14 h-14"
+                    />
                   )}
                 </View>
+                <View className="flex flex-col basis-1/2">
+                  <Text className="text-base font-semibold">
+                    {taskerDetails.firstName} {taskerDetails.lastName}
+                  </Text>
+                  <Text className="text-sm font-medium text-primaryGrey">
+                    {getMasterDataValue(taskerDetails.serviceCategory)}
+                  </Text>
+                  <View className="flex flex-row items-center my-1 space-x-2">
+                    <Icon name="star" size={16} color={Colors.PrimaryYellow} />
+                    <Text className="text-base font-bold text-SecondaryYellow">
+                      {taskerDetails.averageRate}
+                    </Text>
+                    <Text className="text-sm text-secondaryBlue">
+                      {'('} {taskerDetails.noOfReviews} Reviews {')'}
+                    </Text>
+                  </View>
+                </View>
+              </View>
+
+              <View className="flex flex-row space-x-8">
+                <Pressable
+                  onPress={() => {
+                    user === undefined
+                      ? HandleUserLogin()
+                      : navigation.navigate('ChatScreen', {
+                          phone: taskerDetails.phone,
+                          name: `${taskerDetails.firstName} ${taskerDetails.lastName}`,
+                          imageUrl: taskerDetails.profilePic,
+                        });
+                  }}>
+                  <FontAwesome
+                    name="message"
+                    color={Colors.SecondaryBlue}
+                    size={20}
+                  />
+                </Pressable>
+                <Pressable onPress={makeCall}>
+                  <FontAwesome
+                    name="phone"
+                    color={Colors.SecondaryBlue}
+                    size={20}
+                  />
+                </Pressable>
               </View>
             </View>
 
-            {/* sub service category */}
-            <View className="items-center basis-1/2">
-              <View className="flex flex-row mb-8 space-x-3">
-                <View className="pt-2">
-                  <FontAwesome
-                    name="toolbox"
-                    size={20}
-                    color={Colors.SecondaryBlue}
-                  />
+            {/* Tasker details middle section */}
+            <View className="flex flex-row flex-wrap mt-10">
+              <View className="basis-1/2">
+                <View className="flex flex-row mb-8 space-x-3">
+                  <View className="pt-2">
+                    <FontAwesome
+                      name="location-dot"
+                      size={20}
+                      color={Colors.SecondaryBlue}
+                    />
+                  </View>
+                  <View className="flex flex-col">
+                    <Text className="text-sm">{t('location')}</Text>
+                    <Text className="text-sm font-medium">
+                      {getMasterDataValue(taskerDetails.homeTown)}
+                    </Text>
+                  </View>
                 </View>
-                <View className="flex flex-col">
-                  <Text className="text-sm">{t('service')}</Text>
-                  <Text className="text-sm font-medium">
-                    {getMasterDataValue(taskerDetails.subServiceCategory)}
-                  </Text>
+
+                {/* service charge */}
+                <View className="flex flex-row mb-5 space-x-3">
+                  <View className="pt-2">
+                    <FontAwesome
+                      name="tags"
+                      size={20}
+                      color={Colors.SecondaryBlue}
+                    />
+                  </View>
+                  <View className="flex flex-col">
+                    <Text className="text-sm">{t('price')}</Text>
+                    {taskerDetails.serviceCharge !== undefined ? (
+                      <Text className="text-sm font-medium">
+                        {taskerDetails.serviceCharge}
+                      </Text>
+                    ) : (
+                      <Text className="text-sm font-medium">negotiable</Text>
+                    )}
+                  </View>
                 </View>
               </View>
 
-              {/* completed job count */}
-              <View className="flex flex-row mb-5 space-x-3">
-                <View className="pt-2">
-                  <FontAwesome
-                    name="list-check"
-                    size={20}
-                    color={Colors.SecondaryBlue}
-                  />
+              {/* sub service category */}
+              <View className=" basis-1/2">
+                <View className="flex flex-row mb-8 space-x-3">
+                  <View className="pt-2">
+                    <FontAwesome
+                      name="toolbox"
+                      size={20}
+                      color={Colors.SecondaryBlue}
+                    />
+                  </View>
+                  <View className="flex flex-col">
+                    <Text className="text-sm">{t('service')}</Text>
+                    <Text className="text-sm font-medium">
+                      {getMasterDataValue(taskerDetails.subServiceCategory)}
+                    </Text>
+                  </View>
                 </View>
-                <View className="flex flex-col">
-                  <Text className="text-sm">{t('jobs done')}</Text>
-                  <Text className="text-sm font-medium">
-                    {taskerDetails.completeJobs}
-                  </Text>
+
+                {/* completed job count */}
+                <View className="flex flex-row mb-5 space-x-3 ">
+                  <View className="pt-2">
+                    <FontAwesome
+                      name="list-check"
+                      size={20}
+                      color={Colors.SecondaryBlue}
+                    />
+                  </View>
+                  <View className="flex flex-col">
+                    <Text className="text-sm">{t('jobs done')}</Text>
+                    <Text className="text-sm font-medium">
+                      {taskerDetails.completeJobs}
+                    </Text>
+                  </View>
                 </View>
               </View>
             </View>
-          </View>
 
-          {/* Top Tab Navigator */}
-          <View className="flex-1 mt-2">
-            <Tab.Navigator
-              initialRouteName={t('About')}
-              initialLayout={{width: RPW(100), height: RPH(50)}}
-              screenOptions={{
-                tabBarActiveTintColor: Colors.SecondaryBlue,
-                tabBarLabelStyle: {
-                  fontSize: 16,
-                  letterSpacing: 0.5,
-                  fontWeight: 'bold',
-                  textTransform: 'none',
-                },
-                tabBarInactiveTintColor: Colors.PrimaryBlack,
-                tabBarStyle: {
-                  marginTop: 0,
-                  elevation: 0,
-                  shadowColor: Colors.PrimaryWhite,
-                },
+            {/* Top Tab Navigator */}
+            <View className="flex-1 mt-2">
+              <Tab.Navigator
+                initialRouteName={t('About')}
+                initialLayout={{width: RPW(100), height: RPH(50)}}
+                screenOptions={{
+                  tabBarActiveTintColor: Colors.SecondaryBlue,
+                  tabBarLabelStyle: {
+                    fontFamily: 'Poppins',
+                    fontSize: 16,
+                    letterSpacing: 0.5,
+                    fontWeight: '600',
+                    textTransform: 'none',
+                  },
+                  tabBarInactiveTintColor: Colors.PrimaryBlack,
+                  tabBarStyle: {
+                    marginTop: 0,
+                    elevation: 1,
 
-                tabBarItemStyle: {},
-                tabBarIndicatorStyle: {height: 1},
-                tabBarPressColor: Colors.PrimaryLightGrey,
-                tabBarPressOpacity: 0.2,
-              }}>
-              <Tab.Screen name={t('About')} component={AboutList} />
-              <Tab.Screen name={t('Reviews')} component={Reviews} />
-            </Tab.Navigator>
+                    //shadowOpacity: 0.1,
+                    //shadowColor: Colors.SecondaryGrey,
+                  },
+
+                  tabBarItemStyle: {},
+                  tabBarIndicatorStyle: {height: 1},
+                  tabBarPressColor: Colors.PrimaryLightGrey,
+                  tabBarPressOpacity: 0.2,
+                }}>
+                <Tab.Screen name={t('About')} component={AboutList} />
+                <Tab.Screen name={t('Reviews')} component={Reviews} />
+              </Tab.Navigator>
+            </View>
           </View>
-        </View>
+        </ScrollView>
         {/* Button */}
-        <View
-          className="static mb-5 bg-white"
-          style={{marginHorizontal: RPW(6)}}>
+        <View className="static mb-5" style={{marginHorizontal: RPW(6)}}>
           <Button
             title={t('Book Now')}
             loading={loading}
