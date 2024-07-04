@@ -8,7 +8,6 @@ import {
 import React, {useCallback, useEffect, useState} from 'react';
 import {Colors} from '../../utils/Colors';
 import {Notification} from '../../components/Notification';
-// import NotificationData from '../../data/notificationData';
 import {ScrollView} from '../../components/rneui';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 
@@ -33,23 +32,25 @@ export const NotificationScreen = () => {
     },
   ]);
 
-  const getnotificationHistory = useCallback(async () => {
+  const getNotificationHistory = useCallback(async () => {
     try {
-      const res = connection.get(
-        `notification/notification-client/${user._id}`,
-      );
-      res.then(response => {
-        console.log(response);
-        setNotificationList(response.data);
-      });
+      if (user) {
+        const res = connection.get(
+          `notification/notification-client/${user._id}`,
+        );
+        res.then(response => {
+          console.log(response);
+          setNotificationList(response.data);
+        });
 
-      setIsLoading(false);
+        setIsLoading(false);
+      }
     } catch (error) {}
-  }, [connection]);
+  }, [connection, user]);
 
   useEffect(() => {
-    getnotificationHistory();
-  }, [user]);
+    getNotificationHistory();
+  }, [getNotificationHistory, user]);
 
   console.log('Notification History List', notificationList);
   console.log('Notification History List 2', notificationList[0]?.notification);
@@ -97,8 +98,9 @@ export const NotificationScreen = () => {
   const getDate = (date: string) => {
     const d = new Date();
     const today = d.toISOString().split('T')[0];
-    const yesterday =
-      new Date(d.setDate(d.getDate() - 1)).toISOString().split('T')[0]
+    const yesterday = new Date(d.setDate(d.getDate() - 1))
+      .toISOString()
+      .split('T')[0];
 
     if (today === date) {
       return 'Today';
