@@ -42,7 +42,7 @@ export const ServiceFilterScreen = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [categoryData, setCategoryData] = useState<Array<Object>>();
   const [subCategoryData, setSubCategoryData] = useState(null);
-  const [categorySelect, setCategorySelect] = useState<boolean>(false);
+  const [isAllCheck, setIsAllCheck] = useState<boolean>(false);
   const [locationSelect, setLocationSelect] = useState<boolean>(true);
   const [mainCategory, setMainCategory] = useState<any>('43'); // set default main category as Technicians
   const [subCategory, setSubCategory] = useState<any>();
@@ -75,23 +75,19 @@ export const ServiceFilterScreen = () => {
 
   // Reading stored value from async storage
   const getData = async () => {
-    try {
-      const main = await AsyncStorage.getItem('mainCategory');
-      const sub = await AsyncStorage.getItem('subCategory');
-      const area = await AsyncStorage.getItem('location');
-      // console.log('get location=======-----', area);
-      if (main != null) {
-        setMainCategory(main);
-      }
-      if (sub != null) {
-        setSubCategory(sub);
-      }
-      if (area != null && area !== 'All island') {
-        setLocation(area);
-        setLocationSelect(false);
-      }
-    } catch (e) {
-      // error reading value
+    const main = await AsyncStorage.getItem('mainCategory');
+    const sub = await AsyncStorage.getItem('subCategory');
+    const area = await AsyncStorage.getItem('location');
+    // console.log('get location=======-----', area);
+    if (main != null) {
+      setMainCategory(main);
+    }
+    if (sub != null) {
+      setSubCategory(sub);
+    }
+    if (area != null && area !== 'All island') {
+      setLocation(area);
+      setLocationSelect(false);
     }
   };
 
@@ -104,26 +100,18 @@ export const ServiceFilterScreen = () => {
 
   // Storing string value to async storage
   const storeData = async () => {
-    try {
-      await AsyncStorage.setItem('mainCategory', mainCategory);
-      await AsyncStorage.setItem('subCategory', subCategory);
-      locationSelect
-        ? await AsyncStorage.setItem('location', 'All island')
-        : await AsyncStorage.setItem('location', location);
-    } catch (e) {
-      // saving error
-    }
+    await AsyncStorage.setItem('mainCategory', mainCategory);
+    await AsyncStorage.setItem('subCategory', subCategory);
+    locationSelect
+      ? await AsyncStorage.setItem('location', 'All island')
+      : await AsyncStorage.setItem('location', location);
   };
 
   // Remove stored data from async storage
-  const removeValue = async () => {
-    try {
-      await AsyncStorage.removeItem('location');
-      await AsyncStorage.removeItem('mainCategory');
-      await AsyncStorage.removeItem('subCategory');
-    } catch (e) {
-      // remove error
-    }
+  const removeStoreData = async () => {
+    await AsyncStorage.removeItem('location');
+    await AsyncStorage.removeItem('mainCategory');
+    await AsyncStorage.removeItem('subCategory');
   };
 
   // Main category items render method
@@ -186,8 +174,9 @@ export const ServiceFilterScreen = () => {
   // set screen loading animation
   if (isLoading) {
     return (
-      <View className="flex-1 justify-center bg-primaryWhite">
-        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
+      <View className="items-center justify-center flex-1 bg-white">
+        <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
+        <Text className="mt-2 text-primaryBlue">Loading...</Text>
       </View>
     );
   } else {
@@ -259,29 +248,25 @@ export const ServiceFilterScreen = () => {
           <TouchableOpacity
             className="mt-2 items-start"
             onPress={() => {
-              categorySelect
-                ? setCategorySelect(false)
-                : setCategorySelect(true);
+              isAllCheck ? setIsAllCheck(false) : setIsAllCheck(true);
             }}>
             <View className="flex-row items-center">
               <Text className={'mr-4 text-lg font-normal text-primaryBlack'}>
                 {t('All categories')}
               </Text>
               <CheckBox
-                checked={categorySelect}
+                checked={isAllCheck}
                 containerStyle={styles.checkboxContainer}
                 checkedColor={Colors.SecondaryBlue}
                 onPress={() =>
-                  categorySelect
-                    ? setCategorySelect(false)
-                    : setCategorySelect(true)
+                  isAllCheck ? setIsAllCheck(false) : setIsAllCheck(true)
                 }
               />
             </View>
           </TouchableOpacity>
 
           {/* Category filter section */}
-          {!categorySelect ? (
+          {!isAllCheck ? (
             <View className="flex-row">
               {/* Left side main service category list */}
               <View className="basis-2/6 py-1 bg-white justify-items-center">
@@ -316,7 +301,6 @@ export const ServiceFilterScreen = () => {
                   horizontal={false}
                   scrollEnabled={false}
                   data={subCategoryData} // use data set from DB
-                  keyExtractor={(item: any) => item.sub_category_id}
                   renderItem={_renderSubCategories}
                 />
               </View>
@@ -336,10 +320,10 @@ export const ServiceFilterScreen = () => {
               title={t('Reset All')}
               secondary
               onPress={() => {
-                removeValue();
+                removeStoreData();
                 setSubCategory('All');
                 setMainCategory('43');
-                setCategorySelect(false);
+                setIsAllCheck(false);
                 setLocationSelect(true);
               }}
             />
@@ -351,8 +335,11 @@ export const ServiceFilterScreen = () => {
               secondary
               onPress={() => {
                 form.submit();
-                storeData();
-                navigation.navigate('Explore', {searchText: ''});
+                isAllCheck
+                  ? (removeStoreData(),
+                    navigation.navigate('Explore', {searchText: 'All'}))
+                  : (storeData(),
+                    navigation.navigate('Explore', {searchText: null}));
               }}
             />
           </View>
