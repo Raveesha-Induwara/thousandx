@@ -36,18 +36,22 @@ export const SignUpScreen: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const connection = useConnection();
   const phoneInput = useRef<PhoneInput>(null);
-  const [value, setValue] = useState<string>();
+  const [value, setValue] = useState<string>('');
   const [errorMsg, setErrorMsg] = useState<string>();
   const [validInput, setValidInput] = useState<boolean>(true);
+  const [validPhone, setValidPhone] = useState<string>();
 
   const submit = useCallback(
-    async (phone: any) => {
+    async (values: any) => {
       setLoading(true);
       try {
-        await connection.post('auth/signup/client/create-otp', {phone: phone});
+        await connection.post('auth/signup/client/create-otp', {
+          phone: validPhone,
+        });
         navigation.navigate('Verification', {
-          phone: phone,
+          phone: validPhone,
           mode: 'signup',
+          ...values,
         });
       } catch (e: any) {
         if (setValidationErrors(form, e)) {
@@ -60,11 +64,11 @@ export const SignUpScreen: React.FC = () => {
         setLoading(false);
       }
     },
-    [connection, form, navigation],
+    [connection, form, navigation, validPhone],
   );
 
   const phoneValidator = async () => {
-    if (value !== undefined) {
+    if (value !== '') {
       const checkValid = phoneInput.current?.isValidNumber(value);
       if (checkValid) {
         setValidInput(false);
@@ -75,7 +79,7 @@ export const SignUpScreen: React.FC = () => {
         const countryCode = await phoneInput.current?.getCallingCode();
         const formattedCountryCode = `+${countryCode}`;
         const finalValue = formattedCountryCode + phoneNo;
-        submit(finalValue);
+        setValidPhone(finalValue);
       } else {
         setValidInput(true);
         setErrorMsg('Invalid phone number');
@@ -91,7 +95,7 @@ export const SignUpScreen: React.FC = () => {
         showsVerticalScrollIndicator={false}
         style={{
           marginHorizontal: RPW(6),
-          marginTop: RPH(10),
+          marginTop: RPH(6),
         }}>
         <View className="my-8 items-center">
           <Text className="text-2xl font-semibold text-primaryBlack">
@@ -110,10 +114,41 @@ export const SignUpScreen: React.FC = () => {
           />
         </View>
 
-        {/* phone input */}
         <View>
+          <View className="content-center">
+            <Form form={form} onFinish={submit}>
+              <Form.Items
+                schema={[
+                  {
+                    id: 'firstName',
+                    type: 'string',
+                    name: t('First Name'),
+                    props: {placeholder: t('First Name')},
+                    options: {
+                      rules: [
+                        {required: true, message: t('First Name is required')},
+                      ],
+                    },
+                  },
+                  {
+                    id: 'lastName',
+                    type: 'string',
+                    name: t('Last Name'),
+                    props: {placeholder: t('Last Name')},
+                    options: {
+                      rules: [
+                        {required: true, message: t('Last Name is required')},
+                      ],
+                    },
+                  },
+                ]}
+              />
+            </Form>
+          </View>
+
+          {/* phone input */}
           <View>
-            <Text className="mb-1">Phone Number</Text>
+            <Text className="mb-1 font-medium">Phone Number</Text>
           </View>
           <PhoneInput
             ref={phoneInput}
@@ -131,7 +166,7 @@ export const SignUpScreen: React.FC = () => {
           {/* Display error msg */}
           {validInput && (
             <View className="mt-1">
-              <Text className="text-red-600">{errorMsg}</Text>
+              <Text className="text-red-500 text-sm">{errorMsg}</Text>
             </View>
           )}
         </View>
@@ -146,6 +181,7 @@ export const SignUpScreen: React.FC = () => {
           onPress={() => {
             Keyboard.dismiss();
             phoneValidator();
+            form.submit();
           }}
         />
       </View>
@@ -155,19 +191,21 @@ export const SignUpScreen: React.FC = () => {
 
 const styles = StyleSheet.create({
   imageStyle: {
-    height: RPH(30),
+    height: RPH(25),
     resizeMode: 'contain',
   },
   container: {
     width: 'auto',
     height: 55,
-    borderWidth: 2,
-    borderColor: Colors.SecondaryGrey,
-    borderRadius: 5,
+    borderWidth: 2.5,
+    borderColor: '#9ca3af',
+    borderRadius: 6,
+    backgroundColor: Colors.PrimaryWhite,
   },
   textContainer: {
     paddingVertical: -5,
     paddingHorizontal: 0,
+    backgroundColor: Colors.PrimaryWhite,
   },
   textStyle: {
     fontSize: 18,

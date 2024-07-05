@@ -24,12 +24,17 @@ export type RootStackParamList = {
   Welcome: undefined;
   SignUp: undefined;
   SignIn: undefined;
-  Verification: {phone: string; mode: 'login' | 'signup'};
+  Verification: {
+    phone: string;
+    mode: 'login' | 'signup';
+    firstName?: any;
+    lastName?: any;
+  };
   RecoverAccount: undefined;
   EmailVerification: {mail: string};
   ResetMobile: undefined;
 
-  SelectArea: undefined;
+  SelectArea: {firstName: string; lastName: string};
   Service_Filter: undefined;
   Setting: undefined;
   AddressFormScreen: undefined;
