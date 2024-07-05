@@ -132,7 +132,7 @@ export const SignInScreen = () => {
           {/* Display error msg */}
           {validInput && (
             <View className="mt-1">
-              <Text className="text-red-600">{errorMsg}</Text>
+              <Text className="text-red-500 text-sm">{errorMsg}</Text>
             </View>
           )}
         </View>
@@ -171,13 +171,15 @@ const styles = StyleSheet.create({
   container: {
     width: 'auto',
     height: 55,
-    borderWidth: 2,
-    borderColor: Colors.SecondaryGrey,
-    borderRadius: 5,
+    borderWidth: 2.5,
+    borderColor: '#9ca3af',
+    borderRadius: 6,
+    backgroundColor: Colors.PrimaryWhite,
   },
   textContainer: {
     paddingVertical: -5,
     paddingHorizontal: 0,
+    backgroundColor: Colors.PrimaryWhite,
   },
   textStyle: {
     fontSize: 18,

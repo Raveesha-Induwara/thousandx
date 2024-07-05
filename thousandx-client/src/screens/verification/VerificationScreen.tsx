@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import {
   Dimensions,
   SafeAreaView,
@@ -13,11 +13,11 @@ import {useTranslation} from 'react-i18next';
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import Form from '../../components/form';
-import {useConnection, useUser} from '@sezenta/react-native-connection';
+import {useConnection} from '@sezenta/react-native-connection';
 import {setValidationErrors} from '../../common/Utils.ts';
-import messaging from '@react-native-firebase/messaging';
-import firestore from '@react-native-firebase/firestore';
-import auth from '@react-native-firebase/auth';
+// import messaging from '@react-native-firebase/messaging';
+// import firestore from '@react-native-firebase/firestore';
+// import auth from '@react-native-firebase/auth';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -32,9 +32,8 @@ const RPH = (percentage: number) => {
 };
 
 export const VerificationScreen: Screen<'Verification'> = ({route}) => {
-  const {phone, mode} = route.params;
+  const {phone, mode, firstName, lastName} = route.params;
   const navigation = useNav();
-  const user = useUser();
   const {t} = useTranslation();
   const [form] = Form.useForm();
   const [resendClicked, setResendClicked] = useState<boolean>(false);
@@ -50,10 +49,9 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
           otp: values.otp,
         });
         const {tokens} = resp.data;
-        
         await connection.login(tokens.accessToken, tokens.refreshToken);
         if (mode === 'signup') {
-          navigation.navigate('SelectArea');
+          navigation.navigate('SelectArea', {firstName, lastName});
         } else {
           navigation.navigate('Tab');
         }
@@ -65,7 +63,7 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
         setLoading(false);
       }
     },
-    [connection, form, mode, navigation, phone],
+    [connection, firstName, form, lastName, mode, navigation, phone],
   );
 
   //Requests the user's permission to receive notifications

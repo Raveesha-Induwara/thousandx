@@ -30,7 +30,8 @@ const RPH = (percentage: number) => {
   return (percentage / 100) * screenHeight;
 };
 
-export const SelectAreaScreen: Screen<'SelectArea'> = () => {
+export const SelectAreaScreen: Screen<'SelectArea'> = ({route}) => {
+  const {firstName, lastName} = route.params;
   const navigation = useNav();
   const {t} = useTranslation();
   const user = useUser();
@@ -43,21 +44,25 @@ export const SelectAreaScreen: Screen<'SelectArea'> = () => {
     async (values: any) => {
       setLoading(true);
       try {
-        const res = connection.patch(`client/${user.phone}`, {
-          district: values.district,
-          homeTown: values.city,
-        });
-        res.then(response => {
-          console.log(response.data);
-          navigation.navigate('Tab');
-        });
+        if (user) {
+          const res = connection.patch(`client/${user.phone}`, {
+            firstName: firstName,
+            lastName: lastName,
+            district: values.district,
+            homeTown: values.city,
+          });
+          res.then(response => {
+            console.log(response.data);
+            navigation.navigate('Tab');
+          });
+        }
       } catch (e) {
         console.log('Error ', e);
       } finally {
         setLoading(false);
       }
     },
-    [connection, navigation, user.phone],
+    [connection, firstName, lastName, navigation, user],
   );
 
   // Back handler function
