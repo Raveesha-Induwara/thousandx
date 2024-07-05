@@ -86,11 +86,14 @@ export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
       // Alert user if submission fails
       Alert.alert('Error', 'Failed to submit rating and comment');
       console.error('Error:', error);
+      return;
     } finally {
       // Set loading to false and reset rating and comment fields
       setLoading(false);
       setRating(0);
       setComment('');
+      const message = `You have received a new review from ${user.firstName} ${user.lastName}`;
+      sendNotification(message);
     }
   }, [
     route.params.taskerId,
@@ -101,6 +104,29 @@ export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
     connection,
     navigation,
   ]);
+
+  //send notification function
+  const sendNotification = async (message: string) => {
+    try {
+      const res3 = await connection.get(
+        `notification/fcm-token/${route.params.taskerId}`,
+      );
+      const token = res3.data[0].tokens;
+      const res1 = await connection.post('notification/send/', {
+        token,
+        message,
+      });
+      const res2 = await connection.post(
+        'notification/notification-tasker/',
+        JSON.stringify({
+          taskerID: route.params.taskerId,
+          notification: message,
+        }),
+      );
+    } catch (e) {
+      console.log('Error ', e);
+    }
+  };
 
   return (
     <View className="items-center justify-center flex-1 bg-primaryWhite">

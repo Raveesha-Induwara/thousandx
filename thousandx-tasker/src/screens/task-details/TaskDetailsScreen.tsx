@@ -16,7 +16,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import {Colors} from '../../utils/Colors';
 import {useFocusEffect} from '@react-navigation/native';
-import {useConnection} from '@sezenta/react-native-connection';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {Button} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
 import {useMasterData} from '../../common/MasterData';
@@ -83,6 +83,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
   const {t} = useTranslation();
   const navigation = useNav();
   const connection = useConnection();
+  const user = useUser();
   const {getMasterDataValue} = useMasterData();
   const [task, setTask] = useState<any>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -128,28 +129,21 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
       navigation.goBack();
     } catch (e) {
       Alert.alert('Try again', 'something went wrong');
+      return;
     } finally {
       setLoading(false);
+      const msg =
+        user.firstName +
+        ' ' +
+        user.lastName +
+        ' ' +
+        'has accepted your booking on' +
+        ' ' +
+        task.scheduledDate;
+      sendNotification(msg);
     }
   };
 
-  //mark as completed function
-  // const markAsCompleted = async () => {
-  //   try {
-  //     const updatedTask = await connection.patch(
-  //       `bookings/update/${route.params.taskId}`,
-  //       JSON.stringify({
-  //         status: 'completed',
-  //       }),
-  //     );
-  //     setTask(updatedTask.data);
-  //     setLoading(false);
-  //     Alert.alert('Completed', 'booking marked as completed successfully');
-  //     navigation.goBack();
-  //   } catch (e) {
-  //     Alert.alert('Try again', 'booking completion failed');
-  //   }
-  // };
 
   //cancell booking function
   const cancelTask = async () => {
@@ -162,11 +156,25 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
         }),
       );
       Alert.alert('Success', 'booking cancelled successfully');
-      navigation.goBack();
+      //navigation.goBack();
     } catch (e) {
       Alert.alert('Failed', 'booking cancellation failed');
+      return;
     } finally {
       setCancellLoading(false);
+      const msg =
+        'Your booking with' +
+        ' ' +
+        user.firstName +
+        ' ' +
+        user.lastName +
+        ' ' +
+        'on' +
+        ' ' +
+        task.scheduledDate +
+        ' ' +
+        'has been canceled.';
+      sendNotification(msg);
     }
   };
 
@@ -183,24 +191,30 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
         text: t('Yes'),
         onPress: () => {
           cancelTask();
-          navigation.goBack();
         },
       },
     ]);
   };
 
-  // const sendAcceptedNotification = async () => {
-  //   const token =
-  //     'd1sktS41Q_GmmJzb9LpCak:APA91bHDlqaydUPxkioYutkv0j0Al_TasXeL-CRLZRZZIQeXugQj_3_9K3HO0tCCpUimGJ9BhqY8ZfoPU5KYvAwIpW76KAM2vocrFqn6z__hgDa0vWpZ9L9A_gc17AkNtJUMQlFMAxYr';
-  //   const message ='Your booking has been accepted by '+ user.firstName+' '+user.lastName;
-  //   try {
-  //     const res = await connection.post('notification/send/', {token, message});
-  //     console.log('Successfully posted ');
-  //     console.log('Notification sent', res);
-  //   } catch (e) {
-  //     console.log('Error ', e);
-  //   }
-  // };
+  //send notification function
+  const sendNotification = async (message: string) => {
+    try {
+      const res3 = await connection.get(
+        `notification/fcm-token/${task.clientID?._id}`,
+      );
+      const token = res3.data[0].tokens;
+      const res1 = await connection.post('notification/send/', {
+        token,
+        message,
+      });
+      const res2 = await connection.post(
+        'notification/notification-client/',
+        JSON.stringify({clientID: task.clientID?._id, notification: message}),
+      );
+    } catch (e) {
+      console.log('Error ', e);
+    }
+  };
 
   //loading view when data set loading
   if (isLoading) {
@@ -416,11 +430,13 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                             bookingStatus: task.status,
                             booking_id: task._id,
                             quotation_id: task.quotation_id._id,
+                            client_id: task.clientID._id,
                           });
                         } else {
                           navigation.navigate('QuotationFormScreen', {
                             bookingStatus: task.status,
                             booking_id: task._id,
+                            client_id: task.clientID._id,
                           });
                         }
                       }}

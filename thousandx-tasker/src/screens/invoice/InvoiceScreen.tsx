@@ -3,7 +3,7 @@ import {Screen, useNav} from '../../navigation/RootNavigation';
 import {Button, Text} from '../../components/rneui';
 import {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import {useConnection} from '@sezenta/react-native-connection';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {Colors} from '../../utils/Colors';
 
 interface Invoice {
@@ -73,6 +73,7 @@ const InvoiceScreen: Screen<'Invoice'> = ({route}) => {
   const {t} = useTranslation();
   const connection = useConnection();
   const navigation = useNav();
+  const user = useUser();
 
   //Fetch Invoice Data
   useEffect(() => {
@@ -103,6 +104,38 @@ const InvoiceScreen: Screen<'Invoice'> = ({route}) => {
       navigation.navigate('Tab');
     } catch (e) {
       Alert.alert('Try again', 'booking completion failed');
+      return;
+    } finally {
+      const msg =
+        user.firstName +
+        ' ' +
+        user.lastName +
+        ' ' +
+        'has marked booking as completed';
+      sendNotification(msg);
+    }
+  };
+
+  //send notification function
+  const sendNotification = async (message: string) => {
+    try {
+      const res3 = await connection.get(
+        `notification/fcm-token/${invoice?.client_id?._id}`,
+      );
+      const token = res3.data[0].tokens;
+      const res1 = await connection.post('notification/send/', {
+        token,
+        message,
+      });
+      const res2 = await connection.post(
+        'notification/notification-client/',
+        JSON.stringify({
+          clientID: invoice?.client_id?._id,
+          notification: message,
+        }),
+      );
+    } catch (e) {
+      console.log('Error ', e);
     }
   };
 

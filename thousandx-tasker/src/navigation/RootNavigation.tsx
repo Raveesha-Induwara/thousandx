@@ -14,6 +14,7 @@ export type RootStackParamList = {
     booking_id: string;
     quotation_id?: string;
     bookingStatus: string;
+    client_id: string;
   };
   ChatScreen: {phone: string; name: string; imageUrl: string};
   ChatList: {phone: string};

@@ -432,6 +432,8 @@ export const CompletedBookingDetailsScreen: Screen<
                         }
                         navigation.navigate('Quotation', {
                           quotation_id: booking.quotation_id._id,
+                          tasker_id: booking.taskerID._id,
+                          bookingStatus: booking.status,
                         });
                       }}
                       size="sm"
