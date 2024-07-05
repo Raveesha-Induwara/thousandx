@@ -19,6 +19,7 @@ import {
   Tasker,
   TaskerDocument,
 } from "../db-module/schemas/tasker-user.schema";
+import { HttpService } from "@nestjs/axios";
 
 @Injectable()
 export class AuthTaskerService {
@@ -27,6 +28,7 @@ export class AuthTaskerService {
     @InjectModel(Tasker.name)
     private taskerUserModel: Model<TaskerDocument>,
     @InjectModel(Otp.name) private otpModel: Model<OtpDocument>,
+    private readonly httpService: HttpService,
   ) {}
 
   async createLoginOtp(
@@ -54,6 +56,9 @@ export class AuthTaskerService {
       otpType: OtpType.Login,
     };
     await this.otpModel.create(otp);
+    this.httpService.axiosRef.get(
+      `https://app.notify.lk/api/v1/send?user_id=${process.env.NOTIFY_USER_ID}&api_key=${process.env.NOTIFY_API_KEY}&sender_id=${process.env.NOTIFY_SENDER_ID}&to=${request.phone}&message= Your OTP for verification on 1000X Tasker is: ${otp.otp}`,
+    );
     return { status: "Success", message: "OTP sent successfully" };
   }
 
@@ -78,6 +83,9 @@ export class AuthTaskerService {
       otpType: OtpType.Signup,
     };
     await this.otpModel.create(otp);
+    this.httpService.axiosRef.get(
+      `https://app.notify.lk/api/v1/send?user_id=${process.env.NOTIFY_USER_ID}&api_key=${process.env.NOTIFY_API_KEY}&sender_id=${process.env.NOTIFY_SENDER_ID}&to=${request.phone}&message= Your OTP for verification on 1000X Tasker is: ${otp.otp}`,
+    );
     return { status: "Success", message: "OTP sent successfully" };
   }
 
@@ -154,7 +162,7 @@ export class AuthTaskerService {
       status: ActiveStatus.Active,
       noOfReviews: 0,
       averageRate: 0,
-      completeJobs: 0
+      completeJobs: 0,
     };
 
     await this.taskerUserModel.create(newUser);

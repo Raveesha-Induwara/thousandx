@@ -21,6 +21,7 @@ import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useFocusEffect} from '@react-navigation/native';
 import {useMasterData} from '../../common/MasterData';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {useTranslation} from 'react-i18next';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -33,6 +34,7 @@ const RPW = (percentage: number) => {
 export const ExploreScreen: Screen<'Explore'> = ({route}) => {
   const navigation = useNav();
   const user = useUser();
+  const {t} = useTranslation();
   const connection = useConnection();
   const {getMasterDataValue} = useMasterData();
   const [isLoading, setLoading] = useState(true);
@@ -40,17 +42,11 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
   const [mainCategory, setMainCategory] = useState<any>(
     route.params.searchText,
   );
-  const [subCategory, setSubCategory] = useState<any>();
-  const [location, setLocation] = useState<any>('All island');
   const [searchText, setSearchText] = useState<any>(route.params.searchText);
-  const searchKeyWords: Array<string> = [
-    location !== 'All island' ? getMasterDataValue(location) : 'All island',
-    getMasterDataValue(mainCategory),
-    subCategory,
-  ];
+  const [searchKeyWords, setKeyWords] = useState<Array<string>>([]);
 
   const searchIcon =
-    searchText === '' ? (
+    searchText === null ? (
       <AntDesign name="search1" size={20} color={Colors.PrimaryBlack} />
     ) : (
       <FontAwesome name="search" size={20} color={Colors.SecondaryBlue} />
@@ -64,42 +60,52 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
 
   // Reading stored values from async storage
   const getData = async () => {
-    try {
-      if (searchText === '') {
-        const main = await AsyncStorage.getItem('mainCategory');
-        const sub = await AsyncStorage.getItem('subCategory');
-        const area = await AsyncStorage.getItem('location');
-        main !== null ? setMainCategory(main) : setMainCategory('All');
-        sub !== null ? setSubCategory(sub) : setSubCategory('All');
-        area !== null ? setLocation(area) : setLocation('All island');
-        // console.log('get area -----------', area);
-      }
-    } catch (e) {
-      // error reading value
-    }
+    const keyWords: Array<string> = [];
+    const main = await AsyncStorage.getItem('mainCategory');
+    const sub = await AsyncStorage.getItem('subCategory');
+    const area = await AsyncStorage.getItem('location');
+    main !== null
+      ? (setMainCategory(main), keyWords.push(getMasterDataValue(main)))
+      : (setMainCategory('All'), keyWords.push('All Categories'));
+    sub !== null && keyWords.push(sub);
+    area !== 'All island' &&
+      area !== null &&
+      keyWords.push(getMasterDataValue(area));
+    setKeyWords(keyWords);
   };
 
   // Get service providers profile data from DB
-  const fetchDataFromDB = useCallback(() => {
+  const fetchDataFromDB = useCallback(async () => {
+    const area = await AsyncStorage.getItem('location');
     try {
-      const res = connection.get(`tasker/filter/${mainCategory}/${location}`);
-      res.then(response => {
-        setTaskerData(response.data);
-        setLoading(false);
-      });
+      if (mainCategory !== '' && mainCategory !== null) {
+        const res = connection.get(`tasker/filter/${mainCategory}/${area}`);
+        res.then(response => {
+          setTaskerData(response.data);
+        });
+      }
     } catch (e) {
       console.log('Error ', e);
+    } finally {
+      setTimeout(() => {
+        setLoading(false);
+      }, 500);
     }
-  }, [connection, location, mainCategory]);
+  }, [connection, mainCategory]);
 
-  // Fetch data
+  // Fetch data from DB
   useFocusEffect(
     useCallback(() => {
       setLoading(true);
-      getData();
+      if (route.params.searchText === null) {
+        setSearchText(null);
+        getData();
+      } else {
+        AsyncStorage.setItem('location', 'All island');
+      }
       fetchDataFromDB();
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [fetchDataFromDB]),
+    }, [fetchDataFromDB, route.params.searchText]),
   );
 
   return (
@@ -146,7 +152,6 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
               <TouchableOpacity
                 onPress={() => {
                   navigation.navigate('Service_Filter');
-                  setSearchText('');
                 }}>
                 <FontAwesome6
                   name="sliders"
@@ -160,8 +165,9 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
           {/* Conditional rendering for filter result render */}
           <View>
             {isLoading ? (
-              <View className="h-screen justify-center">
-                <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
+              <View className="h-96 items-center justify-end bg-white">
+                <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
+                <Text className="mt-2 text-primaryBlue">Loading...</Text>
               </View>
             ) : (
               <View>
@@ -170,21 +176,21 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
                   className="my-3 flex-1"
                   horizontal={true}
                   showsHorizontalScrollIndicator={false}>
-                  {searchKeyWords.map((item: any) =>
-                    searchText === '' &&
-                    item !== 'All' &&
-                    item !== 'All island' ? (
-                      <View className="mr-3 px-4 py-2 bg-secondaryBlue rounded-xl">
+                  {searchKeyWords.map((item: any, index: number) =>
+                    searchText === null ? (
+                      <View
+                        className="mr-3 px-4 py-2 bg-secondaryBlue rounded-xl"
+                        key={index}>
                         <Text className="text-primaryWhite">{item}</Text>
                       </View>
                     ) : (
-                      <View />
+                      <View key={index} />
                     ),
                   )}
                 </ScrollView>
 
                 <View>
-                  {searchText !== '' ? (
+                  {searchText !== null ? (
                     <View className="flex-row mb-5 justify-between items-center">
                       <Text className="text-primaryBlack font-normal text-base">
                         Result for{' '}
@@ -203,15 +209,15 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
 
                 <ScrollView showsVerticalScrollIndicator={false}>
                   {taskerData.length !== 0 ? (
-                    taskerData.map((item: any) => (
-                      <View className="my-2">
+                    taskerData.map((item: any, index: number) => (
+                      <View className="my-2" key={index}>
                         <ServiceCard item={item} />
                       </View>
                     ))
                   ) : (
-                    <View className="h-80 justify-center">
+                    <View className="h-80 justify-end">
                       <Text className="text-base text-primaryGrey self-center">
-                        No available service providers
+                        {t('No available service providers')}
                       </Text>
                     </View>
                   )}

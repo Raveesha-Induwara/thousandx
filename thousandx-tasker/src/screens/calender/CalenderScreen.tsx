@@ -136,7 +136,7 @@ export const CalenderScreen = () => {
         {/* Calendar component */}
         <Calendar
           //style={{marginHorizontal: RPW(2)}}
-          onDayPress={day => {
+          onDayPress={(day: any) => {
             setSelectedDate(day.dateString);
           }}
           markedDates={{
@@ -148,7 +148,7 @@ export const CalenderScreen = () => {
             ...dates,
           }}
           markingType="custom"
-          renderArrow={direction =>
+          renderArrow={(direction: string) =>
             direction === 'right' ? (
               <Arrow
                 name="keyboard-arrow-right"

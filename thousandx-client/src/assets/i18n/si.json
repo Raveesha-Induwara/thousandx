@@ -100,6 +100,7 @@
     "Confirm": "තහවුරු කරන්න",
     "Skip": "ඊළඟ පිටුව",
     "Cash Payment": "මුදල් ගෙවීම",
+    "Credit card/Debit card": "කාඩ්පත් ගෙවීම",
     "Done": "ඇණවුම සාර්ථකයි",
     "Bookings": "සේවාවන්",
     "Booking Details": "සේවා විස්තර",
@@ -134,15 +135,17 @@
     "Name": "නම",
     "Invoice Items": "ඉන්වොයිස් අයිතම",
     "Total": "මුළු මුදල",
-    "Booking ID": "Booking ID",
+    "Booking ID": "ඇණවුම් අංකය",
     "Task description is required": "කාර්යය විස්තරය අවශ්ය වේ",
     "Leave a comment:": "අදහස් දක්වන්න:",
     "Rate the service:": "සේවාවේ ගුණාත්මක භාවය:",
     "Submit ": "යොමු කරන්න",
     "Rate the Service": "සේවාවේ ගුණාත්මක භාවය",
     "Type the comment": "සේවාව සම්බන්දව අදහස්",
-    "Sorry": "Sorry",
-    "invoice not sent yet": "invoice not sent yet",
-    "Tell people about your service provider": "Tell people about your service provider"
+    "Sorry": "සමාවන්න",
+    "invoice not sent yet": "තවමත් කුවිතාන්සියක් යවා නැත",
+    "Tell people about your service provider": "ඔබේ සේවා සපයන්නා පිළිබඳ අදහස ගනුදෙනුකරුවන්ට කියන්න",
+    "The highlighted dates indicate that another client has already made a reservation.": "උද්දීපනය කරන ලද දිනයන් පෙන්නුම් කරන්නේ වෙනත් සේවාදායකයෙකු දැනටමත් වෙන් කරවාගෙන ඇති බවයි.",
+    "No available service providers": "සේවා සපයන්නන් නොමැත"
   }
 }
