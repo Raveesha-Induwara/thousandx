@@ -1,10 +1,11 @@
 import {ActivityIndicator, Alert, ScrollView, View} from 'react-native';
 import {Screen} from '../../navigation/RootNavigation';
-import {Text} from '../../components/rneui';
+import {Button, Text} from '../../components/rneui';
 import {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import {useConnection} from '@sezenta/react-native-connection';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {Colors} from '../../utils/Colors';
+import {useStripe} from '@stripe/stripe-react-native';
 
 interface Invoice {
   _id: string;
@@ -72,6 +73,8 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
   const [loading, setLoading] = useState<boolean>(true);
   const {t} = useTranslation();
   const connection = useConnection();
+  const {initPaymentSheet, presentPaymentSheet} = useStripe();
+  const user = useUser();
 
   //Fetch Invoice Data
   useEffect(() => {
@@ -89,21 +92,52 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
     fetchInvoice();
   }, [connection, route.params.invoice_id, t]);
 
-  //mark as completed function
-  // const markAsCompleted = async () => {
-  //   try {
-  //     await connection.patch(
-  //       `bookings/update/${invoice?.booking_id?._id}`,
-  //       JSON.stringify({
-  //         status: 'completed',
-  //       }),
-  //     );
-  //     Alert.alert('Completed', 'booking marked as completed successfully');
-  //     navigation.navigate('Tab');
-  //   } catch (e) {
-  //     Alert.alert('Try again', 'booking completion failed');
-  //   }
-  // };
+  //payment function
+
+  const onCheckout = async () => {
+    const totalAmount = invoice?.TotalPrice || 0;
+    //Create a payment intent
+    const response = await connection.post('/payments', {
+      amount: Math.floor(totalAmount * 100), // represented in the lowest denominator of the currency
+    });
+    console.log(response.data);
+
+    //Initialize the payment sheet
+    const initResponse = await initPaymentSheet({
+      merchantDisplayName: 'notJust.dev',
+      paymentIntentClientSecret: response.data.paymentIntent,
+    });
+
+    if (initResponse.error) {
+      console.log(initResponse.error);
+      return;
+    } else {
+      console.log('successful init');
+    }
+
+    // Present the payment sheet
+    const paymentResponse = await presentPaymentSheet();
+
+    if (paymentResponse.error) {
+      console.log('payment response error', paymentResponse.error.message);
+    } else {
+      console.log('Payment sheet presented successfully');
+    }
+
+    // Send payment details to database
+    try {
+      const res1 = await connection.post(
+        'payments/new-payment/',
+        JSON.stringify({
+          clientID: user._id,
+          taskerID: '206fee20-3d30-4c0f-9d5c-df8cd4b2ab02',
+          amount: Math.floor(totalAmount * 100),
+        }),
+      );
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   // Render loading indicator if data is loading, otherwise render profile details
   if (loading) {
@@ -258,15 +292,16 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
           </View>
         </View>
       </ScrollView>
-      {/* <View className="mb-4">
+      <View className="mb-4">
         <Button
-          title={t('Complete Booking')}
+          title={t('Proceed to Payment')}
           className="mt-5"
+          secondary
           onPress={() => {
-            markAsCompleted();
+            onCheckout();
           }}
         />
-      </View> */}
+      </View>
     </View>
   );
 };
