@@ -10615,25 +10615,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-timeline-flatlist@npm:^0.8.0":
-  version: 0.8.0
-  resolution: "react-native-timeline-flatlist@npm:0.8.0"
-  peerDependencies:
-    react-native: ">= 0.58.2"
-  checksum: e29cc18f86cdf14a7f8e0433123557bf57d5545cf2ac1a8ec6a0bc802de6a6d19b538287f0d3a71b317d982b3d0818c79f25a8bb58238a4d8f22859d05dc15ae
-  languageName: node
-  linkType: hard
-
-"react-native-timer-picker@npm:^1.9.1":
-  version: 1.9.1
-  resolution: "react-native-timer-picker@npm:1.9.1"
-  peerDependencies:
-    react: ">=16.8.0"
-    react-native: ">=0.59.0"
-  checksum: f8b460fce442a0c1e7cc1fc1d33084a1b12f2063b4ebaa3406b4b31611c4f3e13df0caa3bf692f5412ee590074d1b80f9d29d52473330dfdf4cab2c6b90c1dca
-  languageName: node
-  linkType: hard
-
 "react-native-typing-animation@npm:0.1.7":
   version: 0.1.7
   resolution: "react-native-typing-animation@npm:0.1.7"
@@ -12140,8 +12121,6 @@ __metadata:
     react-native-step-indicator: "npm:^1.0.3"
     react-native-svg: "npm:^15.2.0"
     react-native-tab-view: "npm:^3.5.2"
-    react-native-timeline-flatlist: "npm:^0.8.0"
-    react-native-timer-picker: "npm:^1.9.1"
     react-native-vector-icons: "npm:^10.0.3"
     react-test-renderer: "npm:18.2.0"
     tailwindcss: "npm:3.2.2"

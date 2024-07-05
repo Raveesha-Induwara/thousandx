@@ -145,7 +145,7 @@
     "Sorry": "සමාවන්න",
     "invoice not sent yet": "තවමත් කුවිතාන්සියක් යවා නැත",
     "Tell people about your service provider": "ඔබේ සේවා සපයන්නා පිළිබඳ අදහස ගනුදෙනුකරුවන්ට කියන්න",
-    "The highlighted dates indicate that another client has already made a reservation.": "උද්දීපනය කරන ලද දිනයන් පෙන්නුම් කරන්නේ වෙනත් සේවාදායකයෙකු දැනටමත් වෙන් කරවාගෙන ඇති බවයි.",
+    "scheduled bookings on that date.": "එම දිනට නියමිත වෙන් කිරීම් ඇත.",
     "No available service providers": "සේවා සපයන්නන් නොමැත"
   }
 }

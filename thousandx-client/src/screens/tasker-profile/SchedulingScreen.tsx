@@ -19,6 +19,7 @@ import {useUser, useConnection} from '@sezenta/react-native-connection';
 import {useFocusEffect} from '@react-navigation/native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Arrow from 'react-native-vector-icons/MaterialIcons';
+import DateTimePicker from '@react-native-community/datetimepicker';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -42,7 +43,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
   const [loading, setLoading] = useState<boolean>(false);
   const [description, onChangeDescription] = useState<string>('');
   const [descriptionErrorMsg, setDescriptionErrorMsg] = useState<string>();
-  const [timeValue, onChangeTimeValue] = useState<string>('');
+  const [timeValue, onChangeTimeValue] = useState<string>('any time');
   const [selectedDate, setSelectedDate] = useState<string>(todayDate);
   const [tasksDates, setTasksDates] = useState<Array<any>>([]);
   const [dateErrorMsg, setDateErrorMsg] = useState<string>('');
@@ -51,6 +52,29 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
     initialAddress,
   );
   const [method, setMethod] = useState<string | undefined>(paymentMethod);
+
+  //time picker
+  const [date, setDate] = useState(new Date(1598051730000));
+  const [mode, setMode] = useState('date');
+  const [show, setShow] = useState(false);
+
+  const onChange = (event: any, selectedDate: any) => {
+    const currentDate = selectedDate;
+    setShow(false);
+    setDate(currentDate);
+    onChangeTimeValue(currentDate.toLocaleTimeString());
+  };
+  const showMode = (currentMode: any) => {
+    setShow(true);
+    setMode(currentMode);
+  };
+  const showDatepicker = () => {
+    showMode('date');
+  };
+
+  const showTimepicker = () => {
+    showMode('time');
+  };
 
   // Get all ongoing tasks dates of the tasker
   useEffect(() => {
@@ -201,11 +225,15 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
         </View>
 
         <View className="mb-8" style={{marginHorizontal: RPW(6)}}>
-          <Text className="mx-1 mt-5 text-sm font-normal text-primaryGrey">
-            {t(
-              'The highlighted dates indicate that another client has already made a reservation.',
-            )}
-          </Text>
+          <View className="flex-row items-center my-5">
+            <View className="w-5 h-5 rounded-full bg-secondaryBlue" />
+            <View className="ml-4">
+              <Text className="text-sm font-normal text-primaryGrey">
+                {t('scheduled bookings on that date.')}
+              </Text>
+            </View>
+          </View>
+
           {/* Select Date */}
           <View className="flex flex-row mt-8 space-x-2 ">
             <View className="items-center mt-1 basis-1/12">
@@ -237,11 +265,24 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
                 <Text className="text-base font-medium text-primaryBlack">
                   {t('Time')}
                 </Text>
-                <Input
-                  placeholder="Enter time"
-                  value={timeValue}
-                  onChangeText={onChangeTimeValue}
-                />
+                <TouchableOpacity onPress={showTimepicker}>
+                  <Input
+                    placeholder="Enter time"
+                    value={timeValue}
+                    onChangeText={onChangeTimeValue}
+                    disabled={true}
+                  />
+                </TouchableOpacity>
+                {show && (
+                  <DateTimePicker
+                    testID="dateTimePicker"
+                    value={date}
+                    mode={mode}
+                    display="spinner"
+                    is24Hour={false}
+                    onChange={onChange}
+                  />
+                )}
               </View>
             </View>
           </View>
@@ -267,7 +308,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
           </View>
 
           {/* Payment method */}
-          <View className="flex flex-row justify-between mt-8 ">
+          <View className="flex flex-row justify-between mt-8">
             <View className="flex flex-row space-x-2">
               <View className="pt-1 basis-1/12">
                 <Icon name="money-bill" size={18} />
@@ -284,7 +325,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
                   <Text className="text-primaryGrey">{method}</Text>
                 )}
               </View>
-              <View className=" basis-2/12 items-center">
+              <View className="items-center basis-2/12">
                 <TouchableOpacity
                   onPress={() => {
                     try {
@@ -304,7 +345,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
 
           {/* Address */}
           <View className="flex flex-row justify-between mt-8 ">
-            <View className="flex-1 flex-row space-x-2">
+            <View className="flex-row flex-1 space-x-2">
               <View className="pt-1 basis-1/12">
                 <Icon name="location-dot" size={18} />
               </View>
@@ -315,7 +356,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
                 </Text>
                 <Text className="text-primaryGrey ">{clientAddress}</Text>
               </View>
-              <View className="basis-2/12 items-center">
+              <View className="items-center basis-2/12">
                 <TouchableOpacity
                   onPress={() => {
                     try {
