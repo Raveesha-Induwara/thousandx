@@ -43,13 +43,7 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
     route.params.searchText,
   );
   const [searchText, setSearchText] = useState<any>(route.params.searchText);
-  const [subCategory, setSubCategory] = useState<any>();
-  const [location, setLocation] = useState<any>('All island');
-  const searchKeyWords: Array<string> = [
-    location !== 'All island' ? getMasterDataValue(location) : 'All island',
-    getMasterDataValue(mainCategory),
-    subCategory,
-  ];
+  const [searchKeyWords, setKeyWords] = useState<Array<string>>([]);
 
   const searchIcon =
     searchText === null ? (
@@ -66,20 +60,26 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
 
   // Reading stored values from async storage
   const getData = async () => {
+    const keyWords: Array<string> = [];
     const main = await AsyncStorage.getItem('mainCategory');
     const sub = await AsyncStorage.getItem('subCategory');
     const area = await AsyncStorage.getItem('location');
-    main !== null ? setMainCategory(main) : setMainCategory('All');
-    sub !== null ? setSubCategory(sub) : setSubCategory('All');
-    area !== null ? setLocation(area) : setLocation('All island');
-    //console.log('get area -----------', area, main, sub);
+    main !== null
+      ? (setMainCategory(main), keyWords.push(getMasterDataValue(main)))
+      : (setMainCategory('All'), keyWords.push('All Categories'));
+    sub !== null && keyWords.push(sub);
+    area !== 'All island' &&
+      area !== null &&
+      keyWords.push(getMasterDataValue(area));
+    setKeyWords(keyWords);
   };
 
   // Get service providers profile data from DB
-  const fetchDataFromDB = useCallback(() => {
+  const fetchDataFromDB = useCallback(async () => {
+    const area = await AsyncStorage.getItem('location');
     try {
       if (mainCategory !== '' && mainCategory !== null) {
-        const res = connection.get(`tasker/filter/${mainCategory}/${location}`);
+        const res = connection.get(`tasker/filter/${mainCategory}/${area}`);
         res.then(response => {
           setTaskerData(response.data);
         });
@@ -91,7 +91,7 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
         setLoading(false);
       }, 500);
     }
-  }, [connection, location, mainCategory]);
+  }, [connection, mainCategory]);
 
   // Fetch data from DB
   useFocusEffect(
@@ -101,10 +101,10 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
         setSearchText(null);
         getData();
       } else {
-        setSearchText('All');
-        setMainCategory('All');
+        AsyncStorage.setItem('location', 'All island');
       }
       fetchDataFromDB();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [fetchDataFromDB, route.params.searchText]),
   );
 
@@ -177,9 +177,7 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
                   horizontal={true}
                   showsHorizontalScrollIndicator={false}>
                   {searchKeyWords.map((item: any, index: number) =>
-                    searchText === null &&
-                    item !== 'All' &&
-                    item !== 'All island' ? (
+                    searchText === null ? (
                       <View
                         className="mr-3 px-4 py-2 bg-secondaryBlue rounded-xl"
                         key={index}>

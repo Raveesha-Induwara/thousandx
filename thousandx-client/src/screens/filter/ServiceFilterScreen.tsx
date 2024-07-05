@@ -75,10 +75,9 @@ export const ServiceFilterScreen = () => {
 
   // Reading stored value from async storage
   const getData = async () => {
+    const area = await AsyncStorage.getItem('location');
     const main = await AsyncStorage.getItem('mainCategory');
     const sub = await AsyncStorage.getItem('subCategory');
-    const area = await AsyncStorage.getItem('location');
-    // console.log('get location=======-----', area);
     if (main != null) {
       setMainCategory(main);
     }
@@ -101,15 +100,14 @@ export const ServiceFilterScreen = () => {
   // Storing string value to async storage
   const storeData = async () => {
     await AsyncStorage.setItem('mainCategory', mainCategory);
-    await AsyncStorage.setItem('subCategory', subCategory);
     locationSelect
       ? await AsyncStorage.setItem('location', 'All island')
       : await AsyncStorage.setItem('location', location);
+    !isAllCheck && (await AsyncStorage.setItem('subCategory', subCategory));
   };
 
   // Remove stored data from async storage
   const removeStoreData = async () => {
-    await AsyncStorage.removeItem('location');
     await AsyncStorage.removeItem('mainCategory');
     await AsyncStorage.removeItem('subCategory');
   };
@@ -121,6 +119,7 @@ export const ServiceFilterScreen = () => {
         <TouchableOpacity
           onPress={() => {
             setMainCategory(item._id); // set main category id
+            setSubCategory(null);
           }}>
           <View
             className={classNames(
@@ -196,11 +195,7 @@ export const ServiceFilterScreen = () => {
             </Text>
             <TouchableOpacity
               className="items-start"
-              onPress={() => {
-                locationSelect
-                  ? setLocationSelect(false)
-                  : setLocationSelect(true);
-              }}>
+              onPress={() => setLocationSelect(!locationSelect)}>
               <View className="flex-row items-center">
                 <Text className="mr-4 text-lg font-normal text-primaryBlack">
                   {t('All island')}
@@ -209,11 +204,7 @@ export const ServiceFilterScreen = () => {
                   checked={locationSelect}
                   containerStyle={styles.checkboxContainer}
                   checkedColor={Colors.SecondaryBlue}
-                  onPress={() =>
-                    locationSelect
-                      ? setLocationSelect(false)
-                      : setLocationSelect(true)
-                  }
+                  onPress={() => setLocationSelect(!locationSelect)}
                 />
               </View>
             </TouchableOpacity>
@@ -247,9 +238,7 @@ export const ServiceFilterScreen = () => {
           {/* All categories select checkbox */}
           <TouchableOpacity
             className="mt-2 items-start"
-            onPress={() => {
-              isAllCheck ? setIsAllCheck(false) : setIsAllCheck(true);
-            }}>
+            onPress={async () => setIsAllCheck(!isAllCheck)}>
             <View className="flex-row items-center">
               <Text className={'mr-4 text-lg font-normal text-primaryBlack'}>
                 {t('All categories')}
@@ -258,9 +247,7 @@ export const ServiceFilterScreen = () => {
                 checked={isAllCheck}
                 containerStyle={styles.checkboxContainer}
                 checkedColor={Colors.SecondaryBlue}
-                onPress={() =>
-                  isAllCheck ? setIsAllCheck(false) : setIsAllCheck(true)
-                }
+                onPress={() => setIsAllCheck(!isAllCheck)}
               />
             </View>
           </TouchableOpacity>
@@ -321,7 +308,7 @@ export const ServiceFilterScreen = () => {
               secondary
               onPress={() => {
                 removeStoreData();
-                setSubCategory('All');
+                setSubCategory(null);
                 setMainCategory('43');
                 setIsAllCheck(false);
                 setLocationSelect(true);
@@ -335,11 +322,16 @@ export const ServiceFilterScreen = () => {
               secondary
               onPress={() => {
                 form.submit();
-                isAllCheck
-                  ? (removeStoreData(),
-                    navigation.navigate('Explore', {searchText: 'All'}))
-                  : (storeData(),
-                    navigation.navigate('Explore', {searchText: null}));
+                storeData();
+                if (isAllCheck && locationSelect) {
+                  removeStoreData();
+                  navigation.navigate('Explore', {searchText: 'All'});
+                } else if (isAllCheck) {
+                  removeStoreData();
+                  navigation.navigate('Explore', {searchText: null});
+                } else {
+                  navigation.navigate('Explore', {searchText: null});
+                }
               }}
             />
           </View>

@@ -56,6 +56,11 @@ export class TaskerService {
   async findTasker(category: string, location: string): Promise<any> {
     if (category == "All" && location == "All island") {
       return this.findAllTasker();
+    } else if (category == "All") {
+      const taskerDoc: TaskerDocument[] = await this.taskerModel
+        .find({ homeTown: location })
+        .exec();
+      return taskerDoc.map((d) => d.toJSON());
     } else if (category != "All" && location == "All island") {
       const taskerDoc: TaskerDocument[] = await this.taskerModel
         .find({ serviceCategory: category })
