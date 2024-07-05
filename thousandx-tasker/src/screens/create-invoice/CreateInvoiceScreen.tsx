@@ -95,6 +95,11 @@ const CreateInvoiceScreen: Screen<'CreateInvoice'> = ({route}) => {
       setIsLoading(false);
       console.error(e);
       Alert.alert(t('Try Again'), t('Failed to create invoice'));
+      return;
+    } finally {
+      const msg =
+        user.firstName + ' ' + user.lastName + ' ' + 'has sent invoice';
+      sendNotification(msg);
     }
   };
 
@@ -154,42 +159,28 @@ const CreateInvoiceScreen: Screen<'CreateInvoice'> = ({route}) => {
     );
   };
 
-  //Function to create invoice
-  // const createQuotation = async () => {
-  //   setIsLoading(true);
-  //   const requestBody = JSON.stringify({
-  //     booking_id: route.params.booking_id,
-  //     items: items,
-  //     SubTotalPrice: calculateSubTotal(),
-  //     ServiceFee: calculateServiceFee(),
-  //     promoDiscount: calculatePromoDiscount(),
-  //     TotalPrice: calculateTotalPrice(),
-  //   });
-
-  //   console.log('requestBody', requestBody);
-
-  //   try {
-  //     const createdInvoice = await connection.post(
-  //       'booking/quotation/create',
-  //       requestBody,
-  //     );
-  //     await connection.patch(`bookings/update/${route.params.booking_id}`, {
-  //       quotation_id: createdInvoice.data._id,
-  //     });
-  //     setIsLoading(false);
-  //     setQuotation(createdInvoice.data.invoiceID);
-  //     setQuotation_id(createdInvoice.data._id);
-  //     Alert.alert(
-  //       t('Invoice Sent'),
-  //       t('invoice has been sent to the customer successfully'),
-  //     );
-  //     navigation.goBack();
-  //   } catch (e) {
-  //     setIsLoading(false);
-  //     console.error(e);
-  //     Alert.alert(t('Try Again'), t('Failed to send invoice'));
-  //   }
-  // };
+  //send notification function
+  const sendNotification = async (message: string) => {
+    try {
+      const res3 = await connection.get(
+        `notification/fcm-token/${route.params.client_id}`,
+      );
+      const token = res3.data[0].tokens;
+      const res1 = await connection.post('notification/send/', {
+        token,
+        message,
+      });
+      const res2 = await connection.post(
+        'notification/notification-client/',
+        JSON.stringify({
+          clientID: route.params.client_id,
+          notification: message,
+        }),
+      );
+    } catch (e) {
+      console.log('Error ', e);
+    }
+  };
 
   //loading view when data set loading
   if (isLoading) {

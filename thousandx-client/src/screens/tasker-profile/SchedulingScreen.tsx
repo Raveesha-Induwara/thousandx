@@ -62,7 +62,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
     } catch (error) {
       console.log('Error', error);
     }
-  }, [connection, taskerID]);
+  },[connection, taskerID]);
 
   // Collection of dates that have to be marked. Default = {}
   let dates: any = {};
@@ -89,7 +89,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
   const sendNotification = useCallback(async () => {
     const res3 = await connection.get(`notification/fcm-token/${taskerID}`);
     const token = res3.data[0].tokens;
-    console.log('User fcm token', res3.data[0].tokens[0].fcmToken);
+    //console.log('User fcm token', res3.data[0].tokens[0].fcmToken);
     const message =
       'Booking Received: ' +
       user.firstName +
@@ -105,11 +105,11 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
         'notification/notification-tasker/',
         JSON.stringify({taskerID: taskerID, notification: message}),
       );
-      console.log('Successfully posted ');
-      console.log('Notification sent', res1);
-      console.log('Notification sent to tasker', res2);
+      // console.log('Successfully posted ');
+      // console.log('Notification sent', res1);
+      // console.log('Notification sent to tasker', res2);
     } catch (e) {
-      console.log('Error ', e);
+       console.log('Error ', e);
     }
   }, [connection, taskerID, user.firstName, user.lastName]);
 
@@ -179,7 +179,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
               ...dates,
             }}
             markingType="custom"
-            renderArrow={direction =>
+            renderArrow={(direction: string) =>
               direction === 'right' ? (
                 <Arrow
                   name="keyboard-arrow-right"
@@ -276,7 +276,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
                     <Text className="text-primaryGrey">{method}</Text>
                   )}
                 </View>
-                <View className=" basis-2/12 items-center">
+                <View className="items-center basis-2/12">
                   <TouchableOpacity
                     onPress={() => {
                       try {
@@ -296,7 +296,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
 
             {/* Address */}
             <View className="flex flex-row justify-between mt-10 ">
-              <View className="flex-1 flex-row space-x-2">
+              <View className="flex-row flex-1 space-x-2">
                 <View className="pt-1 basis-1/12">
                   <Icon name="location-dot" size={18} />
                 </View>
@@ -307,7 +307,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
                   </Text>
                   <Text className="text-primaryGrey ">{clientAddress}</Text>
                 </View>
-                <View className="basis-2/12 items-center">
+                <View className="items-center basis-2/12">
                   <TouchableOpacity
                     onPress={() => {
                       try {

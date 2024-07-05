@@ -9,7 +9,7 @@ import {
 import {Button, Text} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
 import {Screen} from '../../navigation/RootNavigation';
-import {useConnection} from '@sezenta/react-native-connection';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {Colors} from '../../utils/Colors';
 
 interface Quotation {
@@ -42,6 +42,7 @@ export const QuotationScreen: Screen<'Quotation'> = ({route}) => {
   const [isLoading, setIsLoading] = useState(true);
   const [acceptLoading, setAcceptLoading] = useState(false);
   const [rejectLoading, setRejectLoading] = useState(false);
+  const user = useUser();
 
   //Fetch Quotation Data
   useEffect(() => {
@@ -81,6 +82,15 @@ export const QuotationScreen: Screen<'Quotation'> = ({route}) => {
     } catch (e) {
       Alert.alert(t('Try Again'), t('Failed to accept quotation'));
       setAcceptLoading(false);
+      return;
+    } finally {
+      const msg =
+        `Quotation has been accepted by` +
+        ' ' +
+        user.firstName +
+        ' ' +
+        user.lastName;
+      sendNotification(msg);
     }
   };
 
@@ -99,6 +109,38 @@ export const QuotationScreen: Screen<'Quotation'> = ({route}) => {
     } catch (e) {
       Alert.alert(t('Try Again'), t('Failed to reject quotation'));
       setRejectLoading(false);
+      return;
+    } finally {
+      const msg =
+        `Quotation has been rejected by` +
+        ' ' +
+        user.firstName +
+        ' ' +
+        user.lastName;
+      sendNotification(msg);
+    }
+  };
+
+  //send notification function
+  const sendNotification = async (message: string) => {
+    try {
+      const res3 = await connection.get(
+        `notification/fcm-token/${route.params.tasker_id}`,
+      );
+      const token = res3.data[0].tokens;
+      const res1 = await connection.post('notification/send/', {
+        token,
+        message,
+      });
+      const res2 = await connection.post(
+        'notification/notification-tasker/',
+        JSON.stringify({
+          taskerID: route.params.tasker_id,
+          notification: message,
+        }),
+      );
+    } catch (e) {
+      console.log('Error ', e);
     }
   };
 
@@ -236,25 +278,26 @@ export const QuotationScreen: Screen<'Quotation'> = ({route}) => {
           </View>
         </ScrollView>
         {/* Accept and Reject Button */}
-
-        <View className="flex-row mb-2 ">
-          <View className="flex-1 mx-1">
-            <Button
-              title={t('Accept')}
-              onPress={acceptQuotation}
-              secondary
-              loading={acceptLoading}
-            />
+        {route.params.bookingStatus === 'completed' ? null : (
+          <View className="flex-row mb-2 ">
+            <View className="flex-1 mx-1">
+              <Button
+                title={t('Accept')}
+                onPress={acceptQuotation}
+                secondary
+                loading={acceptLoading}
+              />
+            </View>
+            <View className="flex-1 mx-1">
+              <Button
+                title={t('Reject')}
+                onPress={rejectQuotation}
+                error
+                loading={rejectLoading}
+              />
+            </View>
           </View>
-          <View className="flex-1 mx-1">
-            <Button
-              title={t('Reject')}
-              onPress={rejectQuotation}
-              error
-              loading={rejectLoading}
-            />
-          </View>
-        </View>
+        )}
       </View>
     );
   }

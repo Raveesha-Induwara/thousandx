@@ -16,7 +16,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import {Colors} from '../../utils/Colors';
 import {useFocusEffect} from '@react-navigation/native';
-import {useConnection} from '@sezenta/react-native-connection';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {Button} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
 import {useMasterData} from '../../common/MasterData';
@@ -78,6 +78,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
   const {getMasterDataValue} = useMasterData();
   const [booking, setBooking] = useState<any>([]);
   const [isLoading, setLoading] = useState(true);
+  const user = useUser();
 
   //fetch Data From MongoDB
   useFocusEffect(
@@ -113,8 +114,18 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
     } catch (e) {
       Alert.alert(t('Error'), t('Something went wrong'));
       console.log('Error', e);
+      return;
     } finally {
       setLoading(false);
+      const msg =
+        user.firstName +
+        ' ' +
+        user.lastName +
+        ' ' +
+        'cancelled the booking on' +
+        ' ' +
+        booking.scheduledDate;
+      sendNotification(msg);
     }
   };
 
@@ -134,6 +145,29 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
         },
       },
     ]);
+  };
+
+  //send notification function
+  const sendNotification = async (message: string) => {
+    try {
+      const res3 = await connection.get(
+        `notification/fcm-token/${booking.taskerID?._id}`,
+      );
+      const token = res3.data[0].tokens;
+      const res1 = await connection.post('notification/send/', {
+        token,
+        message,
+      });
+      const res2 = await connection.post(
+        'notification/notification-tasker/',
+        JSON.stringify({
+          taskerID: booking.taskerID?._id,
+          notification: message,
+        }),
+      );
+    } catch (e) {
+      console.log('Error ', e);
+    }
   };
 
   //loading view when data set loading
@@ -350,6 +384,8 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                       }
                       navigation.navigate('Quotation', {
                         quotation_id: booking.quotation_id._id,
+                        tasker_id: booking.taskerID._id,
+                        bookingStatus: booking.status,
                       });
                     }}
                     size="sm"

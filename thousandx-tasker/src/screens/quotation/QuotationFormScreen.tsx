@@ -95,11 +95,18 @@ const QuotationFormScreen: Screen<'QuotationFormScreen'> = ({route}) => {
         t('quotation has been updated successfully'),
       );
       setQuotation(updatedQuotation.data);
-      //console.log(updatedQuotation);
     } catch (e) {
       setLoading(false);
-      console.error(e);
       Alert.alert(t('Try Again'), t('Failed to update quotation'));
+      return;
+    } finally {
+      const msg =
+        user.firstName +
+        ' ' +
+        user.lastName +
+        ' ' +
+        'has updated the quotation';
+      sendNotification(msg);
     }
   };
 
@@ -194,6 +201,34 @@ const QuotationFormScreen: Screen<'QuotationFormScreen'> = ({route}) => {
       setIsLoading(false);
       console.error(e);
       Alert.alert(t('Try Again'), t('Failed to send quotation'));
+      return;
+    } finally {
+      const msg =
+        user.firstName + ' ' + user.lastName + ' ' + 'has sent a quotation';
+      sendNotification(msg);
+    }
+  };
+
+  //send notification function
+  const sendNotification = async (message: string) => {
+    try {
+      const res3 = await connection.get(
+        `notification/fcm-token/${route.params.client_id}`,
+      );
+      const token = res3.data[0].tokens;
+      const res1 = await connection.post('notification/send/', {
+        token,
+        message,
+      });
+      const res2 = await connection.post(
+        'notification/notification-client/',
+        JSON.stringify({
+          clientID: route.params.client_id,
+          notification: message,
+        }),
+      );
+    } catch (e) {
+      console.log('Error ', e);
     }
   };
 
