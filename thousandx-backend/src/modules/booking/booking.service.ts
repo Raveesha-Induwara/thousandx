@@ -134,7 +134,7 @@ export class BookingService {
       .find({ status: "completed", clientID: id })
       .populate("taskerID", "", this.taskerModel)
       .exec();
-    return bookings.map((d) => d.toJSON());
+    return bookings.map((d) => d.toJSON()).reverse();
   }
 
   //get all listed cancelled bookings
@@ -183,7 +183,7 @@ export class BookingService {
       .populate("clientID", "", this.clientModel)
       .exec();
     console.log(bookings);
-    return bookings.map((d) => d.toJSON());
+    return bookings.map((d) => d.toJSON()).reverse();
   }
 
   //get all listed cancelled bookings

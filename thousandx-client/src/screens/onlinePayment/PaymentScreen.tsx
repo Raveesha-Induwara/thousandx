@@ -1,31 +1,28 @@
-import {Screen, useNav} from '../../navigation/RootNavigation';
-import {Dimensions, View, StatusBar, BackHandler} from 'react-native';
-import {Button, Text} from '../../components/rneui';
+import {Screen} from '../../navigation/RootNavigation';
+import {View, BackHandler} from 'react-native';
+import {Button} from '../../components/rneui';
 import React from 'react';
-import {useTranslation} from 'react-i18next';
-import Icon from 'react-native-vector-icons/FontAwesome6';
-import {Colors} from '../../utils/Colors';
 import {useFocusEffect} from '@react-navigation/native';
 import {useUser, useConnection} from '@sezenta/react-native-connection';
 import {useStripe} from '@stripe/stripe-react-native';
 
 // Get screen dimension
-const screenWidth = Dimensions.get('window').width;
-const screenHeight = Dimensions.get('window').height;
+// const screenWidth = Dimensions.get('window').width;
+// const screenHeight = Dimensions.get('window').height;
 
 // RPH and RPW are functions to set responsive width and height
-const RPW = (percentage: number) => {
-  return (percentage / 100) * screenWidth;
-};
+// const RPW = (percentage: number) => {
+//   return (percentage / 100) * screenWidth;
+// };
 
-const RPH = (percentage: number) => {
-  return (percentage / 100) * screenHeight;
-};
+// const RPH = (percentage: number) => {
+//   return (percentage / 100) * screenHeight;
+// };
 
-export const OnlinePayment: Screen<'Payment'> = ({route}) => {
-  const {taskerID, orderID} = route.params;
-  const navigation = useNav();
-  const {t} = useTranslation();
+export const OnlinePayment: Screen<'Payment'> = ({}) => {
+  // const {taskerID, orderID} = route.params;
+  // const navigation = useNav();
+  // const {t} = useTranslation();
   const connection = useConnection();
   const user = useUser();
   const {initPaymentSheet, presentPaymentSheet} = useStripe();
@@ -75,9 +72,16 @@ export const OnlinePayment: Screen<'Payment'> = ({route}) => {
 
     // Send payment details to database
     try {
-      const res1 = await connection.post('payments/new-payment/', JSON.stringify({ clientID:user._id, taskerID:'206fee20-3d30-4c0f-9d5c-df8cd4b2ab02', amount:Math.floor(50000)}));
+      await connection.post(
+        'payments/new-payment/',
+        JSON.stringify({
+          clientID: user._id,
+          taskerID: '206fee20-3d30-4c0f-9d5c-df8cd4b2ab02',
+          amount: Math.floor(50000),
+        }),
+      );
     } catch (error) {
-      console.log(error)
+      console.log(error);
     }
   };
 

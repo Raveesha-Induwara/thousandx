@@ -1,3 +1,4 @@
+import React from 'react';
 import {ActivityIndicator, Alert, ScrollView, View} from 'react-native';
 import {Screen} from '../../navigation/RootNavigation';
 import {Button, Text} from '../../components/rneui';
@@ -93,7 +94,6 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
   }, [connection, route.params.invoice_id, t]);
 
   //payment function
-
   const onCheckout = async () => {
     const totalAmount = invoice?.TotalPrice || 0;
     //Create a payment intent
@@ -126,7 +126,7 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
 
     // Send payment details to database
     try {
-      const res1 = await connection.post(
+      await connection.post(
         'payments/new-payment/',
         JSON.stringify({
           clientID: user._id,
