@@ -1,5 +1,11 @@
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import {Dimensions, StatusBar, TouchableOpacity, View} from 'react-native';
+import {
+  Dimensions,
+  StatusBar,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import {Text, Button} from '../../components/rneui';
 import React, {useCallback, useState} from 'react';
 import {useTranslation} from 'react-i18next';
@@ -9,9 +15,14 @@ import classNames from 'classnames';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
-// RPW is a function to set responsive width and height
+const screenHeight = Dimensions.get('window').height;
+
+// RPW and RPH are functions to set responsive width and height
 const RPW = (percentage: number) => {
   return (percentage / 100) * screenWidth;
+};
+const RPH = (percentage: number) => {
+  return (percentage / 100) * screenHeight;
 };
 
 export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
@@ -24,7 +35,7 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
     'Credit card/Debit card',
   );
   const paymentMethodInfo = [t('Credit card/Debit card'), t('Cash Payment')];
-
+  const [loading, setLoading] = useState<boolean>(false);
   const toggleView = () => {
     setShowSelectedOptionView(!showSelectedOptionView);
   };
@@ -49,7 +60,7 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
       />
       <View className="pb-5" style={{marginHorizontal: RPW(6)}}>
         <View>
-          <View className="my-10 flex-row space-x-5 items-center">
+          <View className="flex-row items-center my-10 space-x-5">
             <Text className="text-base font-semibold text-primaryGrey">
               {t('Choose payment method')}
             </Text>
@@ -68,7 +79,7 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
                   setSelectedPaymentMethodInfo(paymentMethodInfo[index]); // select the payment method
                   toggleView();
                 }}>
-                <View className="flex flex-row my-3 justify-between items-center">
+                <View className="flex flex-row items-center justify-between my-3">
                   <View className="flex-row space-x-4 ">
                     {/* Radio button view */}
                     <View
@@ -104,18 +115,29 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
             ))}
           </View>
         </View>
-
-        {/* Button */}
-        <View className="mt-10">
-          <Button
-            title={t('Confirm')}
-            secondary
-            onPress={() => {
-              submit();
-            }}
-          />
+        {/* Button Container*/}
+        <View className="absolute flex-1 w-full" style={styles.ButtonContainer}>
+          {/* Reset button */}
+          <View className="">
+            <Button
+              loading={loading}
+              title={t('Confirm')}
+              secondary
+              onPress={() => {
+                submit();
+                setLoading(false);
+              }}
+            />
+          </View>
         </View>
       </View>
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  ButtonContainer: {
+    height: RPH(10),
+    marginTop: RPH(82),
+  },
+});

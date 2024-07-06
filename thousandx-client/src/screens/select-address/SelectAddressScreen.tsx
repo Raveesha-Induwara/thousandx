@@ -86,7 +86,7 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
           barStyle={'dark-content'}
         />
         <View className="flex-1" style={{marginHorizontal: RPW(6)}}>
-          <View className="flex-row items-center my-10 space-x-5">
+          {/* <View className="flex-row items-center my-10 space-x-5">
             <Icon
               name="location-crosshairs"
               size={25}
@@ -95,10 +95,10 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
             <Text className="ml-3 text-lg font-medium ">
               {t('Use my current locations')}
             </Text>
-          </View>
+          </View> */}
 
           {/* Render Address List */}
-          <View>
+          <View className="mt-10">
             {addressList.length === 0 ? (
               <Text className="self-center text-lg font-normal">
                 {t('No address added')}
@@ -111,12 +111,12 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
                     setSelectedAddress(indexNo);
                     setError(false);
                   }}>
-                  <View className="flex-row my-5 space-x-4">
+                  <View className="flex-row items-center my-5 space-x-4">
                     {/* Radio button view */}
                     <View className="items-center ">
-                      <View className="items-center justify-center w-6 h-6 border-2 rounded-full">
+                      <View className="items-center justify-center w-4 h-4 border-2 rounded-full">
                         <View
-                          className={classNames('w-4 h-4 rounded-full', {
+                          className={classNames('w-3 h-3 rounded-full', {
                             'bg-secondaryBlue': selectedAddress === indexNo,
                           })}
                         />
@@ -154,7 +154,7 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
               <Icon
                 name="location-dot"
                 size={20}
-                color={Colors.SecondaryBlue}
+                color={Colors.SecondaryGreen}
               />
               <Text className="text-base font-semibold text-secondaryBlue">
                 {t('Add different location')}
