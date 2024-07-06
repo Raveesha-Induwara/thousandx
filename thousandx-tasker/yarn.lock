@@ -3933,6 +3933,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/react-native-countdown-component@npm:^2":
+  version: 2.7.4
+  resolution: "@types/react-native-countdown-component@npm:2.7.4"
+  dependencies:
+    "@types/react": "npm:*"
+    react-native: "npm:*"
+  checksum: 49c64ad038b5d3fbfc093b03b1ba9c9afb67c6b2869b23d31761a28c1f40b37cc17244047b158bdcf55a109c2786094411cedd27ae3472319156a12bb4ced79b
+  languageName: node
+  linkType: hard
+
 "@types/react-native-onboarding-swiper@npm:^1":
   version: 1.1.9
   resolution: "@types/react-native-onboarding-swiper@npm:1.1.9"
@@ -8658,7 +8668,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash@npm:^4.0.0, lodash@npm:^4.17.15, lodash@npm:^4.17.21":
+"lodash@npm:^4.0.0, lodash@npm:^4.17.13, lodash@npm:^4.17.15, lodash@npm:^4.17.21":
   version: 4.17.21
   resolution: "lodash@npm:4.17.21"
   checksum: d8cbea072bb08655bb4c989da418994b073a608dffa608b09ac04b43a791b12aeae7cd7ad919aa4c925f33b48490b5cfe6c1f71d827956071dae2e7bb3a6b74c
@@ -10464,7 +10474,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prop-types@npm:15.8.1, prop-types@npm:^15.5.10, prop-types@npm:^15.7.2, prop-types@npm:^15.7.x, prop-types@npm:^15.8.1":
+"prop-types@npm:15.8.1, prop-types@npm:^15.5.10, prop-types@npm:^15.5.8, prop-types@npm:^15.7.2, prop-types@npm:^15.7.x, prop-types@npm:^15.8.1":
   version: 15.8.1
   resolution: "prop-types@npm:15.8.1"
   dependencies:
@@ -10727,6 +10737,17 @@ __metadata:
   version: 2.2.1
   resolution: "react-native-communications@npm:2.2.1"
   checksum: 12224bcd0d895f5a0eb63106409ba8dbbd996bed40c2fcae983815031c064eae194016a1e6d4eed982d0cd7f95ab73602b71619255da3a4ff0c085b6fe62027c
+  languageName: node
+  linkType: hard
+
+"react-native-countdown-component@npm:^2.7.1":
+  version: 2.7.1
+  resolution: "react-native-countdown-component@npm:2.7.1"
+  dependencies:
+    lodash: "npm:^4.17.13"
+    prop-types: "npm:^15.5.8"
+    sprintf-js: "npm:^1.1.1"
+  checksum: f05bc202f76d1fff5d3096d7bb6893b69e5dec5e926ddc27ef42744a1498c70320122c82216a650efc06a592b8d67c3b9242a1a903679b6eee58c550d94323d1
   languageName: node
   linkType: hard
 
@@ -11950,6 +11971,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"sprintf-js@npm:^1.1.1":
+  version: 1.1.3
+  resolution: "sprintf-js@npm:1.1.3"
+  checksum: 09270dc4f30d479e666aee820eacd9e464215cdff53848b443964202bf4051490538e5dd1b42e1a65cf7296916ca17640aebf63dae9812749c7542ee5f288dec
+  languageName: node
+  linkType: hard
+
 "sprintf-js@npm:~1.0.2":
   version: 1.0.3
   resolution: "sprintf-js@npm:1.0.3"
@@ -12400,6 +12428,7 @@ __metadata:
     "@sezenta/react-native-connection": "npm:^0.0.24"
     "@types/events": "npm:^3"
     "@types/react": "npm:^18.2.6"
+    "@types/react-native-countdown-component": "npm:^2"
     "@types/react-native-onboarding-swiper": "npm:^1"
     "@types/react-native-push-notification": "npm:^8"
     "@types/react-native-star-rating": "npm:^1"
@@ -12431,6 +12460,7 @@ __metadata:
     react-i18next: "npm:^14.0.0"
     react-native: "npm:0.73.1"
     react-native-calendars: "npm:^1.1304.1"
+    react-native-countdown-component: "npm:^2.7.1"
     react-native-dotenv: "npm:^3.4.9"
     react-native-element-dropdown: "npm:^2.10.1"
     react-native-gifted-chat: "npm:^2.4.0"

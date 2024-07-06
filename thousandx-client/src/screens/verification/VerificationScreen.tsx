@@ -5,16 +5,18 @@ import {
   View,
   TouchableOpacity,
   Keyboard,
-  KeyboardAvoidingView,
+  Alert,
+  ScrollView,
+  StatusBar,
 } from 'react-native';
 import {Text, Button} from '../../components/rneui';
 import {Colors} from '../../utils/Colors';
 import {useTranslation} from 'react-i18next';
 import {Screen, useNav} from '../../navigation/RootNavigation';
-import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import Form from '../../components/form';
 import {useConnection} from '@sezenta/react-native-connection';
 import {setValidationErrors} from '../../common/Utils.ts';
+import CountDown from 'react-native-countdown-component';
 // import messaging from '@react-native-firebase/messaging';
 // import firestore from '@react-native-firebase/firestore';
 // import auth from '@react-native-firebase/auth';
@@ -36,9 +38,10 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
   const navigation = useNav();
   const {t} = useTranslation();
   const [form] = Form.useForm();
-  const [resendClicked, setResendClicked] = useState<boolean>(false);
-  const [loading, setLoading] = useState<boolean>(false);
   const connection = useConnection();
+  const [loading, setLoading] = useState<boolean>(false);
+  const [count, setCount] = useState<number>(60);
+  const [alertVisible, setAlertVisible] = useState<boolean>(true);
 
   const submit = useCallback(
     async (values: any) => {
@@ -50,6 +53,7 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
         });
         const {tokens} = resp.data;
         await connection.login(tokens.accessToken, tokens.refreshToken);
+        setAlertVisible(false);
         if (mode === 'signup') {
           navigation.navigate('SelectArea', {firstName, lastName});
         } else {
@@ -65,6 +69,17 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
     },
     [connection, firstName, form, lastName, mode, navigation, phone],
   );
+
+  const resendCode = useCallback(async () => {
+    try {
+      await connection.post('auth/request-otp/client', {
+        phone: phone,
+        mode: mode,
+      });
+    } catch (e) {
+      console.error('Error', e);
+    }
+  }, [connection, mode, phone]);
 
   //Requests the user's permission to receive notifications
   // async function requestUserPermission(): Promise<void> {
@@ -95,104 +110,108 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
   // }, []);
 
   return (
-    <SafeAreaView className="flex-1">
-      {/* Main container */}
-      <KeyboardAvoidingView
-        className="flex-1"
+    <SafeAreaView className="flex-1 bg-primaryWhite">
+      <StatusBar backgroundColor={Colors.PrimaryWhite} />
+      <ScrollView
+        showsVerticalScrollIndicator={false}
         style={{
-          backgroundColor: Colors.PrimaryWhite,
-          paddingHorizontal: RPW(6),
-          paddingVertical: RPH(6),
+          marginHorizontal: RPW(8),
+          marginTop: RPH(5),
         }}>
+        {/* Main container */}
         <View>
-          <TouchableOpacity
-            onPress={() => {
-              navigation.goBack();
-            }}>
-            <FontAwesome6
-              name="angle-left"
-              size={30}
-              color={Colors.PrimaryBlack}
-            />
-          </TouchableOpacity>
-        </View>
+          <View className="mb-5">
+            <Text className="text-lg font-normal text-primaryBlack">
+              {t('OTP number has been already sent to the mobile number')}
+            </Text>
+          </View>
 
-        <View className="my-10">
-          <Text className="text-2xl font-semibold text-primaryBlack">
-            {t('Verification')}
-          </Text>
-          <Text className="mt-3 text-base font-normal text-SecondaryGrey">
-            {t('Please enter OTP that we send to the mobile number')}
-          </Text>
-        </View>
-
-        {/* Form */}
-        <View className="-mt-5 justify-around">
-          <Form form={form} onFinish={submit}>
-            <Form.Items
-              schema={[
-                {
-                  id: 'otp',
-                  type: 'number',
-                  options: {
-                    rules: [
-                      {
-                        required: true,
-                        message: t('Verification code is required'),
-                      },
-                      {
-                        len: 6,
-                        message: t('Verification code is only 6 digit number'),
-                      },
-                    ],
+          {/* Form */}
+          <View className="-mt-5 justify-around">
+            <Form form={form} onFinish={submit}>
+              <Form.Items
+                schema={[
+                  {
+                    id: 'otp',
+                    type: 'number',
+                    options: {
+                      rules: [
+                        {
+                          required: true,
+                          message: t('Verification code is required'),
+                        },
+                        {
+                          len: 6,
+                          message: t(
+                            'Verification code is only 6 digit number',
+                          ),
+                        },
+                      ],
+                    },
                   },
-                },
-              ]}
-            />
-          </Form>
-        </View>
+                ]}
+              />
+            </Form>
+          </View>
 
-        {/* Resend verification code */}
-        <View className="-mt-1 flex-row flex-wrap">
-          <Text className="text-base font-normal text-primaryBlack">
-            {t("Didn't you get sms?")}
-          </Text>
-          <TouchableOpacity
-            className="items-start"
-            onPress={() =>
-              resendClicked === false
-                ? setResendClicked(true)
-                : setResendClicked(false)
-            }>
-            <Text className="text-base font-semibold text-secondaryBlue">
-              {' '}
-              {t('Resend Code')}
+          {/* Resend verification code */}
+          <TouchableOpacity className="flex-row items-center" disabled={true}>
+            <Text className="text-base font-normal text-secondaryBlue">
+              {t('Resend code in')}
+            </Text>
+            <CountDown
+              until={count}
+              size={15}
+              style={{width: RPW(8), height: 40}}
+              onFinish={() =>
+                alertVisible &&
+                Alert.alert('OTP has expired', 'Request new OTP', [
+                  {
+                    text: 'Request',
+                    onPress: () => {
+                      setCount(count + count * 0.0001);
+                      resendCode();
+                    },
+                    style: 'cancel',
+                  },
+                ])
+              }
+              digitStyle={{backgroundColor: Colors.PrimaryWhite}}
+              digitTxtStyle={{
+                color: Colors.SecondaryBlue,
+              }}
+              timeToShow={['S']}
+              timeLabels={{s: undefined}}
+              running={true}
+            />
+            <Text className="text-base font-normal text-secondaryBlue">
+              {t('seconds')}
             </Text>
           </TouchableOpacity>
-        </View>
 
-        {/* Button */}
-        <View className="my-8">
-          <Button
-            title="Verify"
-            secondary
-            loading={loading}
-            onPress={() => {
-              Keyboard.dismiss();
-              form.submit();
-            }}
-          />
-        </View>
+          {/* Button */}
+          <View className="my-8">
+            <Button
+              title="Verify"
+              secondary
+              loading={loading}
+              onPress={() => {
+                Keyboard.dismiss();
+                form.submit();
+              }}
+            />
+          </View>
 
-        {/* Reset account */}
-        <TouchableOpacity
+          {/* Reset account */}
+          {/* <TouchableOpacity
           className="-mt-3 flex-row justify-end"
           onPress={() => navigation.navigate('RecoverAccount')}>
           <Text className="text-base font-semibold text-secondaryBlue">
             {t('Recover Account')}
           </Text>
-        </TouchableOpacity>
-      </KeyboardAvoidingView>
+        </TouchableOpacity> */}
+        </View>
+      </ScrollView>
     </SafeAreaView>
   );
 };

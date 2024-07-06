@@ -1,10 +1,10 @@
 import { Body, Controller, HttpCode, HttpStatus, Post } from "@nestjs/common";
-import { AuthService } from "./auth.service";
 import {
   LoginOtpRequestDto,
   LoginOtpResponseDto,
   LoginRequestDto,
   LoginResponseDto,
+  OtpRequestDto,
   RefreshTokenRequestDto,
 } from "./dto/login.dto";
 import { ApiBody, ApiOperation, ApiTags } from "@nestjs/swagger";
@@ -14,10 +14,7 @@ import { AuthTaskerService } from "./auth-tasker.service";
 @ApiTags("Service Provider Authentication")
 @Controller("auth")
 export class AuthTaskerController {
-  constructor(
-    //private readonly authService: AuthService,
-    private readonly authTaskerService: AuthTaskerService,
-  ) {}
+  constructor(private readonly authTaskerService: AuthTaskerService) {}
 
   @Public()
   @Post("/login/tasker/create-otp")
@@ -61,6 +58,18 @@ export class AuthTaskerController {
     return this.authTaskerService.signUp(request);
   }
 
+  @Public()
+  @ApiOperation({
+    description: "Request new OTP",
+    summary: "Request new OTP",
+  })
+  @Post("/request-otp/tasker")
+  async requestOtp(
+    @Body() request: OtpRequestDto,
+  ): Promise<LoginOtpResponseDto> {
+    return this.authTaskerService.requestOtp(request);
+  }
+
   //   @Public()
   //   @Post("refresh-token")
   //   async refreshToken(
@@ -69,9 +78,11 @@ export class AuthTaskerController {
   //     return this.authService.refreshToken(request);
   //   }
 
-  @Post('/tasker/create')
+  @Post("/tasker/create")
   @ApiOperation({ summary: "Create a new tasker profile" })
-  async createTasker(@Body() request: {phone:string}): Promise<LoginResponseDto> {
+  async createTasker(
+    @Body() request: { phone: string },
+  ): Promise<LoginResponseDto> {
     return this.authTaskerService.createTasker(request.phone);
   }
 }

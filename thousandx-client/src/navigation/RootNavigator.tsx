@@ -173,7 +173,7 @@ export const RootNavigator: React.FC = () => {
           name="Verification"
           component={VerificationScreen}
           options={{
-            headerShown: false,
+            title: t('Mobile Verification'),
           }}
         />
         <Stack.Screen

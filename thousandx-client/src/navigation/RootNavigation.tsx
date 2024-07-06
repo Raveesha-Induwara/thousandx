@@ -16,7 +16,7 @@ export type RootStackParamList = {
   FAQScreen: undefined;
   Tab: undefined;
   Notification: undefined;
-  Quotation:{quotation_id: string,tasker_id?: string,bookingStatus: string};
+  Quotation: {quotation_id: string; tasker_id?: string; bookingStatus: string};
   Explore: {searchText?: any};
   Splash: undefined;
   OnBoarding: undefined;

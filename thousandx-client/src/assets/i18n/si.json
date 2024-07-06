@@ -68,7 +68,7 @@
     "Enter new mobile number": "නව ජංගම දුරකථන අංකය ඇතුලත් කරන්න",
     "New mobile number": "නව ජංගම දුරකථන අංකය",
     "Reset Mobile Number": "ජංගම දුරකථන අංකය නැවත සකසන්න",
-    "Verification": "සත්යාපනය කරන්න",
+    "Mobile Verification": "සත්යාපනය කරන්න",
     "Please enter OTP that we send to the mobile number": "කරුණාකර ඔබගේ ජංගම දුරකථනයට එවන ලද කෙටි පණිවිඩ ඇතුලත් කරන්න.",
     "Didn't you get sms?": "නැවත කෙටි පණිවිඩය ඉල්ලුම් කිරිම",
     "Resend Code": "කේතය නැවත යවන්න",
@@ -146,6 +146,7 @@
     "invoice not sent yet": "තවමත් කුවිතාන්සියක් යවා නැත",
     "Tell people about your service provider": "ඔබේ සේවා සපයන්නා පිළිබඳ අදහස ගනුදෙනුකරුවන්ට කියන්න",
     "The highlighted dates indicate that another client has already made a reservation.": "උද්දීපනය කරන ලද දිනයන් පෙන්නුම් කරන්නේ වෙනත් සේවාදායකයෙකු දැනටමත් වෙන් කරවාගෙන ඇති බවයි.",
-    "No available service providers": "සේවා සපයන්නන් නොමැත"
+    "No available service providers": "සේවා සපයන්නන් නොමැත",
+    "OTP number has been already sent to the mobile number": "OTP අංකය දැනටමත් ජංගම දුරකථන අංකයට යවා ඇත"
   }
 }

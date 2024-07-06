@@ -144,7 +144,6 @@ const Ongoing: React.FC = () => {
             new Date(b.scheduledDate).getTime(),
         );
         setAcceptedBookings(sortedData);
-
       } catch (error) {
         Alert.alert(
           'Network Error',
@@ -221,7 +220,6 @@ const Requests: React.FC = () => {
               new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
           );
           setBookingRequests(sortedBookings);
-
         } catch (error) {
           Alert.alert(
             'Network Error',
@@ -242,14 +240,13 @@ const Requests: React.FC = () => {
         const requestedBookings = await connection.get(
           `bookings/ongoing/tasker/requested/${user._id}`,
         );
-        
+
         // Sort the data by booking created date
         const sortedBookings = requestedBookings.data.sort(
           (a: Task, b: Task) =>
             new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
         );
         setBookingRequests(sortedBookings);
-
       } catch (error) {
         Alert.alert(
           'Network Error',

@@ -7,6 +7,7 @@ import {
   LoginOtpResponseDto,
   LoginRequestDto,
   LoginResponseDto,
+  OtpRequestDto,
 } from "./dto/login.dto";
 import { Otp, OtpDocument } from "../db-module/schemas/otp.schema";
 import { ActiveStatus } from "../../enums/active-status.enum";
@@ -152,6 +153,23 @@ export class AuthTaskerService {
       user,
       status: "SUCCESS",
     };
+  }
+
+  async requestOtp(request: OtpRequestDto): Promise<LoginOtpResponseDto> {
+    const otp: Otp = {
+      _id: uuid(),
+      phone: request.phone,
+      otp: Utils.createOtp(),
+      created: Date.now(),
+      userType: UserType.ServiceProvider,
+      otpType: request.mode,
+    };
+    await this.otpModel.create(otp);
+
+    this.httpService.axiosRef.get(
+      `https://app.notify.lk/api/v1/send?user_id=${process.env.NOTIFY_USER_ID}&api_key=${process.env.NOTIFY_API_KEY}&sender_id=${process.env.NOTIFY_SENDER_ID}&to=${request.phone}&message= Your OTP for verification on 1000X Tasker is: ${otp.otp}`,
+    );
+    return { status: "Success", message: "OTP sent successfully" };
   }
 
   // Create a new tasker profile

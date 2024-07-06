@@ -2,14 +2,6 @@ import {IsEmail, IsJWT, IsOptional, IsPhoneNumber, IsString, ValidateNested,} fr
 import {ApiProperty} from "@nestjs/swagger";
 import {Type} from "class-transformer";
 
-export class LoginOtpRequestDto {
-  @IsPhoneNumber()
-  @ApiProperty({
-    description: "The phone of user",
-  })
-  phone: string;
-}
-
 export class AdminLoginRequestDto {
   @IsEmail()
   @ApiProperty({
@@ -22,6 +14,14 @@ export class AdminLoginRequestDto {
     description: "The password of user",
   })
   password: string;
+}
+
+export class LoginOtpRequestDto {
+  @IsPhoneNumber()
+  @ApiProperty({
+    description: "The phone of user",
+  })
+  phone: string;
 }
 
 export class LoginOtpResponseDto {
@@ -93,6 +93,20 @@ export class RefreshTokenRequestDto {
     description: "The refresh token",
   })
   refreshToken: string;
+}
+
+export class OtpRequestDto {
+  @IsPhoneNumber()
+  @ApiProperty({
+    description: "The phone of user",
+  })
+  phone: string;
+
+  @IsString()
+  @ApiProperty({
+    description: "login | signup",
+  })
+  mode: string;
 }
 
 // export type AuthUser = {

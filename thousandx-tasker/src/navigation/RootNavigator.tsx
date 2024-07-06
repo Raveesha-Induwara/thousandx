@@ -26,7 +26,7 @@ import {PersonalDetailsScreen} from '../screens/profile/PersonalDetailsScreen';
 import {ReviewScreen} from '../screens/profile/ReviewScreen';
 import {ServiceDetailsScreen} from '../screens/profile/ServiceDetailsScreen';
 import {TaskDetailsScreen} from '../screens/task-details/TaskDetailsScreen';
-import {TaskHistoryScreen} from '../screens/Tasks/TaskHistoryScreen';
+import {TaskHistoryScreen} from '../screens/tasks/TaskHistoryScreen';
 import {CompletedTaskDetailsScreen} from '../screens/task-details/CompletedTaskDetailsScreen';
 import InvoiceScreen from '../screens/invoice/InvoiceScreen';
 import {SignUpComplete} from '../screens/signup/SignUpComplete';
@@ -39,7 +39,7 @@ export const RootNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Splash"
+        initialRouteName="Welcome"
         screenOptions={{
           headerShown: true,
           headerStyle: {
@@ -123,8 +123,6 @@ export const RootNavigator: React.FC = () => {
           component={VerificationScreen}
           options={{
             title: 'Mobile Verification',
-            headerShown: true,
-            headerTitleAlign: 'left',
           }}
         />
         <Stack.Screen

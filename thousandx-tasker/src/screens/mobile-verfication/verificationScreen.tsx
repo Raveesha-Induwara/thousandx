@@ -1,5 +1,6 @@
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import {
+  Alert,
   Dimensions,
   Keyboard,
   SafeAreaView,
@@ -14,6 +15,7 @@ import {Screen, useNav} from '../../navigation/RootNavigation';
 import Form from '../../components/form';
 import {useConnection} from '@sezenta/react-native-connection';
 import {setValidationErrors} from '../../common/Utils.ts';
+import CountDown from 'react-native-countdown-component';
 // import messaging from '@react-native-firebase/messaging';
 
 // Get screen dimension
@@ -33,9 +35,10 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
   const navigation = useNav();
   const {t} = useTranslation();
   const [form] = Form.useForm();
-  const [resendClicked, setResendClicked] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const connection = useConnection();
+  const [count, setCount] = useState<number>(60);
+  const [alertVisible, setAlertVisible] = useState<boolean>(true);
 
   const submit = useCallback(
     async (values: any) => {
@@ -45,6 +48,7 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
           phone,
           otp: values.otp,
         });
+        setAlertVisible(false);
         if (mode === 'signup') {
           navigation.navigate('SelectRole', {phone});
         } else {
@@ -62,6 +66,17 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
     },
     [connection, form, mode, navigation, phone],
   );
+
+  const resendCode = useCallback(async () => {
+    try {
+      await connection.post('auth/request-otp/tasker', {
+        phone: phone,
+        mode: mode,
+      });
+    } catch (e) {
+      console.error('Error', e);
+    }
+  }, [connection, mode, phone]);
 
   //Requests the user's permission to receive notifications
   // async function requestUserPermission(): Promise<void> {
@@ -95,18 +110,18 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
         showsVerticalScrollIndicator={false}
         style={{
           marginHorizontal: RPW(8),
-          marginTop: RPH(10),
+          marginTop: RPH(5),
         }}>
         {/* Main container */}
         <View>
-          <View className="mb-10">
-            <Text className="text-lg font-normal text-SecondaryGrey">
+          <View className="mb-5">
+            <Text className="text-lg font-normal text-primaryBlack">
               {t('OTP number has been already sent to the mobile number')}
             </Text>
           </View>
 
           {/* Form */}
-          <View className="justify-around -mt-5">
+          <View className="justify-around">
             <Form form={form} onFinish={submit}>
               <Form.Items
                 schema={[
@@ -137,22 +152,39 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
           </View>
 
           {/* Resend verification code */}
-          <View className="flex-row ">
-            <Text className="text-lg font-normal text-primaryBlack">
-              {t("Didn't you get sms?")}
+          <TouchableOpacity className="flex-row items-center" disabled={true}>
+            <Text className="text-base font-normal text-secondaryBlue">
+              {t('Resend code in')}
             </Text>
-            <TouchableOpacity
-              onPress={() =>
-                resendClicked === false
-                  ? setResendClicked(true)
-                  : setResendClicked(false)
-              }>
-              <Text className="text-lg font-semibold text-secondaryBlue">
-                {'   '}
-                {t('Resend Code')}
-              </Text>
-            </TouchableOpacity>
-          </View>
+            <CountDown
+              until={count}
+              size={15}
+              style={{width: RPW(8), height: 40}}
+              onFinish={() =>
+                alertVisible &&
+                Alert.alert('OTP has expired', 'Request new OTP', [
+                  {
+                    text: 'Request',
+                    onPress: () => {
+                      setCount(count + count * 0.0001);
+                      resendCode();
+                    },
+                    style: 'cancel',
+                  },
+                ])
+              }
+              digitStyle={{backgroundColor: Colors.PrimaryWhite}}
+              digitTxtStyle={{
+                color: Colors.SecondaryBlue,
+              }}
+              timeToShow={['S']}
+              timeLabels={{s: undefined}}
+              running={true}
+            />
+            <Text className="text-base font-normal text-secondaryBlue">
+              {t('seconds')}
+            </Text>
+          </TouchableOpacity>
 
           {/* Button */}
           <View className="mb-5 mt-14">
@@ -168,14 +200,14 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
           </View>
 
           {/* Reset account */}
-          <TouchableOpacity
+          {/* <TouchableOpacity
             className="flex-row justify-end -mt-3"
             //</View>onPress={() => navigation.navigate('RecoverAccount')}
           >
             <Text className="text-lg font-semibold text-secondaryBlue">
               {t('Recover Account')}
             </Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
       </ScrollView>
     </SafeAreaView>
