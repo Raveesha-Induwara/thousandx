@@ -141,10 +141,10 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
 
   const submit = useCallback(async () => {
     if (selectedDate === '') {
-      setDateErrorMsg('Date is required');
+      setDateErrorMsg(t('Date is required'));
     }
     if (description === '') {
-      setDescriptionErrorMsg('Description is required');
+      setDescriptionErrorMsg(t('Description is required'));
     }
     method === undefined ? setPaymentError(true) : setPaymentError(false);
 

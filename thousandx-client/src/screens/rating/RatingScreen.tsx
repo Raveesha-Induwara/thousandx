@@ -42,7 +42,7 @@ export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
           setLoading(false);
         } catch (error) {
           console.log('Error', error);
-          Alert.alert('Error', 'something went wrong');
+          Alert.alert(t('Error'), t('something went wrong'));
         } finally {
           const review = await connection.get(
             `reviews/booking/${route.params.bookingId}`,
@@ -152,7 +152,7 @@ export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
           {tasker.firstName} {tasker.lastName}
         </Text>
         <Text className="mb-1 text-sm text-primaryGrey">
-          Let's rate your service provider
+          {t('Let`s rate your service provider')}
         </Text>
         <View className="my-1">
           <StarRating

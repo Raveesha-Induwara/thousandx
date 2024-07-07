@@ -79,10 +79,10 @@ export const SignInScreen = () => {
         submit(finalValue);
       } else {
         setValidInput(true);
-        setErrorMsg('Invalid phone number');
+        setErrorMsg(t('Invalid phone number'));
       }
     } else {
-      setErrorMsg('Mobile number is required');
+      setErrorMsg(t('Mobile number is required'));
     }
   };
 

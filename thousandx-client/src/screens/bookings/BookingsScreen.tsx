@@ -90,8 +90,8 @@ export const BookingsScreen: React.FC = () => {
         tabBarPressOpacity: 0,
         tabBarPressColor: Colors.PrimaryWhite,
       }}>
-      <Tab.Screen name="Ongoing" component={Ongoing} />
-      <Tab.Screen name="Pending" component={Pending} />
+      <Tab.Screen name={t('Ongoing')} component={Ongoing} />
+      <Tab.Screen name={t('Pending')} component={Pending} />
     </Tab.Navigator>
   );
 };
@@ -125,8 +125,8 @@ const Ongoing: React.FC = () => {
           }
         } catch (error) {
           Alert.alert(
-            'Network Error',
-            'It seems you are not connected to the internet. Please check your connection and try again.',
+            t('Network Error'),
+            t('It seems you are not connected to the internet. Please check your connection and try again.'),
           );
         } finally {
           setLoading(false);
@@ -154,8 +154,8 @@ const Ongoing: React.FC = () => {
         }
       } catch (error) {
         Alert.alert(
-          'Network Error',
-          'It seems you are not connected to the internet. Please check your connection and try again.',
+          t('Network Error'),
+          t('It seems you are not connected to the internet. Please check your connection and try again.'),
         );
       } finally {
         setRefreshing(false);
@@ -232,8 +232,8 @@ const Pending: React.FC = () => {
           }
         } catch (error) {
           Alert.alert(
-            'Network Error',
-            'It seems you are not connected to the internet. Please check your connection and try again.',
+            t('Network Error'),
+            t('It seems you are not connected to the internet. Please check your connection and try again.'),
           );
         } finally {
           setLoading(false);
@@ -260,8 +260,8 @@ const Pending: React.FC = () => {
         }
       } catch (error) {
         Alert.alert(
-          'Network Error',
-          'It seems you are not connected to the internet. Please check your connection and try again.',
+          t('Network Error'),
+          t('It seems you are not connected to the internet. Please check your connection and try again.'),
         );
       } finally {
         setRefreshing(false);

@@ -13,6 +13,7 @@ import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useNav} from '../../navigation/RootNavigation';
 import {useFocusEffect} from '@react-navigation/native';
 import moment from 'moment';
+import { t } from 'i18next';
 
 // Define interface for chat item
 interface ChatItem {
@@ -97,8 +98,8 @@ const ChatDisplayScreen = () => {
   const deleteChat = (otherUserId: string) => {
     // Show alert confirmation before deleting the chat
     Alert.alert(
-      'Delete Chat',
-      'Are you sure you want to delete this chat?',
+      t('Delete Chat'),
+      t('Are you sure you want to delete this chat?'),
       [
         {
           text: 'Cancel',

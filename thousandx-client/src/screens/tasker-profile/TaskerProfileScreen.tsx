@@ -92,16 +92,16 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
   // Check whether user is already login or not
   const HandleUserLogin = () => {
     Alert.alert(
-      'Log into the app first.',
-      'Do you wish to register or log in to 1000X?',
+      t('Log into the app first.'),
+      t('Do you wish to register or log in to 1000X?'),
       [
         {
-          text: 'No',
+          text: t('No'),
           onPress: () => null,
           style: 'cancel',
         },
         {
-          text: 'Yes',
+          text: t('Yes'),
           onPress: () => navigation.navigate('Welcome'),
         },
       ],
@@ -121,7 +121,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
       <View className="flex-1 bg-white">
         {taskerDetails.description === undefined ? (
           <Text className="mx-1 mt-10 text-sm text-center">
-            No description added
+            {t('No description added')}
           </Text>
         ) : (
           <Text className="mt-10 text-sm leading-6 text-justify">
@@ -295,7 +295,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                         {taskerDetails.serviceCharge}
                       </Text>
                     ) : (
-                      <Text className="text-sm font-medium">negotiable</Text>
+                      <Text className="text-sm font-medium">{t('negotiable')}</Text>
                     )}
                   </View>
                 </View>

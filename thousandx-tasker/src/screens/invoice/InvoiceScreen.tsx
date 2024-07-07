@@ -103,7 +103,7 @@ const InvoiceScreen: Screen<'Invoice'> = ({route}) => {
       Alert.alert('Completed', 'booking marked as completed successfully');
       navigation.navigate('Tab');
     } catch (e) {
-      Alert.alert('Try again', 'booking completion failed');
+      Alert.alert(t('Try again'), t('booking completion failed'));
       return;
     } finally {
       const msg =
@@ -156,7 +156,7 @@ const InvoiceScreen: Screen<'Invoice'> = ({route}) => {
           className="">
           <View className="m-3">
             <Text className="text-sm font-semibold text-center text-SecondaryGreen">
-              Invoice id : {invoice?.invoiceID}
+              {t('Invoice id :')} {invoice?.invoiceID}
             </Text>
           </View>
 
@@ -166,10 +166,10 @@ const InvoiceScreen: Screen<'Invoice'> = ({route}) => {
             <View className="flex-row ml-3">
               <View className="basis-1/3">
                 <Text className="my-1 text-sm font-medium text-SecondaryGrey">
-                  booking id
+                  {t('booking id')}
                 </Text>
                 <Text className="text-sm font-medium text-SecondaryGrey">
-                  date
+                  {t('date')}
                 </Text>
               </View>
               <View className="basis-2/3">
@@ -253,7 +253,7 @@ const InvoiceScreen: Screen<'Invoice'> = ({route}) => {
             {/* Sub total */}
             <View className="flex-row justify-between w-full mt-2">
               <Text className="text-base font-medium text-primaryGrey">
-                Subtotal
+                {t('Subtotal')}
               </Text>
               <Text className="text-base font-medium ">
                 {invoice?.SubTotalPrice}
@@ -263,7 +263,7 @@ const InvoiceScreen: Screen<'Invoice'> = ({route}) => {
             {/* service fee */}
             <View className="flex-row justify-between w-full mt-2">
               <Text className="text-base font-medium text-primaryGrey">
-                Service fee
+                {t('Service fee')}
               </Text>
               <Text className="text-base font-medium ">
                 {invoice?.ServiceFee}
@@ -273,7 +273,7 @@ const InvoiceScreen: Screen<'Invoice'> = ({route}) => {
             {/* promo discount */}
             <View className="flex-row justify-between w-full mt-2">
               <Text className="text-base font-medium text-primaryGrey">
-                Promo
+                {t('Promo')}
               </Text>
               <Text className="text-base font-medium ">
                 {invoice?.promoDiscount}
@@ -283,7 +283,7 @@ const InvoiceScreen: Screen<'Invoice'> = ({route}) => {
             {/* Total */}
             <View className="flex-row justify-between w-full mt-2 mb-2">
               <Text className="text-base font-medium text-primaryGrey ">
-                Total
+                {t('Total')}
               </Text>
 
               <Text className="text-base font-semibold text-SecondaryGreen">

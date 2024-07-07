@@ -94,8 +94,8 @@ const Completed: React.FC = () => {
           }
         } catch (error) {
           Alert.alert(
-            'Network Error',
-            'It seems you are not connected to the internet. Please check your connection and try again.',
+            t('Network Error'),
+            t('It seems you are not connected to the internet. Please check your connection and try again.'),
           );
         } finally {
           setLoading(false);
@@ -117,8 +117,8 @@ const Completed: React.FC = () => {
         }
       } catch (error) {
         Alert.alert(
-          'Network Error',
-          'It seems you are not connected to the internet. Please check your connection and try again.',
+          t('Network Error'),
+          t('It seems you are not connected to the internet. Please check your connection and try again.'),
         );
       } finally {
         setRefreshing(false);
@@ -189,8 +189,8 @@ const Cancelled: React.FC = () => {
           }
         } catch (error) {
           Alert.alert(
-            'Network Error',
-            'It seems you are not connected to the internet. Please check your connection and try again.',
+            t('Network Error'),
+            t('It seems you are not connected to the internet. Please check your connection and try again.'),
           );
         } finally {
           setLoading(false);
@@ -212,8 +212,8 @@ const Cancelled: React.FC = () => {
         }
       } catch (error) {
         Alert.alert(
-          'Network Error',
-          'It seems you are not connected to the internet. Please check your connection and try again.',
+          t('Network Error'),
+          t('It seems you are not connected to the internet. Please check your connection and try again.'),
         );
       } finally {
         setRefreshing(false);

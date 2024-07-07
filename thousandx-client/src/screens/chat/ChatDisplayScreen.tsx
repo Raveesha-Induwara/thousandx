@@ -83,15 +83,15 @@ const ChatDisplayScreen = () => {
   const deleteChat = (otherUserId: string) => {
     // Show alert confirmation before deleting the chat
     Alert.alert(
-      'Delete Chat',
-      'Are you sure you want to delete this chat?',
+      t('Delete Chat'),
+      t('Are you sure you want to delete this chat?'),
       [
         {
-          text: 'Cancel',
+          text: t('Cancel'),
           style: 'cancel',
         },
         {
-          text: 'Delete',
+          text: t('Delete'),
           onPress: () => {
             // Delete chat from Firebase Realtime Database
             const chatRef = ref(

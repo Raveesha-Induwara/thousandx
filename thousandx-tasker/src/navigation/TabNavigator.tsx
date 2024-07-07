@@ -68,7 +68,7 @@ export const TabNavigator = () => {
         },
       })}>
       <Tab.Screen
-        name="Calender"
+        name={t('Calender')}
         component={CalenderScreen}
         options={{
           tabBarLabel: t('Calender'),
