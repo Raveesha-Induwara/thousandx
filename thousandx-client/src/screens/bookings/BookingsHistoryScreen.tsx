@@ -51,9 +51,10 @@ interface Booking {
 }
 
 export const BookingsHistoryScreen: Screen<'BookingsHistory'> = ({}) => {
+  const {t} = useTranslation();
   return (
     <Tab.Navigator
-      initialRouteName="Completed"
+      initialRouteName={t('Completed')}
       screenOptions={{
         tabBarLabelStyle: {
           fontFamily: 'Poppins',
@@ -65,8 +66,8 @@ export const BookingsHistoryScreen: Screen<'BookingsHistory'> = ({}) => {
         tabBarPressOpacity: 0,
         tabBarPressColor: Colors.PrimaryWhite,
       }}>
-      <Tab.Screen name="Completed" component={Completed} />
-      <Tab.Screen name="Cancelled" component={Cancelled} />
+      <Tab.Screen name={t('Completed')} component={Completed} />
+      <Tab.Screen name={t('Cancelled')} component={Cancelled} />
     </Tab.Navigator>
   );
 };
@@ -95,14 +96,16 @@ const Completed: React.FC = () => {
         } catch (error) {
           Alert.alert(
             t('Network Error'),
-            t('It seems you are not connected to the internet. Please check your connection and try again.'),
+            t(
+              'It seems you are not connected to the internet. Please check your connection and try again.',
+            ),
           );
         } finally {
           setLoading(false);
         }
       };
       fetchData();
-    }, [connection, user]),
+    }, [connection, t, user]),
   );
 
   const onRefresh = useCallback(() => {
@@ -118,14 +121,16 @@ const Completed: React.FC = () => {
       } catch (error) {
         Alert.alert(
           t('Network Error'),
-          t('It seems you are not connected to the internet. Please check your connection and try again.'),
+          t(
+            'It seems you are not connected to the internet. Please check your connection and try again.',
+          ),
         );
       } finally {
         setRefreshing(false);
       }
     };
     fetchData();
-  }, [connection, user]);
+  }, [connection, t, user]);
 
   return (
     <ScrollView
@@ -166,7 +171,7 @@ const Completed: React.FC = () => {
   );
 };
 
-// Cancelled Booking list
+// Canceled Booking list
 const Cancelled: React.FC = () => {
   const user = useUser();
   const connection = useConnection();
@@ -190,14 +195,16 @@ const Cancelled: React.FC = () => {
         } catch (error) {
           Alert.alert(
             t('Network Error'),
-            t('It seems you are not connected to the internet. Please check your connection and try again.'),
+            t(
+              'It seems you are not connected to the internet. Please check your connection and try again.',
+            ),
           );
         } finally {
           setLoading(false);
         }
       };
       fetchData();
-    }, [connection, user]),
+    }, [connection, t, user]),
   );
 
   const onRefresh = useCallback(() => {
@@ -213,14 +220,16 @@ const Cancelled: React.FC = () => {
       } catch (error) {
         Alert.alert(
           t('Network Error'),
-          t('It seems you are not connected to the internet. Please check your connection and try again.'),
+          t(
+            'It seems you are not connected to the internet. Please check your connection and try again.',
+          ),
         );
       } finally {
         setRefreshing(false);
       }
     };
     fetchData();
-  }, [connection, user]);
+  }, [connection, t, user]);
 
   return (
     <ScrollView
@@ -235,7 +244,7 @@ const Cancelled: React.FC = () => {
           {cancelledBookings.length === 0 && !isLoading ? (
             <View>
               <Text className="mt-2 text-sm text-center text-primaryGrey">
-                {t('no any cancelled booking')}
+                {t('no any canceled booking')}
               </Text>
             </View>
           ) : (

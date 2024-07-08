@@ -16,12 +16,12 @@ const PrivacyPolicyScreen = () => {
         renderItem={({item}) => (
           <View className="mb-5">
             <Text className="font-bold mb-2 text-black text-base">
-              {item.title}
+              {t(item.title)}
             </Text>
             {/* Mapping through data array to render each item */}
             {item.data.map((text, index) => (
               <Text key={index} className="text-base mb-1">
-                {text}
+                {t(text)}
               </Text>
             ))}
           </View>

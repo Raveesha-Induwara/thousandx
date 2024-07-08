@@ -103,7 +103,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
     }, [connection, route.params.bookingId]),
   );
 
-  //cancell booking function
+  //cancel booking function
   const cancelBooking = async () => {
     try {
       await connection.patch(`bookings/update/${route.params.bookingId}`, {
@@ -122,7 +122,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
         ' ' +
         user.lastName +
         ' ' +
-        'cancelled the booking on' +
+        'canceled the booking on' +
         ' ' +
         booking.scheduledDate;
       sendNotification(msg);
@@ -190,7 +190,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
 
         <View className="">
           <Text className="text-[13px] font-semibold text-center text-SecondaryGreen  my-1">
-            Booking id: {booking.bookingID}
+            {t('Booking id:')} {booking.bookingID}
           </Text>
           <View className="absolute right-0">
             <Button
@@ -255,7 +255,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
               <Text className="text-sm text-primaryGrey">
                 {booking.clientAddress !== undefined
                   ? booking.clientAddress
-                  : 'No address added'}
+                  : t('No address added')}
               </Text>
             </View>
           </View>
@@ -311,7 +311,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                 {booking.taskerID?.averageRate}{' '}
               </Text>
               <Text className="text-xs ">
-                ({booking.taskerID?.noOfReviews} Reviews)
+                ({booking.taskerID?.noOfReviews} {t('Reviews')})
               </Text>
             </Text>
           </View>
@@ -372,7 +372,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
 
               <View className="flex-row items-center justify-between mb-1">
                 <Text className="text-base font-semibold text-secondaryBlack">
-                  Price details
+                  {t(' Price details')}
                 </Text>
                 <View className="">
                   <Button

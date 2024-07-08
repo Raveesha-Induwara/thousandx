@@ -199,7 +199,7 @@ export const CompletedBookingDetailsScreen: Screen<
                 </View>
 
                 <Text className="mt-1 text-sm font-medium text-secondaryBlack">
-                  Rebook
+                  {t('Rebook')}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -273,7 +273,7 @@ export const CompletedBookingDetailsScreen: Screen<
 
               <View className="justify-center pl-2 text-left basis-11/12">
                 <Text className="text-base font-semibold text-secondaryBlack">
-                  Booking details
+                  {t('Booking details')}
                 </Text>
                 <Text className="mt-2 text-sm font-medium text-primaryGrey">
                   {getMasterDataValue(booking.taskerID.serviceCategory)},{' '}
@@ -298,7 +298,7 @@ export const CompletedBookingDetailsScreen: Screen<
                 <Text className="text-sm text-primaryGrey">
                   {booking.clientAddress !== undefined
                     ? booking.clientAddress
-                    : 'No address added'}
+                    : t('No address added')}
                 </Text>
               </View>
             </View>
@@ -361,7 +361,7 @@ export const CompletedBookingDetailsScreen: Screen<
                   {booking.taskerID.averageRate}{' '}
                 </Text>
                 <Text className="text-xs ">
-                  ({booking.taskerID.noOfReviews} Reviews)
+                  ({booking.taskerID.noOfReviews} {t('Reviews')})
                 </Text>
               </Text>
             </View>

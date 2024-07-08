@@ -25,7 +25,7 @@ export const TabNavigator = () => {
   const {t} = useTranslation();
   return (
     <Tab.Navigator
-      initialRouteName="Home"
+      initialRouteName={t('Home')}
       screenOptions={({route}) => ({
         tabBarShowLabel: true,
         tabBarLabelStyle: styles.tabBarLabelStyle,
