@@ -1,6 +1,6 @@
 import {ActivityIndicator, Image, TouchableOpacity, View} from 'react-native';
 import {Text} from '../../components/rneui';
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
 import {Colors} from '../../utils/Colors';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -10,7 +10,6 @@ import {useNav} from '../../navigation/RootNavigation';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {t} from 'i18next';
 import {useBottomTabBarHeight} from '@react-navigation/bottom-tabs';
-import messaging from '@react-native-firebase/messaging';
 
 // Define the props for profile navigation item
 interface ProfileNavItemProps {
@@ -214,19 +213,6 @@ const Profile = () => {
               text={t('Language')}
               onPress={() => {
                 navigation.navigate('LanguageSelectionScreen');
-              }}
-            />
-            <ProfileNavItem
-              icon={
-                <AntDesign
-                  name="setting"
-                  size={24}
-                  color={Colors.PrimaryBlack}
-                />
-              }
-              text={t('Settings')}
-              onPress={() => {
-                navigation.navigate('Setting');
               }}
             />
             <ProfileNavItem
