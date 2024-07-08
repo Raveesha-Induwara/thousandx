@@ -123,11 +123,11 @@ const InvoiceScreen: Screen<'Invoice'> = ({route}) => {
         `notification/fcm-token/${invoice?.client_id?._id}`,
       );
       const token = res3.data[0].tokens;
-      const res1 = await connection.post('notification/send/', {
+      await connection.post('notification/send/', {
         token,
         message,
       });
-      const res2 = await connection.post(
+      await connection.post(
         'notification/notification-client/',
         JSON.stringify({
           clientID: invoice?.client_id?._id,

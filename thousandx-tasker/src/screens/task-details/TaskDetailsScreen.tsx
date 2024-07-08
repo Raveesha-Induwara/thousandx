@@ -144,7 +144,6 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
     }
   };
 
-
   //cancell booking function
   const cancelTask = async () => {
     setCancellLoading(true);
@@ -203,11 +202,11 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
         `notification/fcm-token/${task.clientID?._id}`,
       );
       const token = res3.data[0].tokens;
-      const res1 = await connection.post('notification/send/', {
+      await connection.post('notification/send/', {
         token,
         message,
       });
-      const res2 = await connection.post(
+      await connection.post(
         'notification/notification-client/',
         JSON.stringify({clientID: task.clientID?._id, notification: message}),
       );
