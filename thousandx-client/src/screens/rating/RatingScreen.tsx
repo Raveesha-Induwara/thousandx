@@ -54,11 +54,36 @@ export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
         }
       };
       fetchData();
-    }, [connection, route.params.bookingId, route.params.taskerId]),
+    }, [connection, route.params.bookingId, route.params.taskerId, t]),
+  );
+
+  //send notification function
+  const sendNotification = useCallback(
+    async (message: string) => {
+      try {
+        const res3 = await connection.get(
+          `notification/fcm-token/${route.params.taskerId}`,
+        );
+        const token = res3.data[0].tokens;
+        await connection.post('notification/send/', {
+          token,
+          message,
+        });
+        await connection.post(
+          'notification/notification-tasker/',
+          JSON.stringify({
+            taskerID: route.params.taskerId,
+            notification: message,
+          }),
+        );
+      } catch (e) {
+        console.log('Error ', e);
+      }
+    },
+    [connection, route.params.taskerId],
   );
 
   // Function to handle submit button press
-
   const handleSubmit = useCallback(async () => {
     console.log('Rating:', rating);
     setLoading(true);
@@ -96,37 +121,17 @@ export const RatingScreen: Screen<'RatingScreen'> = ({route}) => {
       sendNotification(message);
     }
   }, [
+    rating,
     route.params.taskerId,
     route.params.bookingId,
     user._id,
+    user.firstName,
+    user.lastName,
     comment,
-    rating,
     connection,
     navigation,
+    sendNotification,
   ]);
-
-  //send notification function
-  const sendNotification = async (message: string) => {
-    try {
-      const res3 = await connection.get(
-        `notification/fcm-token/${route.params.taskerId}`,
-      );
-      const token = res3.data[0].tokens;
-      const res1 = await connection.post('notification/send/', {
-        token,
-        message,
-      });
-      const res2 = await connection.post(
-        'notification/notification-tasker/',
-        JSON.stringify({
-          taskerID: route.params.taskerId,
-          notification: message,
-        }),
-      );
-    } catch (e) {
-      console.log('Error ', e);
-    }
-  };
 
   return (
     <View className="items-center justify-center flex-1 bg-primaryWhite">

@@ -163,7 +163,10 @@ export const ProfileScreen = () => {
             className="bg-secondaryBlue static flex-col pt-5 pb-10 pr-5"
             style={{paddingHorizontal: RPW(6)}}>
             <View className="flex flex-row justify-end space-x-5">
-              <Pressable onPress={() => {navigation.navigate('Notification')}}>
+              <Pressable
+                onPress={() => {
+                  navigation.navigate('Notification');
+                }}>
                 <Icon name="bell" size={20} color={Colors.PrimaryWhite} />
               </Pressable>
 

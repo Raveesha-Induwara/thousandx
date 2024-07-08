@@ -101,7 +101,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
         }
       };
       fetchData();
-    }, [task._id, connection, route.params.taskId]),
+    }, [connection, route.params.taskId, task._id, t]),
   );
 
   //console.log('--------------', review);

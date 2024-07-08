@@ -68,9 +68,9 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
     setShow(true);
     setMode(currentMode);
   };
-  const showDatepicker = () => {
-    showMode('date');
-  };
+  // const showDatepicker = () => {
+  //   showMode('date');
+  // };
 
   const showTimepicker = () => {
     showMode('time');
@@ -174,6 +174,7 @@ export const SchedulingScreen: Screen<'Scheduling'> = ({route}) => {
     selectedDate,
     description,
     method,
+    t,
     connection,
     user._id,
     taskerID,

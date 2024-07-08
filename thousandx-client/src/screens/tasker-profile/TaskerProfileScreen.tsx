@@ -295,7 +295,9 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                         {taskerDetails.serviceCharge}
                       </Text>
                     ) : (
-                      <Text className="text-sm font-medium">{t('negotiable')}</Text>
+                      <Text className="text-sm font-medium">
+                        {t('negotiable')}
+                      </Text>
                     )}
                   </View>
                 </View>

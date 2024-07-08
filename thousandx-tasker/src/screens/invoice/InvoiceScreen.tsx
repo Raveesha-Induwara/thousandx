@@ -1,3 +1,4 @@
+import React from 'react';
 import {ActivityIndicator, Alert, ScrollView, View} from 'react-native';
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import {Button, Text} from '../../components/rneui';

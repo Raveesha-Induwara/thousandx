@@ -13,7 +13,7 @@ import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useNav} from '../../navigation/RootNavigation';
 import {useFocusEffect} from '@react-navigation/native';
 import moment from 'moment';
-import { t } from 'i18next';
+import {t} from 'i18next';
 
 // Define interface for chat item
 interface ChatItem {

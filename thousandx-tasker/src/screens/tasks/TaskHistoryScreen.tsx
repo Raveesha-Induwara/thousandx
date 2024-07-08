@@ -15,7 +15,7 @@ import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useTranslation} from 'react-i18next';
 import {Screen} from '../../navigation/RootNavigation';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
-import { t } from 'i18next';
+import {t} from 'i18next';
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -98,14 +98,16 @@ const Completed: React.FC = () => {
         } catch (error) {
           Alert.alert(
             t('Network Error'),
-            t('It seems you are not connected to the internet. Please check your connection and try again.'),
+            t(
+              'It seems you are not connected to the internet. Please check your connection and try again.',
+            ),
           );
         } finally {
           setLoading(false);
         }
       };
       fetchData();
-    }, [connection, user]),
+    }, [connection, t, user._id]),
   );
 
   const onRefresh = useCallback(() => {
@@ -125,14 +127,16 @@ const Completed: React.FC = () => {
       } catch (error) {
         Alert.alert(
           t('Network Error'),
-          t('It seems you are not connected to the internet. Please check your connection and try again.'),
+          t(
+            'It seems you are not connected to the internet. Please check your connection and try again.',
+          ),
         );
       } finally {
         setRefreshing(false);
       }
     };
     fetchData();
-  }, [connection, user]);
+  }, [connection, t, user._id]);
 
   return (
     <ScrollView
@@ -197,14 +201,16 @@ const Cancelled: React.FC = () => {
         } catch (error) {
           Alert.alert(
             t('Network Error'),
-            t('It seems you are not connected to the internet. Please check your connection and try again.'),
+            t(
+              'It seems you are not connected to the internet. Please check your connection and try again.',
+            ),
           );
         } finally {
           setLoading(false);
         }
       };
       fetchData();
-    }, [connection, user]),
+    }, [connection, t, user]),
   );
 
   const onRefresh = useCallback(() => {
@@ -220,14 +226,16 @@ const Cancelled: React.FC = () => {
       } catch (error) {
         Alert.alert(
           t('Network Error'),
-          t('It seems you are not connected to the internet. Please check your connection and try again.'),
+          t(
+            'It seems you are not connected to the internet. Please check your connection and try again.',
+          ),
         );
       } finally {
         setRefreshing(false);
       }
     };
     fetchData();
-  }, [connection, user]);
+  }, [connection, t, user]);
 
   return (
     <ScrollView

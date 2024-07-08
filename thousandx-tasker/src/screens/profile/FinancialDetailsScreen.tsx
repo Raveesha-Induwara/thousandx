@@ -1,13 +1,13 @@
 import {View, Dimensions, ScrollView, Pressable} from 'react-native';
-import React, {useState} from 'react';
+import React from 'react';
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import {Text} from '../../components/rneui';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import { t } from 'i18next';
+import {t} from 'i18next';
 
-export const FinancialDetailsScreen: Screen<'FinancialDetails'> = ({route}) => {
+export const FinancialDetailsScreen: Screen<'FinancialDetails'> = ({}) => {
   const screenWidth = Dimensions.get('window').width;
 
   const RPW = (percentage: number) => {

@@ -119,14 +119,16 @@ const Ongoing: React.FC = () => {
         } catch (error) {
           Alert.alert(
             t('Network Error'),
-            t('It seems you are not connected to the internet. Please check your connection and try again.'),
+            t(
+              'It seems you are not connected to the internet. Please check your connection and try again.',
+            ),
           );
         } finally {
           setLoading(false);
         }
       };
       fetchData();
-    }, [connection, user]),
+    }, [connection, t, user]),
   );
 
   const onRefresh = useCallback(() => {
@@ -147,14 +149,16 @@ const Ongoing: React.FC = () => {
       } catch (error) {
         Alert.alert(
           t('Network Error'),
-          t('It seems you are not connected to the internet. Please check your connection and try again.'),
+          t(
+            'It seems you are not connected to the internet. Please check your connection and try again.',
+          ),
         );
       } finally {
         setRefreshing(false);
       }
     };
     fetchData();
-  }, [connection, user]);
+  }, [connection, t, user._id]);
 
   return (
     <ScrollView
@@ -223,14 +227,16 @@ const Requests: React.FC = () => {
         } catch (error) {
           Alert.alert(
             t('Network Error'),
-            t('It seems you are not connected to the internet. Please check your connection and try again.'),
+            t(
+              'It seems you are not connected to the internet. Please check your connection and try again.',
+            ),
           );
         } finally {
           setLoading(false);
         }
       };
       fetchData();
-    }, [connection, user]),
+    }, [connection, t, user._id]),
   );
 
   const onRefresh = useCallback(() => {
@@ -250,14 +256,16 @@ const Requests: React.FC = () => {
       } catch (error) {
         Alert.alert(
           t('Network Error'),
-          t('It seems you are not connected to the internet. Please check your connection and try again.'),
+          t(
+            'It seems you are not connected to the internet. Please check your connection and try again.',
+          ),
         );
       } finally {
         setRefreshing(false);
       }
     };
     fetchData();
-  }, [connection, user]);
+  }, [connection, t, user._id]);
 
   return (
     <ScrollView

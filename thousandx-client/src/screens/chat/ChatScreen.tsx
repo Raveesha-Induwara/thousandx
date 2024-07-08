@@ -21,7 +21,7 @@ import {
   getDownloadURL,
 } from 'firebase/storage';
 import {useTranslation} from 'react-i18next';
-import {launchImageLibrary, launchCamera} from 'react-native-image-picker';
+import {launchImageLibrary} from 'react-native-image-picker';
 import {Screen} from '../../navigation/RootNavigation';
 import {useUser} from '@sezenta/react-native-connection';
 import {Colors} from '../../utils/Colors';
