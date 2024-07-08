@@ -1,5 +1,6 @@
 import { useConnection } from "@sezenta/connection";
 import { Card } from "antd";
+import { toPercentage } from "chart.js/dist/helpers/helpers.core";
 import { useEffect, useState } from "react";
 import { Doughnut } from "react-chartjs-2";
 
@@ -31,7 +32,7 @@ const DonutChart = () => {
     } finally {
       setTimeout(() => {
         setLoading(false);
-      }, 2000);
+      }, 3000);
     }
   }, [connection]);
 
@@ -48,6 +49,7 @@ const DonutChart = () => {
           "rgba(75, 192, 192, 0.5)",
           "rgba(153, 102, 255, 0.5)",
           "rgba(255, 159, 64, 0.5)",
+          "rgba(50, 255, 150, 0.5)",
         ],
         borderColor: [
           "rgba(255, 99, 132, 1)",
@@ -56,20 +58,31 @@ const DonutChart = () => {
           "rgba(75, 192, 192, 1)",
           "rgba(153, 102, 255, 1)",
           "rgba(255, 159, 64, 1)",
+          "rgba(50, 255, 150, 1)",
         ],
         borderWidth: 1,
       },
     ],
   };
 
+  const options = {
+    responsive: true,
+    plugins: {
+      legend: {
+        position: "left" as const,
+      },
+      CategoryScale: {},
+    },
+  };
+
   return (
     <Card
       title="Service Booking Summary"
       loading={loading}
-      style={{ width: 400, height: 450 }}
+      style={{ width: 500, height: 'auto' }}
       className="border-1 border-black"
     >
-      <Doughnut data={data} />
+      <Doughnut options={options} data={data} />
     </Card>
   );
 };

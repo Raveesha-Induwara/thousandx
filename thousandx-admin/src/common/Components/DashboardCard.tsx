@@ -19,7 +19,7 @@ export const TabCard: React.FC<TabCardProps> = (item: TabCardProps) => {
     <Space direction="horizontal">
       {item.icon}
     <Statistic
-      className="-mt-2 border-black"
+      className="border-black"
       valueStyle={{ fontSize: 28, color: "#000", paddingTop: 0 }}
       title={
         <Typography.Text className="text-black text-lg">
@@ -44,13 +44,13 @@ export const DashboardCard: React.FC<DashboardCardProps> = (
   return (
     <Card
       style={{ width: 250 }}
-      className={"border-black"}
+      className="border-black"
       bordered={item.border}
     >
       {/* <Space direction="horizontal"> */}
       <div>
         <Statistic
-          className="-mt-2 border-black"
+          className="-mt-4 border-black"
           valueStyle={{ fontSize: 28, color: "#000" }}
           title={
             <Typography.Text className="text-black text-lg">

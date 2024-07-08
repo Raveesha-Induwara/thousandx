@@ -136,6 +136,7 @@ export class BookingInvoiceService {
       },
     ]);
 
-    return dailyRevenue;
+    (await dailyRevenue).map((item) => {item._id = new Date(item._id).toLocaleDateString()});
+    return dailyRevenue.sort({ _id: 1 });
   }
 }

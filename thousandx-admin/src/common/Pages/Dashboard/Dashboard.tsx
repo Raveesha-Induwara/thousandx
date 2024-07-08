@@ -217,61 +217,61 @@ export const Dashboard: FC = () => {
   // --------------------------------------------------------------------
 
   return (
-    <Space size={20} direction="vertical">
+    <>
       <div className="flex flex-col gap-6">
         <AdminTitle>Dashboard</AdminTitle>
       </div>
+      <Space size={20} direction="horizontal" className="items-start">
+        <Space size={20} direction="vertical" className="items-start">
+          <Space size={20} direction="horizontal" className="items-start">
+            <Card
+              title="Bookings Summary"
+              loading={loading}
+              style={{ width: "auto" }}
+              //extra={<a href="#">More</a>}
+              tabList={tabList}
+              activeTabKey={activeTabKey}
+              onTabChange={onTabChange}
+              className="border-1 border-black"
+            >
+              {contentList[activeTabKey]}
+            </Card>
 
-      <Space size={20} direction="horizontal">
-        <Card
-          title="Bookings Summary"
-          loading={loading}
-          style={{ width: "auto" }}
-          //extra={<a href="#">More</a>}
-          tabList={tabList}
-          activeTabKey={activeTabKey}
-          onTabChange={onTabChange}
-          className="border-1 border-black"
-        >
-          {contentList[activeTabKey]}
-        </Card>
+            <Card
+              title="Users Summary"
+              loading={loading}
+              style={{ width: "100%" }}
+              tabList={userTabList}
+              activeTabKey={activeUserTabKey}
+              onTabChange={onUserTabChange}
+              className="border-1 border-black"
+            >
+              {userContentList[activeUserTabKey]}
+            </Card>
 
-        <Card
-          title="Users Summary"
-          loading={loading}
-          style={{ width: "100%" }}
-          tabList={userTabList}
-          activeTabKey={activeUserTabKey}
-          onTabChange={onUserTabChange}
-          className="border-1 border-black"
-        >
-          {userContentList[activeUserTabKey]}
-        </Card>
-
-        <Space size={10} direction="vertical">
-          <DashboardCard
-            icon={
-              <ToolOutlined className="text-2xl p-2 mr-2 rounded-3xl text-blue-600 bg-blue-300" />
-            }
-            title={"Service Category"}
-            value={8}
-            border={true}
-          />
-          <DashboardCard
-            icon={
-              <DollarCircleOutlined className="text-2xl p-2 mr-2 rounded-3xl text-red-600 bg-red-200" />
-            }
-            title={"Revenue"}
-            value={revenue[0].totalRevenue}
-            border={true}
-          />
+            <Space size={10} direction="vertical">
+              <DashboardCard
+                icon={
+                  <ToolOutlined className="text-2xl p-2 mr-2 rounded-3xl text-blue-600 bg-blue-300" />
+                }
+                title={"Service Category"}
+                value={8}
+                border={true}
+              />
+              <DashboardCard
+                icon={
+                  <DollarCircleOutlined className="text-2xl p-2 mr-2 rounded-3xl text-red-600 bg-red-200" />
+                }
+                title={"Revenue"}
+                value={revenue[0].totalRevenue}
+                border={true}
+              />
+            </Space>
+          </Space>
+          <BarChart />
         </Space>
-      </Space>
-
-      <Space size={20} direction="horizontal">
-        <BarChart />
         <DoughnutChart />
       </Space>
-    </Space>
+    </>
   );
 };

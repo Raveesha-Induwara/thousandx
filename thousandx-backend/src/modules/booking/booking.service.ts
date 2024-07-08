@@ -272,35 +272,24 @@ export class BookingService {
       .populate("taskerID", { _id: 0, serviceCategory: 1 }, this.taskerModel)
       .exec();
 
-    const bookings = bookingsDoc.map((d) => d.toJSON());
-    const result: Array<{ serviceCategory: string; count: number }> = [];
+    // get all service categories
+    const categories = await this.masterDataModel
+      .find({ type: "42" }, { _id: 1, name: 1 })
+      .exec();
 
-    // get all service categories with booking count
-    bookings.map((booking) => {
-      if (
-        result.some(
-          (r) => r.serviceCategory === booking.taskerID.serviceCategory,
-        )
-      )
-        result.find(
-          (r) => r.serviceCategory === booking.taskerID.serviceCategory,
-        ).count += 1;
-      else {
-        result.push({
-          serviceCategory: booking.taskerID.serviceCategory,
-          count: 1,
-        });
-      }
+    const categoryDoc = categories.map((d) => d.toJSON());
+    const bookings = bookingsDoc.map((d) => d.toJSON());
+    const temp: Array<{ id: string; serviceCategory: string; count: number }> =
+      [];
+    categoryDoc.map((item) => {
+      temp.push({ id: item._id, serviceCategory: item.name.en, count: 0 });
     });
 
-    // result.map(item => {
-    //   const serviceCategory = this.masterDataModel.findOne({ _id: item.serviceCategory }).exec();
-    //   // item.serviceCategory = serviceCategory.then((data) => {
-    //   //   return data.toJSON().name.en;
-    //   // });
-    //   console.log(serviceCategory.then((data) => {return data.toJSON().name.en}));
-    // })
+    // set booking count
+    bookings.map((booking) => {
+      temp.find((r) => r.id === booking.taskerID.serviceCategory).count += 1;
+    });
 
-    return result;
+    return temp;
   }
 }

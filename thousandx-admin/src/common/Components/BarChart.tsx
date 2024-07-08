@@ -66,7 +66,7 @@ export const BarChart = () => {
     <Card
       title="Daily Revenue"
       loading={loading}
-      style={{ width: 500, height: 450 }}
+      style={{ width: 920, height: 'auto' }}
       className="border-1 border-black"
     >
       <Bar options={options} data={bookingData} />
