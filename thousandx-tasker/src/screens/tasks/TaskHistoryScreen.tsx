@@ -15,6 +15,7 @@ import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {useTranslation} from 'react-i18next';
 import {Screen} from '../../navigation/RootNavigation';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
+import { t } from 'i18next';
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -63,8 +64,8 @@ export const TaskHistoryScreen: Screen<'TaskHistory'> = ({}) => {
         tabBarPressOpacity: 0,
         tabBarPressColor: Colors.PrimaryWhite,
       }}>
-      <Tab.Screen name="Completed" component={Completed} />
-      <Tab.Screen name="Cancelled" component={Cancelled} />
+      <Tab.Screen name={t('Completed')} component={Completed} />
+      <Tab.Screen name={t('Cancelled')} component={Cancelled} />
     </Tab.Navigator>
   );
 };
@@ -96,8 +97,8 @@ const Completed: React.FC = () => {
           setCompletedBookings(sortedData);
         } catch (error) {
           Alert.alert(
-            'Network Error',
-            'It seems you are not connected to the internet. Please check your connection and try again.',
+            t('Network Error'),
+            t('It seems you are not connected to the internet. Please check your connection and try again.'),
           );
         } finally {
           setLoading(false);
@@ -123,8 +124,8 @@ const Completed: React.FC = () => {
         setCompletedBookings(sortedData);
       } catch (error) {
         Alert.alert(
-          'Network Error',
-          'It seems you are not connected to the internet. Please check your connection and try again.',
+          t('Network Error'),
+          t('It seems you are not connected to the internet. Please check your connection and try again.'),
         );
       } finally {
         setRefreshing(false);
@@ -195,8 +196,8 @@ const Cancelled: React.FC = () => {
           }
         } catch (error) {
           Alert.alert(
-            'Network Error',
-            'It seems you are not connected to the internet. Please check your connection and try again.',
+            t('Network Error'),
+            t('It seems you are not connected to the internet. Please check your connection and try again.'),
           );
         } finally {
           setLoading(false);
@@ -218,8 +219,8 @@ const Cancelled: React.FC = () => {
         }
       } catch (error) {
         Alert.alert(
-          'Network Error',
-          'It seems you are not connected to the internet. Please check your connection and try again.',
+          t('Network Error'),
+          t('It seems you are not connected to the internet. Please check your connection and try again.'),
         );
       } finally {
         setRefreshing(false);

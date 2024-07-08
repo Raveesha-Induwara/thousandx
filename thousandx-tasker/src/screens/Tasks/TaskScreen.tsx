@@ -84,8 +84,8 @@ export const TaskScreen: React.FC = () => {
         tabBarPressOpacity: 0,
         tabBarPressColor: Colors.PrimaryWhite,
       }}>
-      <Tab.Screen name="Ongoing" component={Ongoing} />
-      <Tab.Screen name="New Requests" component={Requests} />
+      <Tab.Screen name={t('Ongoing')} component={Ongoing} />
+      <Tab.Screen name={t('New Requests')} component={Requests} />
     </Tab.Navigator>
   );
 };
@@ -118,8 +118,8 @@ const Ongoing: React.FC = () => {
           }
         } catch (error) {
           Alert.alert(
-            'Network Error',
-            'It seems you are not connected to the internet. Please check your connection and try again.',
+            t('Network Error'),
+            t('It seems you are not connected to the internet. Please check your connection and try again.'),
           );
         } finally {
           setLoading(false);
@@ -146,8 +146,8 @@ const Ongoing: React.FC = () => {
         setAcceptedBookings(sortedData);
       } catch (error) {
         Alert.alert(
-          'Network Error',
-          'It seems you are not connected to the internet. Please check your connection and try again.',
+          t('Network Error'),
+          t('It seems you are not connected to the internet. Please check your connection and try again.'),
         );
       } finally {
         setRefreshing(false);
@@ -222,8 +222,8 @@ const Requests: React.FC = () => {
           setBookingRequests(sortedBookings);
         } catch (error) {
           Alert.alert(
-            'Network Error',
-            'It seems you are not connected to the internet. Please check your connection and try again.',
+            t('Network Error'),
+            t('It seems you are not connected to the internet. Please check your connection and try again.'),
           );
         } finally {
           setLoading(false);
@@ -249,8 +249,8 @@ const Requests: React.FC = () => {
         setBookingRequests(sortedBookings);
       } catch (error) {
         Alert.alert(
-          'Network Error',
-          'It seems you are not connected to the internet. Please check your connection and try again.',
+          t('Network Error'),
+          t('It seems you are not connected to the internet. Please check your connection and try again.'),
         );
       } finally {
         setRefreshing(false);

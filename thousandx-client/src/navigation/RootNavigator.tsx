@@ -20,7 +20,6 @@ import {SignInScreen} from '../screens/signin/SignInScreen.tsx';
 import {ServiceFilterScreen} from '../screens/filter/ServiceFilterScreen.tsx';
 import {Colors} from '../utils/Colors.ts';
 import {SchedulingScreen} from '../screens/tasker-profile/SchedulingScreen.tsx';
-import Settings from '../screens/my-profile/Settings.tsx';
 import {PaymentMethodScreen} from '../screens/payment-methods/PaymentMethodsScreen.tsx';
 import {CompletedOrderScreen} from '../screens/order-completed/CompletedOrderScreen.tsx';
 import {SelectAddressScreen} from '../screens/select-address/SelectAddressScreen.tsx';
@@ -189,7 +188,7 @@ export const RootNavigator: React.FC = () => {
           component={CompletedBookingDetailsScreen}
           options={{
             animation: 'slide_from_right',
-            title: t('Booking Details '),
+            title: t('Booking Details'),
           }}
         />
         <Stack.Screen
@@ -199,6 +198,7 @@ export const RootNavigator: React.FC = () => {
             animation: 'slide_from_right',
             headerShown: true,
             headerShadowVisible: false,
+            title: t('Bookings History'),
           }}
         />
         <Stack.Screen
@@ -260,7 +260,6 @@ export const RootNavigator: React.FC = () => {
             animation: 'slide_from_right',
           }}
         />
-        <Stack.Screen name="Setting" component={Settings} />
         <Stack.Screen
           name="AddressFormScreen"
           component={AddressFormScreen}

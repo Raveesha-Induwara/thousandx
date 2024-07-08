@@ -17,11 +17,11 @@ const TermsOfUseScreen = () => {
   const renderItem = ({item}: {item: TermItem}) => (
     <View className="mb-5">
       {/* Render the title of the section */}
-      <Text className="text-base font-bold mb-2">{item.title}</Text>
+      <Text className="text-base font-bold mb-2">{t(item.title)}</Text>
       {/* Render the content of the section */}
       {item.content.map((text: string, index: number) => (
         <Text key={index} className="text-base">
-          {text}
+          {t(text)}
         </Text>
       ))}
     </View>

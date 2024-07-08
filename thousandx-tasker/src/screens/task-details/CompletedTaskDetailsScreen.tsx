@@ -97,7 +97,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
           setTimeout(() => setLoading(false), 2000);
         } catch (error) {
           console.log('Error', error);
-          Alert.alert('Error', 'something went wrong!');
+          Alert.alert(t('Error'), t('something went wrong!'));
         }
       };
       fetchData();
@@ -158,7 +158,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
       <View className="mb-20">
         <View className="">
           <Text className="text-[13px] font-semibold text-center text-SecondaryGreen  my-1">
-            Task id: {task.bookingID}
+            {t('Task id:')} {task.bookingID}
           </Text>
           <View className="absolute right-0">
             <Button
@@ -176,13 +176,13 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
 
         <View className="items-center justify-center py-5 border-b-2 border-gray-200">
           <Text className="my-1 text-lg font-semibold text-secondaryBlack">
-            Completed
+            {t('Completed')}
           </Text>
           <Text className="text-sm text-primaryGrey">
-            You have successfully completed the task
+            {t('You have successfully completed the task')}
           </Text>
           <Text className="mt-1 text-sm text-primaryGrey">
-            Thank you for your service!
+            {t('Thank you for your service!')}
           </Text>
           <View className="mt-2">
             <StarRating
@@ -212,7 +212,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
             </View>
             <View className="justify-center pl-2 basis-11/12">
               <Text className="text-base font-semibold text-secondaryBlack">
-                Reviews
+                {t('Reviews')}
               </Text>
               <Text className="mt-1 text-sm text-primaryGrey">
                 {review.length > 0 ? review[0].comment : 'No reviews yet'}
@@ -235,7 +235,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
 
             <View className="justify-center pl-2 text-left basis-11/12">
               <Text className="text-base font-semibold text-secondaryBlack">
-                Booking details
+                {t('Booking details')}
               </Text>
               {/* <Text className="mt-2 text-sm font-medium text-primaryGrey">
                   {booking.taskerID.serviceCategory},{' '}
@@ -387,7 +387,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                           quotation_id: task.quotation_id._id,
                         });
                       } else {
-                        Alert.alert('Quotation not sent yet');
+                        Alert.alert(t('Quotation not sent yet'));
                       }
                     }}
                     size="sm"
@@ -403,7 +403,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                   {/* Sub total */}
                   <View className="flex-row justify-between mt-2">
                     <Text className="text-sm font-medium text-primaryGrey">
-                      Subtotal
+                      {t('Subtotal')}
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
                       {task.invoiceID.SubTotalPrice}
@@ -413,7 +413,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                   {/* service fee */}
                   <View className="flex-row justify-between mt-2">
                     <Text className="text-sm font-medium text-primaryGrey">
-                      Service fee
+                      {t('Service fee')}
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
                       {task.invoiceID.ServiceFee}
@@ -423,7 +423,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                   {/* promo discount */}
                   <View className="flex-row justify-between mt-2">
                     <Text className="text-sm font-medium text-primaryGrey">
-                      Promo
+                      {t('Promo')}
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
                       {task.invoiceID.promoDiscount}
@@ -433,7 +433,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                   {/* Total */}
                   <View className="flex-row justify-between mt-2">
                     <Text className="text-sm font-semibold text-primaryGrey">
-                      Total
+                      {t('Total')}
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
                       {task.invoiceID.TotalPrice}
@@ -443,7 +443,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
               ) : (
                 <View>
                   <Text className="text-sm font-medium text-primaryGrey">
-                    Invoice not sent yet
+                    {t('Invoice not sent yet')}
                   </Text>
                 </View>
               )}
@@ -454,7 +454,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
           <View className=" basis-1/12" />
           <View className="flex-row justify-between pl-2 mt-2 basis-11/12">
             <Text className="text-sm font-medium text-primaryGrey">
-              Pay with
+              {t('Pay with')}
             </Text>
             <Text className="text-sm font-medium text-primaryGrey">
               {task.paymentMethod}

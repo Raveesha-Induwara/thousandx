@@ -327,7 +327,7 @@ export const HomeScreen = ({}) => {
                   />
                 </View>
                 <Text className="mt-1 text-xs font-normal text-primaryBlack">
-                  All
+                  {t('All')}
                 </Text>
               </TouchableOpacity>
 

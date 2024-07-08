@@ -134,7 +134,7 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
             {/* Search bar */}
             <View style={{width: RPW(68)}}>
               <SearchBar
-                placeholder="Search"
+                placeholder={t('Search')}
                 placeholderTextColor={Colors.SecondaryGrey}
                 value={searchText}
                 onChangeText={updateSearch}

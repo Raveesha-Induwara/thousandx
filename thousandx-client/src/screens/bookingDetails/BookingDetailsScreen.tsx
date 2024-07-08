@@ -103,7 +103,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
     }, [connection, route.params.bookingId]),
   );
 
-  //cancell booking function
+  //cancel booking function
   const cancelBooking = async () => {
     try {
       await connection.patch(`bookings/update/${route.params.bookingId}`, {
@@ -122,7 +122,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
         ' ' +
         user.lastName +
         ' ' +
-        'cancelled the booking on' +
+        'canceled the booking on' +
         ' ' +
         booking.scheduledDate;
       sendNotification(msg);
@@ -190,7 +190,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
 
         <View className="">
           <Text className="text-[13px] font-semibold text-center text-SecondaryGreen  my-1">
-            Booking id: {booking.bookingID}
+            {t('Booking id:')} {booking.bookingID}
           </Text>
           <View className="absolute right-0">
             <Button
@@ -229,7 +229,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
 
             <View className="justify-center pl-2 text-left basis-11/12">
               <Text className="text-base font-semibold text-secondaryBlack">
-                Booking details
+                {t('Booking details')}
               </Text>
               <Text className="mt-2 text-sm font-medium text-primaryGrey">
                 {getMasterDataValue(booking.taskerID?.serviceCategory)},{' '}
@@ -255,7 +255,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
               <Text className="text-sm text-primaryGrey">
                 {booking.clientAddress !== undefined
                   ? booking.clientAddress
-                  : 'No address added'}
+                  : t('No address added')}
               </Text>
             </View>
           </View>
@@ -311,7 +311,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                 {booking.taskerID?.averageRate}{' '}
               </Text>
               <Text className="text-xs ">
-                ({booking.taskerID?.noOfReviews} Reviews)
+                ({booking.taskerID?.noOfReviews} {t('Reviews')})
               </Text>
             </Text>
           </View>
@@ -372,7 +372,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
 
               <View className="flex-row items-center justify-between mb-1">
                 <Text className="text-base font-semibold text-secondaryBlack">
-                  Price details
+                  {t(' Price details')}
                 </Text>
                 <View className="">
                   <Button
@@ -401,7 +401,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                   {/* Sub total */}
                   <View className="flex-row justify-between mt-2">
                     <Text className="text-sm font-medium text-primaryGrey">
-                      Subtotal
+                      {t('Subtotal')}
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
                       {booking.quotation_id.SubTotalPrice}
@@ -411,7 +411,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                   {/* service fee */}
                   <View className="flex-row justify-between mt-2">
                     <Text className="text-sm font-medium text-primaryGrey">
-                      Service fee
+                      {t('Service fee')}
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
                       {booking.quotation_id.ServiceFee}
@@ -421,7 +421,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                   {/* promo discount */}
                   <View className="flex-row justify-between mt-2">
                     <Text className="text-sm font-medium text-primaryGrey">
-                      Promo
+                      {t('Promo')}
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
                       -{booking.quotation_id.promoDiscount}
@@ -431,7 +431,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                   {/* Total */}
                   <View className="flex-row justify-between mt-2">
                     <Text className="text-sm font-semibold text-primaryGrey">
-                      Total
+                      {t('Total')}
                     </Text>
                     <Text className="text-sm font-medium text-primaryGrey">
                       {booking.quotation_id.TotalPrice}
@@ -441,7 +441,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
               ) : (
                 <View>
                   <Text className="text-sm font-medium text-primaryGrey">
-                    Quotation not sent yet
+                    {t('Quotation not sent yet')}
                   </Text>
                 </View>
               )}
@@ -452,7 +452,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
           <View className=" basis-1/12" />
           <View className="flex-row justify-between pl-2 mt-2 basis-11/12">
             <Text className="text-sm font-medium text-primaryGrey">
-              Pay with
+              {t('Pay with')}
             </Text>
             <Text className="text-sm font-medium text-primaryGrey">
               {booking.paymentMethod}

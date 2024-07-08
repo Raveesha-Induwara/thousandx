@@ -70,7 +70,7 @@ export const EditFinancialDetailsScreen: Screen<'EditFinancialDetails'> = ({
         {/* Button */}
         <View className="mb-8" style={{marginHorizontal: RPW(8)}}>
           <Button
-            title={'Save changes'}
+            title={t('Save changes')}
             secondary
             onPress={() => {
               Keyboard.dismiss();

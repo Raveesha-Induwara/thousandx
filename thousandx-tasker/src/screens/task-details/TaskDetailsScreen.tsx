@@ -247,7 +247,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
         <View className="flex-1 px-5 pt-4">
           <View className="">
             <Text className="text-[13px] font-semibold text-center text-SecondaryGreen  my-1">
-              Booking id: {task.bookingID}
+              {t('Booking id:')} {task.bookingID}
             </Text>
             <View className="absolute right-0">
               {task.isAccepted ? (
@@ -278,7 +278,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
 
               <View className="justify-center pl-2 text-left basis-11/12">
                 <Text className="text-base font-semibold text-secondaryBlack">
-                  Booking details
+                  {t('Booking details')}
                 </Text>
                 {/* <Text className="mt-2 text-sm font-medium text-primaryGrey">
                 {task.taskerID.serviceCategory},{' '}
@@ -418,7 +418,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
 
                 <View className="flex-row items-center justify-between mb-1">
                   <Text className="text-base font-semibold text-secondaryBlack">
-                    Price details
+                    {t('Price details')}
                   </Text>
                   <View className="">
                     <Button
@@ -451,7 +451,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                     {/* Sub total */}
                     <View className="flex-row justify-between mt-2">
                       <Text className="text-sm font-medium text-primaryGrey">
-                        Subtotal
+                        {t('Subtotal')}
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
                         {task.quotation_id?.SubTotalPrice}
@@ -461,7 +461,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                     {/* service fee */}
                     <View className="flex-row justify-between mt-2">
                       <Text className="text-sm font-medium text-primaryGrey">
-                        Service fee
+                        {t('Service fee')}
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
                         {task.quotation_id?.ServiceFee}
@@ -471,7 +471,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                     {/* promo discount */}
                     <View className="flex-row justify-between mt-2">
                       <Text className="text-sm font-medium text-primaryGrey">
-                        Promo
+                        {t('Promo')}
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
                         {task.quotation_id?.promoDiscount}
@@ -481,7 +481,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                     {/* Total */}
                     <View className="flex-row justify-between mt-2">
                       <Text className="text-sm font-semibold text-primaryGrey">
-                        Total
+                        {t('Total')}
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
                         {task.quotation_id?.TotalPrice}
@@ -491,7 +491,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                 ) : (
                   <View>
                     <Text className="text-sm font-medium text-primaryGrey">
-                      Quotation not sent yet
+                      {t('Quotation not sent yet')}
                     </Text>
                   </View>
                 )}
@@ -502,7 +502,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
             <View className=" basis-1/12" />
             <View className="flex-row justify-between pl-2 mt-2 basis-11/12">
               <Text className="text-sm font-medium text-primaryGrey">
-                Pay with
+                {t('Pay with')}
               </Text>
               <Text className="text-sm font-medium text-primaryGrey">
                 {task.paymentMethod}
@@ -524,7 +524,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                       quotation_id: task.quotation_id._id,
                     });
                   } else {
-                    Alert.alert('Sorry', 'Quotation not accepted yet');
+                    Alert.alert(t('Sorry'), t('Quotation not accepted yet'));
                   }
                 }}
                 // disabled={task.quotation_id.status === 'pending' ? false : true}

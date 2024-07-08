@@ -69,7 +69,7 @@ export const PersonalDetailsScreen: Screen<'PersonalDetails'> = () => {
           profilePic: url,
         }); //update the relevant user id profile pic url
       } catch (e) {
-        Alert.alert('Not updated');
+        Alert.alert(t('Not updated'));
       } finally {
         console.log('updated');
       }
@@ -88,7 +88,7 @@ export const PersonalDetailsScreen: Screen<'PersonalDetails'> = () => {
       updateProfilePic(url); //update the profile pic url
       setImage(url); //set current profile pic url
     } catch (e) {
-      Alert.alert('Error updating profile photo. Please try again.');
+      Alert.alert(t('Error updating profile photo. Please try again.'));
       console.log('Error', e);
     } finally {
       setLoading(false);
@@ -110,7 +110,7 @@ export const PersonalDetailsScreen: Screen<'PersonalDetails'> = () => {
       } catch (e) {
         if (!setValidationErrors(form, e)) {
           console.error('Error', e);
-          Alert.alert('Not updated');
+          Alert.alert(t('Not updated'));
         }
       } finally {
         setLoading(false);
@@ -272,7 +272,7 @@ export const PersonalDetailsScreen: Screen<'PersonalDetails'> = () => {
           {/* Button */}
           <View className="mb-8">
             <Button
-              title={'Save changes'}
+              title={t('Save changes')}
               loading={loading}
               secondary
               onPress={() => {

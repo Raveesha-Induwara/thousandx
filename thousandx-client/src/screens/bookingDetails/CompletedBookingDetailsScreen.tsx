@@ -99,7 +99,7 @@ export const CompletedBookingDetailsScreen: Screen<
           setLoading(false);
         } catch (error) {
           console.log('Error', error);
-          Alert.alert('Error', 'something went wrong!');
+          Alert.alert(t('Error'), t('something went wrong!'));
         }
       };
       fetchData();
@@ -126,7 +126,7 @@ export const CompletedBookingDetailsScreen: Screen<
         <View className="mb-20">
           <View className="">
             <Text className="text-[13px] font-semibold text-center text-SecondaryGreen  my-1">
-              Booking id: {booking.bookingID}
+              {t('Booking id:')} {booking.bookingID}
             </Text>
             <View className="absolute right-0">
               <Button
@@ -146,16 +146,16 @@ export const CompletedBookingDetailsScreen: Screen<
 
           <View className="items-center justify-center py-5 border-b-2 border-gray-200">
             <Text className="my-1 text-lg font-semibold text-secondaryBlack">
-              Order Completed
+              {t('Order Completed')}
             </Text>
             <Text className="text-sm text-primaryGrey">
               <Text className="text-sm font-medium text-secondaryBlue">
                 {booking.taskerID.firstName}
               </Text>{' '}
-              has completed your task
+              {t('has completed your task')}
             </Text>
             <Text className="mt-1 text-sm text-primaryGrey">
-              Thanks for taking service from us
+              {t('Thanks for taking service from us')}
             </Text>
           </View>
 
@@ -179,7 +179,7 @@ export const CompletedBookingDetailsScreen: Screen<
                   />
                 </View>
                 <Text className="mt-1 text-sm font-medium text-secondaryBlack">
-                  Review
+                  {t('Review')}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -199,7 +199,7 @@ export const CompletedBookingDetailsScreen: Screen<
                 </View>
 
                 <Text className="mt-1 text-sm font-medium text-secondaryBlack">
-                  Rebook
+                  {t('Rebook')}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -228,7 +228,7 @@ export const CompletedBookingDetailsScreen: Screen<
                 </View>
 
                 <Text className="mt-1 text-sm font-medium text-secondaryBlack">
-                  Chat
+                  {t('Chat')}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -254,7 +254,7 @@ export const CompletedBookingDetailsScreen: Screen<
                 </View>
 
                 <Text className="mt-1 text-sm font-medium text-secondaryBlack">
-                  Invoice
+                  {t('Invoice')}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -273,7 +273,7 @@ export const CompletedBookingDetailsScreen: Screen<
 
               <View className="justify-center pl-2 text-left basis-11/12">
                 <Text className="text-base font-semibold text-secondaryBlack">
-                  Booking details
+                  {t('Booking details')}
                 </Text>
                 <Text className="mt-2 text-sm font-medium text-primaryGrey">
                   {getMasterDataValue(booking.taskerID.serviceCategory)},{' '}
@@ -298,7 +298,7 @@ export const CompletedBookingDetailsScreen: Screen<
                 <Text className="text-sm text-primaryGrey">
                   {booking.clientAddress !== undefined
                     ? booking.clientAddress
-                    : 'No address added'}
+                    : t('No address added')}
                 </Text>
               </View>
             </View>
@@ -361,7 +361,7 @@ export const CompletedBookingDetailsScreen: Screen<
                   {booking.taskerID.averageRate}{' '}
                 </Text>
                 <Text className="text-xs ">
-                  ({booking.taskerID.noOfReviews} Reviews)
+                  ({booking.taskerID.noOfReviews} {t('Reviews')})
                 </Text>
               </Text>
             </View>
@@ -420,7 +420,7 @@ export const CompletedBookingDetailsScreen: Screen<
 
                 <View className="flex-row items-center justify-between mb-1">
                   <Text className="text-base font-semibold text-secondaryBlack">
-                    Price details
+                    {t('Price details')}
                   </Text>
                   <View className="">
                     <Button
@@ -449,7 +449,7 @@ export const CompletedBookingDetailsScreen: Screen<
                     {/* Sub total */}
                     <View className="flex-row justify-between mt-2">
                       <Text className="text-sm font-medium text-primaryGrey">
-                        Subtotal
+                        {t('Subtotal')}
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
                         {booking.invoiceID.SubTotalPrice}
@@ -459,7 +459,7 @@ export const CompletedBookingDetailsScreen: Screen<
                     {/* service fee */}
                     <View className="flex-row justify-between mt-2">
                       <Text className="text-sm font-medium text-primaryGrey">
-                        Service fee
+                        {t('Service fee')}
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
                         {booking.invoiceID.ServiceFee}
@@ -469,7 +469,7 @@ export const CompletedBookingDetailsScreen: Screen<
                     {/* promo discount */}
                     <View className="flex-row justify-between mt-2">
                       <Text className="text-sm font-medium text-primaryGrey">
-                        Promo
+                        {t('Promo')}
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
                         -{booking.invoiceID.promoDiscount}
@@ -479,7 +479,7 @@ export const CompletedBookingDetailsScreen: Screen<
                     {/* Total */}
                     <View className="flex-row justify-between mt-2">
                       <Text className="text-sm font-semibold text-primaryGrey">
-                        Total
+                        {t('Total')}
                       </Text>
                       <Text className="text-sm font-medium text-primaryGrey">
                         {booking.invoiceID.TotalPrice}
@@ -489,7 +489,7 @@ export const CompletedBookingDetailsScreen: Screen<
                 ) : (
                   <View>
                     <Text className="text-sm font-medium text-primaryGrey">
-                      Invoice not sent yet
+                      {t('Invoice not sent yet')}
                     </Text>
                   </View>
                 )}
@@ -500,7 +500,7 @@ export const CompletedBookingDetailsScreen: Screen<
             <View className=" basis-1/12" />
             <View className="flex-row justify-between pl-2 mt-2 basis-11/12">
               <Text className="text-sm font-medium text-primaryGrey">
-                Pay with
+                {t('Pay with')}
               </Text>
               <Text className="text-sm font-medium text-primaryGrey">
                 {booking.paymentMethod}

@@ -5,6 +5,7 @@ import {Text} from '../../components/rneui';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import {Colors} from '../../utils/Colors';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import { t } from 'i18next';
 
 export const FinancialDetailsScreen: Screen<'FinancialDetails'> = ({route}) => {
   const screenWidth = Dimensions.get('window').width;
@@ -23,19 +24,19 @@ export const FinancialDetailsScreen: Screen<'FinancialDetails'> = ({route}) => {
         <View className="flex-1 bg-white mt-10">
           <View className="flex flex-col mb-7">
             <Text className="text-base font-bold text-SecondaryGrey">
-              Hourly Rate / Flat Fee
+              {t('Hourly Rate / Flat Fee')}
             </Text>
             <Text className="text-SecondaryGrey">Rs 500</Text>
           </View>
           <View className="flex flex-col mb-7">
             <Text className="text-base font-bold text-SecondaryGrey">
-              Minimum Charge
+              {t('Minimum Charge')}
             </Text>
             <Text className="text-SecondaryGrey">Rs 500</Text>
           </View>
           <View className="flex flex-col mb-7">
             <Text className="text-base font-bold text-SecondaryGrey">
-              Payment Method
+              {t('Payment Method')}
             </Text>
             <Text className="text-SecondaryGrey">Cash on delivery</Text>
           </View>

@@ -237,7 +237,7 @@ export const QuotationScreen: Screen<'Quotation'> = ({route}) => {
                 {/* Sub total */}
                 <View className="flex-row justify-between w-full mt-2">
                   <Text className="text-base font-medium text-secondaryBlack">
-                    Subtotal
+                    {t('Subtotal')}
                   </Text>
                   <Text className="text-base font-medium ">
                     {t('Rs')} {Quotation?.SubTotalPrice ?? 0}
@@ -247,7 +247,7 @@ export const QuotationScreen: Screen<'Quotation'> = ({route}) => {
                 {/* service fee */}
                 <View className="flex-row justify-between w-full mt-2">
                   <Text className="text-base font-medium text-secondaryBlack">
-                    Service fee
+                    {t('Service fee')}
                   </Text>
                   <Text className="text-base font-medium ">
                     {Quotation?.ServiceFee ?? 0}
@@ -257,7 +257,7 @@ export const QuotationScreen: Screen<'Quotation'> = ({route}) => {
                 {/* promo discount */}
                 <View className="flex-row justify-between w-full mt-2">
                   <Text className="text-base font-medium text-secondaryBlack">
-                    Promo
+                    {t('Promo')}
                   </Text>
                   <Text className="text-base font-medium ">
                     {Quotation?.promoDiscount ?? 0}
@@ -267,10 +267,10 @@ export const QuotationScreen: Screen<'Quotation'> = ({route}) => {
                 {/* Total */}
                 <View className="flex-row justify-between w-full mt-2 mb-14">
                   <Text className="text-base font-medium text-secondaryBlack ">
-                    Total
+                    {t('Total')}
                   </Text>
                   <Text className="text-base font-medium text-SecondaryGreen">
-                    Rs. {Quotation?.TotalPrice ?? 0}
+                    {t('Rs.')} {Quotation?.TotalPrice ?? 0}
                   </Text>
                 </View>
               </View>

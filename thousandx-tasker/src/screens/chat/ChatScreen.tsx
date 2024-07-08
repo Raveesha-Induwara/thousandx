@@ -159,7 +159,7 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
                   .then(() => console.log('Message sent successfully'))
                   .catch(error => {
                     console.error('Error sending message:', error);
-                    Alert.alert('Error', 'Failed to send message', [
+                    Alert.alert(t('Error'), t('Failed to send message'), [
                       {text: 'OK'},
                     ]);
                   });
@@ -168,7 +168,7 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
                   .then(() => console.log('Message sent successfully'))
                   .catch(error => {
                     console.error('Error sending message:', error);
-                    Alert.alert('Error', 'Failed to send message', [
+                    Alert.alert(t('Error'), t('Failed to send message'), [
                       {text: 'OK'},
                     ]);
                   });
