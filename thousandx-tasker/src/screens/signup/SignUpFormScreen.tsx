@@ -139,7 +139,7 @@ export const SignUpFormScreen: Screen<'SignUpForm'> = ({route}) => {
               return {
                 type: 'Sub Service Category',
                 filter: (v: any) => {
-                  return v.service_category === value.service_category;
+                  return v.service_category === value.main_category;
                 },
               };
             },
@@ -240,7 +240,7 @@ export const SignUpFormScreen: Screen<'SignUpForm'> = ({route}) => {
               return {
                 type: 'Sub Service Category',
                 filter: (v: any) => {
-                  return v.service_category === value.service_category;
+                  return v.service_category === value.main_category;
                 },
               };
             },

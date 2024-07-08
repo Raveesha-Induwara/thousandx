@@ -157,7 +157,14 @@ export const ServiceDetailsScreen: Screen<'ServiceDetails'> = () => {
                     id: 'subCategory',
                     name: t('Sub Category'),
                     type: 'enum',
-                    props: {type: 'Sub Service Category'},
+                    props: (value: any) => {
+                      return {
+                        type: 'Sub Service Category',
+                        filter: (v: any) => {
+                          return v.service_category === value.mainCategory;
+                        },
+                      };
+                    },
                     options: {
                       rules: [
                         {
