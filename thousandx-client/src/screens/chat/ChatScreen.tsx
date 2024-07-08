@@ -238,36 +238,11 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
     });
   };
 
-  //lunch camera should be applied as selection not yet added
-  const takePhoto = async () => {
-    console.log('Opening camera...');
-    launchCamera({mediaType: 'photo', quality: 0.7}, response => {
-      console.log('Camera response:', response);
-      if (
-        response.didCancel ||
-        !response.assets ||
-        response.assets.length === 0
-      ) {
-        console.log('No photo taken or cancelled');
-        Alert.alert('Error', 'No photo taken', [{text: 'OK'}]);
-        return;
-      }
-      if (response.assets[0].uri) {
-        console.log('Taken photo URI:', response.assets[0].uri);
-        handleImageUpload(response.assets[0].uri);
-      } else {
-        console.log('Invalid photo URI');
-        Alert.alert('Error', 'Invalid photo URI', [{text: 'OK'}]);
-      }
-    });
-  };
-
   const renderActions = (props: any) => (
     <Actions
       {...props}
       options={{
         'Choose From Library': () => pickImage(),
-        'Take Photo': () => takePhoto(),
       }}
       // eslint-disable-next-line react/no-unstable-nested-components
       icon={() => (
