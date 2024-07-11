@@ -56,6 +56,8 @@ export type RootStackParamList = {
   };
   PaymentMethod: {
     taskerID: string;
+    booking_id?: string;
+    invoice_id?: string;
   };
   CompletedOrder: {orderID: string};
   Payment: {
