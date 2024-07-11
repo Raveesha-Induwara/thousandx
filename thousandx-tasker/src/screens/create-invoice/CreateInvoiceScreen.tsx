@@ -315,7 +315,7 @@ const CreateInvoiceScreen: Screen<'CreateInvoice'> = ({route}) => {
         <View className="flex-row mb-2 ">
           <View className="flex-1">
             <Button
-              title={t('Send Invoice')}
+              title={t('Create Invoice')}
               secondary
               onPress={createInvoice}
               disabled={calculateTotalPrice() === 0 || items.length === 0}
