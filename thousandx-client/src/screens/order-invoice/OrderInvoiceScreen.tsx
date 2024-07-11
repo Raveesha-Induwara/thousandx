@@ -1,6 +1,6 @@
 import React from 'react';
 import {ActivityIndicator, Alert, ScrollView, View} from 'react-native';
-import {Screen} from '../../navigation/RootNavigation';
+import {Screen, useNav} from '../../navigation/RootNavigation';
 import {Button, Text} from '../../components/rneui';
 import {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
@@ -66,6 +66,8 @@ interface Invoice {
   promoDiscount: number;
   items: [{itemName: string; quantity: number; unitPrice: number}];
   TotalPrice: number;
+  isPaid: boolean;
+  paymentMethod: string;
   createdAt: string;
 }
 
@@ -76,6 +78,7 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
   const connection = useConnection();
   const {initPaymentSheet, presentPaymentSheet} = useStripe();
   const user = useUser();
+  const navigation = useNav();
 
   //Fetch Invoice Data
   useEffect(() => {
@@ -293,14 +296,20 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
         </View>
       </ScrollView>
       <View className="mb-4">
-        <Button
-          title={t('Proceed to Payment')}
-          className="mt-5"
-          secondary
-          onPress={() => {
-            onCheckout();
-          }}
-        />
+        {!invoice?.isPaid  ? (
+          <Button
+            title={t('Proceed to Payment')}
+            className="mt-5"
+            secondary
+            onPress={() => {
+              navigation.navigate('PaymentMethod', {
+                booking_id: invoice?.booking_id?._id,
+                invoice_id: invoice?._id,
+                taskerID: invoice?.tasker_id?._id || '',
+              });
+            }}
+          />
+        ) : null}
       </View>
     </View>
   );
