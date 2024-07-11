@@ -42,4 +42,14 @@ export class CreateInvoiceDto {
   @ApiProperty()
   @IsOptional()
   TotalPrice: number;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  paymentMethod: string;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  isPaid: false;
 }
