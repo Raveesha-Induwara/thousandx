@@ -206,9 +206,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
             status: 'completed',
           }),
         );
-        Alert.alert('Completed', 'booking marked as completed successfully');
         navigation.navigate('TaskCompleted');
-    
       } catch (e) {
         Alert.alert(t('Try again'), t('booking completion failed'));
         return;
@@ -228,6 +226,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
         user.lastName +
         ' ' +
         'is trying complete your task. Please pay the payment first.';
+      sendNotification(msg);
       Alert.alert(
         'Payment pending',
         'Reminding message has been sent to customer.Please wait until the payment is done',
