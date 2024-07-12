@@ -206,11 +206,13 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
             status: 'completed',
           }),
         );
+
         navigation.navigate('TaskCompleted');
       } catch (e) {
         Alert.alert(t('Try again'), t('booking completion failed'));
         return;
       } finally {
+        await connection.patch(`tasker/job-count/${user._id}`);
         const msg =
           user.firstName +
           ' ' +
