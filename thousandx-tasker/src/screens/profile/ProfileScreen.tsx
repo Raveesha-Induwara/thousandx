@@ -279,7 +279,7 @@ export const ProfileScreen = () => {
             </TouchableOpacity>
 
             {/* Financial Details */}
-            <TouchableOpacity
+            {/* <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
               onPress={() => {
                 navigation.navigate('FinancialDetails');
@@ -303,7 +303,7 @@ export const ProfileScreen = () => {
                   color={Colors.SecondaryBlue}
                 />
               </View>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
 
             {/* Service Details */}
             <TouchableOpacity

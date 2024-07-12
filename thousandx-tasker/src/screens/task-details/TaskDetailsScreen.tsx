@@ -20,7 +20,6 @@ import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {Button} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
 import {useMasterData} from '../../common/MasterData';
-import TaskCompletedScreen from '../taskCompleted/TaskCompletedScreen';
 
 // interface ButtonProps {
 //   primary?: boolean;
@@ -206,6 +205,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
             status: 'completed',
           }),
         );
+        await connection.patch(`tasker/job-count/${user._id}`);
         navigation.navigate('TaskCompleted');
       } catch (e) {
         Alert.alert(t('Try again'), t('booking completion failed'));
