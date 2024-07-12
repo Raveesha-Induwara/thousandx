@@ -39,7 +39,6 @@ import {RatingScreen} from '../screens/rating/RatingScreen.tsx';
 import {CompletedBookingDetailsScreen} from '../screens/bookingDetails/CompletedBookingDetailsScreen.tsx';
 import {BookingsHistoryScreen} from '../screens/bookings/BookingsHistoryScreen.tsx';
 import {QuotationScreen} from '../screens/quotation/QuotationScreen.tsx';
-import {OnlinePayment} from '../screens/onlinePayment/PaymentScreen.tsx';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -306,14 +305,6 @@ export const RootNavigator: React.FC = () => {
           options={{
             animation: 'slide_from_right',
             title: t('Quotation'),
-          }}
-        />
-        <Stack.Screen
-          name="Payment"
-          component={OnlinePayment}
-          options={{
-            animation: 'slide_from_right',
-            title: t('Online Payment'),
           }}
         />
       </Stack.Navigator>
