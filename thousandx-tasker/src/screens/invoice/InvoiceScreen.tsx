@@ -91,31 +91,6 @@ const InvoiceScreen: Screen<'Invoice'> = ({route}) => {
     fetchInvoice();
   }, [connection, route.params.invoice_id, t]);
 
-  //mark as completed function
-  // const markAsCompleted = async () => {
-  //   try {
-  //     await connection.patch(
-  //       `bookings/update/${invoice?.booking_id?._id}`,
-  //       JSON.stringify({
-  //         status: 'completed',
-  //       }),
-  //     );
-  //     Alert.alert('Completed', 'booking marked as completed successfully');
-  //     navigation.navigate('Tab');
-  //   } catch (e) {
-  //     Alert.alert(t('Try again'), t('booking completion failed'));
-  //     return;
-  //   } finally {
-  //     const msg =
-  //       user.firstName +
-  //       ' ' +
-  //       user.lastName +
-  //       ' ' +
-  //       'has marked booking as completed';
-  //     sendNotification(msg);
-  //   }
-  // };
-
   //loading view when data set loading
   if (loading) {
     return (

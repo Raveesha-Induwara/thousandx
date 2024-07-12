@@ -102,7 +102,7 @@ export const HomeScreen = ({}) => {
 
   //Requests the user's permission to receive notifications
   async function requestUserPermission(): Promise<void> {
-    console.log('Token1');
+    //console.log('Token1');
     const authStatus = await messaging().requestPermission();
     const enabled =
       authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
@@ -115,10 +115,10 @@ export const HomeScreen = ({}) => {
 
   //Retrieves the FCM token for the device
   const getToken = async () => {
-    console.log('Token2');
+    //console.log('Token2');
     const token = await messaging().getToken();
-    console.log('Token', token);
-    console.log('User ID', user._id);
+    //console.log('Token', token);
+    //console.log('User ID', user._id);
     const res2 = await connection.post(
       'notification/fcm-token/',
       JSON.stringify({userID: user._id, fcmToken: token}),
@@ -235,7 +235,7 @@ export const HomeScreen = ({}) => {
           }>
           {/* Header bar */}
           <View
-            className="bg-secondaryBlue flex-row px-8 pt-8 pb-5 items-center justify-between"
+            className="flex-row items-center justify-between px-8 pt-8 pb-5 bg-secondaryBlue"
             style={{paddingHorizontal: RPW(6)}}>
             <View className="flex-0.9">
               <TouchableOpacity>
@@ -249,10 +249,10 @@ export const HomeScreen = ({}) => {
                   </View>
 
                   <View>
-                    {/* <Text className="text-base text-white font-medium pr-2">
+                    {/* <Text className="pr-2 text-base font-medium text-white">
                       Kottawa
                     </Text> */}
-                    <Text className="text-sm text-white font-medium">
+                    <Text className="text-sm font-medium text-white">
                       {address}
                     </Text>
                   </View>
@@ -276,13 +276,13 @@ export const HomeScreen = ({}) => {
 
           {/* Screen Title */}
           <Text
-            className="mt-7 text-base font-medium text-primaryBlack"
+            className="text-base font-medium mt-7 text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Hello, What needs you?')}
           </Text>
 
           {/* Search bar */}
-          <View className="mt-4 flex-grow" style={{marginHorizontal: RPW(6)}}>
+          <View className="flex-grow mt-4" style={{marginHorizontal: RPW(6)}}>
             {/* Call the search bar component */}
             <SearchBarComponent />
           </View>
@@ -310,7 +310,7 @@ export const HomeScreen = ({}) => {
               style={{marginLeft: RPW(6)}}>
               {/* All selection option */}
               <TouchableOpacity
-                className="mt-4 items-center"
+                className="items-center mt-4"
                 onPress={() => setCategory('All')}>
                 <View
                   className={
