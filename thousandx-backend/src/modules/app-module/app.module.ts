@@ -19,7 +19,6 @@ import { AcceptLanguageResolver, I18nModule, QueryResolver } from "nestjs-i18n";
 import * as path from "path";
 import { BookingModule } from "../booking/booking.module";
 import { ConfigModule, ConfigService } from "@nestjs/config";
-import { ServiceCategoryModule } from "../service-category/service-category.module";
 import { DbModule } from "../db-module/db.module";
 import { Configuration } from "../../common/Configuration";
 import { BookingInvoiceModule } from "../booking-invoice/booking-invoice.module";
@@ -74,7 +73,6 @@ import { NotificationModule } from "../notification/notification.module";
     // MdModule,
     // FileModule,
     // SyncModule,
-    ServiceCategoryModule,
     ReviewsModule,
     ClientQuestionsModule,
     QuotationModule,
