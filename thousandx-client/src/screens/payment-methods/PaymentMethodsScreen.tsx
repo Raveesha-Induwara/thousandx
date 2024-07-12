@@ -159,11 +159,10 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
     if (paymentResponse.error) {
       console.log('payment response error', paymentResponse.error.message);
     } else {
+      // Send payment details to database
+      markPaymentCompleted();
       console.log('Payment sheet presented successfully');
     }
-
-    // Send payment details to database
-    markPaymentCompleted();
   };
   //mark payment for booking as completed
   const markPaymentCompleted = async () => {
