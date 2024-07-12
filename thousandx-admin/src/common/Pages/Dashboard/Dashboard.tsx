@@ -26,7 +26,6 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
-import { set } from "radash";
 
 ChartJS.register(
   CategoryScale,
