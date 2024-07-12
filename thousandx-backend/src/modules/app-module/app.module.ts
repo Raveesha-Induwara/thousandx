@@ -32,7 +32,7 @@ import { ClientQuestionsModule } from "../quections/client-quections.module";
 import { QuotationModule } from "../quotation/quotation.module";
 import { PaymentModule } from '../payment/payment.module';
 import { NotificationModule } from "../notification/notification.module";
-
+import { ClientPolicyModule } from "../privacy-policy/client-policy.module";
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -79,7 +79,8 @@ import { NotificationModule } from "../notification/notification.module";
     ClientQuestionsModule,
     QuotationModule,
     PaymentModule,
-    NotificationModule
+    NotificationModule,
+    ClientPolicyModule,
   ],
   controllers: [AppController],
   providers: [

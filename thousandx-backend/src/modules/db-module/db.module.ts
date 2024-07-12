@@ -19,7 +19,7 @@ import { PaymentsModel } from './schemas/payments.schema';
 import { ClientNotificationsModel } from './schemas/notifications-client.schema';
 import { TaskerNotificationsModel } from './schemas/notifications-tasker.schema';
 import { FCMTokensModel } from "./schemas/fcm-token.schema";
-
+import { ClientPolicyModel } from "./schemas/client-policy.schema";
 const models = MongooseModule.forFeature([
   ClientModel,
   TaskerModel,
@@ -39,7 +39,8 @@ const models = MongooseModule.forFeature([
   PaymentsModel,
   ClientNotificationsModel,
   TaskerNotificationsModel,
-  FCMTokensModel
+  FCMTokensModel,
+  ClientPolicyModel
 ]);
 
 @Module({
