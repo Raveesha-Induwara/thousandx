@@ -48,10 +48,10 @@ export const HomeScreen = ({}) => {
   const [address, setAddress] = useState<Array<string>>([]);
   const [refreshing, setRefreshing] = useState<boolean>(false);
 
-  // Get main categories from DB
+  // Get main service category data set from DB
   const fetchMainCategory = useCallback(async () => {
     try {
-      const res = connection.get('service-category');
+      const res = connection.get('master-data/all-id/42');
       res.then(response => {
         setCategoryData(response.data);
       });
@@ -59,16 +59,6 @@ export const HomeScreen = ({}) => {
       console.log('Error ', e);
     }
   }, [connection]);
-
-  // Get main category list from master data
-  // useEffect(() => {
-  //   const data = getMasterDataType('Main Service Category');
-  //   const array: Array<Object> = [];
-  //   Object.values(data).forEach(values => {
-  //     array.push(values);
-  //   });
-  //   setCategoryData(array);
-  // }, [getMasterDataType]);
 
   // Get service providers profile data from DB
   const fetchTaskers = useCallback(async () => {
@@ -122,15 +112,12 @@ export const HomeScreen = ({}) => {
   };
 
   useEffect(() => {
-    requestUserPermission();
-    getToken();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user]);
-
-  useEffect(() => {
     fetchMainCategory();
     fetchTaskers();
     fetchAddress();
+    requestUserPermission();
+    getToken();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fetchAddress, fetchMainCategory, fetchTaskers]);
 
   // Update service providers data set according to category state
@@ -180,17 +167,37 @@ export const HomeScreen = ({}) => {
         <TouchableOpacity
           className="items-center"
           onPress={() => {
-            setCategory(item.category);
+            setCategory(getMasterDataValue(item._id));
           }}>
           <View
             className={classNames(
               'w-15 py-3 px-3 items-center justify-items-center rounded-xl bg-primaryLightGrey',
             )}>
             <FontAwesome6
-              name={item.iconName}
+              name={
+                getMasterDataValue(item._id) === 'Technicians' ||
+                getMasterDataValue(item._id) === 'කාර්මික සේවා'
+                  ? 'screwdriver-wrench'
+                  : getMasterDataValue(item._id) === 'Vehicle' ||
+                    getMasterDataValue(item._id) === 'වාහන සේවා'
+                  ? 'car'
+                  : getMasterDataValue(item._id) === 'IT' ||
+                    getMasterDataValue(item._id) === 'තොරතුරු තාක්ෂණ සේවා'
+                  ? 'computer'
+                  : getMasterDataValue(item._id) === 'Professional' ||
+                    getMasterDataValue(item._id) === 'වෘත්තියමය සේවා'
+                  ? 'user-tie'
+                  : getMasterDataValue(item._id) === 'Personalized' ||
+                    getMasterDataValue(item._id) === 'පුද්ගලික සේවා'
+                  ? 'user-nurse'
+                  : getMasterDataValue(item._id) === 'House' ||
+                    getMasterDataValue(item._id) === 'නිවාස සේවා'
+                  ? 'paint-roller'
+                  : 'camera'
+              }
               size={30}
               color={
-                item.category === category
+                getMasterDataValue(item._id) === category
                   ? Colors.PrimaryGrey
                   : Colors.SecondaryBlue
               }
@@ -198,7 +205,7 @@ export const HomeScreen = ({}) => {
           </View>
 
           <Text className="mt-1 text-xs font-normal text-primaryBlack">
-            {item.category}
+            {getMasterDataValue(item._id)}
           </Text>
         </TouchableOpacity>
       </View>
@@ -319,7 +326,7 @@ export const HomeScreen = ({}) => {
                   />
                 </View>
                 <Text className="mt-1 text-xs font-normal text-primaryBlack">
-                  {t('All')}
+                  {t('All Categories')}
                 </Text>
               </TouchableOpacity>
 
@@ -341,7 +348,9 @@ export const HomeScreen = ({}) => {
           <Text
             className="mt-8 mb-4 text-base font-medium text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
-            {category === 'All' ? 'All Categories' : category + '  Category'}
+            {category === 'All'
+              ? t('All Categories')
+              : category + ' ' + t('Category')}
           </Text>
 
           <ScrollView
