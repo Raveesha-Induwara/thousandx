@@ -74,7 +74,7 @@ export const PersonalDetailsScreen: Screen<'PersonalDetails'> = () => {
         console.log('updated');
       }
     },
-    [connection, user._id],
+    [connection, t, user._id],
   );
 
   // Upload the select image to S3 bucket
@@ -116,7 +116,7 @@ export const PersonalDetailsScreen: Screen<'PersonalDetails'> = () => {
         setLoading(false);
       }
     },
-    [connection, form, navigation, user._id],
+    [connection, form, navigation, t, user._id],
   );
 
   // Render loading indicator while initial data is loading
@@ -249,15 +249,14 @@ export const PersonalDetailsScreen: Screen<'PersonalDetails'> = () => {
                     id: 'city',
                     name: t('City'),
                     type: 'enum',
-                    props: {type: 'City'},
-                    // (value: any) => {
-                    //   return {
-                    //     type: 'City',
-                    //     filter: (v: any) => {
-                    //       v.district === value.district;
-                    //     },
-                    //   };
-                    // },
+                    props: (value: any) => {
+                      return {
+                        type: 'City',
+                        filter: (v: any) => {
+                          return v.district === value.district;
+                        },
+                      };
+                    },
                     options: {
                       rules: [
                         {required: false, message: t('City is required')},

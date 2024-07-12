@@ -4,13 +4,16 @@ import {Button, KeyboardAvoidingView, Text} from '../../components/rneui.tsx';
 import React from 'react';
 import {useMasterData} from '../../common/MasterData.tsx';
 import Form from '../../components/form/index.ts';
+import {useUser} from '@sezenta/react-native-connection';
 
 export const TestScreen: Screen<'Test'> = () => {
   // const navigation = useNav();
   // const {t} = useTranslation();
+  const user = useUser();
   const {getMasterDataValue, getMasterDataType} = useMasterData();
   const cityData = JSON.stringify(getMasterDataType('City'));
 
+  console.log(user);
   return (
     <KeyboardAvoidingView>
       <ScrollView
@@ -50,6 +53,7 @@ export const TestScreen: Screen<'Test'> = () => {
             />
           </Form>
           <Button>Submit</Button>
+          <Text>{user.lastName}</Text>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>

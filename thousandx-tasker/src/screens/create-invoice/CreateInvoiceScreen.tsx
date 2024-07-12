@@ -85,7 +85,7 @@ const CreateInvoiceScreen: Screen<'CreateInvoice'> = ({route}) => {
       });
       console.log('requestBody', requestBody);
       const createdInvoice = await connection.post(
-        `booking/invoice/create`,
+        'booking/invoice/create',
         requestBody,
       );
 

@@ -4,7 +4,6 @@ import LottieView from 'lottie-react-native';
 import {Screen, useNav} from '../../navigation/RootNavigation';
 import {Text} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
-import {set} from 'firebase/database';
 
 export const TaskCompletedScreen: Screen<'TaskCompleted'> = () => {
   const {t} = useTranslation();
@@ -14,7 +13,8 @@ export const TaskCompletedScreen: Screen<'TaskCompleted'> = () => {
     setTimeout(() => {
       navigation.navigate('Tab');
     }, 3000);
-  }, []);
+  }, [navigation]);
+
   return (
     <View className="items-center justify-center flex-1 bg-primaryWhite">
       <LottieView

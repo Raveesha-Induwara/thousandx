@@ -4,7 +4,7 @@ import {Screen, useNav} from '../../navigation/RootNavigation';
 import {Button, Text} from '../../components/rneui';
 import {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import {useConnection, useUser} from '@sezenta/react-native-connection';
+import {useConnection} from '@sezenta/react-native-connection';
 import {Colors} from '../../utils/Colors';
 
 interface Invoice {
@@ -74,7 +74,6 @@ const InvoiceScreen: Screen<'Invoice'> = ({route}) => {
   const {t} = useTranslation();
   const connection = useConnection();
   const navigation = useNav();
-  const user = useUser();
 
   //Fetch Invoice Data
   useEffect(() => {
@@ -91,7 +90,6 @@ const InvoiceScreen: Screen<'Invoice'> = ({route}) => {
     };
     fetchInvoice();
   }, [connection, route.params.invoice_id, t]);
-
 
   //loading view when data set loading
   if (loading) {
