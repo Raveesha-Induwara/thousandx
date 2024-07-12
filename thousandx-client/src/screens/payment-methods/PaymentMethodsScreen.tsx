@@ -14,7 +14,7 @@ import {useTranslation} from 'react-i18next';
 import {Colors} from '../../utils/Colors';
 import Icon from 'react-native-vector-icons/FontAwesome6';
 import classNames from 'classnames';
-import {useConnection} from '@sezenta/react-native-connection';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
 import {
   initPaymentSheet,
   presentPaymentSheet,
@@ -98,6 +98,7 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
   const {taskerID, booking_id, invoice_id} = route.params;
   const connection = useConnection();
   const navigation = useNav();
+  const user = useUser();
   const directNavigation = useNavigation();
   const {t} = useTranslation();
   const [selectedRadio, setSelectedRadio] = useState(0);
@@ -161,6 +162,14 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
     } else {
       // Send payment details to database
       markPaymentCompleted();
+      //send notification
+      const msg =
+        user.firstName +
+        ' ' +
+        user.lastName +
+        ' ' +
+        'has made a payment for the service';
+      sendNotification(msg);
       console.log('Payment sheet presented successfully');
     }
   };
@@ -201,6 +210,27 @@ export const PaymentMethodScreen: Screen<'PaymentMethod'> = ({route}) => {
       console.log(error);
     }
   }, [selectedPaymentMethodInfo, navigation, taskerID]);
+
+  //send notification function
+  const sendNotification = async (message: string) => {
+    try {
+      const res3 = await connection.get(`notification/fcm-token/${taskerID}`);
+      const token = res3.data[0].tokens;
+      await connection.post('notification/send/', {
+        token,
+        message,
+      });
+      await connection.post(
+        'notification/notification-tasker/',
+        JSON.stringify({
+          taskerID: taskerID,
+          notification: message,
+        }),
+      );
+    } catch (e) {
+      console.log('Error ', e);
+    }
+  };
 
   if (loading) {
     return (
