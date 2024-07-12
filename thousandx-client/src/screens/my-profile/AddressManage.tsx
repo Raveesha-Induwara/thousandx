@@ -63,16 +63,16 @@ const AddressDisplayScreen = () => {
   // Check whether user is already login or not
   const HandleUserLogin = () => {
     Alert.alert(
-      'Log into the app first.',
-      'Do you wish to register or log in to 1000X?',
+      t('Log into the app first.'),
+      t('Do you wish to register or log in to 1000X?'),
       [
         {
-          text: 'No',
+          text: t('No'),
           onPress: () => null,
           style: 'cancel',
         },
         {
-          text: 'Yes',
+          text: t('Yes'),
           onPress: () => navigation.navigate('Welcome'),
         },
       ],
@@ -88,23 +88,23 @@ const AddressDisplayScreen = () => {
         await connection.delete(`client/address/${user._id}/${index}`);
       }
     } catch (e) {
-      Alert.alert('Not Deleted');
+      Alert.alert(t('Not Deleted'));
       console.log('Error ', e);
     } finally {
       fetchDataFromDB();
     }
-  }, [connection, fetchDataFromDB, index, user]);
+  }, [connection, fetchDataFromDB, index, t, user]);
 
   // Delete address function
   function handleDeleteAddress(indexNo: number) {
-    Alert.alert('Delete address', 'Are you sure to delete?', [
+    Alert.alert(t('Delete address'), t('Are you sure to delete?'), [
       {
-        text: 'No',
+        text: t('No'),
         onPress: () => null,
         style: 'cancel',
       },
       {
-        text: 'Yes',
+        text: t('Yes'),
         onPress: () => {
           index = indexNo;
           deleteAddress();
@@ -145,7 +145,9 @@ const AddressDisplayScreen = () => {
           {/* Display address list */}
           <ScrollView showsVerticalScrollIndicator={false}>
             {addresses.length === 0 ? (
-              <Text className="self-center text-base">No address added</Text>
+              <Text className="self-center text-base">
+                {t('No address added')}
+              </Text>
             ) : (
               addresses.map((address, indexNo) => {
                 return (

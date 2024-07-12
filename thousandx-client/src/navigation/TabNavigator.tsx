@@ -39,12 +39,17 @@ export const TabNavigator = () => {
 
           if (route.name === 'Home') {
             iconName = focused ? 'home-outline' : 'home-outline';
-          } else if (route.name === 'Bookings' || route.name === 'සේවාවන්') {
+          } else if (
+            route.name === 'Bookings' ||
+            route.name === 'සේවාවන්' ||
+            route.name === 'முன்பதிவுகள்'
+          ) {
             iconName = focused ? 'bars' : 'bars';
             return <AntDesign name={iconName} size={33} color={color} />;
           } else if (
             route.name === 'Chat List' ||
-            route.name === 'කතාබස් ලැයිස්තුව'
+            route.name === 'කතාබස් ලැයිස්තුව' ||
+            route.name === 'அரட்டை பட்டியல்'
           ) {
             iconName = focused ? 'chatbubbles-outline' : 'chatbubbles-outline';
           } else if (route.name === 'Profile') {
