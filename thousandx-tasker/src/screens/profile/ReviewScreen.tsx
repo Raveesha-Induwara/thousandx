@@ -81,7 +81,9 @@ export const ReviewScreen: Screen<'Reviews'> = () => {
         showsVerticalScrollIndicator={false}>
         {list.length === 0 ? (
           <View className="justify-center mt-10">
-            <Text className="text-sm text-center">No any top reviews</Text>
+            <Text className="text-sm text-center">
+              {t('No any top reviews')}
+            </Text>
           </View>
         ) : (
           list.map((item: review) => (

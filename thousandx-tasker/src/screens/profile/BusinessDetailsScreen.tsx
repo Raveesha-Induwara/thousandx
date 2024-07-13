@@ -73,7 +73,7 @@ export const BusinessDetailsScreen: Screen<'BusinessDetails'> = () => {
         console.log('updated');
       }
     },
-    [connection, user._id],
+    [connection, t, user._id],
   );
 
   // Upload the select image to S3 bucket
@@ -115,7 +115,7 @@ export const BusinessDetailsScreen: Screen<'BusinessDetails'> = () => {
         setLoading(false);
       }
     },
-    [connection, form, navigation, user._id],
+    [connection, form, navigation, t, user._id],
   );
 
   // Render loading indicator while initial data is loading

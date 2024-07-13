@@ -11,6 +11,7 @@ import {Notification} from '../../components/notification/Notification';
 // import NotificationData from '../../data/notificationData';
 import {ScrollView} from '../../components/rneui';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
+import {useTranslation} from 'react-i18next';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -22,6 +23,7 @@ const RPW = (percentage: number) => {
 
 export const NotificationScreen = () => {
   const user = useUser();
+  const {t} = useTranslation();
   const connection = useConnection();
   const [isLoading, setIsLoading] = useState<boolean>(true); // Loading state for initial data fetch
 
@@ -122,7 +124,7 @@ export const NotificationScreen = () => {
   } else {
     return notificationList[0]?.notification === undefined ? (
       <View className="items-center justify-center flex-1 bg-white">
-        <Text className=" text-primaryBlue">No notifications yet.</Text>
+        <Text className=" text-primaryBlue">{t('No notifications yet.')}</Text>
       </View>
     ) : (
       <View className="flex-1">

@@ -120,7 +120,7 @@ export const ServiceDetailsScreen: Screen<'ServiceDetails'> = () => {
               {t('Service Description')}
             </Text>
             <Input
-              placeholder="Enter your job details"
+              placeholder={t('Enter your job details')}
               value={description}
               onChangeText={setDescription}
               multiline={true}

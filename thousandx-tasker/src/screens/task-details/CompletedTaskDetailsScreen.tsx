@@ -376,7 +376,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
 
                 <View className="flex-row items-center justify-between mb-1">
                   <Text className="text-base font-semibold text-secondaryBlack">
-                    Price details
+                    {t('Price details')}
                   </Text>
                   <View className="">
                     <Button

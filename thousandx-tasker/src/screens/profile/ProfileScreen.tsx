@@ -364,7 +364,7 @@ export const ProfileScreen = () => {
               </View>
             </TouchableOpacity>
 
-            {/* Settings */}
+            {/* Settings
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
               onPress={() => {}}>
@@ -383,7 +383,7 @@ export const ProfileScreen = () => {
                   color={Colors.SecondaryBlue}
                 />
               </View>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
 
             {/* Language */}
             <TouchableOpacity

@@ -154,7 +154,7 @@
     "cancell ?": "අවලංගු කරන්නද ?",
     "No": "නැත",
     "Yes": "ඔව්",
-    "Quotation was rejected by": "Quotation was rejected by",
+    "Quotation was rejected by": "උපුටා ගැනීම ප්‍රතික්ෂේප කරන ලදී",
     "Booking id:": "ඇණවුම් අංකය",
     "cancel": "අවලංගු කරන්න",
     "Sorry": "සමාවන්න",
@@ -178,6 +178,15 @@
     "Invoice Sent": "ඉන්වොයිසිය යවන ලදී",
     "Task Completed": "සේවාව සම්පූර්ණයි",
     "Congratulations!":"සුභ පැතුම්!",
-    "You have successfully completed a new task.":"ඔබ නව කාර්යයක් සාර්ථකව නිම කර ඇත."
+    "You have successfully completed a new task.":"ඔබ නව කාර්යයක් සාර්ථකව නිම කර ඇත.",
+    "Settings":"සැකසුම්",
+    "No notifications yet.":"තවම දැනුම්දීම් නැත.",
+    "Notification":"දැනුම්දීම",
+    "Loading...":"පූරණය වෙමින්...",
+    "New":"අලුත්",
+    "OTP has expired":"OTP කල් ඉකුත් වී ඇත",
+    "Request new OTP":"නව OTP ඉල්ලන්න",
+    "Request":"ඉල්ලීම",
+    "No any top reviews":"ඉහළ සමාලෝචන කිසිවක් නැත"
   }
 }

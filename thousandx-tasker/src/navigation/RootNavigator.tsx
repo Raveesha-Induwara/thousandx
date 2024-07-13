@@ -247,7 +247,7 @@ export const RootNavigator: React.FC = () => {
         <Stack.Screen
           name="Notification"
           component={NotificationScreen}
-          options={{animation: 'fade_from_bottom'}}
+          options={{title: t('Notification'), animation: 'fade_from_bottom'}}
         />
 
         {/* <Stack.Screen
