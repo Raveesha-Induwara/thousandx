@@ -67,7 +67,7 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
     main !== null
       ? (setMainCategory(main), keyWords.push(getMasterDataValue(main)))
       : (setMainCategory('All'), keyWords.push('All Categories'));
-    sub !== null && keyWords.push(sub);
+    sub !== null && keyWords.push(getMasterDataValue(sub));
     area !== 'All island' &&
       area !== null &&
       keyWords.push(getMasterDataValue(area));

@@ -81,7 +81,9 @@ export const ReviewScreen: Screen<'Reviews'> = () => {
         showsVerticalScrollIndicator={false}>
         {list.length === 0 ? (
           <View className="justify-center mt-10">
-            <Text className="text-sm text-center">No any top reviews</Text>
+            <Text className="text-sm text-center">
+              {t('No any top reviews')}
+            </Text>
           </View>
         ) : (
           list.map((item: review) => (
@@ -124,7 +126,7 @@ export const ReviewScreen: Screen<'Reviews'> = () => {
     return (
       <View className="items-center justify-center flex-1 bg-white">
         <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
-        <Text className="mt-2 text-primaryBlue">Loading...</Text>
+        <Text className="mt-2 text-primaryBlue">{t('Loading...')}</Text>
       </View>
     );
   } else {

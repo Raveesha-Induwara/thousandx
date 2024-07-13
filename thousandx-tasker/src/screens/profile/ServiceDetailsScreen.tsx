@@ -103,7 +103,7 @@ export const ServiceDetailsScreen: Screen<'ServiceDetails'> = () => {
     return (
       <View className="items-center justify-center flex-1 bg-white">
         <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
-        <Text className="mt-2 text-primaryBlue">Loading...</Text>
+        <Text className="mt-2 text-primaryBlue">{t('Loading...')}</Text>
       </View>
     );
   }
@@ -120,7 +120,7 @@ export const ServiceDetailsScreen: Screen<'ServiceDetails'> = () => {
               {t('Service Description')}
             </Text>
             <Input
-              placeholder="Enter your job details"
+              placeholder={t('Enter your job details')}
               value={description}
               onChangeText={setDescription}
               multiline={true}

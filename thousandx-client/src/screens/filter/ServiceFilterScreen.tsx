@@ -6,7 +6,6 @@ import {
   SafeAreaView,
   StyleSheet,
   FlatList,
-  ActivityIndicator,
   ScrollView,
 } from 'react-native';
 import React, {useCallback, useEffect, useState} from 'react';
@@ -14,7 +13,6 @@ import {Colors} from '../../utils/Colors';
 import {useNav} from '../../navigation/RootNavigation';
 import {useTranslation} from 'react-i18next';
 import {Text, Button, CheckBox} from '../../components/rneui';
-import {useConnection} from '@sezenta/react-native-connection';
 import {MasterData, useMasterData} from '../../common/MasterData.tsx';
 import {useFocusEffect} from '@react-navigation/native';
 import classNames from 'classnames';
@@ -37,41 +35,41 @@ export const ServiceFilterScreen = () => {
   const [form] = Form.useForm();
   const navigation = useNav();
   const {t} = useTranslation();
-  const connection = useConnection();
-  const {getMasterDataValue, getMasterDataType} = useMasterData();
-  const [isLoading, setIsLoading] = useState(true);
+  const {getMasterDataType} = useMasterData();
   const [categoryData, setCategoryData] = useState<Array<Object>>();
-  const [subCategoryData, setSubCategoryData] = useState(null);
+  const [allSubCategoryData, setAllSubCategoryData] = useState<Array<Object>>();
+  const [subCategoryData, setSubCategoryData] = useState<Array<Object>>();
   const [isAllCheck, setIsAllCheck] = useState<boolean>(false);
   const [locationSelect, setLocationSelect] = useState<boolean>(true);
   const [mainCategory, setMainCategory] = useState<any>('43'); // set default main category as Technicians
   const [subCategory, setSubCategory] = useState<any>();
   const [location, setLocation] = useState<any>();
 
-  // Get main category list from master data
+  // Get main & sub category data sets from master data file
   useEffect(() => {
-    const data = getMasterDataType('Main Service Category');
-    const array: Array<Object> = [];
-    Object.values(data).forEach(values => {
-      array.push(values);
+    const mainDataSet = getMasterDataType('Main Service Category');
+    const subDataSet = getMasterDataType('Sub Service Category');
+    const array1: Array<Object> = [];
+    Object.values(mainDataSet).forEach(values => {
+      array1.push(values);
     });
-    setCategoryData(array);
+    const array2: Array<Object> = [];
+    Object.values(subDataSet).forEach(values => {
+      array2.push(values);
+    });
+    setCategoryData(array1);
+    setAllSubCategoryData(array2);
   }, [getMasterDataType]);
 
-  // Get sub categories from DB through api call
+  // Filter sub category data set based on main category id
   useEffect(() => {
-    try {
-      const res = connection.get(
-        `service-category/${getMasterDataValue(mainCategory)}`,
-      );
-      res.then(response => {
-        setSubCategoryData(response.data);
-        setIsLoading(false);
-      });
-    } catch (e) {
-      console.log('Error ', e);
-    }
-  }, [categoryData, connection, getMasterDataValue, mainCategory]);
+    const data: Array<{_id: string; name: string; service_category: string}> =
+      [];
+    allSubCategoryData?.forEach((element: any) => {
+      element.service_category === mainCategory && data.push(element);
+    });
+    setSubCategoryData(data);
+  }, [mainCategory, allSubCategoryData]);
 
   // Reading stored value from async storage
   const getData = async () => {
@@ -145,22 +143,22 @@ export const ServiceFilterScreen = () => {
       <TouchableOpacity
         className="items-start"
         onPress={() => {
-          setSubCategory(item.name); // set sub category id
+          setSubCategory(item._id); // set sub category id
         }}>
         <View className="flex-row items-center">
           {/* Checkbox */}
           <CheckBox
-            checked={item.name === subCategory ? true : false}
+            checked={item._id === subCategory ? true : false}
             containerStyle={styles.checkboxContainer}
             checkedColor={Colors.SecondaryBlue}
-            onPress={() => setSubCategory(item.name)}
+            onPress={() => setSubCategory(item._id)}
           />
           {/* Sub category name */}
           <Text
             className={classNames(
               'basis-4/6 text-base font-normal text-primaryGrey',
               {
-                'text-primaryBlack': item.name === subCategory,
+                'text-primaryBlack': item._id === subCategory,
               },
             )}>
             {item.name}
@@ -170,175 +168,165 @@ export const ServiceFilterScreen = () => {
     );
   };
 
-  // set screen loading animation
-  if (isLoading) {
-    return (
-      <View className="items-center justify-center flex-1 bg-white">
-        <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
-        <Text className="mt-2 text-primaryBlue">Loading...</Text>
-      </View>
-    );
-  } else {
-    return (
-      <SafeAreaView className="flex-1">
-        <StatusBar
-          backgroundColor={Colors.PrimaryWhite}
-          barStyle={'dark-content'}
-        />
-        <ScrollView
-          className="flex-grow bg-primaryWhite"
-          style={{paddingHorizontal: RPW(6), paddingBottom: RPH(10)}}>
-          {/* All island location filter checkbox */}
-          <View className="mt-5 flex-row items-center justify-between">
-            <Text className="mr-4 text-lg font-normal text-primaryBlack">
-              {t('Location')}
-            </Text>
-            <TouchableOpacity
-              className="items-start"
-              onPress={() => setLocationSelect(!locationSelect)}>
-              <View className="flex-row items-center">
-                <Text className="mr-4 text-lg font-normal text-primaryBlack">
-                  {t('All island')}
-                </Text>
-                <CheckBox
-                  checked={locationSelect}
-                  containerStyle={styles.checkboxContainer}
-                  checkedColor={Colors.SecondaryBlue}
-                  onPress={() => setLocationSelect(!locationSelect)}
-                />
-              </View>
-            </TouchableOpacity>
-          </View>
-
-          {/* Location filter section */}
-          {!locationSelect ? (
-            <View>
-              {/* Form */}
-              <Form
-                form={form}
-                initialValues={{city: location}}
-                onValuesChange={(values: any) => {
-                  setLocation(values.city);
-                }}>
-                <Form.Items
-                  schema={[
-                    {
-                      id: 'city',
-                      type: 'enum',
-                      props: {type: 'City', value: location},
-                    },
-                  ]}
-                />
-              </Form>
-            </View>
-          ) : (
-            <View />
-          )}
-
-          {/* All categories select checkbox */}
+  return (
+    <SafeAreaView className="flex-1">
+      <StatusBar
+        backgroundColor={Colors.PrimaryWhite}
+        barStyle={'dark-content'}
+      />
+      <ScrollView
+        className="flex-grow bg-primaryWhite"
+        style={{paddingHorizontal: RPW(6), paddingBottom: RPH(10)}}>
+        {/* All island location filter checkbox */}
+        <View className="mt-5 flex-row items-center justify-between">
+          <Text className="mr-4 text-lg font-normal text-primaryBlack">
+            {t('Location')}
+          </Text>
           <TouchableOpacity
-            className="mt-2 items-start"
-            onPress={async () => setIsAllCheck(!isAllCheck)}>
+            className="items-start"
+            onPress={() => setLocationSelect(!locationSelect)}>
             <View className="flex-row items-center">
-              <Text className={'mr-4 text-lg font-normal text-primaryBlack'}>
-                {t('All categories')}
+              <Text className="mr-4 text-lg font-normal text-primaryBlack">
+                {t('All island')}
               </Text>
               <CheckBox
-                checked={isAllCheck}
+                checked={locationSelect}
                 containerStyle={styles.checkboxContainer}
                 checkedColor={Colors.SecondaryBlue}
-                onPress={() => setIsAllCheck(!isAllCheck)}
+                onPress={() => setLocationSelect(!locationSelect)}
               />
             </View>
           </TouchableOpacity>
-
-          {/* Category filter section */}
-          {!isAllCheck ? (
-            <View className="flex-row">
-              {/* Left side main service category list */}
-              <View className="basis-2/6 py-1 bg-white justify-items-center">
-                <FlatList
-                  className="mt-4"
-                  showsVerticalScrollIndicator={false}
-                  horizontal={false}
-                  scrollEnabled={false}
-                  data={categoryData}
-                  keyExtractor={(item: any) => item._id}
-                  renderItem={_renderMainCategories}
-                />
-              </View>
-
-              {/* Right side sub category list */}
-              <View className="basis-4/6 ml-5">
-                {/* Category Heading */}
-                <View className="mt-5 flex-row">
-                  <MasterData
-                    className="text-base font-semibold text-primaryBlack"
-                    children={mainCategory}
-                  />
-                  <Text className="text-base font-semibold text-primaryBlack">
-                    {' '}
-                    Category
-                  </Text>
-                </View>
-                {/* Sub service category list */}
-                <FlatList
-                  className="mt-4"
-                  showsVerticalScrollIndicator={true}
-                  horizontal={false}
-                  scrollEnabled={false}
-                  data={subCategoryData} // use data set from DB
-                  renderItem={_renderSubCategories}
-                />
-              </View>
-            </View>
-          ) : (
-            <View />
-          )}
-        </ScrollView>
-
-        {/* Button Container*/}
-        <View
-          className="flex-row absolute bg-primaryWhite w-full"
-          style={styles.ButtonContainer}>
-          {/* Reset button */}
-          <View className="flex-0.5">
-            <Button
-              title={t('Reset All')}
-              secondary
-              onPress={() => {
-                removeStoreData();
-                setSubCategory(null);
-                setMainCategory('43');
-                setIsAllCheck(false);
-                setLocationSelect(true);
-              }}
-            />
-          </View>
-          {/* Apply button */}
-          <View className="flex-0.5 ml-4">
-            <Button
-              title={t('Apply')}
-              secondary
-              onPress={() => {
-                form.submit();
-                storeData();
-                if (isAllCheck && locationSelect) {
-                  removeStoreData();
-                  navigation.navigate('Explore', {searchText: 'All'});
-                } else if (isAllCheck) {
-                  removeStoreData();
-                  navigation.navigate('Explore', {searchText: null});
-                } else {
-                  navigation.navigate('Explore', {searchText: null});
-                }
-              }}
-            />
-          </View>
         </View>
-      </SafeAreaView>
-    );
-  }
+
+        {/* Location filter section */}
+        {!locationSelect ? (
+          <View>
+            {/* Form */}
+            <Form
+              form={form}
+              initialValues={{city: location}}
+              onValuesChange={(values: any) => {
+                setLocation(values.city);
+              }}>
+              <Form.Items
+                schema={[
+                  {
+                    id: 'city',
+                    type: 'enum',
+                    props: {type: 'City', value: location},
+                  },
+                ]}
+              />
+            </Form>
+          </View>
+        ) : (
+          <View />
+        )}
+
+        {/* All categories select checkbox */}
+        <TouchableOpacity
+          className="mt-2 items-start"
+          onPress={async () => setIsAllCheck(!isAllCheck)}>
+          <View className="flex-row items-center">
+            <Text className={'mr-4 text-lg font-normal text-primaryBlack'}>
+              {t('All categories')}
+            </Text>
+            <CheckBox
+              checked={isAllCheck}
+              containerStyle={styles.checkboxContainer}
+              checkedColor={Colors.SecondaryBlue}
+              onPress={() => setIsAllCheck(!isAllCheck)}
+            />
+          </View>
+        </TouchableOpacity>
+
+        {/* Category filter section */}
+        {!isAllCheck ? (
+          <View className="flex-row">
+            {/* Left side main service category list */}
+            <View className="basis-2/6 py-1 bg-white justify-items-center">
+              <FlatList
+                className="mt-4"
+                showsVerticalScrollIndicator={false}
+                horizontal={false}
+                scrollEnabled={false}
+                data={categoryData}
+                keyExtractor={(item: any) => item._id}
+                renderItem={_renderMainCategories}
+              />
+            </View>
+
+            {/* Right side sub category list */}
+            <View className="basis-4/6 ml-5">
+              {/* Category Heading */}
+              <View className="mt-5 flex-row">
+                <MasterData
+                  className="text-base font-semibold text-primaryBlack"
+                  children={mainCategory}
+                />
+                <Text className="text-base font-semibold text-primaryBlack">
+                  {' '}
+                  Category
+                </Text>
+              </View>
+              {/* Sub service category list */}
+              <FlatList
+                className="mt-4"
+                showsVerticalScrollIndicator={true}
+                horizontal={false}
+                scrollEnabled={false}
+                data={subCategoryData} // use data set from DB
+                renderItem={_renderSubCategories}
+              />
+            </View>
+          </View>
+        ) : (
+          <View />
+        )}
+      </ScrollView>
+
+      {/* Button Container*/}
+      <View
+        className="flex-row absolute bg-primaryWhite w-full"
+        style={styles.ButtonContainer}>
+        {/* Reset button */}
+        <View className="flex-0.5">
+          <Button
+            title={t('Reset All')}
+            secondary
+            onPress={() => {
+              removeStoreData();
+              setSubCategory(null);
+              setMainCategory('43');
+              setIsAllCheck(false);
+              setLocationSelect(true);
+            }}
+          />
+        </View>
+        {/* Apply button */}
+        <View className="flex-0.5 ml-4">
+          <Button
+            title={t('Apply')}
+            secondary
+            onPress={() => {
+              form.submit();
+              storeData();
+              if (isAllCheck && locationSelect) {
+                removeStoreData();
+                navigation.navigate('Explore', {searchText: 'All'});
+              } else if (isAllCheck) {
+                removeStoreData();
+                navigation.navigate('Explore', {searchText: null});
+              } else {
+                navigation.navigate('Explore', {searchText: null});
+              }
+            }}
+          />
+        </View>
+      </View>
+    </SafeAreaView>
+  );
 };
 
 const styles = StyleSheet.create({

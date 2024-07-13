@@ -39,17 +39,30 @@ export const TabNavigator = () => {
         tabBarIcon: ({focused, color}) => {
           let iconName;
 
-          if (route.name === 'Calender' || route.name === 'දින දර්ශනය') {
+          if (
+            route.name === 'Calender' ||
+            route.name === 'දින දර්ශනය' ||
+            route.name === 'கேலண்டர்'
+          ) {
             iconName = focused ? 'calendar-outline' : 'calendar-outline';
-          } else if (route.name === 'Tasks' || route.name === 'කාර්යයන්') {
+          } else if (
+            route.name === 'Tasks' ||
+            route.name === 'කාර්යයන්' ||
+            route.name === 'பணிகள்'
+          ) {
             iconName = focused ? 'bars' : 'bars';
             return <AntDesign name={iconName} size={33} color={color} />;
           } else if (
             route.name === 'Chat List' ||
-            route.name === 'කතාබස් ලැයිස්තුව'
+            route.name === 'කතාබස් ලැයිස්තුව' ||
+            route.name === 'சாட் பட்டியல்'
           ) {
             iconName = focused ? 'chatbubbles-outline' : 'chatbubbles-outline';
-          } else if (route.name === 'Profile' || route.name === 'ගිණුම') {
+          } else if (
+            route.name === 'Profile' ||
+            route.name === 'ගිණුම' ||
+            route.name === 'சுயவிவரம்'
+          ) {
             iconName = focused
               ? 'account-circle-outline'
               : 'account-circle-outline';

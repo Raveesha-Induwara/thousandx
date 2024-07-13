@@ -260,7 +260,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
     return (
       <View className="items-center justify-center flex-1 bg-white">
         <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
-        <Text className="mt-2 text-primaryBlue">Loading...</Text>
+        <Text className="mt-2 text-primaryBlue">{t('Loading...')}</Text>
       </View>
     );
   } else {
@@ -280,7 +280,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                   color={Colors.SecondaryRed}
                 />
                 <Text className="ml-2 font-medium text-SecondaryGrey">
-                  Quotation was rejected by {task.clientID.firstName}
+                  {t('Quotation was rejected by')} {task.clientID.firstName}
                 </Text>
               </View>
             </View>

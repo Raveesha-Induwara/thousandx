@@ -93,6 +93,10 @@ export const Dashboard: FC = () => {
           return null;
         });
       });
+      const res7 = connection.get("master-data/all/42");
+      res7.then((res) => {
+        setCategory(res.data.total);
+      });
     } catch (e) {
       console.log("Failed to fetch client data", e);
     } finally {
@@ -255,7 +259,7 @@ export const Dashboard: FC = () => {
                   <ToolOutlined className="text-2xl p-2 mr-2 rounded-3xl text-blue-600 bg-blue-300" />
                 }
                 title={"Service Category"}
-                value={8}
+                value={category}
                 border={true}
               />
               <DashboardCard
