@@ -244,7 +244,7 @@ const Cancelled: React.FC = () => {
           {cancelledBookings.length === 0 && !isLoading ? (
             <View>
               <Text className="mt-2 text-sm text-center text-primaryGrey">
-                {t('no any canceled booking')}
+                {t('no any cancelled booking')}
               </Text>
             </View>
           ) : (
