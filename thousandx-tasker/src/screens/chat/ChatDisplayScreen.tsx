@@ -217,8 +217,12 @@ const ChatDisplayScreen = () => {
               ) : (
                 // Display last message text or 'No message available' if no message
                 <Text className="text-gray-500">
-                  {item.lastMessageText || 'No message available'}
-                </Text>
+                  {item.lastMessageText
+                    ? item.lastMessageText.length > 10
+                      ? `${item.lastMessageText.slice(0, 10)} . . .`
+                      : item.lastMessageText
+                    : 'No message available'}
+                </Text> // Display the first 10 characters of the message if less show the whole message
               )}
             </View>
             {/* Display time since the last message */}
