@@ -38,6 +38,7 @@ export type RootStackParamList = {
   EditFinancialDetails: undefined;
   LanguageSelectionScreen: undefined;
   PersonalDetails: undefined;
+  ContactUs:undefined;
   Reviews: undefined;
   Notification: undefined;
   //   TrackService: {bookingId: string};

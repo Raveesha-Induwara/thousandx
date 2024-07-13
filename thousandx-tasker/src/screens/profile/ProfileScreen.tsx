@@ -340,8 +340,8 @@ export const ProfileScreen = () => {
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
               onPress={() => {
-                // Navigating to manage address screen
-                //navigation.navigate('AddressManage');
+                // Navigating to manage contact us screen
+                navigation.navigate('ContactUs');
               }}>
               <View className="w-9 items-center">
                 <Icon
