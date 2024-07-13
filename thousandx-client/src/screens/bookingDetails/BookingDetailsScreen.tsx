@@ -80,6 +80,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
   const [isLoading, setLoading] = useState(true);
   const user = useUser();
 
+  console.log('userrrrrrrrrrr' + user);
   //fetch Data From MongoDB
   useFocusEffect(
     useCallback(() => {
@@ -122,7 +123,7 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
         ' ' +
         user.lastName +
         ' ' +
-        'canceled the booking on' +
+        'cancelled the booking on' +
         ' ' +
         booking.scheduledDate;
       sendNotification(msg);

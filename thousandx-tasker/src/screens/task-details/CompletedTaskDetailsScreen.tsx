@@ -103,41 +103,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
       fetchData();
     }, [connection, route.params.taskId, task._id, t]),
   );
-
-  //console.log('--------------', review);
-
-  //cancell booking function
-  // const cancelTask = async () => {
-  //   try {
-  //     await connection.patch(`bookings/${route.params.taskId}`, {
-  //       status: 'cancelled',
-  //     });
-  //   } catch (e) {
-  //     console.log('Error', e);
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // };
-
-  // Alert function before cancel booking
-  // const alertBeforeCancel = () => {
-  //   Alert.alert(t('cancell ?'), t('do you want to cancell this booking'), [
-  //     {
-  //       text: t('No'),
-  //       onPress: () => {
-  //         console.log('No');
-  //       },
-  //     },
-  //     {
-  //       text: t('Yes'),
-  //       onPress: () => {
-  //         cancelTask();
-  //         navigation.goBack();
-  //       },
-  //     },
-  //   ]);
-  // };
-
+  
   //loading view when data set loading
   if (isLoading) {
     return (

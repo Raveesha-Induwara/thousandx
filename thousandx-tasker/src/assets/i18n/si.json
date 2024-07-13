@@ -58,7 +58,7 @@
     "Full Name": "සම්පූර්ණ නම",
     "Email": "විද්යුත් තැපැල් ලිපිනය",
     "Home town": "නගරය",
-    "Reviews & Ratings": "",
+    "Reviews & Ratings": "සමාලෝචන සහ ඇගයීම්",
     "Business Name": "ව්‍යාපාරයේ නම",
     "Registration No": "ලියාපදිංචි අංකය",
     "Business Registration Number": "ව්‍යාපාර ලියාපදිංචි අංකය",
@@ -150,8 +150,8 @@
     "booking cancelled successfully": "ඇණවුම සාර්ථකව අවලංගු කරන ලදී",
     "booking cancellation failed": "ඇණවුම අවලංගු කිරීම අසාර්ථකයි",
     "Failed": "අසාර්ථකයි",
-    "do you want to cancell this task": "ඔබට මෙම කාර්යය අවලංගු කිරීමට අවශ්‍යද?",
-    "cancell ?": "අවලංගු කරන්නද ?",
+    "do you want to cancel this task": "ඔබට මෙම කාර්යය අවලංගු කිරීමට අවශ්‍යද?",
+    "cancel ?": "අවලංගු කරන්නද ?",
     "No": "නැත",
     "Yes": "ඔව්",
     "Quotation was rejected by": "උපුටා ගැනීම ප්‍රතික්ෂේප කරන ලදී",
@@ -187,6 +187,7 @@
     "OTP has expired":"OTP කල් ඉකුත් වී ඇත",
     "Request new OTP":"නව OTP ඉල්ලන්න",
     "Request":"ඉල්ලීම",
-    "No any top reviews":"ඉහළ සමාලෝචන කිසිවක් නැත"
+    "No any top reviews":"ඉහළ සමාලෝචන කිසිවක් නැත",
+    "No message available":"පණිවිඩයක් නොමැත"
   }
 }

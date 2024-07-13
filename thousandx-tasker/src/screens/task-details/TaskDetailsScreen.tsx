@@ -88,7 +88,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
   const [task, setTask] = useState<any>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loading, setLoading] = useState(false);
-  const [cancellLoading, setCancellLoading] = useState(false);
+  const [cancelLoading, setCancelLoading] = useState(false);
 
   //fetch Data From MongoDB
   useFocusEffect(
@@ -146,7 +146,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
 
   //cancell booking function
   const cancelTask = async () => {
-    setCancellLoading(true);
+    setCancelLoading(true);
     try {
       await connection.patch(
         `bookings/update/${route.params.taskId}`,
@@ -160,7 +160,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
       Alert.alert('Failed', 'booking cancellation failed');
       return;
     } finally {
-      setCancellLoading(false);
+      setCancelLoading(false);
       const msg =
         'Your booking with' +
         ' ' +
@@ -179,7 +179,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
 
   // Alert function before cancel booking
   const alertBeforeCancel = () => {
-    Alert.alert(t('cancell ?'), t('do you want to cancell this task'), [
+    Alert.alert(t('cancel ?'), t('do you want to cancel this task'), [
       {
         text: t('No'),
         onPress: () => {
@@ -297,7 +297,7 @@ export const TaskDetailsScreen: Screen<'TaskDetails'> = ({route}) => {
                     onPress={alertBeforeCancel}
                     size="sm"
                     error
-                    loading={cancellLoading}
+                    loading={cancelLoading}
                   />
                 ) : (
                   <View />
