@@ -118,412 +118,428 @@ export const CompletedBookingDetailsScreen: Screen<
     );
   } else {
     return (
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        showsHorizontalScrollIndicator={false}
-        className="flex-1 px-5 pt-4 bg-primaryWhite">
-        {/* Booking id label */}
-        <View className="mb-20">
-          <View className="">
-            <Text className="text-[13px] font-semibold text-center text-SecondaryGreen  my-1">
-              {t('Booking id:')} {booking.bookingID}
-            </Text>
-            <View className="absolute right-0">
-              <Button
-                title={t('help')}
-                onPress={() => {
-                  navigation.navigate('FAQScreen');
-                }}
-                size="sm"
-                custom
-                customColor="orange"
-                customTextColor={Colors.PrimaryWhite}
-              />
-            </View>
-          </View>
-
-          {/* Description */}
-
-          <View className="items-center justify-center py-5 border-b-2 border-gray-200">
-            <Text className="my-1 text-lg font-semibold text-secondaryBlack">
-              {t('Order Completed')}
-            </Text>
-            <Text className="text-sm text-primaryGrey">
-              <Text className="text-sm font-medium text-secondaryBlue">
-                {booking.taskerID.firstName}
-              </Text>{' '}
-              {t('has completed your task')}
-            </Text>
-            <Text className="mt-1 text-sm text-primaryGrey">
-              {t('Thanks for taking service from us')}
-            </Text>
-          </View>
-
-          {/* Access Bar */}
-          <View className="flex-row px-2 py-3 border-b-2 border-gray-200 justify-evenly">
-            {/* Add reviews */}
-
-            <TouchableOpacity
-              onPress={() =>
-                navigation.navigate('RatingScreen', {
-                  bookingId: booking._id,
-                  taskerId: booking.taskerID._id,
-                })
-              }>
-              <View className="items-center justify-center ">
-                <View className="p-2 border rounded-full border-secondaryBlue">
-                  <SimpleLineIcons
-                    name="star"
-                    size={25}
-                    color={Colors.SecondaryBlue}
-                  />
-                </View>
-                <Text className="mt-1 text-sm font-medium text-secondaryBlack">
-                  {t('Review')}
-                </Text>
-              </View>
-            </TouchableOpacity>
-
-            {/* Rebook this order */}
-            <TouchableOpacity
-              onPress={() =>
-                navigation.navigate('Scheduling', booking.taskerID._id)
-              }>
-              <View className="items-center justify-center ">
-                <View className="p-2 border rounded-full border-secondaryBlue">
-                  <AntDesign
-                    name="reload1"
-                    size={25}
-                    color={Colors.SecondaryBlue}
-                  />
-                </View>
-
-                <Text className="mt-1 text-sm font-medium text-secondaryBlack">
-                  {t('Rebook')}
-                </Text>
-              </View>
-            </TouchableOpacity>
-
-            {/* Chat */}
-            <TouchableOpacity
-              onPress={() => {
-                if (booking.taskerID?.phone) {
-                  navigation.navigate('ChatScreen', {
-                    phone: booking.taskerID.phone,
-                    name:
-                      booking.taskerID.firstName +
-                      ' ' +
-                      booking.taskerID.lastName,
-                    imageUrl: booking.taskerID.profilePic,
-                  });
-                }
-              }}>
-              <View className="items-center justify-center ">
-                <View className="p-2 border rounded-full border-secondaryBlue">
-                  <Ionicons
-                    name="chatbubble-ellipses-outline"
-                    size={25}
-                    color={Colors.SecondaryBlue}
-                  />
-                </View>
-
-                <Text className="mt-1 text-sm font-medium text-secondaryBlack">
-                  {t('Chat')}
-                </Text>
-              </View>
-            </TouchableOpacity>
-
-            {/* Download Invoice */}
-            <TouchableOpacity
-              onPress={() => {
-                if (booking.invoiceID == null) {
-                  Alert.alert(t('sorry'), t('invoice not sent yet'));
-                  return;
-                }
-                navigation.navigate('OrderInvoice', {
-                  invoice_id: booking.invoiceID._id,
-                });
-              }}>
-              <View className="items-center justify-center ">
-                <View className="p-2 border rounded-full border-secondaryBlue">
-                  <MaterialIcons
-                    name="download"
-                    size={25}
-                    color={Colors.SecondaryBlue}
-                  />
-                </View>
-
-                <Text className="mt-1 text-sm font-medium text-secondaryBlack">
-                  {t('Invoice')}
-                </Text>
-              </View>
-            </TouchableOpacity>
-          </View>
-          {/* Booking Details */}
-
-          <View className="pb-5 mt-5 mb-1 border-b-2 border-gray-200">
-            <View className="flex-row ">
-              <View className="items-center px-1 basis-1/12">
-                <AntDesign
-                  name="filetext1"
-                  size={20}
-                  color={Colors.SecondaryBlue}
-                />
-              </View>
-
-              <View className="justify-center pl-2 text-left basis-11/12">
-                <Text className="text-base font-semibold text-secondaryBlack">
-                  {t('Booking details')}
-                </Text>
-                <Text className="mt-2 text-sm font-medium text-primaryGrey">
-                  {getMasterDataValue(booking.taskerID.serviceCategory)},{' '}
-                  {getMasterDataValue(booking.taskerID.subServiceCategory)}
-                </Text>
-                <Text className="mt-2 text-sm leading-6 text-justify text-primaryGrey">
-                  {booking.jobDescription}
-                </Text>
-              </View>
-            </View>
-            {/* Address */}
-
-            <View className="flex-row mt-2">
-              <View className="items-center px-1 basis-1/12">
-                <Ionicons
-                  name="location-outline"
-                  size={20}
-                  color={Colors.SecondaryBlue}
-                />
-              </View>
-              <View className="justify-center pl-2 text-left basis-11/12">
-                <Text className="text-sm text-primaryGrey">
-                  {booking.clientAddress !== undefined
-                    ? booking.clientAddress
-                    : t('No address added')}
-                </Text>
-              </View>
-            </View>
-
-            {/* Sheduled time and date */}
-            <View className="flex-row items-center mt-2 ">
-              <View className="items-center px-1 basis-1/12">
-                <AntDesign
-                  name="clockcircleo"
-                  size={18}
-                  color={Colors.SecondaryBlue}
-                />
-              </View>
-
-              <View className="pl-2 text-left basis-11/12">
-                <Text className="text-sm text-primaryGrey">
-                  {booking.timeSlot}, {booking.scheduledDate}
-                </Text>
-              </View>
-            </View>
-          </View>
-
-          {/* Tasker Detail Label */}
-
-          <View className="flex-row py-4 border-b-2 border-gray-200">
-            <TouchableOpacity
-              onPress={() =>
-                navigation.navigate('TaskerProfile', {
-                  taskerID: booking.taskerID._id,
-                })
-              }>
-              <View className="items-center justify-center p-2 basis-1/6">
-                {/* tasker profile photo  */}
-                {booking.taskerID.profilePic ? (
-                  <Image
-                    source={{uri: booking.taskerID.profilePic}}
-                    className="w-12 h-12 rounded-full"
-                  />
-                ) : (
-                  <Image
-                    source={require('../../assets/app-images/emptyProfile.jpg')}
-                    className="w-12 h-12 rounded-full"
-                    style={styles.Image}
-                  />
-                )}
-              </View>
-            </TouchableOpacity>
-
-            <View className="justify-center text-left basis-3/6">
-              <Text className="text-sm  mb-[5px] text-SecondaryGrey">
-                {' '}
-                {booking.taskerID.firstName} {booking.taskerID.lastName}
+      <>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          showsHorizontalScrollIndicator={false}
+          className="flex-1 px-5 pt-4 bg-primaryWhite">
+          {/* Booking id label */}
+          <View className="mb-20">
+            <View className="">
+              <Text className="text-[13px] font-semibold text-center text-SecondaryGreen  my-1">
+                {t('Booking id:')} {booking.bookingID}
               </Text>
+              <View className="absolute right-0">
+                <Button
+                  title={t('help')}
+                  onPress={() => {
+                    navigation.navigate('FAQScreen');
+                  }}
+                  size="sm"
+                  custom
+                  customColor="orange"
+                  customTextColor={Colors.PrimaryWhite}
+                />
+              </View>
+            </View>
 
-              {/* Tasker Ratings */}
-              <Text className="text-sm">
-                <AntDesign name="star" size={14} color={Colors.PrimaryYellow} />
-                <Text className="font-bold text-yellow-500">
-                  {' '}
-                  {booking.taskerID.averageRate}{' '}
-                </Text>
-                <Text className="text-xs ">
-                  ({booking.taskerID.noOfReviews} {t('Reviews')})
-                </Text>
+            {/* Description */}
+
+            <View className="items-center justify-center py-5 border-b-2 border-gray-200">
+              <Text className="my-1 text-lg font-semibold text-secondaryBlack">
+                {t('Order Completed')}
+              </Text>
+              <Text className="text-sm text-primaryGrey">
+                <Text className="text-sm font-medium text-secondaryBlue">
+                  {booking.taskerID.firstName}
+                </Text>{' '}
+                {t('has completed your task')}
+              </Text>
+              <Text className="mt-1 text-sm text-primaryGrey">
+                {t('Thanks for taking service from us')}
               </Text>
             </View>
 
-            {/* Contact icons */}
-            <View className="flex flex-row-reverse items-center basis-2/6">
+            {/* Access Bar */}
+            <View className="flex-row px-2 py-3 border-b-2 border-gray-200 justify-evenly">
+              {/* Add reviews */}
+
               <TouchableOpacity
-                className="m-2 "
-                onPress={() => {
-                  let phone = String(booking.taskerID.phone);
-                  let formattedPhoneNumber = `tel:${phone}`;
-                  Linking.openURL(formattedPhoneNumber);
-                }}>
-                <AntDesign
-                  name="phone"
-                  size={22}
-                  style={{color: Colors.SecondaryBlue}}
-                />
-              </TouchableOpacity>
-              <TouchableOpacity
-                className="m-2 mr-3"
-                onPress={() => {
-                  navigation.navigate('ChatScreen', {
-                    phone: booking.taskerID.phone,
-                    name:
-                      booking.taskerID.firstName +
-                      ' ' +
-                      booking.taskerID.lastName,
-                    imageUrl: booking.taskerID.profilePic,
-                  });
-                }}>
-                <AntDesign
-                  name="message1"
-                  size={22}
-                  style={{color: Colors.SecondaryBlue}}
-                />
-              </TouchableOpacity>
-            </View>
-          </View>
-
-          {/* Price Details */}
-          <View className="flex-row py-4 my-2 border-b-2 border-gray-200">
-            <View className="flex-row ">
-              <View className="items-center px-1 pt-1 basis-1/12">
-                {/* Dollar icon */}
-
-                <FontAwesome
-                  name="dollar"
-                  size={20}
-                  color={Colors.SecondaryBlue}
-                />
-              </View>
-
-              <View className="justify-center pl-2 text-left basis-11/12">
-                {/* Price Details label  and invoice button*/}
-
-                <View className="flex-row items-center justify-between mb-1">
-                  <Text className="text-base font-semibold text-secondaryBlack">
-                    {t('Price details')}
-                  </Text>
-                  <View className="">
-                    <Button
-                      title={t('Quotation')}
-                      onPress={() => {
-                        if (booking.quotation_id == null) {
-                          Alert.alert(t('Sorry'), t('quotation not sent yet'));
-                          return;
-                        }
-                        navigation.navigate('Quotation', {
-                          quotation_id: booking.quotation_id._id,
-                          tasker_id: booking.taskerID._id,
-                          bookingStatus: booking.status,
-                        });
-                      }}
-                      size="sm"
-                      secondary
+                onPress={() =>
+                  navigation.navigate('RatingScreen', {
+                    bookingId: booking._id,
+                    taskerId: booking.taskerID._id,
+                  })
+                }>
+                <View className="items-center justify-center ">
+                  <View className="p-2 border rounded-full border-secondaryBlue">
+                    <SimpleLineIcons
+                      name="star"
+                      size={25}
+                      color={Colors.SecondaryBlue}
                     />
                   </View>
+                  <Text className="mt-1 text-sm font-medium text-secondaryBlack">
+                    {t('Review')}
+                  </Text>
                 </View>
+              </TouchableOpacity>
 
-                {/* Check whether the invoice was sent by tasker */}
-
-                {booking.invoiceID ? (
-                  <View>
-                    {/* Sub total */}
-                    <View className="flex-row justify-between mt-2">
-                      <Text className="text-sm font-medium text-primaryGrey">
-                        {t('Subtotal')}
-                      </Text>
-                      <Text className="text-sm font-medium text-primaryGrey">
-                        {booking.invoiceID.SubTotalPrice}
-                      </Text>
-                    </View>
-
-                    {/* service fee */}
-                    <View className="flex-row justify-between mt-2">
-                      <Text className="text-sm font-medium text-primaryGrey">
-                        {t('Service fee')}
-                      </Text>
-                      <Text className="text-sm font-medium text-primaryGrey">
-                        {booking.invoiceID.ServiceFee}
-                      </Text>
-                    </View>
-
-                    {/* promo discount */}
-                    <View className="flex-row justify-between mt-2">
-                      <Text className="text-sm font-medium text-primaryGrey">
-                        {t('Promo')}
-                      </Text>
-                      <Text className="text-sm font-medium text-primaryGrey">
-                        -{booking.invoiceID.promoDiscount}
-                      </Text>
-                    </View>
-
-                    {/* Total */}
-                    <View className="flex-row justify-between mt-2">
-                      <Text className="text-sm font-semibold text-primaryGrey">
-                        {t('Total')}
-                      </Text>
-                      <Text className="text-sm font-medium text-primaryGrey">
-                        {booking.invoiceID.TotalPrice}
-                      </Text>
-                    </View>
+              {/* Rebook this order */}
+              <TouchableOpacity
+                onPress={() =>
+                  navigation.navigate('Scheduling', booking.taskerID._id)
+                }>
+                <View className="items-center justify-center ">
+                  <View className="p-2 border rounded-full border-secondaryBlue">
+                    <AntDesign
+                      name="reload1"
+                      size={25}
+                      color={Colors.SecondaryBlue}
+                    />
                   </View>
-                ) : (
-                  <View>
-                    <Text className="text-sm font-medium text-primaryGrey">
-                      {t('Invoice not sent yet')}
-                    </Text>
-                  </View>
-                )}
-              </View>
-            </View>
-          </View>
-          <View className="flex-row pb-3 m-2 border-b-2 border-gray-200">
-            <View className=" basis-1/12" />
-            <View className="flex-row justify-between pl-2 mt-2 basis-11/12">
-              <Text className="text-sm font-medium text-primaryGrey">
-                {t('Pay with')}
-              </Text>
-              <Text className="text-sm font-medium text-primaryGrey">
-                {booking.paymentMethod}
-              </Text>
-            </View>
-          </View>
-          <View className="">
-            {/* View Invoice Button */}
-            {booking.invoiceID ? (
-              <Button
-                title={t('View Invoice')}
+
+                  <Text className="mt-1 text-sm font-medium text-secondaryBlack">
+                    {t('Rebook')}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+
+              {/* Chat */}
+              <TouchableOpacity
                 onPress={() => {
+                  if (booking.taskerID?.phone) {
+                    navigation.navigate('ChatScreen', {
+                      phone: booking.taskerID.phone,
+                      name:
+                        booking.taskerID.firstName +
+                        ' ' +
+                        booking.taskerID.lastName,
+                      imageUrl: booking.taskerID.profilePic,
+                    });
+                  }
+                }}>
+                <View className="items-center justify-center ">
+                  <View className="p-2 border rounded-full border-secondaryBlue">
+                    <Ionicons
+                      name="chatbubble-ellipses-outline"
+                      size={25}
+                      color={Colors.SecondaryBlue}
+                    />
+                  </View>
+
+                  <Text className="mt-1 text-sm font-medium text-secondaryBlack">
+                    {t('Chat')}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+
+              {/* Download Invoice */}
+              <TouchableOpacity
+                onPress={() => {
+                  if (booking.invoiceID == null) {
+                    Alert.alert(t('sorry'), t('invoice not sent yet'));
+                    return;
+                  }
                   navigation.navigate('OrderInvoice', {
                     invoice_id: booking.invoiceID._id,
                   });
-                }}
-                size="md"
-                secondary
-              />
-            ) : null}
+                }}>
+                <View className="items-center justify-center ">
+                  <View className="p-2 border rounded-full border-secondaryBlue">
+                    <MaterialIcons
+                      name="download"
+                      size={25}
+                      color={Colors.SecondaryBlue}
+                    />
+                  </View>
+
+                  <Text className="mt-1 text-sm font-medium text-secondaryBlack">
+                    {t('Invoice')}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            </View>
+            {/* Booking Details */}
+
+            <View className="pb-5 mt-5 mb-1 border-b-2 border-gray-200">
+              <View className="flex-row ">
+                <View className="items-center px-1 basis-1/12">
+                  <AntDesign
+                    name="filetext1"
+                    size={20}
+                    color={Colors.SecondaryBlue}
+                  />
+                </View>
+
+                <View className="justify-center pl-2 text-left basis-11/12">
+                  <Text className="text-base font-semibold text-secondaryBlack">
+                    {t('Booking details')}
+                  </Text>
+                  <Text className="mt-2 text-sm font-medium text-primaryGrey">
+                    {getMasterDataValue(booking.taskerID.serviceCategory)},{' '}
+                    {getMasterDataValue(booking.taskerID.subServiceCategory)}
+                  </Text>
+                  <Text className="mt-2 text-sm leading-6 text-justify text-primaryGrey">
+                    {booking.jobDescription}
+                  </Text>
+                </View>
+              </View>
+              {/* Address */}
+
+              <View className="flex-row mt-2">
+                <View className="items-center px-1 basis-1/12">
+                  <Ionicons
+                    name="location-outline"
+                    size={20}
+                    color={Colors.SecondaryBlue}
+                  />
+                </View>
+                <View className="justify-center pl-2 text-left basis-11/12">
+                  <Text className="text-sm text-primaryGrey">
+                    {booking.clientAddress !== undefined
+                      ? booking.clientAddress
+                      : t('No address added')}
+                  </Text>
+                </View>
+              </View>
+
+              {/* Sheduled time and date */}
+              <View className="flex-row items-center mt-2 ">
+                <View className="items-center px-1 basis-1/12">
+                  <AntDesign
+                    name="clockcircleo"
+                    size={18}
+                    color={Colors.SecondaryBlue}
+                  />
+                </View>
+
+                <View className="pl-2 text-left basis-11/12">
+                  <Text className="text-sm text-primaryGrey">
+                    {booking.timeSlot}, {booking.scheduledDate}
+                  </Text>
+                </View>
+              </View>
+            </View>
+
+            {/* Tasker Detail Label */}
+
+            <View className="flex-row py-4 border-b-2 border-gray-200">
+              <TouchableOpacity
+                onPress={() =>
+                  navigation.navigate('TaskerProfile', {
+                    taskerID: booking.taskerID._id,
+                  })
+                }>
+                <View className="items-center justify-center p-2 basis-1/6">
+                  {/* tasker profile photo  */}
+                  {booking.taskerID.profilePic ? (
+                    <Image
+                      source={{uri: booking.taskerID.profilePic}}
+                      className="w-12 h-12 rounded-full"
+                    />
+                  ) : (
+                    <Image
+                      source={require('../../assets/app-images/emptyProfile.jpg')}
+                      className="w-12 h-12 rounded-full"
+                      style={styles.Image}
+                    />
+                  )}
+                </View>
+              </TouchableOpacity>
+
+              <View className="justify-center text-left basis-3/6">
+                <Text className="text-sm  mb-[5px] text-SecondaryGrey">
+                  {' '}
+                  {booking.taskerID.firstName} {booking.taskerID.lastName}
+                </Text>
+
+                {/* Tasker Ratings */}
+                <Text className="text-sm">
+                  <AntDesign
+                    name="star"
+                    size={14}
+                    color={Colors.PrimaryYellow}
+                  />
+                  <Text className="font-bold text-yellow-500">
+                    {' '}
+                    {booking.taskerID.averageRate}{' '}
+                  </Text>
+                  <Text className="text-xs ">
+                    ({booking.taskerID.noOfReviews} {t('Reviews')})
+                  </Text>
+                </Text>
+              </View>
+
+              {/* Contact icons */}
+              <View className="flex flex-row-reverse items-center basis-2/6">
+                <TouchableOpacity
+                  className="m-2 "
+                  onPress={() => {
+                    let phone = String(booking.taskerID.phone);
+                    let formattedPhoneNumber = `tel:${phone}`;
+                    Linking.openURL(formattedPhoneNumber);
+                  }}>
+                  <AntDesign
+                    name="phone"
+                    size={22}
+                    style={{color: Colors.SecondaryBlue}}
+                  />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  className="m-2 mr-3"
+                  onPress={() => {
+                    navigation.navigate('ChatScreen', {
+                      phone: booking.taskerID.phone,
+                      name:
+                        booking.taskerID.firstName +
+                        ' ' +
+                        booking.taskerID.lastName,
+                      imageUrl: booking.taskerID.profilePic,
+                    });
+                  }}>
+                  <AntDesign
+                    name="message1"
+                    size={22}
+                    style={{color: Colors.SecondaryBlue}}
+                  />
+                </TouchableOpacity>
+              </View>
+            </View>
+
+            {/* Price Details */}
+            <View className="flex-row py-4 my-2 border-b-2 border-gray-200">
+              <View className="flex-row ">
+                <View className="items-center px-1 pt-1 basis-1/12">
+                  {/* Dollar icon */}
+
+                  <FontAwesome
+                    name="dollar"
+                    size={20}
+                    color={Colors.SecondaryBlue}
+                  />
+                </View>
+
+                <View className="justify-center pl-2 text-left basis-11/12">
+                  {/* Price Details label  and invoice button*/}
+
+                  <View className="flex-row items-center justify-between mb-1">
+                    <Text className="text-base font-semibold text-secondaryBlack">
+                      {t('Price details')}
+                    </Text>
+                    <View className="">
+                      <Button
+                        title={t('Quotation')}
+                        onPress={() => {
+                          if (booking.quotation_id == null) {
+                            Alert.alert(
+                              t('Sorry'),
+                              t('quotation not sent yet'),
+                            );
+                            return;
+                          }
+                          navigation.navigate('Quotation', {
+                            quotation_id: booking.quotation_id._id,
+                            tasker_id: booking.taskerID._id,
+                            bookingStatus: booking.status,
+                          });
+                        }}
+                        size="sm"
+                        secondary
+                      />
+                    </View>
+                  </View>
+
+                  {/* Check whether the invoice was sent by tasker */}
+
+                  {booking.invoiceID ? (
+                    <View>
+                      {/* Sub total */}
+                      <View className="flex-row justify-between mt-2">
+                        <Text className="text-sm font-medium text-primaryGrey">
+                          {t('Subtotal')}
+                        </Text>
+                        <Text className="text-sm font-medium text-primaryGrey">
+                          {booking.invoiceID.SubTotalPrice}
+                        </Text>
+                      </View>
+
+                      {/* service fee */}
+                      <View className="flex-row justify-between mt-2">
+                        <Text className="text-sm font-medium text-primaryGrey">
+                          {t('Service fee')}
+                        </Text>
+                        <Text className="text-sm font-medium text-primaryGrey">
+                          {booking.invoiceID.ServiceFee}
+                        </Text>
+                      </View>
+
+                      {/* promo discount */}
+                      <View className="flex-row justify-between mt-2">
+                        <Text className="text-sm font-medium text-primaryGrey">
+                          {t('Promo')}
+                        </Text>
+                        <Text className="text-sm font-medium text-primaryGrey">
+                          {booking.invoiceID.promoDiscount}
+                        </Text>
+                      </View>
+
+                      {/* Total */}
+                      <View className="flex-row justify-between mt-2">
+                        <Text className="text-sm font-semibold text-primaryGrey">
+                          {t('Total')}
+                        </Text>
+                        <Text className="text-sm font-medium text-primaryGrey">
+                          {booking.invoiceID.TotalPrice}
+                        </Text>
+                      </View>
+                    </View>
+                  ) : (
+                    <View>
+                      <Text className="text-sm font-medium text-primaryGrey">
+                        {t('Invoice not sent yet')}
+                      </Text>
+                    </View>
+                  )}
+                </View>
+              </View>
+            </View>
+            <View className="flex-row pb-3 m-2 border-b-2 border-gray-200">
+              <View className="items-center px-1 pt-1 basis-1/12">
+                {/* Dollar icon */}
+                <FontAwesome
+                  name="check-circle-o"
+                  size={22}
+                  color={Colors.SecondaryGreen}
+                />
+              </View>
+              <View className="flex-row justify-between pl-2 mt-2 basis-11/12">
+                <Text className="text-sm font-medium text-primaryGrey">
+                  {t('Paid with')}
+                </Text>
+                <Text className="text-sm font-medium text-primaryGrey">
+                  {booking.invoiceID?.paymentMethod || booking.paymentMethod}
+                </Text>
+              </View>
+            </View>
           </View>
+        </ScrollView>
+        <View className="px-2 py-3 bg-primaryWhite">
+          {/* View Invoice Button */}
+          {booking.invoiceID ? (
+            <Button
+              title={t('View Invoice')}
+              onPress={() => {
+                navigation.navigate('OrderInvoice', {
+                  invoice_id: booking.invoiceID._id,
+                });
+              }}
+              size="md"
+              secondary
+            />
+          ) : null}
         </View>
-      </ScrollView>
+      </>
     );
   }
 };

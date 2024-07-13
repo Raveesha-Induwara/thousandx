@@ -55,9 +55,10 @@ export class PaymentService {
 
     const newPayment: Payments = {
       _id: uuid(),
-      clientID: request.clientID,
-      taskerID: request.taskerID,
+      booking_id: request.booking_id,
+      invoice_id: request.invoice_id,
       amount: request.amount,
+      paymentMethod: request.paymentMethod,
       date: todayDate,
       time: currentTime,
     };

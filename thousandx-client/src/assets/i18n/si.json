@@ -120,7 +120,7 @@
     "No": "නැත",
     "Yes": "ඔව්",
     "Cancel?": "අවලංගු කරන්න?",
-    "Do you want to cancell this service": "ඔබට මෙම සේවාව අවලංගු කිරීමට අවශ්‍යද?",
+    "Do you want to cancel this service": "ඔබට මෙම සේවාව අවලංගු කිරීමට අවශ්‍යද?",
     "View Invoice": "ඉන්වොයිසිය බලන්න",
     "Need Help?": "උදව් අවශ්යයි?",
     "TrackService": "සේවා තත්ත්වය",
@@ -171,9 +171,9 @@
     "City is required": "නගරය අවශ්‍යයි",
     "Exit from App": "යෙදුමෙන් පිටවන්න",
     "Are you sure want to exit?": "ඔබට පිටවීමට අවශ්‍ය බව විශ්වාසද?",
-    "All island": "මුළු දිවයිනේම",
-    "Reset All": "සියල්ල යළි පිහිටුවන්න",
-    "Apply": "Apply",
+    "All island": "මුළු දිවයින",
+    "Reset All": "නැවත සකසන්න",
+    "Apply": "තහවුරු කරන්න",
     "Try Again": "නැවත උත්සාහ කරන්න",
     "Failed to get invoice data": "ඉන්වොයිස් දත්ත ලබා ගැනීමට නොහැකි විය",
     "Invoice id :": "ඉන්වොයිස් අංකය:",
@@ -258,6 +258,22 @@
     "Cancelled": "අවලංගු කළ",
     "Bookings History": "වෙන් කිරීම් ඉතිහාසය",
     "Rebook": "වෙන් කර ගැනීම",
-    "Invoice": "ඉන්වොයිසිය"
+    "Invoice": "ඉන්වොයිසිය",
+    "Complete Payment":"ගෙවීම සිදුකරන්න",
+    "All Categories": "සියලුම සේවා",
+    "Category": "කාණ්ඩය"
+    "Delete address":"ලිපිනය මකන්න",
+    "Are you sure to delete?":"ඔබට මකා දැමීමට විශ්වාසද?",
+    "Can I cancel my booking?":"මට මගේ වෙන් කිරීම අවලංගු කළ හැකිද?",
+    "How can I reset my password?":"මගේ මුරපදය යළි පිහිටුවන්නේ කෙසේද?",
+    "How do I create an account?":"මම ගිණුමක් සාදා ගන්නේ කෙසේද?",
+    "How to book a service?":"සේවාවක් වෙන්කරවා ගන්නේ කෙසේද?",	
+    "How do I chat with the service provider?":"මම සේවා සපයන්නා සමඟ කතාබස් කරන්නේ කෙසේද?",
+     "You cannot cancel a booking after it has been confirmed. However, you can contact the service provider directly to discuss cancellation options. Please note that cancellation fees may apply.":"එය තහවුරු කිරීමෙන් පසු ඔබට වෙන් කිරීමක් අවලංගු කළ නොහැක. කෙසේ වෙතත්, අවලංගු කිරීමේ විකල්ප සාකච්ඡා කිරීමට ඔබට සෘජුවම සේවා සපයන්නා සම්බන්ධ කර ගත හැක. අවලංගු කිරීමේ ගාස්තු අදාළ විය හැකි බව කරුණාවෙන් සලකන්න.",
+     "To reset you'r password simply logged in to your account again and verificate using OTP.":"ඔබගේ මුරපදය නැවත සැකසීමට, නැවත ඔබගේ ගිණුමට ලොග් වී OTP භාවිතයෙන් සත්‍යාපනය කරන්න.",
+     "To create an account, click on the 'Sign Up' button and follow the prompts to enter your details.":"ගිණුමක් සෑදීමට, 'ලියාපදිංචි වන්න' බොත්තම ක්ලික් කර ඔබගේ විස්තර ඇතුළත් කිරීමට විමසීම් අනුගමනය කරන්න.",
+     "To book a service, go to the services section, select the service you want, choose a date and time, and proceed to confirm your booking.":"සේවාවක් වෙන්කරවා ගැනීමට, සේවා අංශය වෙත ගොස්, ඔබට අවශ්‍ය සේවාව තෝරන්න, දිනයක් සහ වේලාවක් තෝරා, ඔබේ වෙන්කිරීම තහවුරු කිරීමට ඉදිරියට යන්න.",
+     "To chat with the service provider, go to the booking details screen and find the option to message or chat with the provider. You can discuss any questions or concerns directly with them.":"සේවා සපයන්නා සමඟ කතාබස් කිරීමට, වෙන්කිරීමේ විස්තර තිරය වෙත ගොස් සැපයුම්කරු සමඟ පණිවිඩ යැවීමට හෝ කතාබස් කිරීමට විකල්පය සොයා ගන්න. ඔබට ඕනෑම ප්‍රශ්නයක් හෝ ගැටලුවක් ඔවුන් සමඟ කෙලින්ම සාකච්ඡා කළ හැක."
+
   }
 }

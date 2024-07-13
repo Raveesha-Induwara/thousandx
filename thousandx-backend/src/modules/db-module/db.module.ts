@@ -4,7 +4,6 @@ import { ClientModel } from "./schemas/client-user.schema";
 import { OtpModel } from "./schemas/otp.schema";
 import { RefreshTokenModel } from "./schemas/refresh-token.schema";
 import { TaskerModel } from "./schemas/tasker-user.schema";
-import { ServiceCategoryModel } from "./schemas/service-category.schema";
 import { BookingModel } from "./schemas/booking.schema";
 import { ReviewsModel } from "./schemas/reviews.schema";
 import { MasterDataModel } from "./schemas/masterdata.schema";
@@ -19,14 +18,14 @@ import { PaymentsModel } from './schemas/payments.schema';
 import { ClientNotificationsModel } from './schemas/notifications-client.schema';
 import { TaskerNotificationsModel } from './schemas/notifications-tasker.schema';
 import { FCMTokensModel } from "./schemas/fcm-token.schema";
-
+import { ClientPolicyModel } from "./schemas/client-policy.schema";
+import { ClientTermsModel } from "./schemas/client-terms.schema";
 const models = MongooseModule.forFeature([
   ClientModel,
   TaskerModel,
   AdminModel,
   OtpModel,
   RefreshTokenModel,
-  ServiceCategoryModel,
   BookingModel,
   BookingInvoiceModel,
   ReviewsModel,
@@ -39,7 +38,9 @@ const models = MongooseModule.forFeature([
   PaymentsModel,
   ClientNotificationsModel,
   TaskerNotificationsModel,
-  FCMTokensModel
+  FCMTokensModel,
+  ClientPolicyModel,
+  ClientTermsModel,
 ]);
 
 @Module({

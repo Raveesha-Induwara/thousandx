@@ -32,6 +32,7 @@ import {CompletedTaskDetailsScreen} from '../screens/task-details/CompletedTaskD
 import InvoiceScreen from '../screens/invoice/InvoiceScreen';
 import {SignUpComplete} from '../screens/signup/SignUpComplete';
 import {NotificationScreen} from '../screens/notification/NotificationScreen';
+import {TaskCompletedScreen} from '../screens/taskCompleted/TaskCompletedScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -150,6 +151,14 @@ export const RootNavigator: React.FC = () => {
             headerTitle: 'Task Details',
           }}
         />
+        <Stack.Screen
+          name="TaskCompleted"
+          component={TaskCompletedScreen}
+          options={{
+            animation: 'slide_from_right',
+            headerShown: false,
+          }}
+        />
 
         <Stack.Screen
           name="CompletedTaskDetails"
@@ -246,7 +255,7 @@ export const RootNavigator: React.FC = () => {
         <Stack.Screen
           name="Notification"
           component={NotificationScreen}
-          options={{animation: 'fade_from_bottom'}}
+          options={{title: t('Notification'), animation: 'fade_from_bottom'}}
         />
 
         {/* <Stack.Screen

@@ -85,7 +85,7 @@ const CreateInvoiceScreen: Screen<'CreateInvoice'> = ({route}) => {
       });
       console.log('requestBody', requestBody);
       const createdInvoice = await connection.post(
-        `booking/invoice/create`,
+        'booking/invoice/create',
         requestBody,
       );
 
@@ -200,7 +200,7 @@ const CreateInvoiceScreen: Screen<'CreateInvoice'> = ({route}) => {
             <View className="mb-5">
               <View className="items-center justify-center">
                 <View className="p-1 rounded-sm bg-SecondaryGreen">
-                  <Text className="text-sm text-white">New</Text>
+                  <Text className="text-sm text-white">{t('New')}</Text>
                 </View>
               </View>
             </View>
@@ -253,7 +253,7 @@ const CreateInvoiceScreen: Screen<'CreateInvoice'> = ({route}) => {
               <TouchableOpacity onPress={addItem}>
                 <View className="flex-row items-center justify-center px-2 rounded-md ">
                   <Text className="mr-1 font-medium text-secondaryBlue">
-                    Add Item
+                    {t('Add Item')}
                   </Text>
                   <AntDesign
                     name="pluscircleo"
@@ -272,7 +272,7 @@ const CreateInvoiceScreen: Screen<'CreateInvoice'> = ({route}) => {
                 {/* Sub total */}
                 <View className="flex-row justify-between w-full mt-2">
                   <Text className="text-base font-medium text-secondaryBlack">
-                    Subtotal
+                    {t('Subtotal')}
                   </Text>
                   <Text className="text-base font-medium ">
                     {t('Rs')} {calculateSubTotal()}
@@ -282,7 +282,7 @@ const CreateInvoiceScreen: Screen<'CreateInvoice'> = ({route}) => {
                 {/* service fee */}
                 <View className="flex-row justify-between w-full mt-2">
                   <Text className="text-base font-medium text-secondaryBlack">
-                    Service fee
+                    {t('Service fee')}
                   </Text>
                   <Text className="text-base font-medium ">
                     {calculateServiceFee()}
@@ -292,7 +292,7 @@ const CreateInvoiceScreen: Screen<'CreateInvoice'> = ({route}) => {
                 {/* promo discount */}
                 <View className="flex-row justify-between w-full mt-2">
                   <Text className="text-base font-medium text-secondaryBlack">
-                    Promo
+                    {t('Promo')}
                   </Text>
                   <Text className="text-base font-medium ">
                     {calculatePromoDiscount()}
@@ -302,7 +302,7 @@ const CreateInvoiceScreen: Screen<'CreateInvoice'> = ({route}) => {
                 {/* Total */}
                 <View className="flex-row justify-between w-full mt-2 mb-14">
                   <Text className="text-base font-medium text-secondaryBlack ">
-                    Total
+                    {t('Total')}
                   </Text>
                   <Text className="text-base font-medium text-secondaryBlack">
                     Rs. {calculateTotalPrice()}
@@ -315,7 +315,7 @@ const CreateInvoiceScreen: Screen<'CreateInvoice'> = ({route}) => {
         <View className="flex-row mb-2 ">
           <View className="flex-1">
             <Button
-              title={t('Send Invoice')}
+              title={t('Create Invoice')}
               secondary
               onPress={createInvoice}
               disabled={calculateTotalPrice() === 0 || items.length === 0}

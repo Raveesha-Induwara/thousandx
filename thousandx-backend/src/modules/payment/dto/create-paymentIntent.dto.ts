@@ -10,13 +10,17 @@ export class CreatePaymentIntentDto {
 export class AddPaymentDto {
   @ApiProperty()
   @IsString()
-  clientID: string;
+  booking_id: string;
 
   @ApiProperty()
   @IsString()
-  taskerID: string;
+  invoice_id: string;
 
   @ApiProperty()
   @IsNumber()
   amount: number;
+
+  @ApiProperty()
+  @IsString()
+  paymentMethod:string;
 }

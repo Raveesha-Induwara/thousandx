@@ -8,19 +8,22 @@ export class Payments {
   @Prop({ required: true })
   _id: string;
 
-  @Prop({ required: false })
-  clientID: string;
+  @Prop({required: true})
+  booking_id: string;
 
-  @Prop({ required: false })
-  taskerID: string;
+  @Prop({ required: true })
+  invoice_id: string;
 
-  @Prop({ required: false })
+  @Prop({ required: true })
   amount: number;
 
-  @Prop({ required: false })
+  @Prop({required:true})
+  paymentMethod:string;
+
+  @Prop({ required: true })
   date: string;
 
-  @Prop({ required: false })
+  @Prop({ required: true })
   time: string;
 }
 

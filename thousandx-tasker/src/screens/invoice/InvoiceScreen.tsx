@@ -4,7 +4,7 @@ import {Screen, useNav} from '../../navigation/RootNavigation';
 import {Button, Text} from '../../components/rneui';
 import {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import {useConnection, useUser} from '@sezenta/react-native-connection';
+import {useConnection} from '@sezenta/react-native-connection';
 import {Colors} from '../../utils/Colors';
 
 interface Invoice {
@@ -74,7 +74,6 @@ const InvoiceScreen: Screen<'Invoice'> = ({route}) => {
   const {t} = useTranslation();
   const connection = useConnection();
   const navigation = useNav();
-  const user = useUser();
 
   //Fetch Invoice Data
   useEffect(() => {
@@ -91,54 +90,6 @@ const InvoiceScreen: Screen<'Invoice'> = ({route}) => {
     };
     fetchInvoice();
   }, [connection, route.params.invoice_id, t]);
-
-  //mark as completed function
-  const markAsCompleted = async () => {
-    try {
-      await connection.patch(
-        `bookings/update/${invoice?.booking_id?._id}`,
-        JSON.stringify({
-          status: 'completed',
-        }),
-      );
-      Alert.alert('Completed', 'booking marked as completed successfully');
-      navigation.navigate('Tab');
-    } catch (e) {
-      Alert.alert(t('Try again'), t('booking completion failed'));
-      return;
-    } finally {
-      const msg =
-        user.firstName +
-        ' ' +
-        user.lastName +
-        ' ' +
-        'has marked booking as completed';
-      sendNotification(msg);
-    }
-  };
-
-  //send notification function
-  const sendNotification = async (message: string) => {
-    try {
-      const res3 = await connection.get(
-        `notification/fcm-token/${invoice?.client_id?._id}`,
-      );
-      const token = res3.data[0].tokens;
-      await connection.post('notification/send/', {
-        token,
-        message,
-      });
-      await connection.post(
-        'notification/notification-client/',
-        JSON.stringify({
-          clientID: invoice?.client_id?._id,
-          notification: message,
-        }),
-      );
-    } catch (e) {
-      console.log('Error ', e);
-    }
-  };
 
   //loading view when data set loading
   if (loading) {
@@ -293,17 +244,19 @@ const InvoiceScreen: Screen<'Invoice'> = ({route}) => {
             </View>
           </View>
         </ScrollView>
-        {invoice?.booking_id?.status != 'completed' ? (
-          <View className="mb-4">
-            <Button
-              title={t('Complete Booking')}
-              className="mt-5"
-              onPress={() => {
-                markAsCompleted();
-              }}
-            />
-          </View>
-        ) : null}
+        <View className="mb-4 bg-transparent">
+          <Button
+            title={t('Done')}
+            className="mt-5"
+            onPress={() => {
+              if (invoice?.booking_id?.status === 'completed') {
+                navigation.goBack();
+              } else {
+                navigation.pop(2);
+              }
+            }}
+          />
+        </View>
       </View>
     );
   }

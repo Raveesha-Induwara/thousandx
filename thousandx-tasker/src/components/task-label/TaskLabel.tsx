@@ -74,7 +74,7 @@ export const TaskLabel: React.FC<{item: task}> = ({item}) => {
             )}
           </View>
 
-          <View className="justify-center text-left">
+          <View className="justify-center text-left basis-3/6">
             <Text className="text-sm  mb-[5px] text-SecondaryGrey">
               {' '}
               {item.clientID.firstName} {item.clientID.lastName}
@@ -95,7 +95,7 @@ export const TaskLabel: React.FC<{item: task}> = ({item}) => {
           </View>
 
           {/* Contact icons */}
-          <View className="flex flex-row-reverse items-center flex-grow">
+          <View className="flex flex-row-reverse items-center flex-grow basis-2/6">
             <TouchableOpacity
               className="m-2 "
               onPress={() => {
@@ -146,9 +146,8 @@ export const TaskLabel: React.FC<{item: task}> = ({item}) => {
               Booking id: {item.bookingID}
             </Text>
           </View>
-
           {/* Booking Cost */}
-          <View className="flex-row items-center justify-center" />
+          <View className="flex-row items-center justify-center"/>
         </View>
       </View>
     </TouchableOpacity>

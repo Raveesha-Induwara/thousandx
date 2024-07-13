@@ -1,13 +1,23 @@
 import { Injectable } from "@nestjs/common";
-import { ClientNotifications, ClientNotificationsDocument } from "../db-module/schemas/notifications-client.schema";
+import {
+  ClientNotifications,
+  ClientNotificationsDocument,
+} from "../db-module/schemas/notifications-client.schema";
 import {
   TaskerNotifications,
   TaskerNotificationsDocument,
 } from "../db-module/schemas/notifications-tasker.schema";
-import { FCMTokens, FCMTokenDocument } from "../db-module/schemas/fcm-token.schema";
+import {
+  FCMTokens,
+  FCMTokenDocument,
+} from "../db-module/schemas/fcm-token.schema";
 import { Model } from "mongoose";
 import { InjectModel } from "@nestjs/mongoose";
-import { NotificationToClientDto, NotificationToTaskerDto, FCMTokenDto } from "./dto/add-notification.dto";
+import {
+  NotificationToClientDto,
+  NotificationToTaskerDto,
+  FCMTokenDto,
+} from "./dto/add-notification.dto";
 import { v4 as uuid } from "uuid";
 
 @Injectable()
@@ -28,35 +38,39 @@ export class NotificationsService {
   ): Promise<any> {
     var today = new Date();
     const todayDate = today.toISOString().split("T")[0];
-    const currentTime = today.toLocaleTimeString('en-LK', { hour: '2-digit', minute: '2-digit', hour12: false });
+    const currentTime = today.toLocaleTimeString("en-LK", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
 
-      const notification = {
-        message: request.notification,
-        date: todayDate,
-        time: currentTime,
-      };
+    const notification = {
+      message: request.notification,
+      date: todayDate,
+      time: currentTime,
+    };
 
-      const existingClient = await this.clientNotificationsModel.findOne({
+    const existingClient = await this.clientNotificationsModel.findOne({
+      clientID: request.clientID,
+    });
+
+    if (existingClient) {
+      existingClient.notification.push(notification);
+      await existingClient.save();
+    } else {
+      const newNotificationToClient: ClientNotifications = {
+        _id: uuid(),
         clientID: request.clientID,
-      });
-
-      if (existingClient) {
-        existingClient.notification.push(notification);
-        await existingClient.save();
-      } else {
-        const newNotificationToClient: ClientNotifications = {
-          _id: uuid(),
-          clientID: request.clientID,
-          notification: [
-            {
-              message: request.notification,
-              date: todayDate,
-              time: currentTime,
-            },
-          ],
-        };
-        await this.clientNotificationsModel.create(newNotificationToClient);
-      }
+        notification: [
+          {
+            message: request.notification,
+            date: todayDate,
+            time: currentTime,
+          },
+        ],
+      };
+      await this.clientNotificationsModel.create(newNotificationToClient);
+    }
   }
 
   async addNotificationToTasker(
@@ -64,7 +78,11 @@ export class NotificationsService {
   ): Promise<any> {
     var today = new Date();
     const todayDate = today.toISOString().split("T")[0];
-    const currentTime = today.toLocaleTimeString('en-LK', { hour: '2-digit', minute: '2-digit', hour12: false });
+    const currentTime = today.toLocaleTimeString("en-LK", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
 
     const notification = {
       message: request.notification,
@@ -95,26 +113,24 @@ export class NotificationsService {
     }
   }
 
-  async saveFCMTokens(
-    request: FCMTokenDto,
-  ): Promise<any> {
-
+  async saveFCMTokens(request: FCMTokenDto): Promise<any> {
     const existingUser = await this.fcmTokensModel.findOne({
       userID: request.userID,
     });
 
-    const existingToken = await this.fcmTokensModel.findOne({userID: request.userID, tokens:[request.fcmToken]})
+    // const existingToken = await this.fcmTokensModel.findOne({userID: request.userID, tokens:[request.fcmToken]})
     if (existingUser) {
+      if (existingUser.tokens.includes(request.fcmToken)) {
+        return;
+      }
       existingUser.tokens.push(request.fcmToken);
       await existingUser.save();
-    } else if (existingToken) {
-      return;
     } else {
       const newUserFCMToken: FCMTokens = {
         _id: uuid(),
         userID: request.userID,
         // deviceID: request.deviceID,
-        tokens:[request.fcmToken]
+        tokens: [request.fcmToken],
       };
       await this.fcmTokensModel.create(newUserFCMToken);
     }
@@ -135,9 +151,7 @@ export class NotificationsService {
   }
 
   async getFCMTokensList(id: string): Promise<FCMTokens[]> {
-    const fcmTokens = await this.fcmTokensModel
-      .find({ userID: id })
-      .exec();
+    const fcmTokens = await this.fcmTokensModel.find({ userID: id }).exec();
     return fcmTokens.map((d) => d.toJSON());
   }
 }

@@ -77,6 +77,8 @@ export class BookingInvoiceService {
       promoDiscount: this.calculatePromoDiscount(),
       ServiceFee: request.ServiceFee,
       TotalPrice: request.TotalPrice,
+      paymentMethod: request.paymentMethod,
+      isPaid: request.isPaid,
     };
     const createdInvoice = await this.bookingInvoiceModel.create(newInvoice);
     await this.bookingModel
@@ -136,7 +138,9 @@ export class BookingInvoiceService {
       },
     ]);
 
-    (await dailyRevenue).map((item) => {item._id = new Date(item._id).toLocaleDateString()});
+    (await dailyRevenue).map((item) => {
+      item._id = new Date(item._id).toLocaleDateString();
+    });
     return dailyRevenue.sort({ _id: 1 });
   }
 }

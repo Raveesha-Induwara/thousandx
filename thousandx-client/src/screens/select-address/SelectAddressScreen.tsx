@@ -74,7 +74,7 @@ export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
 
   if (isLoading) {
     return (
-      <View className="justify-center flex-1">
+      <View className="justify-center flex-1 bg-primaryWhite">
         <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
       </View>
     );

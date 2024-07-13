@@ -114,7 +114,7 @@ export const SignInScreen = () => {
         {/* phone input */}
         <View>
           <View>
-            <Text className="mb-1">Phone Number</Text>
+            <Text className="mb-1">{t('Phone Number')}</Text>
           </View>
           <PhoneInput
             ref={phoneInput}

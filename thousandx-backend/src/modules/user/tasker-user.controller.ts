@@ -79,6 +79,14 @@ export class TaskerController {
     return this.taskerService.updatedTasker(id, updateTaskerDto);
   }
 
+  @Patch("job-count/:id")
+  @ApiOperation({ summary: "Update tasker job count" })
+  async updatedJobCount(
+    @Param("id") id: string,
+  ) {
+    return this.taskerService.updatedJobCount(id);
+  }
+
   @Delete(":id")
   @ApiOperation({ summary: "Delete a tasker profile" })
   async deleteUser(@Param("id") id: string) {

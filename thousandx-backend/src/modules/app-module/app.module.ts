@@ -19,7 +19,6 @@ import { AcceptLanguageResolver, I18nModule, QueryResolver } from "nestjs-i18n";
 import * as path from "path";
 import { BookingModule } from "../booking/booking.module";
 import { ConfigModule, ConfigService } from "@nestjs/config";
-import { ServiceCategoryModule } from "../service-category/service-category.module";
 import { DbModule } from "../db-module/db.module";
 import { Configuration } from "../../common/Configuration";
 import { BookingInvoiceModule } from "../booking-invoice/booking-invoice.module";
@@ -32,7 +31,8 @@ import { ClientQuestionsModule } from "../quections/client-quections.module";
 import { QuotationModule } from "../quotation/quotation.module";
 import { PaymentModule } from '../payment/payment.module';
 import { NotificationModule } from "../notification/notification.module";
-
+import { ClientPolicyModule } from "../privacy-policy/client-policy.module";
+import { ClientTermsModule } from "../term-of-use/client-terms.module";
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -74,12 +74,13 @@ import { NotificationModule } from "../notification/notification.module";
     // MdModule,
     // FileModule,
     // SyncModule,
-    ServiceCategoryModule,
     ReviewsModule,
     ClientQuestionsModule,
     QuotationModule,
     PaymentModule,
-    NotificationModule
+    NotificationModule,
+    ClientPolicyModule,
+    ClientTermsModule,
   ],
   controllers: [AppController],
   providers: [

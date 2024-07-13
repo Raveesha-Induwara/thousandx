@@ -20,6 +20,7 @@ export type RootStackParamList = {
   ChatList: {phone: string};
   Tab: undefined;
   TaskHistory: undefined;
+  TaskCompleted: undefined;
   TaskDetails: {taskId: string};
   CompletedTaskDetails: {taskId: string};
   Splash: undefined;

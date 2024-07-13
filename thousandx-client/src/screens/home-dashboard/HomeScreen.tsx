@@ -48,10 +48,10 @@ export const HomeScreen = ({}) => {
   const [address, setAddress] = useState<Array<string>>([]);
   const [refreshing, setRefreshing] = useState<boolean>(false);
 
-  // Get main categories from DB
+  // Get main service category data set from DB
   const fetchMainCategory = useCallback(async () => {
     try {
-      const res = connection.get('service-category');
+      const res = connection.get('master-data/all-id/42');
       res.then(response => {
         setCategoryData(response.data);
       });
@@ -59,16 +59,6 @@ export const HomeScreen = ({}) => {
       console.log('Error ', e);
     }
   }, [connection]);
-
-  // Get main category list from master data
-  // useEffect(() => {
-  //   const data = getMasterDataType('Main Service Category');
-  //   const array: Array<Object> = [];
-  //   Object.values(data).forEach(values => {
-  //     array.push(values);
-  //   });
-  //   setCategoryData(array);
-  // }, [getMasterDataType]);
 
   // Get service providers profile data from DB
   const fetchTaskers = useCallback(async () => {
@@ -102,7 +92,6 @@ export const HomeScreen = ({}) => {
 
   //Requests the user's permission to receive notifications
   async function requestUserPermission(): Promise<void> {
-    console.log('Token1');
     const authStatus = await messaging().requestPermission();
     const enabled =
       authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
@@ -115,30 +104,20 @@ export const HomeScreen = ({}) => {
 
   //Retrieves the FCM token for the device
   const getToken = async () => {
-    console.log('Token2');
     const token = await messaging().getToken();
-    console.log('Token', token);
-    console.log('User ID', user._id);
-    const res2 = await connection.post(
+    await connection.post(
       'notification/fcm-token/',
       JSON.stringify({userID: user._id, fcmToken: token}),
     );
-    console.log('fcm token data', res2.data);
-
-    const res3 = await connection.get(`notification/fcm-token/${user._id}`);
-    console.log('User fcm token', res3.data[0].tokens);
   };
-
-  useEffect(() => {
-    requestUserPermission();
-    getToken();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user]);
 
   useEffect(() => {
     fetchMainCategory();
     fetchTaskers();
     fetchAddress();
+    requestUserPermission();
+    getToken();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fetchAddress, fetchMainCategory, fetchTaskers]);
 
   // Update service providers data set according to category state
@@ -188,17 +167,37 @@ export const HomeScreen = ({}) => {
         <TouchableOpacity
           className="items-center"
           onPress={() => {
-            setCategory(item.category);
+            setCategory(getMasterDataValue(item._id));
           }}>
           <View
             className={classNames(
               'w-15 py-3 px-3 items-center justify-items-center rounded-xl bg-primaryLightGrey',
             )}>
             <FontAwesome6
-              name={item.iconName}
+              name={
+                getMasterDataValue(item._id) === 'Technicians' ||
+                getMasterDataValue(item._id) === 'කාර්මික සේවා'
+                  ? 'screwdriver-wrench'
+                  : getMasterDataValue(item._id) === 'Vehicle' ||
+                    getMasterDataValue(item._id) === 'වාහන සේවා'
+                  ? 'car'
+                  : getMasterDataValue(item._id) === 'IT' ||
+                    getMasterDataValue(item._id) === 'තොරතුරු තාක්ෂණ සේවා'
+                  ? 'computer'
+                  : getMasterDataValue(item._id) === 'Professional' ||
+                    getMasterDataValue(item._id) === 'වෘත්තියමය සේවා'
+                  ? 'user-tie'
+                  : getMasterDataValue(item._id) === 'Personalized' ||
+                    getMasterDataValue(item._id) === 'පුද්ගලික සේවා'
+                  ? 'user-nurse'
+                  : getMasterDataValue(item._id) === 'House' ||
+                    getMasterDataValue(item._id) === 'නිවාස සේවා'
+                  ? 'paint-roller'
+                  : 'camera'
+              }
               size={30}
               color={
-                item.category === category
+                getMasterDataValue(item._id) === category
                   ? Colors.PrimaryGrey
                   : Colors.SecondaryBlue
               }
@@ -206,7 +205,7 @@ export const HomeScreen = ({}) => {
           </View>
 
           <Text className="mt-1 text-xs font-normal text-primaryBlack">
-            {item.category}
+            {getMasterDataValue(item._id)}
           </Text>
         </TouchableOpacity>
       </View>
@@ -235,7 +234,7 @@ export const HomeScreen = ({}) => {
           }>
           {/* Header bar */}
           <View
-            className="bg-secondaryBlue flex-row px-8 pt-8 pb-5 items-center justify-between"
+            className="flex-row items-center justify-between px-8 pt-8 pb-5 bg-secondaryBlue"
             style={{paddingHorizontal: RPW(6)}}>
             <View className="flex-0.9">
               <TouchableOpacity>
@@ -249,10 +248,10 @@ export const HomeScreen = ({}) => {
                   </View>
 
                   <View>
-                    {/* <Text className="text-base text-white font-medium pr-2">
+                    {/* <Text className="pr-2 text-base font-medium text-white">
                       Kottawa
                     </Text> */}
-                    <Text className="text-sm text-white font-medium">
+                    <Text className="text-sm font-medium text-white">
                       {address}
                     </Text>
                   </View>
@@ -276,13 +275,13 @@ export const HomeScreen = ({}) => {
 
           {/* Screen Title */}
           <Text
-            className="mt-7 text-base font-medium text-primaryBlack"
+            className="text-base font-medium mt-7 text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
             {t('Hello, What needs you?')}
           </Text>
 
           {/* Search bar */}
-          <View className="mt-4 flex-grow" style={{marginHorizontal: RPW(6)}}>
+          <View className="flex-grow mt-4" style={{marginHorizontal: RPW(6)}}>
             {/* Call the search bar component */}
             <SearchBarComponent />
           </View>
@@ -310,7 +309,7 @@ export const HomeScreen = ({}) => {
               style={{marginLeft: RPW(6)}}>
               {/* All selection option */}
               <TouchableOpacity
-                className="mt-4 items-center"
+                className="items-center mt-4"
                 onPress={() => setCategory('All')}>
                 <View
                   className={
@@ -327,7 +326,7 @@ export const HomeScreen = ({}) => {
                   />
                 </View>
                 <Text className="mt-1 text-xs font-normal text-primaryBlack">
-                  {t('All')}
+                  {t('All Categories')}
                 </Text>
               </TouchableOpacity>
 
@@ -349,7 +348,9 @@ export const HomeScreen = ({}) => {
           <Text
             className="mt-8 mb-4 text-base font-medium text-primaryBlack"
             style={{marginHorizontal: RPW(6)}}>
-            {category === 'All' ? 'All Categories' : category + '  Category'}
+            {category === 'All'
+              ? t('All Categories')
+              : category + ' ' + t('Category')}
           </Text>
 
           <ScrollView

@@ -250,12 +250,12 @@ const QuotationFormScreen: Screen<'QuotationFormScreen'> = ({route}) => {
             <View className="mb-5">
               {route.params.quotation_id ? (
                 <Text className="text-[13px] font-semibold text-center text-SecondaryGreen">
-                  Quotation id: {Quotation?.quotationID}
+                  {t('Quotation id:')} {Quotation?.quotationID}
                 </Text>
               ) : (
                 <View className="items-center justify-center">
                   <View className="p-1 rounded-sm bg-SecondaryGreen">
-                    <Text className="text-sm text-white">New</Text>
+                    <Text className="text-sm text-white">{t('New')}</Text>
                   </View>
                 </View>
               )}
@@ -332,7 +332,7 @@ const QuotationFormScreen: Screen<'QuotationFormScreen'> = ({route}) => {
               <TouchableOpacity onPress={addItem}>
                 <View className="flex-row items-center justify-center px-2 rounded-md ">
                   <Text className="mr-1 font-medium text-secondaryBlue">
-                    Add Item
+                    {t('Add Item')}
                   </Text>
                   <AntDesign
                     name="pluscircleo"
@@ -351,7 +351,7 @@ const QuotationFormScreen: Screen<'QuotationFormScreen'> = ({route}) => {
                 {/* Sub total */}
                 <View className="flex-row justify-between w-full mt-2">
                   <Text className="text-base font-medium text-secondaryBlack">
-                    Subtotal
+                    {t('Subtotal')}
                   </Text>
                   <Text className="text-base font-medium ">
                     {t('Rs')} {calculateSubTotal()}
@@ -361,7 +361,7 @@ const QuotationFormScreen: Screen<'QuotationFormScreen'> = ({route}) => {
                 {/* service fee */}
                 <View className="flex-row justify-between w-full mt-2">
                   <Text className="text-base font-medium text-secondaryBlack">
-                    Service fee
+                    {t('Service fee')}
                   </Text>
                   <Text className="text-base font-medium ">
                     {calculateServiceFee()}
@@ -371,7 +371,7 @@ const QuotationFormScreen: Screen<'QuotationFormScreen'> = ({route}) => {
                 {/* promo discount */}
                 <View className="flex-row justify-between w-full mt-2">
                   <Text className="text-base font-medium text-secondaryBlack">
-                    Promo
+                    {t('Promo')}
                   </Text>
                   <Text className="text-base font-medium ">
                     {calculatePromoDiscount()}
@@ -381,10 +381,10 @@ const QuotationFormScreen: Screen<'QuotationFormScreen'> = ({route}) => {
                 {/* Total */}
                 <View className="flex-row justify-between w-full mt-2 mb-14">
                   <Text className="text-base font-medium text-secondaryBlack ">
-                    Total
+                    {t('Total')}
                   </Text>
                   <Text className="text-base font-medium text-secondaryBlack">
-                    Rs. {calculateTotalPrice()}
+                    {t('Rs.')} {calculateTotalPrice()}
                   </Text>
                 </View>
               </View>

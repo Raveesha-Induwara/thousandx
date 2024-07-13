@@ -144,7 +144,7 @@ export const ProfileScreen = () => {
     return (
       <View className="items-center justify-center flex-1 bg-white">
         <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
-        <Text className="mt-2 text-primaryBlue">Loading...</Text>
+        <Text className="mt-2 text-primaryBlue">{t('Loading...')}</Text>
       </View>
     );
   } else {
@@ -279,7 +279,7 @@ export const ProfileScreen = () => {
             </TouchableOpacity>
 
             {/* Financial Details */}
-            <TouchableOpacity
+            {/* <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
               onPress={() => {
                 navigation.navigate('FinancialDetails');
@@ -303,7 +303,7 @@ export const ProfileScreen = () => {
                   color={Colors.SecondaryBlue}
                 />
               </View>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
 
             {/* Service Details */}
             <TouchableOpacity
@@ -364,7 +364,7 @@ export const ProfileScreen = () => {
               </View>
             </TouchableOpacity>
 
-            {/* Settings */}
+            {/* Settings
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
               onPress={() => {}}>
@@ -383,7 +383,7 @@ export const ProfileScreen = () => {
                   color={Colors.SecondaryBlue}
                 />
               </View>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
 
             {/* Language */}
             <TouchableOpacity

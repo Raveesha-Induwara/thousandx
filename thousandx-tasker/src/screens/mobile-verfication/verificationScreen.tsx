@@ -162,9 +162,9 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
               style={{width: RPW(8), height: 40}}
               onFinish={() =>
                 alertVisible &&
-                Alert.alert('OTP has expired', 'Request new OTP', [
+                Alert.alert(t('OTP has expired'), t('Request new OTP'), [
                   {
-                    text: 'Request',
+                    text: t('Request'),
                     onPress: () => {
                       setCount(count + count * 0.0001);
                       resendCode();

@@ -88,13 +88,7 @@ const Completed: React.FC = () => {
           const resCompleted = await connection.get(
             `bookings/completed/tasker/${user._id}`,
           );
-          //sort by booking scheduled date
-          const sortedData = resCompleted.data.sort(
-            (a: Task, b: Task) =>
-              new Date(a.scheduledDate).getTime() -
-              new Date(b.scheduledDate).getTime(),
-          );
-          setCompletedBookings(sortedData);
+          setCompletedBookings(resCompleted.data);
         } catch (error) {
           Alert.alert(
             t('Network Error'),
@@ -117,13 +111,7 @@ const Completed: React.FC = () => {
         const resCompleted = await connection.get(
           `bookings/completed/tasker/${user._id}`,
         );
-        //sort by booking scheduled date
-        const sortedData = resCompleted.data.sort(
-          (a: Task, b: Task) =>
-            new Date(a.scheduledDate).getTime() -
-            new Date(b.scheduledDate).getTime(),
-        );
-        setCompletedBookings(sortedData);
+        setCompletedBookings(resCompleted.data);
       } catch (error) {
         Alert.alert(
           t('Network Error'),

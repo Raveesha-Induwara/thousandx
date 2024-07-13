@@ -169,6 +169,16 @@ export class TaskerService {
     return updatedTasker.toJSON();
   }
 
+  async updatedJobCount(id: string): Promise<string> {
+    const tasker = await this.taskerModel.findOne({ _id: id }).exec();
+    if (!tasker) {
+      throw new NotFoundException("Invalid Tasker ID");
+    }
+    tasker.completeJobs = tasker.completeJobs + 1;
+    await tasker.save();
+    return 'successfully updated job count';
+  }
+
   async deleteTasker(id: string): Promise<Tasker> {
     const deletedTasker = await this.taskerModel
       .findByIdAndDelete({ _id: id })

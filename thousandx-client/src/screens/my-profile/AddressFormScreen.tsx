@@ -32,14 +32,19 @@ export const AddressFormScreen = () => {
   // Update the user address
   const submit = useCallback(
     async (values: any) => {
-      
       let address = '';
-      
-      if(values.lane_2 === undefined){
-         address = values.name + ' ' + values.lane_1 + ' ' + values.town;
-      }
-      else{
-         address = values.name + ' ' + values.lane_1 + ' ' + values.lane_2 + ' ' + values.town;
+
+      if (values.lane_2 === undefined) {
+        address = values.name + ' ' + values.lane_1 + ' ' + values.town;
+      } else {
+        address =
+          values.name +
+          ' ' +
+          values.lane_1 +
+          ' ' +
+          values.lane_2 +
+          ' ' +
+          values.town;
       }
       setLoading(true);
       try {
