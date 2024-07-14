@@ -15,7 +15,7 @@ import { ConfigModule } from "@nestjs/config";
       useFactory: () => {
         return admin.initializeApp({
           credential: admin.credential.cert(
-            process.env.FIREBASE_SERVICE_ACCOUNT,
+            require("../../../firebase-notification-config.json"),
           ),
         });
       },
