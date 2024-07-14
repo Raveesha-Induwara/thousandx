@@ -267,7 +267,7 @@ export const ServiceFilterScreen = () => {
                 />
                 <Text className="text-base font-semibold text-primaryBlack">
                   {' '}
-                  Category
+                  {t('Category')}
                 </Text>
               </View>
               {/* Sub service category list */}
