@@ -117,7 +117,7 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
             ) : (
               <Image
                 source={require('../../assets/app-images/emptyProfile.jpg')}
-                className="w-12 h-12 rounded-full"
+                className="w-10 h-10 rounded-full"
                 style={styles.Image}
               />
             )}
