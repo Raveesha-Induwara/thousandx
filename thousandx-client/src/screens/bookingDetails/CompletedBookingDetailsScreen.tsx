@@ -103,7 +103,7 @@ export const CompletedBookingDetailsScreen: Screen<
         }
       };
       fetchData();
-    }, [connection, route.params.bookingId]),
+    }, [connection, route.params.bookingId, t]),
   );
 
   //loading view when data set loading
@@ -212,9 +212,13 @@ export const CompletedBookingDetailsScreen: Screen<
                     navigation.navigate('ChatScreen', {
                       phone: booking.taskerID.phone,
                       name:
-                        booking.taskerID.firstName +
+                        `${booking.taskerID.firstName} ` +
                         ' ' +
-                        booking.taskerID.lastName,
+                        `${
+                          booking.taskerID.lastName
+                            ? ` ${booking.taskerID.lastName}`
+                            : ''
+                        }`,
                       imageUrl: booking.taskerID.profilePic,
                     });
                   }
@@ -392,9 +396,13 @@ export const CompletedBookingDetailsScreen: Screen<
                     navigation.navigate('ChatScreen', {
                       phone: booking.taskerID.phone,
                       name:
-                        booking.taskerID.firstName +
+                        `${booking.taskerID.firstName} ` +
                         ' ' +
-                        booking.taskerID.lastName,
+                        `${
+                          booking.taskerID.lastName
+                            ? ` ${booking.taskerID.lastName}`
+                            : ''
+                        }`,
                       imageUrl: booking.taskerID.profilePic,
                     });
                   }}>

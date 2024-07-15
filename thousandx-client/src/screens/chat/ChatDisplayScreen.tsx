@@ -128,7 +128,9 @@ const ChatDisplayScreen = () => {
           `tasker/tasker-details/${otherUserId}`,
         ); // Use otherUserId
         // Extract user name and profile picture from the response
-        const userName = `${res.data.firstName} ${res.data.lastName}`;
+        const userName = `${res.data.firstName} ${
+          res.data.lastName ? ` ${res.data.lastName}` : ''
+        }`;
         const profilePic = res.data.profilePic;
         // Update usersInfo state with the fetched user information
         setUsersInfo(prevUsersInfo => ({
@@ -205,7 +207,11 @@ const ChatDisplayScreen = () => {
             <View className="flex-1 ml-3">
               <Text className="font-medium text-secondaryBlack">
                 {/* Display user name */}
-                {usersInfo[item.id]?.name || item.id}
+                {(usersInfo[item.id]?.name || item.id).length > 14
+                  ? (usersInfo[item.id]?.name || item.id).substring(0, 14) +
+                    '...'
+                  : usersInfo[item.id]?.name || item.id}{' '}
+                {/* Display the first 14 characters of the name if more than 14 characters */}
               </Text>
 
               {item.lastMessageImage ? (

@@ -48,10 +48,11 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
   return (
     <TouchableOpacity
       onPress={() => {
-        if (item.status === 'ongoing')
+        if (item.status === 'ongoing') {
           navigation.navigate('BookingDetails', {bookingId: item._id});
-        else if (item.status === 'completed')
+        } else if (item.status === 'completed') {
           navigation.navigate('CompletedBookingDetails', {bookingId: item._id});
+        }
       }}>
       <View className="p-4 mx-2 my-2 border border-gray-400 rounded-md shadow-sm">
         <View className="flex-row ">
@@ -96,7 +97,7 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
           </View>
 
           {/* Booking Cost */}
-          <View className="flex-row items-center justify-center"></View>
+          <View className="flex-row items-center justify-center" />
         </View>
 
         <View className="flex-row mt-2">
@@ -172,7 +173,13 @@ export const OrderLabel: React.FC<{item: Booking}> = ({item}) => {
                   navigation.navigate('ChatScreen', {
                     phone: item.taskerID.phone,
                     name:
-                      item.taskerID.firstName + ' ' + item.taskerID.lastName,
+                      `${item.taskerID.firstName}` +
+                      ' ' +
+                      ` ${
+                        item.taskerID.lastName
+                          ? `${item.taskerID.lastName}`
+                          : ''
+                      }`,
                     imageUrl: item.taskerID?.profilePic,
                   });
                 }
