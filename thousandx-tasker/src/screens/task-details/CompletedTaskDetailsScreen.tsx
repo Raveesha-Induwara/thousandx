@@ -103,7 +103,7 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
       fetchData();
     }, [connection, route.params.taskId, task._id, t]),
   );
-  
+
   //loading view when data set loading
   if (isLoading) {
     return (
@@ -311,7 +311,13 @@ export const CompletedTaskDetailsScreen: Screen<'CompletedTaskDetails'> = ({
                   navigation.navigate('ChatScreen', {
                     phone: task.clientID.phone,
                     name:
-                      task.clientID.firstName + ' ' + task.clientID.lastName,
+                      `${task.clientID.firstName}` +
+                      ' ' +
+                      ` ${
+                        task.clientID.lastName
+                          ? `${task.clientID.lastName}`
+                          : ''
+                      }`,
                     imageUrl: task.clientID.profilePic,
                   });
                 }}>
