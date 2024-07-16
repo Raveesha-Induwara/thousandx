@@ -34,7 +34,7 @@ export type RootStackParamList = {
   ResetMobile: undefined;
 
   SelectArea: {firstName: string; lastName: string};
-  Service_Filter: undefined;
+  ServiceFilter: undefined;
   Setting: undefined;
   AddressFormScreen: undefined;
   ChatScreen: {phone: string; name: string; imageUrl: any};

@@ -32,6 +32,8 @@ import InvoiceScreen from '../screens/invoice/InvoiceScreen';
 import {SignUpComplete} from '../screens/signup/SignUpComplete';
 import {NotificationScreen} from '../screens/notification/NotificationScreen';
 import {TaskCompletedScreen} from '../screens/taskCompleted/TaskCompletedScreen';
+import PrivacyPolicyScreen from '../screens/profile/PrivacyPolicyScreen';
+import TermsOfUseScreen from '../screens/profile/TermsOfUsescreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -248,6 +250,24 @@ export const RootNavigator: React.FC = () => {
           name="Notification"
           component={NotificationScreen}
           options={{title: t('Notification'), animation: 'fade_from_bottom'}}
+        />
+
+        <Stack.Screen
+          name="PrivacypolicyScreen"
+          component={PrivacyPolicyScreen}
+          options={{
+            title: t('Privacy & Data Policy'),
+            animation: 'slide_from_right',
+          }}
+        />
+
+        <Stack.Screen
+          name="TermsOfUseScreen"
+          component={TermsOfUseScreen}
+          options={{
+            title: t('Terms of Use'),
+            animation: 'slide_from_right',
+          }}
         />
 
         {/* <Stack.Screen
