@@ -63,6 +63,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
 
   // Get tasker profile data
   useEffect(() => {
+    setIsLoading(true);
     try {
       const res = connection.get(`tasker/all_details/${route.params.taskerID}`);
       res.then(response => {
@@ -70,11 +71,14 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
       });
     } catch (e) {
       console.log('Error ', e);
+    } finally {
+      setIsLoading(false);
     }
   }, [connection, route.params.taskerID]);
 
   // Get reviews list
   useEffect(() => {
+    setIsLoading(true);
     try {
       const res = connection.get(`reviews/${route.params.taskerID}`);
       res.then(response => {
@@ -83,9 +87,7 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
     } catch (e) {
       console.log(e);
     } finally {
-      setTimeout(() => {
-        setIsLoading(false);
-      }, 1000);
+      setIsLoading(false);
     }
   }, [connection, route.params.taskerID]);
 
