@@ -38,6 +38,7 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
   const connection = useConnection();
   const {getMasterDataValue} = useMasterData();
   const [isLoading, setLoading] = useState(true);
+  const [isTyping, setIsTyping] = useState(false);
   const [taskerData, setTaskerData] = useState<any>([]);
   const [mainCategory, setMainCategory] = useState<any>(
     route.params.searchText,
@@ -55,6 +56,7 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
   // update input text
   const updateSearch = (text: any) => {
     setSearchText(text);
+    setIsTyping(true);
     setMainCategory(text);
   };
 
@@ -78,7 +80,12 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
   const fetchDataFromDB = useCallback(async () => {
     const area = await AsyncStorage.getItem('location');
     try {
-      if (mainCategory !== '' && mainCategory !== null) {
+      if (searchText !== null && searchText !== 'All' && searchText !== '') {
+        const res = connection.get(`tasker/search-by-name/${searchText}`);
+        res.then(response => {
+          setTaskerData(response.data);
+        });
+      } else if (mainCategory !== '' && mainCategory !== null) {
         const res = connection.get(`tasker/filter/${mainCategory}/${area}`);
         res.then(response => {
           setTaskerData(response.data);
@@ -91,13 +98,13 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
         setLoading(false);
       }, 500);
     }
-  }, [connection, mainCategory]);
+  }, [connection, mainCategory, searchText]);
 
   // Fetch data from DB
   useFocusEffect(
     useCallback(() => {
       setLoading(true);
-      if (route.params.searchText === null) {
+      if (route.params.searchText === null && !isTyping) {
         setSearchText(null);
         getData();
       } else {
@@ -151,7 +158,8 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
             <View className="p-3 rounded-lg bg-secondaryBlue items-center">
               <TouchableOpacity
                 onPress={() => {
-                  navigation.navigate('Service_Filter');
+                  navigation.navigate('ServiceFilter');
+                  setIsTyping(false);
                 }}>
                 <FontAwesome6
                   name="sliders"
