@@ -58,20 +58,96 @@ export class TaskerService {
       return this.findAllTasker();
     } else if (category == "All") {
       const taskerDoc: TaskerDocument[] = await this.taskerModel
-        .find({ homeTown: location })
+        .find(
+          { homeTown: location },
+          {
+            _id: 1,
+            firstName: 1,
+            lastName: 1,
+            subServiceCategory: 1,
+            profilePic: 1,
+            homeTown: 1,
+            serviceCharge: 1,
+            averageRate: 1,
+            noOfReviews: 1,
+          },
+        )
         .exec();
       return taskerDoc.map((d) => d.toJSON());
     } else if (category != "All" && location == "All island") {
       const taskerDoc: TaskerDocument[] = await this.taskerModel
-        .find({ serviceCategory: category })
+        .find(
+          { serviceCategory: category },
+          {
+            _id: 1,
+            firstName: 1,
+            lastName: 1,
+            subServiceCategory: 1,
+            profilePic: 1,
+            homeTown: 1,
+            serviceCharge: 1,
+            averageRate: 1,
+            noOfReviews: 1,
+          },
+        )
         .exec();
       return taskerDoc.map((d) => d.toJSON());
     } else {
       const taskerDoc: TaskerDocument[] = await this.taskerModel
-        .find({ serviceCategory: category, homeTown: location })
+        .find(
+          { serviceCategory: category, homeTown: location },
+          {
+            _id: 1,
+            firstName: 1,
+            lastName: 1,
+            subServiceCategory: 1,
+            profilePic: 1,
+            homeTown: 1,
+            serviceCharge: 1,
+            averageRate: 1,
+            noOfReviews: 1,
+          },
+        )
         .exec();
       return taskerDoc.map((d) => d.toJSON());
     }
+  }
+
+  async SearchTasker(name: string): Promise<any> {
+    const taskerDoc1: TaskerDocument[] = await this.taskerModel.find(
+      {
+        firstName: name,
+      },
+      {
+        _id: 1,
+        firstName: 1,
+        lastName: 1,
+        subServiceCategory: 1,
+        profilePic: 1,
+        homeTown: 1,
+        serviceCharge: 1,
+        averageRate: 1,
+        noOfReviews: 1,
+      },
+    );
+    const taskerDoc2: TaskerDocument[] = await this.taskerModel.find(
+      {
+        lastName: name,
+      },
+      {
+        _id: 1,
+        firstName: 1,
+        lastName: 1,
+        subServiceCategory: 1,
+        profilePic: 1,
+        homeTown: 1,
+        serviceCharge: 1,
+        averageRate: 1,
+        noOfReviews: 1,
+      },
+    );
+    taskerDoc1.push(...taskerDoc2);
+    return taskerDoc1.map((d) => d.toJSON());
   }
 
   async getDetails(id: string): Promise<Tasker> {
@@ -176,7 +252,7 @@ export class TaskerService {
     }
     tasker.completeJobs = tasker.completeJobs + 1;
     await tasker.save();
-    return 'successfully updated job count';
+    return "successfully updated job count";
   }
 
   async deleteTasker(id: string): Promise<Tasker> {

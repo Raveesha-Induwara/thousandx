@@ -71,7 +71,7 @@ export class BookingInvoiceService {
       booking_id: request.booking_id,
       client_id: request.client_id,
       tasker_id: request.tasker_id,
-      createDate: today.toLocaleDateString(),
+      createDate: today.toUTCString().substr(5, 11),
       items: request.items,
       SubTotalPrice: request.SubTotalPrice,
       promoDiscount: this.calculatePromoDiscount(),
@@ -129,18 +129,43 @@ export class BookingInvoiceService {
 
   // get daily revenue summary
   async getDailyRevenue(): Promise<Array<object>> {
-    const dailyRevenue = this.bookingInvoiceModel.aggregate([
-      {
-        $group: {
-          _id: "$createDate",
-          totalRevenue: { $sum: "$TotalPrice" },
+    const dailyRevenue = this.bookingInvoiceModel
+      .aggregate([
+        {
+          $group: {
+            _id: "$createDate",
+            totalRevenue: { $sum: "$TotalPrice" },
+          },
         },
-      },
-    ]);
+      ])
 
-    (await dailyRevenue).map((item) => {
-      item._id = new Date(item._id).toLocaleDateString();
-    });
-    return dailyRevenue.sort({ _id: 1 });
+    // Map to store the numeric value of each month depending on
+    // its occurrence i.e. Jan = 1, Feb = 2 and so on.
+    // let monthsMap = new Map();
+
+    // Function which initializes the monthsMap
+    // function sort_months() {
+    //   monthsMap.set("Jan", 1);
+    //   monthsMap.set("Feb", 2);
+    //   monthsMap.set("Mar", 3);
+    //   monthsMap.set("Apr", 4);
+    //   monthsMap.set("May", 5);
+    //   monthsMap.set("Jun", 6);
+    //   monthsMap.set("Jul", 7);
+    //   monthsMap.set("Aug", 8);
+    //   monthsMap.set("Sep", 9);
+    //   monthsMap.set("Oct", 10);
+    //   monthsMap.set("Nov", 11);
+    //   monthsMap.set("Dec", 12);
+    // }
+    // // Order the months
+    // sort_months();
+
+    // function cmp(date: string) {
+    //   const temp: string[] = date.split(" ");
+    //   return [parseInt(temp[2]), monthsMap.get(temp[1]), parseInt(temp[0])];
+    // }
+
+    return dailyRevenue.sort({ _id: 1 }).limit(10);
   }
 }

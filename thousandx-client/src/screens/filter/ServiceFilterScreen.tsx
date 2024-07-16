@@ -116,6 +116,7 @@ export const ServiceFilterScreen = () => {
       <View className="mb-5">
         <TouchableOpacity
           onPress={() => {
+            removeStoreData();
             setMainCategory(item._id); // set main category id
             setSubCategory(null);
           }}>
