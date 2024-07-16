@@ -240,7 +240,14 @@ export const TaskerProfileScreen: Screen<'TaskerProfile'> = ({route}) => {
                       ? HandleUserLogin()
                       : navigation.navigate('ChatScreen', {
                           phone: taskerDetails.phone,
-                          name: `${taskerDetails.firstName} ${taskerDetails.lastName}`,
+                          name:
+                            `${taskerDetails.firstName}` +
+                            ' ' +
+                            ` ${
+                              taskerDetails.lastName
+                                ? `${taskerDetails.lastName}`
+                                : ''
+                            }`,
                           imageUrl: taskerDetails.profilePic,
                         });
                   }}>

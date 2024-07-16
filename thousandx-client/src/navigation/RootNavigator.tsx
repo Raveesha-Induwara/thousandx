@@ -107,9 +107,13 @@ export const RootNavigator: React.FC = () => {
           options={{headerShown: false, animation: 'fade_from_bottom'}}
         />
         <Stack.Screen
-          name="Service_Filter"
+          name="ServiceFilter"
           component={ServiceFilterScreen}
-          options={{headerShown: true, animation: 'slide_from_bottom'}}
+          options={{
+            headerShown: true,
+            animation: 'slide_from_bottom',
+            title: 'Service Filter',
+          }}
         />
         <Stack.Screen
           name="OnBoarding"

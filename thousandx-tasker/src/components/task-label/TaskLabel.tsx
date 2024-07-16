@@ -7,6 +7,7 @@ import {Colors} from '../../utils/Colors';
 // import {useTranslation} from 'react-i18next';
 // import {useUser} from '@sezenta/react-native-connection';
 import {useMasterData} from '../../common/MasterData';
+import {useTranslation} from 'react-i18next';
 
 // interface for bookings' data set
 interface task {
@@ -36,6 +37,7 @@ interface task {
 
 //orderLabel component
 export const TaskLabel: React.FC<{item: task}> = ({item}) => {
+  const {t} = useTranslation();
   const navigation = useNav();
   // const {t} = useTranslation();
   // const user = useUser();
@@ -114,7 +116,12 @@ export const TaskLabel: React.FC<{item: task}> = ({item}) => {
               onPress={() => {
                 navigation.navigate('ChatScreen', {
                   phone: item.clientID.phone,
-                  name: item.clientID.firstName + ' ' + item.clientID.lastName,
+                  name:
+                    `${item.clientID.firstName}` +
+                    ' ' +
+                    ` ${
+                      item.clientID.lastName ? `${item.clientID.lastName}` : ''
+                    }`,
                   imageUrl: item.clientID.profilePic,
                 });
               }}>
@@ -143,11 +150,11 @@ export const TaskLabel: React.FC<{item: task}> = ({item}) => {
 
             <Text className="-mt-1 text-[13px]  text-SecondaryGreen">
               {' '}
-              Booking id: {item.bookingID}
+              {t('Booking id:')} {item.bookingID}
             </Text>
           </View>
           {/* Booking Cost */}
-          <View className="flex-row items-center justify-center"/>
+          <View className="flex-row items-center justify-center" />
         </View>
       </View>
     </TouchableOpacity>

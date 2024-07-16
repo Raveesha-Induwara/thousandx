@@ -64,7 +64,7 @@ export const SearchBarComponent = () => {
       </View>
       <TouchableNativeFeedback
         onPress={() => {
-          navigation.navigate('Service_Filter');
+          navigation.navigate('ServiceFilter');
         }}>
         <View className="p-3 rounded-lg bg-secondaryBlue items-center">
           <FontAwesome6 name="sliders" size={25} color={Colors.PrimaryWhite} />

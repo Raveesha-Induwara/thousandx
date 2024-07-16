@@ -141,7 +141,9 @@ const ChatDisplayScreen = () => {
         // Fetch user data from the database using otherUserId
         const res = await connection.get(`client/chat/${otherUserId}`); // Use otherUserId
         // Extract user name and profile picture from the response
-        const userName = `${res.data.firstName} ${res.data.lastName}`;
+        const userName = `${res.data.firstName} ${
+          res.data.lastName ? ` ${res.data.lastName}` : ''
+        }`;
         const profilePic = res.data.profilePic;
         // Update usersInfo state with the fetched user information
         setUsersInfo(prevUsersInfo => ({

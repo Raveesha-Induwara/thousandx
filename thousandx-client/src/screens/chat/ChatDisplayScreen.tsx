@@ -128,7 +128,9 @@ const ChatDisplayScreen = () => {
           `tasker/tasker-details/${otherUserId}`,
         ); // Use otherUserId
         // Extract user name and profile picture from the response
-        const userName = `${res.data.firstName} ${res.data.lastName}`;
+        const userName = `${res.data.firstName} ${
+          res.data.lastName ? ` ${res.data.lastName}` : ''
+        }`;
         const profilePic = res.data.profilePic;
         // Update usersInfo state with the fetched user information
         setUsersInfo(prevUsersInfo => ({
@@ -205,7 +207,11 @@ const ChatDisplayScreen = () => {
             <View className="flex-1 ml-3">
               <Text className="font-medium text-secondaryBlack">
                 {/* Display user name */}
-                {usersInfo[item.id]?.name || item.id}
+                {(usersInfo[item.id]?.name || item.id).length > 14
+                  ? (usersInfo[item.id]?.name || item.id).substring(0, 14) +
+                    '...'
+                  : usersInfo[item.id]?.name || item.id}{' '}
+                {/* Display the first 14 characters of the name if more than 14 characters */}
               </Text>
 
               {item.lastMessageImage ? (
@@ -218,7 +224,7 @@ const ChatDisplayScreen = () => {
                     ? item.lastMessageText.length > 10
                       ? `${item.lastMessageText.slice(0, 10)} . . .`
                       : item.lastMessageText
-                    : 'No message available'}
+                    : t('No message available')}
                 </Text> // Display the first 10 characters of the message if less show the whole message
               )}
             </View>
@@ -237,7 +243,7 @@ const ChatDisplayScreen = () => {
     return (
       <View className="items-center justify-center flex-1 bg-white">
         <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
-        <Text className="mt-2 text-primaryBlue">Loading...</Text>
+        <Text className="mt-2 text-primaryBlue">{t('Loading...')}</Text>
       </View>
     );
   }

@@ -340,9 +340,13 @@ export const BookingDetailsScreen: Screen<'BookingDetails'> = ({route}) => {
                     navigation.navigate('ChatScreen', {
                       phone: booking.taskerID.phone,
                       name:
-                        booking.taskerID.firstName +
+                        `${booking.taskerID.firstName} ` +
                         ' ' +
-                        booking.taskerID.lastName,
+                        `${
+                          booking.taskerID.lastName
+                            ? ` ${booking.taskerID.lastName}`
+                            : ''
+                        }`,
                       imageUrl: booking.taskerID.profilePic,
                     });
                   }
