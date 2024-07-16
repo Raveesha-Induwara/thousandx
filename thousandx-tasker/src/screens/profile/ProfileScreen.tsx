@@ -336,34 +336,6 @@ export const ProfileScreen = () => {
               </View>
             </TouchableOpacity>
 
-            {/* Contact Us */}
-            <TouchableOpacity
-              className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
-              onPress={() => {
-                // Navigating to manage address screen
-                //navigation.navigate('AddressManage');
-              }}>
-              <View className="w-9 items-center">
-                <Icon
-                  name="phone-volume"
-                  size={20}
-                  color={Colors.SecondaryBlue}
-                />
-              </View>
-              <View className="flex-1 justify-center ">
-                <Text className="font-normal text-black text-lg">
-                  {t('Contact Us')}
-                </Text>
-              </View>
-              <View className="w-9 items-center">
-                <Icon
-                  name="angle-right"
-                  size={20}
-                  color={Colors.SecondaryBlue}
-                />
-              </View>
-            </TouchableOpacity>
-
             {/* Settings
             <TouchableOpacity
               className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
@@ -407,6 +379,62 @@ export const ProfileScreen = () => {
                 />
               </View>
             </TouchableOpacity>
+
+            {/* Privacy Policy */}
+            <TouchableOpacity
+              className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
+              onPress={() => {
+                navigation.navigate('PrivacypolicyScreen');
+              }}>
+              <View className="w-9 items-center">
+                <AntDesign
+                  name="solution1"
+                  size={20}
+                  color={Colors.SecondaryBlue}
+                />
+              </View>
+              <View className="flex-1 justify-center ">
+                <Text className="font-normal text-black text-lg">
+                  {t('Privacy and Policy')}
+                </Text>
+              </View>
+              <View className="w-9 items-center">
+                <Icon
+                  name="angle-right"
+                  size={20}
+                  color={Colors.SecondaryBlue}
+                />
+              </View>
+            </TouchableOpacity>
+
+            {/* Terms of Use */}
+            <TouchableOpacity
+              className="flex-row items-center justify-between bg-white p-2.5 rounded-2xl mx-2 mt-2 pb-5 border-b border-neutral-400"
+              onPress={() => {
+                navigation.navigate('TermsOfUseScreen');
+              }}>
+              <View className="w-9 items-center">
+                <AntDesign
+                  name="infocirlceo"
+                  size={20}
+                  color={Colors.SecondaryBlue}
+                />
+              </View>
+              <View className="flex-1 justify-center ">
+                <Text className="font-normal text-black text-lg">
+                  {t('Terms of Use')}
+                </Text>
+              </View>
+              <View className="w-9 items-center">
+                <Icon
+                  name="angle-right"
+                  size={20}
+                  color={Colors.SecondaryBlue}
+                />
+              </View>
+            </TouchableOpacity>
+
+            
 
             {/* Log out */}
             <TouchableOpacity

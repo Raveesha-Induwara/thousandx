@@ -62,7 +62,7 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
           style={{marginRight: RPW(25)}}>
           <Image
             source={
-              imageUrl === undefined
+              imageUrl == 'undefined' || imageUrl == null || imageUrl == ''
                 ? require('../../assets/app-images/emptyProfile.jpg')
                 : {uri: imageUrl}
             }
@@ -71,7 +71,7 @@ export const ChatScreen: Screen<'ChatScreen'> = ({route}) => {
           {/* Name */}
           <View className="ml-3">
             <Text className="font-medium text-base text-secondaryBlack">
-              {name}
+              {name.length > 20 ? `${name.substring(0, 20)}...` : name}
             </Text>
           </View>
           {/* Call Icon */}
