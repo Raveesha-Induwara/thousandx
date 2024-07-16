@@ -33,6 +33,7 @@ import { PaymentModule } from '../payment/payment.module';
 import { NotificationModule } from "../notification/notification.module";
 import { ClientPolicyModule } from "../privacy-policy/client-policy.module";
 import { ClientTermsModule } from "../term-of-use/client-terms.module";
+import { TaskerContactsModule } from "../contact-us/tasker-contacts.module";
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -81,6 +82,7 @@ import { ClientTermsModule } from "../term-of-use/client-terms.module";
     NotificationModule,
     ClientPolicyModule,
     ClientTermsModule,
+    TaskerContactsModule,
   ],
   controllers: [AppController],
   providers: [

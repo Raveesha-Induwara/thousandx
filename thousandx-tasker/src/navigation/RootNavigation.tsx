@@ -41,6 +41,7 @@ export type RootStackParamList = {
   PersonalDetails: undefined;
   PrivacypolicyScreen: undefined;
   TermsOfUseScreen: undefined;
+  ContactUs: undefined;
   Reviews: undefined;
   Notification: undefined;
   //   TrackService: {bookingId: string};

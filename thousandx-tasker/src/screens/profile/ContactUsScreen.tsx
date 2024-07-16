@@ -1,58 +1,70 @@
-import React from 'react';
-import {View, FlatList} from 'react-native';
+import React, {useCallback, useState} from 'react';
+import {View, FlatList, ActivityIndicator} from 'react-native';
 import {Text} from '../../components/rneui';
 import {useTranslation} from 'react-i18next';
-import {data} from '../../data/ContactUs';
+import {useConnection} from '@sezenta/react-native-connection';
+import {useFocusEffect} from '@react-navigation/native';
+import {Colors} from '../../utils/Colors';
 interface ContactItem {
-  id: string;
   title: string;
-  content: string[];
+  data: string[];
 }
 
 export const ContactUsScreen = () => {
-  const currentYear = new Date().getFullYear(); // Get the current year
+  // const currentYear = new Date().getFullYear(); // Get the current year
+  const [data, setData] = useState<ContactItem[]>([]); // State to store contacs of use data
+  const connection = useConnection(); // Custom hook for making API requests
+  const [isLoading, setIsLoading] = useState<boolean>(true); // State to manage loading state
+
   const {t} = useTranslation(); // Hook for translation
-  const TermOfUse = data;
-  // Function to render each term item
-  const renderItem = ({item}: {item: ContactItem}) => (
-    <View className="mb-5">
+  // Function to fetch terms of use data from backend
+  const fetchDataFromDB = useCallback(async () => {
+    try {
+      const res = await connection.get('contact');
+      setData(res.data); // Set contact of usr data from response
+      setIsLoading(false);
+    } catch (e) {
+      console.log('Error ', e);
+      setIsLoading(false);
+    }
+  }, [connection]);
 
-      {/* Render the title of the section */}
-      <Text className="text-base font-bold mb-2">{t(item.title)}</Text>
-
-      {/* Render the content of the section */}
-      {item.content.map((text: string, index: number) => (
-        <Text key={index} className="text-base">
-          {t(text)}
-        </Text>
-      ))}
-    </View>
+  // Fetch data from the backend when the component is focused
+  useFocusEffect(
+    useCallback(() => {
+      fetchDataFromDB();
+    }, [fetchDataFromDB]), // Dependency on 'fetchDataFromDB' to ensure re-fetch when it changes
   );
-
-  return (
-    <View className="flex-1 bg-primaryWhite px-5 py-10">
-      {/* FlatList to render the terms of use */}
-      <FlatList
-        data={TermOfUse}
-        renderItem={renderItem}
-        keyExtractor={item => item.id}
-
-        
-        
-        // Footer text displaying copyright information
-        ListFooterComponent={
-            <Text className="text-center mt-5 mb-5 text-xs text-gray-800">
-              {t(
-                `© All rights reserved ${currentYear} | Skymax Engineering Private Limited`,
-              )}
-            </Text>
-            }
-
-        showsVerticalScrollIndicator={false}
-    
-      />
-    </View>
-  );
+  // Render loading indicator while data is being fetched
+  if (isLoading) {
+    return (
+      <View className="flex-1 justify-center bg-primaryWhite">
+        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
+      </View>
+    );
+  } else {
+    return (
+      <View className="flex-1 p-5 bg-primaryWhite">
+        {/* FlatList to render contact us sections */}
+        <FlatList
+          data={data}
+          renderItem={({item}) => (
+            <View className="mb-5">
+              <Text className="font-semibold mb-2 text-black text-base">
+                {t(item.title)}
+              </Text>
+              {/* Ensure item.text exists and is an array */}
+              {item.data.map((line, index) => (
+                <Text key={index} className="text-base mb-1">
+                  {t(line)} {/* Translate each line of text */}
+                </Text>
+              ))}
+            </View>
+          )}
+          showsVerticalScrollIndicator={false}
+        />
+      </View>
+    );
+  }
 };
 
-// export default ContactUsScreen;
