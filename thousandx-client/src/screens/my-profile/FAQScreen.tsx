@@ -10,7 +10,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import {useConnection} from '@sezenta/react-native-connection';
 import {Colors} from '../../utils/Colors';
 import {Text} from '../../components/rneui';
-//import {useTranslation} from 'react-i18next';
+import {useTranslation} from 'react-i18next';
 // Interface for FAQ item
 interface FAQItem {
   question: string;
@@ -19,7 +19,7 @@ interface FAQItem {
 
 const FAQScreen = () => {
   const [faqData, setFaqData] = useState<FAQItem[]>([]); // State to store FAQ data
-  //const {t} = useTranslation();
+  const {t} = useTranslation();
   const [expandedQuestionIndex, setExpandedQuestionIndex] = useState<
     number | null
   >(null); // State to track expanded question index
@@ -76,7 +76,7 @@ const FAQScreen = () => {
             <View className="border-2 border-gray-500 rounded-lg p-3 mb-4">
               <View className="flex-row items-center mb-2">
                 <Text className="text-lg font-medium flex-1 text-black">
-                  {item.question}
+                  {t(item.question)}
                 </Text>
                 {/* Arrow icon for expanding/collapsing */}
                 <Icon
@@ -90,7 +90,9 @@ const FAQScreen = () => {
               </View>
               {/* Answer displayed if the question is expanded */}
               {expandedQuestionIndex === index && (
-                <Text className="text-base text-gray-600">{item.answer}</Text>
+                <Text className="text-base text-gray-600">
+                  {t(item.answer)}
+                </Text>
               )}
             </View>
           </TouchableOpacity>

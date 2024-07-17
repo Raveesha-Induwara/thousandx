@@ -175,7 +175,7 @@ export const ExploreScreen: Screen<'Explore'> = ({route}) => {
             {isLoading ? (
               <View className="h-96 items-center justify-end bg-white">
                 <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
-                <Text className="mt-2 text-primaryBlue">Loading...</Text>
+                <Text className="mt-2 text-primaryBlue">{t('Loading...')}</Text>
               </View>
             ) : (
               <View>

@@ -147,7 +147,7 @@ const OrderInvoiceScreen: Screen<'OrderInvoice'> = ({route}) => {
     return (
       <View className="items-center justify-center flex-1 bg-white">
         <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
-        <Text className="mt-2 text-primaryBlue">Loading...</Text>
+        <Text className="mt-2 text-primaryBlue">{t('Loading...')}</Text>
       </View>
     );
   }
