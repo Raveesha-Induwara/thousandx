@@ -40,6 +40,15 @@ export class TaskerController {
     return this.taskerService.findTasker(category, location);
   }
 
+  @Public()
+  @Get("/search-by-name/:name")
+  @ApiOperation({
+    summary: "Search tasker profiles using name",
+  })
+  async SearchTasker(@Param("name") name: string): Promise<Tasker[]> {
+    return this.taskerService.SearchTasker(name);
+  }
+
   @Get("/all_details/:id")
   @ApiOperation({ summary: "Get all details of a tasker" })
   async getDetails(@Param("id") id: string): Promise<object> {
@@ -81,9 +90,7 @@ export class TaskerController {
 
   @Patch("job-count/:id")
   @ApiOperation({ summary: "Update tasker job count" })
-  async updatedJobCount(
-    @Param("id") id: string,
-  ) {
+  async updatedJobCount(@Param("id") id: string) {
     return this.taskerService.updatedJobCount(id);
   }
 

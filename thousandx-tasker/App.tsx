@@ -1,5 +1,6 @@
 import React, {FC, useCallback, useEffect} from 'react';
 import {ButtonProps, createTheme, ThemeProvider} from '@rneui/themed';
+import {LogBox} from 'react-native';
 import {useColorScheme} from 'nativewind';
 import {RootNavigator} from './src/navigation/RootNavigator';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
@@ -187,6 +188,7 @@ const theme = createTheme({
 });
 
 const App: FC = () => {
+  LogBox.ignoreAllLogs();
   const {colorScheme, setColorScheme} = useColorScheme();
   LogBox.ignoreAllLogs();
 
