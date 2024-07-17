@@ -12,6 +12,7 @@ import {API_BASE, LOG_NETWORK} from '@env';
 import {MasterDataProvider} from './src/common/MasterData';
 import messaging from '@react-native-firebase/messaging';
 import PushNotification, {Importance} from 'react-native-push-notification';
+import {LogBox} from 'react-native';
 
 console.log('API_URL', API_BASE);
 console.log('LOG_NETWORK', LOG_NETWORK);
@@ -187,6 +188,7 @@ const theme = createTheme({
 
 const App: FC = () => {
   const {colorScheme, setColorScheme} = useColorScheme();
+  LogBox.ignoreAllLogs();
 
   useEffect(() => {
     StatusBar.setBarStyle(
