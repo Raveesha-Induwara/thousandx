@@ -8,6 +8,7 @@ import {
   Keyboard,
   Dimensions,
   ActivityIndicator,
+  Text,
 } from 'react-native';
 import React, {useCallback, useEffect, useState} from 'react';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -34,24 +35,23 @@ export const EditProfile = () => {
   const [form] = Form.useForm(); // Form hook
   const navigation = useNavigation(); // Navigation hook
   const connection = useConnection(); // Connection hook
-  const [loading, setLoading] = useState<boolean>(false); // Loading state
-  const [isLoading, setIsLoading] = useState<boolean>(true); // Loading state for initial data fetch
-  const [image, setImage] = useState<any>(); // State to store user image URL
-  const [firstName, setFirstName] = useState<string>();
-  const [lastName, setLastName] = useState<string>();
-  const [email, setEmail] = useState<string>();
+  const [loading, setLoading] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [image, setImage] = useState<any>();
+  const [details, setDetails] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+  });
 
-  // Get user details from the database
+  // Get current saved user details from the database
   useEffect(() => {
-    //Get the current saved profile pic if available
     try {
       if (user) {
         const res = connection.get(`client/${user._id}`);
         res.then(response => {
-          setImage(response.data.profilePic); //set image to the database saved s3 image url
-          setFirstName(response.data.firstName); //set first name to the database saved first name
-          setLastName(response.data.lastName); //set last name to the database saved last name
-          setEmail(response.data.email); //set email to the database saved email
+          setImage(response.data.profilePic);
+          setDetails(response.data);
         });
       }
     } catch (e) {
@@ -145,8 +145,9 @@ export const EditProfile = () => {
   // Render loading indicator while initial data is loading
   if (isLoading) {
     return (
-      <View className="justify-center flex-1 bg-white">
-        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
+      <View className="items-center justify-center flex-1 bg-white">
+        <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
+        <Text className="mt-2 text-primaryBlue">{t('Loading...')}</Text>
       </View>
     );
   } else {
@@ -196,7 +197,11 @@ export const EditProfile = () => {
           <View className="content-center px-7">
             <Form
               form={form}
-              initialValues={{firstName, lastName, email}}
+              initialValues={{
+                firstName: details.firstName,
+                lastName: details.lastName,
+                email: details.email,
+              }}
               onFinish={submit}>
               <Form.Items
                 schema={[

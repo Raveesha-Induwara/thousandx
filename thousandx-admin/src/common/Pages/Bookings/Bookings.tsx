@@ -20,7 +20,7 @@ export const Bookings: FC = () => {
     } finally {
       setTimeout(() => {
         setIsLoading(false)
-      }, 2000)
+      }, 3000)
     }
   }, [connection]);
 

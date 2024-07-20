@@ -33,7 +33,6 @@ export const PersonalDetailsScreen: Screen<'PersonalDetails'> = () => {
   const {t} = useTranslation();
   const navigation = useNav();
   const connection = useConnection();
-  //const [details, setDetails] = useState();
   const [loading, setLoading] = useState<boolean>(false); // Loading state
   const [isLoading, setIsLoading] = useState<boolean>(true); // Loading state for initial data fetch
   const [image, setImage] = useState<string>();
@@ -46,13 +45,12 @@ export const PersonalDetailsScreen: Screen<'PersonalDetails'> = () => {
     email: '',
   });
 
-  // Get user details from the database
+  // Get current saved user details from the database
   useEffect(() => {
     try {
-      //Get the current saved profile pic if available
       const res = connection.get(`tasker/personal_details/${user._id}`);
       res.then(response => {
-        setImage(response.data.profilePic); //set image to the database saved s3 image url
+        setImage(response.data.profilePic);
         setDetails(response.data);
         setIsLoading(false);
       });
