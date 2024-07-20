@@ -252,9 +252,13 @@ export class BookingService {
         bookingID: booking.bookingID,
         status: booking.status,
         taskerName:
-          booking.taskerID.firstName + " " + booking.taskerID.lastName,
+          (booking.taskerID as any)?.firstName +
+          " " +
+          (booking.taskerID as any)?.lastName,
         clientName:
-          booking.clientID.firstName + " " + booking.clientID.lastName,
+          (booking.clientID as any)?.firstName +
+          " " +
+          (booking.clientID as any)?.lastName,
         jobDescription: booking.jobDescription,
         scheduledDate: booking.scheduledDate,
         timeSlot: booking.timeSlot,
@@ -287,7 +291,7 @@ export class BookingService {
 
     // set booking count
     bookings.map((booking) => {
-      temp.find((r) => r.id === booking.taskerID.serviceCategory).count += 1;
+      temp.find((r) => r.id === (booking.taskerID as any)?.serviceCategory).count += 1;
     });
 
     return temp;

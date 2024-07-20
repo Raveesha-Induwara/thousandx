@@ -161,7 +161,7 @@ export class ClientService {
         status: client.status,
         phone: client.phone,
         email: client.email,
-        city: client.homeTown.name.en,
+        city: (client.homeTown as any).name.en,
       });
     });
 

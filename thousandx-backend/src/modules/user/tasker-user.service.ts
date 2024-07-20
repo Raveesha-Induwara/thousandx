@@ -292,12 +292,12 @@ export class TaskerService {
     taskerDetails.forEach((tasker) => {
       result.push({
         name: tasker.firstName + " " + tasker.lastName,
-        city: tasker.homeTown.name.en,
+        city: (tasker.homeTown as any).name.en,
         phone: tasker.phone,
         email: tasker.email,
         status: tasker.status,
-        serviceCategory: tasker.serviceCategory.name.en,
-        subServiceCategory: tasker.subServiceCategory.name.en,
+        serviceCategory: (tasker.serviceCategory as any).name.en,
+        subServiceCategory: (tasker.subServiceCategory as any).name.en,
         serviceType: tasker.serviceType,
       });
     });
