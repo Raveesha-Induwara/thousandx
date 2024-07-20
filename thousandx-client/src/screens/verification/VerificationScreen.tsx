@@ -17,9 +17,6 @@ import Form from '../../components/form';
 import {useConnection} from '@sezenta/react-native-connection';
 import {setValidationErrors} from '../../common/Utils.ts';
 import CountDown from 'react-native-countdown-component';
-// import messaging from '@react-native-firebase/messaging';
-// import firestore from '@react-native-firebase/firestore';
-// import auth from '@react-native-firebase/auth';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -70,44 +67,16 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
     [connection, firstName, form, lastName, mode, navigation, phone],
   );
 
-  const resendCode = useCallback(async () => {
-    try {
-      await connection.post('auth/request-otp/client', {
-        phone: phone,
-        mode: mode,
-      });
-    } catch (e) {
-      console.error('Error', e);
-    }
-  }, [connection, mode, phone]);
-
-  //Requests the user's permission to receive notifications
-  // async function requestUserPermission(): Promise<void> {
-  //   console.log('Token1');
-  //   const authStatus = await messaging().requestPermission();
-  //   const enabled =
-  //     authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-  //     authStatus === messaging.AuthorizationStatus.PROVISIONAL;
-
-  //   if (enabled) {
-  //     console.log('Authorization status:', authStatus);
+  // const resendCode = useCallback(async () => {
+  //   try {
+  //     await connection.post('auth/request-otp/client', {
+  //       phone: phone,
+  //       mode: mode,
+  //     });
+  //   } catch (e) {
+  //     console.error('Error', e);
   //   }
-  // }
-
-  //Retrieves the FCM token for the device
-  // const getToken = async () => {
-  //   console.log('Token2');
-  //   const token = await messaging().getToken();
-  //   console.log('Token', token);
-  //   console.log('User ID', user._id);
-  //   const res2 = await connection.post(`notification/fcm-token`, JSON.stringify({userID: user._id, fcmToken: token}));
-  //   console.log("fcm token data", res2.data)
-  // };
-
-  // useEffect(() => {
-  //   requestUserPermission();
-  //   getToken();
-  // }, []);
+  // }, [connection, mode, phone]);
 
   return (
     <SafeAreaView className="flex-1 bg-primaryWhite">
@@ -141,9 +110,9 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
                           message: t('Verification code is required'),
                         },
                         {
-                          len: 6,
+                          len: 4,
                           message: t(
-                            'Verification code is only 6 digit number',
+                            'Verification code is only 4 digit number',
                           ),
                         },
                       ],
@@ -170,7 +139,7 @@ export const VerificationScreen: Screen<'Verification'> = ({route}) => {
                     text: 'Request',
                     onPress: () => {
                       setCount(count + count * 0.0001);
-                      resendCode();
+                      // resendCode();
                     },
                     style: 'cancel',
                   },
