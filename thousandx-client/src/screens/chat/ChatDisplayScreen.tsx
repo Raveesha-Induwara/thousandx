@@ -18,7 +18,7 @@ import {useTranslation} from 'react-i18next';
 // Define interface for chat item
 interface ChatItem {
   id: string;
-  messages: any; // Replace 'any' with a more specific type if possible
+  messages: any; //'any' with a more specific type if possible
   latestTimestamp: number; // Timestamp of the latest message
   lastMessageText: string;
   lastMessageImage: string | null;

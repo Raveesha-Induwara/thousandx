@@ -10,6 +10,7 @@ import {Colors} from '../../utils/Colors';
 import {Notification} from '../../components/Notification';
 import {ScrollView} from '../../components/rneui';
 import {useConnection, useUser} from '@sezenta/react-native-connection';
+import {useTranslation} from 'react-i18next';
 
 // Get screen dimension
 const screenWidth = Dimensions.get('window').width;
@@ -23,7 +24,7 @@ export const NotificationScreen = () => {
   const user = useUser();
   const connection = useConnection();
   const [isLoading, setIsLoading] = useState<boolean>(true); // Loading state for initial data fetch
-
+  const {t} = useTranslation();
   const [notificationList, setNotificationList] = useState<Array<any>>([
     {
       id: '',
@@ -115,7 +116,7 @@ export const NotificationScreen = () => {
     return (
       <View className="items-center justify-center flex-1 bg-white">
         <ActivityIndicator size="large" color={Colors.PrimaryBlue} />
-        <Text className="mt-2 text-primaryBlue">Loading...</Text>
+        <Text className="mt-2 text-primaryBlue">{t('Loading...')}</Text>
       </View>
     );
   } else {
