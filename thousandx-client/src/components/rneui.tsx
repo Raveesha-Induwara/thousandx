@@ -28,6 +28,7 @@ import {
   TouchableOpacity as RnTouchableOpacity,
   StatusBar,
 } from 'react-native';
+import {Dropdown as RnDropdown} from 'react-native-element-dropdown';
 
 // @ts-ignore
 export const TouchableOpacity = styled(RnTouchableOpacity);
@@ -79,7 +80,9 @@ export const ButtonGroup: FC<ButtonGroupProps> = ({...props}) => {
 export const Image = styled(RenuiImage);
 
 // @ts-ignore
-export const Input = styled(RneuiInput, 'text-black dark:text-white');
+export const Input = styled(RneuiInput, 'text-black dark:text-white', {
+  props: {containerStyle: true, inputContainerStyle: true},
+});
 // @ts-ignore
 export const ListItem = styled(RenuiListItem, 'text-black dark:text-white');
 // @ts-ignore
@@ -108,6 +111,18 @@ export const ScrollView = styled(RnScrollView, 'bg-white dark:bg-black', {
   },
 });
 
+export const Dropdown = styled(RnDropdown<any>, {
+  props: {
+    containerStyle: true,
+    placeholderStyle: true,
+    selectedTextStyle: true,
+    itemContainerStyle: true,
+    itemTextStyle: true,
+    inputSearchStyle: true,
+    iconStyle: true,
+  },
+});
+
 export const SafeAreaView = styled(RnSafeAreaView, 'bg-white dark:bg-black');
 const safeAreaPaddingTop =
   Platform.OS === 'android' ? {paddingTop: StatusBar.currentHeight} : {};
@@ -119,8 +134,7 @@ export const KeyboardAvoidingView: FC<
     <StyledComponent
       component={RnSafeAreaView}
       className="bg-white dark:bg-red-300"
-      style={safeAreaPaddingTop}
-    >
+      style={safeAreaPaddingTop}>
       <StyledComponent
         component={RnKeyboardAvoidingView}
         className="white dark:black"

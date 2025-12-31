@@ -1,4 +1,4 @@
-import React, {FC, useEffect} from 'react';
+import React, {FC, useCallback, useEffect} from 'react';
 import {ButtonProps, createTheme, ThemeProvider} from '@rneui/themed';
 
 import {useColorScheme} from 'nativewind';
@@ -9,40 +9,54 @@ import {Platform, StatusBar} from 'react-native';
 
 import {FormConfigProvider} from './src/components/form-components/FormConfigProvider';
 import {EventContextProvider} from './src/components/form/lib/EventContext';
+import './src/assets/i18n/i18n'; //Import this for language change
+import {API_BASE, LOG_NETWORK} from '@env';
+import {MasterDataProvider} from './src/common/MasterData.tsx';
+import {StripeProvider} from '@stripe/stripe-react-native';
+import messaging from '@react-native-firebase/messaging';
+import PushNotification, {Importance} from 'react-native-push-notification';
 
-import {API_BASE} from '@env';
-import i18n from 'i18next';
-import {initReactI18next} from 'react-i18next';
-import './src/assets/i18n/i18n';
-
-i18n
-  .use(initReactI18next) // passes i18n down to react-i18next
-  .init({
-    // the translations
-    // (tip move them in a JSON file and import them,
-    // or even better, manage them via a UI: https://react.i18next.com/guides/multiple-translation-files#manage-your-translations-with-a-management-gui)
-    resources: {
-      en: {
-        translation: {
-          'Welcome to React': 'Welcome to React and react-i18next',
-        },
-      },
-    },
-    lng: 'en', // if you're using a language detector, do not define the lng option
-    fallbackLng: 'en',
-
-    interpolation: {
-      escapeValue: false, // react already safes from xss => https://www.i18next.com/translation-function/interpolation#unescape
-    },
-  });
 console.log('API_URL', API_BASE);
+console.log('LOG_NETWORK', LOG_NETWORK);
 
 export const FONT_FAMILY = 'Poppins';
 
+const STRIPE_KEY =
+  'pk_test_51PLrpJBiKjZmQqxgmqxdjJzI0SNxNhAGDZ7O3TPH2tlmcD03LxRatggnK4RSLwXn5wWpr4gqjRrY2a1ad1gOFNag00xJeBxni7';
+
+const handleIncomingNotification = async () => {
+  messaging().onMessage(async remoteMessage => {
+    // Alert.alert(JSON.stringify(remoteMessage))
+    const key = Date.now().toString();
+    PushNotification.createChannel(
+      {
+        channelId: key, // (required)
+        channelName: 'My channel', // (required)
+        channelDescription: 'A channel to categorise your notifications', // (optional) default: undefined.
+        playSound: true, // (optional) default: true
+        soundName: 'default', // (optional) See `soundName` parameter of `localNotification` function
+        importance: Importance.HIGH, // (optional) default: Importance.HIGH. Int value of the Android notification importance
+        vibrate: true, // (optional) default: true. Creates the default vibration pattern if true.
+      },
+      created => console.log(`createChannel returned '${created}'`), // (optional) callback returns whether the channel was created, false means it already existed.
+    );
+
+    PushNotification.localNotification({
+      channelId: key,
+      title: 'Local message',
+      message: remoteMessage.notification?.body,
+    });
+  });
+
+  messaging().setBackgroundMessageHandler(async remoteMessage => {
+    console.log('Message in background', remoteMessage);
+  });
+};
+
 const theme = createTheme({
   lightColors: {
-    primary: '#38A188',
-    secondary: '#EFFAF8',
+    primary: '#001899',
+    secondary: '#4169e1',
     white: '#fff',
     black: '#000',
     grey0: '#767676',
@@ -64,37 +78,62 @@ const theme = createTheme({
   components: {
     Button: (
       props: ButtonProps & {
-        default?: boolean;
+        primary?: boolean;
         white?: boolean;
         error?: boolean;
         secondary?: boolean;
+        default?: boolean;
+        custom?: boolean;
         secondaryTextColor?: string;
+        customColor?: string;
+        customTextColor?: string;
       },
       themeColor,
     ) => ({
       titleStyle: {
+        paddingHorizontal: 5,
         fontFamily: FONT_FAMILY,
         fontWeight: '500',
         lineHeight: 25,
-        color: props.secondary
-          ? props.secondaryTextColor || themeColor.colors.primary
+        color: props.primary
+          ? themeColor.colors.white
+          : props.secondary
+          ? props.secondaryTextColor || themeColor.colors.white
           : props.white
-          ? themeColor.colors.black
-          : themeColor.colors.white,
+          ? themeColor.colors.secondary
+          : props.error
+          ? themeColor.colors.white
+          : props.custom
+          ? props.customTextColor
+          : themeColor.colors.secondary,
         fontSize: props.size === 'sm' ? 14 : 18,
         marginTop: Platform.OS === 'ios' ? 3 : 0,
       },
       buttonStyle: {
-        borderRadius: 8,
-        backgroundColor: props.secondary
+        borderRadius: 5,
+        borderWidth: props.primary
+          ? 0
+          : props.secondary
+          ? 0
+          : props.white
+          ? 0
+          : props.error
+          ? 0
+          : props.custom
+          ? 0
+          : 1,
+        borderColor: themeColor.colors.secondary,
+        backgroundColor: props.primary
+          ? themeColor.colors.primary
+          : props.secondary
           ? themeColor.colors.secondary
-          : props.default
-          ? themeColor.colors.grey5
           : props.error
           ? themeColor.colors.error
           : props.white
           ? themeColor.colors.white
-          : themeColor.colors.primary,
+          : props.custom
+          ? props.customColor
+          : themeColor.colors.white,
       },
     }),
     ButtonGroup: {
@@ -110,8 +149,9 @@ const theme = createTheme({
     },
     Input: {
       style: {
+        marginHorizontal: 6,
+        fontSize: 15,
         fontFamily: FONT_FAMILY,
-        paddingHorizontal: 6,
         marginBottom: Platform.OS === 'ios' ? 10 : 0,
       },
       labelStyle: {
@@ -119,7 +159,7 @@ const theme = createTheme({
         color: '#000',
       },
       errorStyle: {
-        fontSize: 16,
+        fontSize: 15,
       },
     },
     Text: {
@@ -185,6 +225,7 @@ const App: FC = () => {
       StatusBar.setBackgroundColor(colorScheme === 'light' ? '#fff' : '#000');
       StatusBar.setTranslucent(true);
     }
+    handleIncomingNotification();
   }, [colorScheme]);
 
   // useEffect(() => {
@@ -202,19 +243,27 @@ const App: FC = () => {
   //     await AsyncStorage.removeItem('@auth-session');
   //   }
   // }, []);
-
+  const userIdProvider = useCallback((u: any) => 'default', []);
   return (
-    <EventContextProvider>
-      <ConnectionProvider baseUrl={API_BASE} userId={u => u?.id}>
-        <ThemeProvider theme={theme}>
-          <SafeAreaProvider>
-            <FormConfigProvider>
-              <RootNavigator />
-            </FormConfigProvider>
-          </SafeAreaProvider>
-        </ThemeProvider>
-      </ConnectionProvider>
-    </EventContextProvider>
+    <StripeProvider publishableKey={STRIPE_KEY}>
+      <EventContextProvider>
+        <ConnectionProvider
+          baseUrl={API_BASE}
+          profile="default"
+          userId={userIdProvider}
+          logEnabled={LOG_NETWORK === 'true'}>
+          <ThemeProvider theme={theme}>
+            <SafeAreaProvider>
+              <MasterDataProvider>
+                <FormConfigProvider>
+                  <RootNavigator />
+                </FormConfigProvider>
+              </MasterDataProvider>
+            </SafeAreaProvider>
+          </ThemeProvider>
+        </ConnectionProvider>
+      </EventContextProvider>
+    </StripeProvider>
   );
 };
 

@@ -1,0 +1,50 @@
+POST {{baseUrl}}/auth/login/client/create-otp
+Content-Type: application/json
+
+{
+  "phone": "+94777777777"
+}
+
+###
+
+POST {{baseUrl}}/auth/signup/client/create-otp
+Content-Type: application/json
+
+{
+  "phone": "+94777777777"
+}
+
+###
+
+POST {{baseUrl}}/auth/signup/client
+Content-Type: application/json
+
+{
+  "phone": "+94777777777",
+  "otp": "123456"
+}
+
+###
+POST {{baseUrl}}/auth/login/client
+Content-Type: application/json
+
+{
+  "phone": "+94777777777",
+  "otp": "123456"
+}
+
+###
+
+POST {{baseUrl}}/auth/refresh-token
+Content-Type: application/json
+
+{
+  "refreshToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJjbGllbnRJZCI6ImY1YWNiNzk5LTg1ODgtNGJkNy04MTMzLWQ0NjUxMWM1NGVlZSIsInRva2VuSWQiOiI2NGYyZjk1NC05OWU2LTQ4ODItOGRmYS05YTRiNjJkZDM0Y2YiLCJjcmVhdGVkIjoxNzEwNjUxMTE4NTI4LCJ1c2VyIjp7Il9pZCI6IjQ0YmIyODgzLWI3YTUtNDJiZS1iN2ZkLWY3ZDJiODgxYzk1MSIsInBob25lIjoiKzk0Nzc3Nzc3Nzc3Iiwic3RhdHVzIjoiQWN0aXZlIiwiX192IjowfSwiaWF0IjoxNzEwNjUxMTE4LCJleHAiOjE3MTMyNDMxMTgsImlzcyI6IlRob3VzYW5kWCIsInN1YiI6InJlZnJlc2gifQ.XydXSAaKlkESD58x7Gwldw5KYCI5yaWxHBnURsg2p8SGu2msjvIbO5zE2bNhg6Q5n66I45SSzwYliJjBTSx_eLbw6QngYM0ZYM3vYMyfiniEFAd4TFR6etE19UO8TDJTlnn8ZrkBm681wPk5i1uXVlkMSiVHsd-_rXiMkaiNsK-BPXs7OsZLtmCAHueeGfib8LEAHrJRbBhP9gm5lPrysx94wUPLGnAvRSIV8gatOerNAfU3CoPp-iy8cXQV8_qKUc1jVx19HPdDtabrfJPCOFMxXYR3sWaO5mXznT3F8CvUW1K1APrckEbWuVRC-VJQbAn9Hy2vVEK2DeiG3yiIjpMYPDD1ZAEm9Izd2nOTy-MdMmGithA75W0YaAu1CWFGOsY-eA-HLyUhqZi-aDplh4Yu_PRIPsKwsG9UlCBUWLh7Ln5F2KEZGUi8PTMo2SO32ZqQ5oUK8bQl1XebvUnsr8EkuytrqHJz1Vpr6fdNcaaUtJ8rLx3l_esd41rv4qEDZolYitg6ETBOuUA_Cz6uvJ0nbbkKIw3z0UV4EdzfQqh6NbWL4sBiqCBg6WJ5iZ0RnphQTsvnb0Bot1nqfxoWiXTKeYwqjJ7G4G82D_Y7w4ptGAa-ZAC5CqD9SvztfCqamsQXjpk_Gvs7vl48DEtUBsFpo17E0EeVs7UZjcd2xMg"
+}
+
+###
+
+GET {{baseUrl}}/masterdata/get/all/1
+Content-Type: application/json
+
+###

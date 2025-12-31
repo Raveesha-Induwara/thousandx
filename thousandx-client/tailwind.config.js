@@ -4,11 +4,26 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: {
-          DEFAULT: '#38A188',
-          50: '#B4DBD4',
-          25: '#EFFAF8',
-        },
+        primaryBlue: '#001899',
+        secondaryBlue: '#4169e1',
+        primaryBlack: '#050505',
+        secondaryBlack: '#2C2B2B',
+        primaryYellow: '#FDD400',
+        primaryWhite: '#FFFFFF',
+        primaryGrey: '#3C3E46',
+        primaryLightGrey: '#EFEFFA',
+        SecondaryGrey: '#575959',
+        ThirdGrey: '#EEEEEE',
+        SecondaryBlue: '#EFEFFA',
+        SecondaryGreen: '#00889C',
+        SecondaryYellow: '#EAB308',
+      },
+      flex: {
+        0.2: '0.2',
+        0.3: '0.3',
+        0.5: '0.5',
+        0.7: '0.7',
+        0.9: '0.9',
       },
     },
   },

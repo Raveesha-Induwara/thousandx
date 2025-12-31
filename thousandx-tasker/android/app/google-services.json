@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "935566984090",
+    "project_id": "x-notification-client",
+    "storage_bucket": "x-notification-client.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:935566984090:android:42bb6411aafe1513ccf023",
+        "android_client_info": {
+          "package_name": "lk.thousandx.client"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCCHNpM_FLKuqiRjpGAx8i81LrzPjNFgL0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:935566984090:android:179d4a255b7cf627ccf023",
+        "android_client_info": {
+          "package_name": "lk.thousandx.tasker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCCHNpM_FLKuqiRjpGAx8i81LrzPjNFgL0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

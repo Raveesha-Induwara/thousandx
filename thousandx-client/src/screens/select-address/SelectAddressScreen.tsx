@@ -1,0 +1,193 @@
+import {Screen, useNav} from '../../navigation/RootNavigation';
+import {
+  Dimensions,
+  TouchableOpacity,
+  View,
+  StatusBar,
+  StyleSheet,
+  ActivityIndicator,
+} from 'react-native';
+import {Text, Button} from '../../components/rneui';
+import React, {useCallback, useState} from 'react';
+import {useTranslation} from 'react-i18next';
+import {Colors} from '../../utils/Colors';
+import Icon from 'react-native-vector-icons/FontAwesome6';
+import classNames from 'classnames';
+import {useConnection, useUser} from '@sezenta/react-native-connection';
+import {useFocusEffect} from '@react-navigation/native';
+
+// Get screen dimension
+const screenWidth = Dimensions.get('window').width;
+const screenHeight = Dimensions.get('window').height;
+
+// RPW and RPH are functions to set responsive width and height
+const RPW = (percentage: number) => {
+  return (percentage / 100) * screenWidth;
+};
+const RPH = (percentage: number) => {
+  return (percentage / 100) * screenHeight;
+};
+
+export const SelectAddressScreen: Screen<'SelectAddress'> = ({route}) => {
+  const {taskerID} = route.params;
+  const navigation = useNav();
+  const user = useUser();
+  const connection = useConnection();
+  const {t} = useTranslation();
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [addressList, setAddressList] = useState([]);
+  const [selectedAddress, setSelectedAddress] = useState<number>();
+  const [error, setError] = useState<boolean>(false);
+
+  // Get user addresses as an array
+  const fetchDataFromDB = useCallback(() => {
+    try {
+      const res = connection.get(`client/address/${user._id}`);
+      res.then(response => {
+        console.log(response.data);
+        setAddressList(response.data);
+        setIsLoading(false);
+      });
+    } catch (e) {
+      console.log('Error ', e);
+    }
+  }, [connection, user._id]);
+
+  // Fetch data
+  useFocusEffect(
+    useCallback(() => {
+      fetchDataFromDB();
+    }, [fetchDataFromDB]),
+  );
+
+  const submit = () => {
+    return selectedAddress === undefined
+      ? setError(true)
+      : (setError(false),
+        setLoading(true),
+        navigation.navigate('Scheduling', {
+          taskerID: taskerID,
+          address: addressList[selectedAddress],
+        }));
+  };
+
+  if (isLoading) {
+    return (
+      <View className="justify-center flex-1 bg-primaryWhite">
+        <ActivityIndicator size={'large'} color={Colors.PrimaryBlack} />
+      </View>
+    );
+  } else {
+    return (
+      <View className="flex-1 bg-white">
+        <StatusBar
+          backgroundColor={Colors.PrimaryWhite}
+          barStyle={'dark-content'}
+        />
+        <View className="flex-1" style={{marginHorizontal: RPW(6)}}>
+          {/* <View className="flex-row items-center my-10 space-x-5">
+            <Icon
+              name="location-crosshairs"
+              size={25}
+              color={Colors.PrimaryBlack}
+            />
+            <Text className="ml-3 text-lg font-medium ">
+              {t('Use my current locations')}
+            </Text>
+          </View> */}
+
+          {/* Render Address List */}
+          <View className="mt-10">
+            {addressList.length === 0 ? (
+              <Text className="self-center text-lg font-normal">
+                {t('No address added')}
+              </Text>
+            ) : (
+              addressList.map((address, indexNo) => (
+                <TouchableOpacity
+                  key={indexNo}
+                  onPress={() => {
+                    setSelectedAddress(indexNo);
+                    setError(false);
+                  }}>
+                  <View className="flex-row items-center my-5 space-x-4">
+                    {/* Radio button view */}
+                    <View className="items-center ">
+                      <View className="items-center justify-center w-4 h-4 border-2 rounded-full">
+                        <View
+                          className={classNames('w-3 h-3 rounded-full', {
+                            'bg-secondaryBlue': selectedAddress === indexNo,
+                          })}
+                        />
+                      </View>
+                    </View>
+
+                    {/* Displaying text values */}
+                    <View className="basis-5/6">
+                      <Text className="text-base text-primaryGrey">
+                        {address}
+                      </Text>
+                    </View>
+                  </View>
+                </TouchableOpacity>
+              ))
+            )}
+          </View>
+
+          {/* Display error message */}
+          {error ? (
+            <View>
+              <Text className="text-red-500">
+                {t('Address selection is required')}
+              </Text>
+            </View>
+          ) : null}
+
+          {/* Add address */}
+          <TouchableOpacity
+            style={{marginHorizontal: RPW(2)}}
+            onPress={() => {
+              navigation.navigate('AddressFormScreen');
+            }}>
+            <View className="flex flex-row pt-10 space-x-4">
+              <Icon
+                name="location-dot"
+                size={20}
+                color={Colors.SecondaryGreen}
+              />
+              <Text className="text-base font-semibold text-secondaryBlue">
+                {t('Add different location')}
+              </Text>
+            </View>
+          </TouchableOpacity>
+
+          {/* Button Container*/}
+          <View
+            className="absolute flex-1 w-full"
+            style={styles.ButtonContainer}>
+            {/* Reset button */}
+            <View className="">
+              <Button
+                loading={loading}
+                title={t('Confirm')}
+                secondary
+                onPress={() => {
+                  submit();
+                  setLoading(false);
+                }}
+              />
+            </View>
+          </View>
+        </View>
+      </View>
+    );
+  }
+};
+
+const styles = StyleSheet.create({
+  ButtonContainer: {
+    height: RPH(10),
+    marginTop: RPH(82),
+  },
+});

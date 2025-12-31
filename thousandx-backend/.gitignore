@@ -12,4 +12,7 @@ jspm_packages
 
 .yarn
 
-.env
+.env.*.local
+
+# Firebase admin sdk
+firebase-notification-config.json

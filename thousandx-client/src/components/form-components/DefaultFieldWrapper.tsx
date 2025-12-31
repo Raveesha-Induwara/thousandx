@@ -20,14 +20,12 @@ export const DefaultFieldWrapper: FC<
     });
   };
   return (
-    <View className="w-full pb-2 ">
+    <View className="w-full pb-2">
       <View className="overflow-hidden flex flex-col">
         {label && <Text className="font-medium grow-0 -mb-2">{label}</Text>}
-        <View className="grow border-b border-b-black dark:border-b-white">
-          {renderChildren()}
-        </View>
+        <View className="grow">{renderChildren()}</View>
       </View>
-      <Text className="text-red-500 text-sm">{errorMessage ?? ' '}</Text>
+      <Text className="-mt-7 text-red-500 text-sm">{errorMessage ?? ' '}</Text>
     </View>
   );
 };
